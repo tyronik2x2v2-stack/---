@@ -1412,8 +1412,8 @@ function upSol(o,dt){if(o.net)return;if(o.mzT>0){o.mzT-=dt;o.mz.visible=o.mzT>0}
   o.st=moving?'move':th?'cover':'idle';o.aimP=0;
   if(th&&!moving){o.yaw=atan2(th.x-o.x,th.z-o.z);o.aimP=atan2((th===P?Hf(P.x,P.z)+1.4+P.h:Hf(th.x,th.z)+1.3)-(Hf(o.x,o.z)+1.4),d);
    if((o.pk=(o.pk||0)-dt)<=0){if(o.peek){o.peek=0;o.pk=(scared?4.5:2.2)+rn()*3}else{o.peek=1;o.pk=1.3+rn()*1.8}}if(o.sup>0)o.peek=0;
-   if((o.peek||o.pro)&&vis&&d<90&&(o.cd-=dt)<0){o.cd=o.pro?.9+rn()*.9:.35+rn()*.55;esh(o,th,d,MODE==7?12:o.ally?(th.t=='tank'?2:25):7)}}
-  else if(th&&vis&&moving&&d<40&&(o.cd-=dt)<0&&rn()<.3){o.cd=1+rn();esh(o,th,d,MODE==7?12:o.ally?25:7)}
+   if((o.peek||o.pro)&&vis&&d<90&&(o.cd-=dt)<0){o.cd=o.pro?.9+rn()*.9:.35+rn()*.55;esh(o,th,d,MODE==7?16:o.ally?(th.t=='tank'?2:25):7)}}
+  else if(th&&vis&&moving&&d<40&&(o.cd-=dt)<0&&rn()<.3){o.cd=1+rn();esh(o,th,d,MODE==7?16:o.ally?25:7)}
   if(o.op&&MODE!=7){const hid=o.st=='cover'&&!o.peek;o.dc=(o.dc==null?(o.ally?10:5+rn()*6):o.dc)-dt*(hid?1.4:1);if(o.dc<0){if(o.ally){const n=spotT(o,170,EN,1);if(n&&DR.filter(q=>q.side).length<2){launchDr(o,n[0],1);o.dc=28+rn()*10}else o.dc=4}else{const rr=spotT(o,170,[P,...AL],0);if(rr&&DR.filter(q=>!q.side).length<3){launchDr(o,rr[0],0,rn()<.4?'bomb':'fpv');o.dc=18+rn()*14}else o.dc=3}}}}
  collide(o,.4);o.spd=damp(o.spd,hyp(o.x-px,o.z-pz)/max(dt,1e-3),8,dt);pose(o,dt)}
 
