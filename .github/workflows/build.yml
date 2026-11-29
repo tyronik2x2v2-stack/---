@@ -17,12 +17,22 @@ jobs:
           # three.js кладём внутрь приложения, чтобы игра работала без интернета
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o App/Web/three.min.js
           sed -i '' 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' App/Web/index.html
-          sips -s format png -z 1024 1024 icon.png --out App/Assets.xcassets/AppIcon.appiconset/icon.png
+          for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do sips -s format png -z $n $n icon.png --out App/Assets.xcassets/AppIcon.appiconset/icon-$n.png >/dev/null; done
           cat > App/Assets.xcassets/Contents.json <<'EOF'
           {"info":{"author":"xcode","version":1}}
           EOF
           cat > App/Assets.xcassets/AppIcon.appiconset/Contents.json <<'EOF'
-          {"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}
+          {"images":[
+          {"size":"20x20","idiom":"iphone","filename":"icon-40.png","scale":"2x"},{"size":"20x20","idiom":"iphone","filename":"icon-60.png","scale":"3x"},
+          {"size":"29x29","idiom":"iphone","filename":"icon-58.png","scale":"2x"},{"size":"29x29","idiom":"iphone","filename":"icon-87.png","scale":"3x"},
+          {"size":"40x40","idiom":"iphone","filename":"icon-80.png","scale":"2x"},{"size":"40x40","idiom":"iphone","filename":"icon-120.png","scale":"3x"},
+          {"size":"60x60","idiom":"iphone","filename":"icon-120.png","scale":"2x"},{"size":"60x60","idiom":"iphone","filename":"icon-180.png","scale":"3x"},
+          {"size":"20x20","idiom":"ipad","filename":"icon-20.png","scale":"1x"},{"size":"20x20","idiom":"ipad","filename":"icon-40.png","scale":"2x"},
+          {"size":"29x29","idiom":"ipad","filename":"icon-29.png","scale":"1x"},{"size":"29x29","idiom":"ipad","filename":"icon-58.png","scale":"2x"},
+          {"size":"40x40","idiom":"ipad","filename":"icon-40.png","scale":"1x"},{"size":"40x40","idiom":"ipad","filename":"icon-80.png","scale":"2x"},
+          {"size":"76x76","idiom":"ipad","filename":"icon-76.png","scale":"1x"},{"size":"76x76","idiom":"ipad","filename":"icon-152.png","scale":"2x"},
+          {"size":"83.5x83.5","idiom":"ipad","filename":"icon-167.png","scale":"2x"},
+          {"size":"1024x1024","idiom":"ios-marketing","filename":"icon-1024.png","scale":"1x"}],"info":{"author":"xcode","version":1}}
           EOF
           cat > App/Sources/AppDelegate.swift <<'EOF'
           import UIKit
@@ -87,8 +97,9 @@ jobs:
                 path: App/Info.plist
                 properties:
                   CFBundleDisplayName: Мини-Фронт
-                  CFBundleShortVersionString: "0.4.0"
-                  CFBundleVersion: "1"
+                  CFBundleShortVersionString: "0.6.0"
+                  CFBundleVersion: "BUILDNUM"
+                  CFBundleIconName: AppIcon
                   UILaunchScreen: {}
                   UIRequiresFullScreen: true
                   UIStatusBarHidden: true
@@ -99,10 +110,12 @@ jobs:
                 base:
                   PRODUCT_BUNDLE_IDENTIFIER: com.minifront.game
                   ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+                  ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: "YES"
                   TARGETED_DEVICE_FAMILY: "1,2"
                   SWIFT_VERSION: "5.0"
                   CODE_SIGNING_ALLOWED: "NO"
           EOF
+          sed -i '' "s/BUILDNUM/${GITHUB_RUN_NUMBER}/" project.yml
           xcodegen generate
 
       - name: Build unsigned IPA
