@@ -1,4 +1,4 @@
-name: Build IPA
+name: Build IPA + APK
 on:
   push:
   workflow_dispatch:
@@ -142,3 +142,134 @@ jobs:
         with:
           name: MiniFront-ipa-${{ github.run_number }}
           path: MiniFront.ipa
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Prepare Android project
+        run: |
+          set -e
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          if [ -z "$SRC" ]; then SRC=index.html; fi
+          VER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)
+          if [ -z "$VER" ]; then VER=0.0.0; fi
+          echo "Using game file: $SRC, version $VER"
+          A=android/app/src/main
+          mkdir -p $A/assets $A/java/com/minifront/game $A/res/values
+          cp "$SRC" $A/assets/index.html
+          # three.js внутри приложения — игра работает без интернета
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o $A/assets/three.min.js
+          sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' $A/assets/index.html
+          command -v convert >/dev/null || (sudo apt-get update && sudo apt-get install -y imagemagick)
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do n=${d%%:*}; z=${d##*:}; mkdir -p $A/res/mipmap-$n; convert icon.png -resize ${z}x${z} $A/res/mipmap-$n/ic_launcher.png; done
+          cat > android/settings.gradle <<'EOF2'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "MiniFront"
+          include ':app'
+          EOF2
+          cat > android/build.gradle <<'EOF2'
+          plugins { id 'com.android.application' version '8.5.2' apply false }
+          EOF2
+          cat > android/gradle.properties <<'EOF2'
+          org.gradle.jvmargs=-Xmx2g
+          android.useAndroidX=false
+          EOF2
+          cat > android/app/build.gradle <<'EOF2'
+          plugins { id 'com.android.application' }
+          android {
+            namespace 'com.minifront.game'
+            compileSdk 34
+            defaultConfig {
+              applicationId 'com.minifront.game'
+              minSdk 24
+              targetSdk 34
+              versionCode BUILDNUM
+              versionName 'GAMEVER'
+            }
+            buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+            compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+          }
+          EOF2
+          sed -i "s/BUILDNUM/${GITHUB_RUN_NUMBER}/;s/GAMEVER/${VER}/" android/app/build.gradle
+          cat > $A/res/values/strings.xml <<'EOF2'
+          <resources><string name="app_name">Мини-Фронт</string></resources>
+          EOF2
+          cat > $A/AndroidManifest.xml <<'EOF2'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.VIBRATE"/>
+            <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:hardwareAccelerated="true" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+              <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode" android:launchMode="singleTask">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF2
+          cat > $A/java/com/minifront/game/MainActivity.java <<'EOF2'
+          package com.minifront.game;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebViewClient;
+          public class MainActivity extends Activity {
+            private WebView web;
+            @Override protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
+              if (android.os.Build.VERSION.SDK_INT >= 28) getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+              web = new WebView(this);
+              WebSettings s = web.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setDatabaseEnabled(true);
+              s.setAllowFileAccess(true);
+              s.setMediaPlaybackRequiresUserGesture(false);
+              s.setCacheMode(WebSettings.LOAD_DEFAULT);
+              web.setWebViewClient(new WebViewClient());
+              web.setWebChromeClient(new WebChromeClient());
+              web.setBackgroundColor(0xFF000000);
+              setContentView(web);
+              hideBars();
+              web.loadUrl("file:///android_asset/index.html");
+            }
+            private void hideBars() {
+              web.setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+            }
+            @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) hideBars(); }
+            @Override protected void onPause() { super.onPause(); web.onPause(); web.evaluateJavascript("try{window.dispatchEvent(new Event('blur'))}catch(e){}", null); }
+            @Override protected void onResume() { super.onResume(); web.onResume(); }
+            @Override public void onBackPressed() { web.evaluateJavascript("window.dispatchEvent(new KeyboardEvent('keydown',{code:'Escape'}))", null); }
+          }
+          EOF2
+
+      - name: Build APK
+        run: |
+          set -e
+          cd android
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../MiniFront.apk
+          ls -la ../MiniFront.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiniFront-apk-${{ github.run_number }}
+          path: MiniFront.apk
