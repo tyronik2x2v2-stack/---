@@ -57,10 +57,14 @@ jobs:
                   UIApplication.shared.isIdleTimerDisabled = true
                   return true
               }
+              func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask { return .landscape }
           }
 
           class GameViewController: UIViewController {
               var web: WKWebView!
+              override var supportedInterfaceOrientations: UIInterfaceOrientationMask { return .landscape }
+              override var preferredInterfaceOrientationForPresentation: UIInterfaceOrientation { return .landscapeRight }
+              override var shouldAutorotate: Bool { return true }
               override func loadView() {
                   let c = WKWebViewConfiguration()
                   c.allowsInlineMediaPlayback = true
@@ -110,8 +114,8 @@ jobs:
                   UIRequiresFullScreen: true
                   UIStatusBarHidden: true
                   UIViewControllerBasedStatusBarAppearance: true
-                  UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
-                  UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+                  UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
+                  UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
               settings:
                 base:
                   PRODUCT_BUNDLE_IDENTIFIER: com.minifront.game
