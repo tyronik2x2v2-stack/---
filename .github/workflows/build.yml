@@ -13,7 +13,13 @@ jobs:
           set -e
           brew install xcodegen
           mkdir -p App/Sources App/Web App/Assets.xcassets/AppIcon.appiconset
-          cp index.html App/Web/index.html
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          if [ -z "$SRC" ]; then SRC=index.html; fi
+          echo "Using game file: $SRC"
+          VER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)
+          if [ -z "$VER" ]; then VER=0.0.0; fi
+          echo "Game version: $VER"
+          cp "$SRC" App/Web/index.html
           # three.js кладём внутрь приложения, чтобы игра работала без интернета
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o App/Web/three.min.js
           sed -i '' 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' App/Web/index.html
@@ -97,7 +103,7 @@ jobs:
                 path: App/Info.plist
                 properties:
                   CFBundleDisplayName: Мини-Фронт
-                  CFBundleShortVersionString: "0.6.0"
+                  CFBundleShortVersionString: "GAMEVER"
                   CFBundleVersion: "BUILDNUM"
                   CFBundleIconName: AppIcon
                   UILaunchScreen: {}
@@ -115,7 +121,7 @@ jobs:
                   SWIFT_VERSION: "5.0"
                   CODE_SIGNING_ALLOWED: "NO"
           EOF
-          sed -i '' "s/BUILDNUM/${GITHUB_RUN_NUMBER}/" project.yml
+          sed -i '' "s/BUILDNUM/${GITHUB_RUN_NUMBER}/;s/GAMEVER/${VER}/" project.yml
           xcodegen generate
 
       - name: Build unsigned IPA
@@ -130,5 +136,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MiniFront-ipa
+          name: MiniFront-ipa-${{ github.run_number }}
           path: MiniFront.ipa
