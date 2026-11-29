@@ -23,6 +23,9 @@ jobs:
           # three.js кладём внутрь приложения, чтобы игра работала без интернета
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o App/Web/three.min.js
           sed -i '' 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' App/Web/index.html
+          # PeerJS — для комнат через интернет
+          curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o App/Web/peerjs.min.js
+          sed -i '' 's#https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js#peerjs.min.js#' App/Web/index.html
           for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do sips -s format png -z $n $n icon.png --out App/Assets.xcassets/AppIcon.appiconset/icon-$n.png >/dev/null; done
           cat > App/Assets.xcassets/Contents.json <<'EOF'
           {"info":{"author":"xcode","version":1}}

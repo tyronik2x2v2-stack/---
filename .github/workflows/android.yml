@@ -32,6 +32,9 @@ jobs:
           # three.js кладём внутрь приложения, чтобы игра работала без интернета
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o android/app/src/main/assets/three.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' android/app/src/main/assets/index.html
+          # PeerJS — для комнат через интернет
+          curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o android/app/src/main/assets/peerjs.min.js
+          sed -i 's#https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js#peerjs.min.js#' android/app/src/main/assets/index.html
 
       - name: Build APK
         working-directory: android

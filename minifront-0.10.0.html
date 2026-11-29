@@ -206,6 +206,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 .ntab{border-collapse:collapse;margin-top:10px;font:14px system-ui,sans-serif;min-width:240px}.ntab td{padding:3px 10px 3px 0}.ntab td+td{text-align:right;font-family:"PT Mono",monospace}.ntab tr.me{color:var(--wr)}
 #pnet{margin:0 0 10px;color:var(--fg)}
 #nHostOpts{flex-direction:column;gap:12px}
+.ncode{font:22px "PT Mono",monospace;letter-spacing:.18em;color:var(--wr)}#menu input.ncodein{width:130px;text-transform:uppercase;letter-spacing:.15em;font-family:"PT Mono",monospace}.nbot{opacity:.6;font-size:12px}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="dm" class="ov"></div><div id="fw" class="ov"></div>
@@ -232,15 +233,16 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 <div id="fpv"><i id="oRs" style="left:16px;top:12px"></i><i id="oMd" style="left:50%;top:12px;transform:translateX(-50%)">ARMED · ACRO</i><i id="oBt" style="right:16px;top:12px;text-align:right"></i><i id="oSp" style="left:16px;top:40%"></i><i id="oHm" style="right:16px;top:40%;text-align:right"></i><i id="oTm" style="left:50%;bottom:14px;transform:translateX(-50%)"></i><i id="oAh"><b></b></i><i style="left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px">-+-</i><i id="oWn" style="left:50%;top:30%;transform:translateX(-50%)"></i><button id="bx" class="b t">ПОДРЫВ</button><button id="bl" class="b t">ВОЗВРАТ</button><button id="bzm" class="b t">ZOOM</button></div>
 </div>
 <div id="menu"><canvas id="mbg"></canvas>
-<div id="home" class="scr"><div class="brand"><span class="kick">тактический FPV-шутер</span><h1>МИНИ-ФРОНТ</h1><span class="ver">0.9.0 альфа · фан-прототип</span></div>
-<nav class="mnav"><button id="mCamp" class="hero">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mArs">АРСЕНАЛ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button></nav><p id="rec"></p><button id="mNet" class="netb">ПО СЕТИ<small>Командный бой в одной Wi‑Fi сети: iPhone, Android, ПК</small></button></div>
+<div id="home" class="scr"><div class="brand"><span class="kick">тактический FPV-шутер</span><h1>МИНИ-ФРОНТ</h1><span class="ver">0.10.0 альфа · фан-прототип</span></div>
+<nav class="mnav"><button id="mCamp" class="hero">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mArs">АРСЕНАЛ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button></nav><p id="rec"></p><button id="mNet" class="netb">ПО СЕТИ<small>Командный бой с друзьями и ботами: Wi‑Fi или интернет · iPhone, Android, ПК</small></button></div>
 <div id="net" class="scr" style="display:none"><div class="shead"><button class="back" id="nBack">← Назад</button><h2>Игра по сети</h2></div>
 <div id="nA" class="npane">
-<div class="sec"><small>Твой позывной</small><input id="nName" class="nin" maxlength="14" autocomplete="off"></div>
-<div class="sec" id="nHostSec"><small>Создать игру на этом устройстве — остальные подключатся к нему</small><button id="nHost" class="hero">СОЗДАТЬ ИГРУ</button></div>
-<p class="help" id="nNoHost" style="display:none">Создать игру можно в приложении на iPhone или Android. Из браузера можно подключиться к уже созданной игре.</p>
-<div class="sec"><small>Найти игру в этой Wi‑Fi сети</small><div class="row"><button id="nScan">Искать</button></div><div id="nList" class="nlist"></div></div>
-<div class="sec"><small>Или введи IP хоста (он показан в лобби у хоста)</small><div class="row"><input id="nIp" class="nin" placeholder="192.168.1.23" inputmode="decimal" autocomplete="off"><button id="nJoin">Подключиться</button></div></div>
+<div class="sec"><small>Никнейм</small><input id="nName" class="nin" maxlength="14" autocomplete="off" placeholder="Твой ник"></div>
+<div class="sec"><small>Создать комнату</small><div class="row"><button id="nHostWeb" class="hero">ЧЕРЕЗ ИНТЕРНЕТ</button><button id="nHostLan" class="hero">В WI‑FI СЕТИ</button></div>
+<p class="help">Интернет — друзья где угодно, входят по коду комнаты. Wi‑Fi — все в одной сети, работает и без интернета.</p>
+<p class="help" id="nNoHost" style="display:none">Комнату «В Wi‑Fi сети» можно создать только в приложении на iPhone или Android.</p></div>
+<div class="sec"><small>Войти по коду комнаты (интернет)</small><div class="row"><input id="nCode" class="nin ncodein" maxlength="6" placeholder="K7Q2M" autocomplete="off" autocapitalize="characters"><button id="nJoinWeb">Войти</button></div></div>
+<div class="sec"><small>Найти комнату в этой Wi‑Fi сети</small><div class="row"><button id="nScan">Искать</button><input id="nIp" class="nin" placeholder="или IP: 192.168.1.23" inputmode="decimal" autocomplete="off"><button id="nJoin">Подключиться</button></div><div id="nList" class="nlist"></div></div>
 <p class="help" id="nInfo"></p></div>
 <div id="nB" class="npane" style="display:none">
 <div class="nstat" id="nStat"></div>
@@ -251,13 +253,15 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 <div class="sec"><small>Карта</small><div class="maps" id="nMp"></div></div>
 <div class="sec"><small>Время суток</small><div class="row" id="nTd"><button data-i="0">Пасмурный день</button><button data-i="1">Закат</button><button data-i="2">Туманное утро</button><button data-i="3">Ночь · ПНВ</button></div></div>
 <div class="sec"><small>Победа по убийствам</small><div class="row" id="nLim"><button data-i="10">10</button><button data-i="25">25</button><button data-i="50">50</button><button data-i="100">100</button></div></div>
+<div class="sec"><small>Игроков в комнате максимум</small><div class="row" id="nMx"><button data-i="2">2</button><button data-i="4">4</button><button data-i="6">6</button><button data-i="8">8</button><button data-i="12">12</button><button data-i="16">16</button></div></div>
+<div class="sec"><small>Ботов в каждой команде</small><div class="row" id="nBots"><button data-i="0">Без ботов</button><button data-i="1">1</button><button data-i="2">2</button><button data-i="3">3</button><button data-i="4">4</button><button data-i="6">6</button><button data-i="8">8</button></div></div>
 <div class="sec"><small>Лимит времени</small><div class="row" id="nTl"><button data-i="5">5 мин</button><button data-i="10">10 мин</button><button data-i="20">20 мин</button><button data-i="0">Без лимита</button></div></div>
 </div>
 <p class="help" id="nCliOpts"></p>
 <button id="nGo" class="hero">НАЧАТЬ БОЙ</button>
 <p class="help" id="nInfo2"></p>
 <div class="row"><button id="nLeave" class="back">Выйти из лобби</button></div>
-<p class="help">Свои подписаны над головой, чужих различай по цвету изоленты. Огонь по своим включён — очко за убийство своего уходит противнику. После гибели — возрождение на базе через 5 с.</p></div>
+<p class="help">Боты воюют за обе стороны, ими управляет устройство хоста. Свои подписаны над головой, чужих различай по цвету изоленты. Огонь по своим включён — очко за убийство своего уходит противнику. После гибели — возрождение на базе через 5 с.</p></div>
 </div>
 <div id="camp" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Кампания</h2></div>
 <div class="sec"><small>Сторона</small><div class="row" id="tm2"><button data-i="0">Жёлтые</button><button data-i="1">Синие</button></div></div>
@@ -278,6 +282,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 <div id="pause" class="ovl"><div class="col"><h2>Пауза</h2><div id="pnet"></div><button id="pres">ПРОДОЛЖИТЬ</button><button id="pset">НАСТРОЙКИ</button><button id="pexit">ВЫЙТИ В МЕНЮ</button></div></div>
 <div id="edt">Перетаскивай кнопки, стик и миникарту<button id="edok">ГОТОВО</button><button id="edrs" style="background:#fff2;color:#fff">СБРОСИТЬ</button></div>
 <div id="tut"><button id="tsk">Пропустить</button><b id="tn"></b><span id="tt"></span></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" async></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -771,14 +776,14 @@ function casStep(dt){for(let i=CAS.length-1;i>=0;i--){const c=CAS[i];c.t+=dt;if(
 // ---- damage ----
 function kfeed(s){const e=document.createElement('div');e.textContent=s;$('kf').prepend(e);setTimeout(()=>e.style.opacity=0,2400);setTimeout(()=>e.remove(),3100)}
 function dmg(o,h,src){if(o.dead)return;if(o.net){netHit(o,h,src);return}if(o.t=='barrel'){o.hp-=h;if(o.hp<=0)barrelBoom(o);return}if(o.t=='veh'){dmgVeh(o,h);return}const byP=src===P||src=='gr'||src=='art'||src=='dr';if(o.ally&&o.t=='sol'&&!byP&&rn()<.2)say(pick(['Трёхсотый! Меня зацепило!','Ранен! Прикройте!']));if(o.ally&&byP&&o.t=='sol'&&!over){say('Эй! Свои, свои!',1);P.ffT=3;msg('⚠ НЕ СТРЕЛЯЙ ПО СВОИМ! Свои — с '+TEAMN[CFG.team|0]+' изолентой',2.8);SND.radio()}o.hp-=h;if(o.hp>0){if(o.t=='sol'){o.fl=.2;o.sup=max(o.sup||0,2.5);o.aiT=min(o.aiT||0,.5)}return}
- o.dead=1;o.dT=0;if(o.t=='sol')scare(o.x,o.z,15);if(o.ally&&o.t=='sol')say(pick(['Двухсотый! Потеряли бойца!','Минус один!']));if(o.ally&&byP&&o.t=='sol'){P.tk=(P.tk||0)+1;kfeed('Убит свой боец ('+P.tk+'/3)');if(P.tk>=3&&!over)setTimeout(()=>end(3),900)}if(!o.ally){alive--;if(src===P||src=='dr'||src=='gr'||src=='art'||src=='mine'){P.kills++;if(o.t=='tank')P.tkl=(P.tkl||0)+1;if(src=='dr')P.dk=(P.dk||0)+1;if(o.lh&&src===P)P.hs=(P.hs||0)+1;kfeed(o.t=='tank'?'Танк уничтожен':'Противник ликвидирован');hmK=.45}if(alive<=0&&!winT&&MODE<3)winT=2.6;if(MODE==6)alive=max(0,alive);if(o.dummy)TUT.k++}
+ o.dead=1;o.dT=0;if(o.bid)netBotDie(o,src);if(o.t=='sol')scare(o.x,o.z,15);if(o.ally&&o.t=='sol')say(pick(['Двухсотый! Потеряли бойца!','Минус один!']));if(o.ally&&byP&&o.t=='sol'&&!NET.on){P.tk=(P.tk||0)+1;kfeed('Убит свой боец ('+P.tk+'/3)');if(P.tk>=3&&!over)setTimeout(()=>end(3),900)}if(!o.ally&&!NET.on){alive--;if(src===P||src=='dr'||src=='gr'||src=='art'||src=='mine'){P.kills++;if(o.t=='tank')P.tkl=(P.tkl||0)+1;if(src=='dr')P.dk=(P.dk||0)+1;if(o.lh&&src===P)P.hs=(P.hs||0)+1;kfeed(o.t=='tank'?'Танк уничтожен':'Противник ликвидирован');hmK=.45}if(alive<=0&&!winT&&MODE<3)winT=2.6;if(MODE==6)alive=max(0,alive);if(o.dummy)TUT.k++}
  if(o.t=='sol'){let f=rn()<.5?1:-1;if(src&&src.x!=null){const dx=o.x-src.x,dz=o.z-src.z,y=o.g.rotation.y;f=(dx*sin(y)+dz*cos(y))>0?1:-1}o.fd=f;o.fv=0;o.fa=0;o.mz.visible=false;
   const y=o.g.rotation.y;if(CFG.blood){const bd=decal(MAT.bloodD,o.x+sin(y)*f*.9,o.z+cos(y)*f*.9,(1.2+rn()*.6)*(CFG.blood==2?1.5:1),rn()*TAU,1);bd.scale.setScalar(.25);GROW.push({m:bd,t:0})}if(src=='dr'||src=='gr'||src=='art'||src=='mine')gore(V(o.x,Hf(o.x,o.z)+1,o.z),null,1);
   if(!o.ally){const x=o.x+.6,z=o.z,pk=new T.Mesh(AMMOG,MAT.ammo);pk.position.set(x,Hf(x,z)+.1,z);pk.rotation.y=rn()*3;pk.castShadow=Q>0;sc.add(pk);PICK.push({m:pk,x,z});if(rn()<.25&&!o.dummy){const mx=o.x-.6,mk=new T.Mesh(AMMOG,MAT.medk);mk.position.set(mx,Hf(mx,z)+.1,z);mk.scale.setScalar(.8);sc.add(mk);PICK.push({m:mk,x:mx,z,med:1})}}}
  else tankDie(o)}
 function hurt(d,sx,sz){if(over)return;if(P.arm>0){const a=min(P.arm/1.2,d*.55);P.arm=max(0,P.arm-a*1.2);d-=a;SND.armor()}P.hp-=d;if(d>=5&&rn()<.3&&!P.bleed){P.bleed=1;P.bleedT=1.4}bloodScreen(d);limbHit(d);dmgV=min(1,dmgV+d/30);SND.hurt();shk=max(shk,min(.6,d/50));if(sx!=null)dirInd(sx,sz);if(P.hp<=0)die()}
-function areaDmg(p,r,src,tk,ff){if(NET.on)netSend({t:'b',p:[r2(p.x),r2(p.y),r2(p.z)],r});const sh=o=>hBlock(p.x,p.y+.3,p.z,o.x,Hf(o.x,o.z)+1,o.z)?3.3:1;for(const o of EN){if(o.dead)continue;const d=hyp(o.x-p.x,o.z-p.z)*(o.t=='tank'?1:sh(o));if(o.t=='tank'){if(tk&&d<r*.75)dmg(o,tk,src)}else if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
- if(ff)for(const o of AL){if(o.dead)continue;const d=hyp(o.x-p.x,o.z-p.z)*sh(o);if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
+function areaDmg(p,r,src,tk,ff){if(NET.on)netSend({t:'b',p:[r2(p.x),r2(p.y),r2(p.z)],r});const sh=o=>hBlock(p.x,p.y+.3,p.z,o.x,Hf(o.x,o.z)+1,o.z)?3.3:1;for(const o of EN){if(o.dead||o.net)continue;const d=hyp(o.x-p.x,o.z-p.z)*(o.t=='tank'?1:sh(o));if(o.t=='tank'){if(tk&&d<r*.75)dmg(o,tk,src)}else if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
+ if(ff)for(const o of AL){if(o.dead||o.net)continue;const d=hyp(o.x-p.x,o.z-p.z)*sh(o);if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
  for(const b of EN_B)if(!b.dead){const db=hyp(b.x-p.x,b.z-p.z);if(db<r)dmg(b,(1-db/r)*300,src)}const d=hyp(P.x-p.x,P.z-p.z,(Hf(P.x,P.z)+1-p.y)*.5)*sh(P);if(d<r*.8&&netCanHurt(NET.id))hurt((1-d/(r*.8))*95+5,p.x,p.z)}
 function boom(p,r,src){blast(p,r,1.2);areaDmg(p,r,src,100,1)}
 function tankDie(o){blast(V(o.x,Hf(o.x,o.z)+1.6,o.z),8,1.4);o.hm.forEach(m=>m.material=MAT.burnt);sc.attach(o.tu);o.pop={v:V(R()*4,10+rn()*6,R()*4),av:V(R()*3,R()*5,R()*3),done:0};o.cook=5+rn()*3;o.fireT=0;o.smT=0;o.mz.visible=false}
@@ -792,9 +797,9 @@ function react(o,dt,th){const dd=th?hyp(th.x-o.x,th.z-o.z):999;o.rt=(o.rt||0)-dt
  else if(o.rc==3&&th){const l=dd||1,sg=o.sg=o.sg||(rn()<.5?1:-1);o.x+=-(th.z-o.z)/l*sg*4*dt;o.z+=(th.x-o.x)/l*sg*4*dt}
  if(o.rc==3&&!(o.jy>0))o.vy=6.5;o.vy-=20*dt;o.jy=max(0,o.jy+o.vy*dt);if(!o.jy&&o.vy<0)o.vy=0;return o.rc==1||o.rc==2}
 function esh(o,t,d,dm){o.mzT=.06;heard(o,55,o.ally?EN:AL);o.arms.rotation.x-=.06;o.mz.getWorldPosition(V1);SND.far(V1.x,V1.y,V1.z,o.ally?1:0);
- let ph=o.ally?.3:max(.08,.5-d/160)*(t===P&&P.cr?.75:1)*(t===P&&D?.8:1)*DIF.acc;if(smokeBlock(o.x,o.z,t.x,t.z))ph*=.12;if(inTrench(t.x,t.z))ph*=((t===P&&P.cr)||(t!==P&&t.crv>.5))?.25:.6;const hit=rn()<ph,ty=t===P?Hf(P.x,P.z)+1.3+P.h:Hf(t.x,t.z)+1.2;V2.set(t.x,ty,t.z);if(!hit)V2.add(V3.set(R()*2.4,R()*1.4,R()*2.4));
- if(rn()<.45)tracer(V1.clone(),V2.clone(),0);
- if(t===P){if(hit){if(P.veh){dmgVeh(P.veh,dm*2.5);if(rn()<.3)hurt(dm*.5*DIF.dm,o.x,o.z)}else hurt(dm*DIF.dm,o.x,o.z)}else if(d>20&&rn()<.55)SND.crack(s3(o.x,1,o.z).pan)}else if(hit)dmg(t,dm,o)}
+ let ph=MODE==7?max(.08,.42-d/170)*DIF.acc:o.ally?.3:max(.08,.5-d/160)*(t===P&&P.cr?.75:1)*(t===P&&D?.8:1)*DIF.acc;if(smokeBlock(o.x,o.z,t.x,t.z))ph*=.12;if(inTrench(t.x,t.z))ph*=((t===P&&P.cr)||(t!==P&&t.crv>.5))?.25:.6;const hit=rn()<ph,ty=t===P?Hf(P.x,P.z)+1.3+P.h:Hf(t.x,t.z)+1.2;V2.set(t.x,ty,t.z);if(!hit)V2.add(V3.set(R()*2.4,R()*1.4,R()*2.4));
+ if(rn()<.45)tracer(V1.clone(),V2.clone(),0);if(NET.on&&o.bid)netSend({t:'f',bf:o.bid,a:[r2(V1.x),r2(V1.y),r2(V1.z),r2(V2.x),r2(V2.y),r2(V2.z)]});
+ if(t===P){if(hit&&netCanHurt(o.bid||0)){if(P.veh){dmgVeh(P.veh,dm*2.5);if(rn()<.3)hurt(dm*.5*DIF.dm,o.x,o.z)}else hurt(dm*DIF.dm,o.x,o.z)}else if(d>20&&rn()<.55)SND.crack(s3(o.x,1,o.z).pan)}else if(hit)dmg(t,dm,o)}
 function pose(o,dt){o.g.rotation.y=alerp(o.g.rotation.y,o.yaw,min(1,dt*8));const mv=clamp(o.spd/3.2,0,1.4);o.ph+=dt*o.spd*2.3;const s=sin(o.ph),c=cos(o.ph),Aa=.55*min(1,mv);
  o.pr=damp(o.pr||0,o.rc==2||(o.pro&&o.st!='move')?1:0,6,dt);const np=1-o.pr;o.crv=damp(o.crv||0,o.st=='cover'&&(!o.peek||o.sup>0)&&!o.pro?1:o.st=='cover'&&o.cv&&o.cv.c.h<1.6?.45:0,7,dt);const cv=o.crv*np;o.thL.rotation.x=s*Aa*np-1.15*cv;o.thR.rotation.x=-s*Aa*np-1.15*cv;o.shL.rotation.x=(max(0,-c)*Aa*1.4+.05)*np+1.95*cv;o.shR.rotation.x=(max(0,c)*Aa*1.4+.05)*np+1.95*cv;
  o.hips.position.y=.95-abs(s)*.04*min(1,mv)-.4*cv;o.spine.rotation.x=.05+Aa*.25-o.fl*1.2+.25*cv;o.spine.rotation.z=s*.04*mv;o.arms.rotation.x=damp(o.arms.rotation.x,-o.aimP-o.pr*1.35+mv*.15,10,dt);o.head.rotation.x=-o.aimP*.5-o.pr;
@@ -1073,7 +1078,7 @@ const EN_B=[];
 function supplyBox(){const[x,z]=SUPP,b=SB(z),y=Hf(x,z);b.base=M4(x,y,z,0,.3,0);b.box(1.4,.7,.9,MAT.crate,0,.35,0);b.box(1.2,.5,.8,MAT.crate,.1,.95,0,0,.2,0);b.col=null;b.cyl(.03,.03,2.4,MAT.metal,-.6,1.2,-.3,'y',6);b.add(new T.PlaneGeometry(.7,.45),MAT.flag,M4(-.25,2.15,-.3));b.base=null;addSO(x,z,1,1.2)}
 function extraProps(){trenches();(LAY.wh||[]).forEach(a=>warehouse(...a));(LAY.cont||[]).forEach(a=>container(...a));(LAY.silo||[]).forEach(a=>silo(a[0],a[1]));(LAY.tower||[]).forEach(a=>wtower(a[0],a[1]));(LAY.fence||[]).forEach(a=>fence(...a));(LAY.dug||[]).forEach(a=>dugout(...a));(LAY.mines||[]).forEach(a=>minefield(...a));supplyBox();
  if(MINES.length){MINEM=new T.InstancedMesh(new T.CylinderGeometry(.13,.15,.07,10),MS({c:0x4a4a30,r:.7}),MINES.length);const d=new T.Object3D();MINES.forEach((m,i)=>{d.position.set(m.x,Hf(m.x,m.z)+.01,m.z);d.rotation.set(R()*.2,rn()*3,R()*.2);d.updateMatrix();MINEM.setMatrixAt(i,d.matrix)});sc.add(MINEM)}}
-function mineStep(){if(!MINES.length)return;for(const m of MINES){if(!m.live)continue;let hit=hyp(P.x-m.x,P.z-m.z)<(P.veh?1.6:.75)&&!D?1:0;if(!hit)for(const o of EN.concat(AL))if(!o.dead&&o.t=='sol'&&hyp(o.x-m.x,o.z-m.z)<.75){hit=1;break}
+function mineStep(){if(!MINES.length)return;for(const m of MINES){if(!m.live)continue;let hit=hyp(P.x-m.x,P.z-m.z)<(P.veh?1.6:.75)&&!D?1:0;if(!hit)for(const o of EN.concat(AL))if(!o.dead&&!o.net&&o.t=='sol'&&hyp(o.x-m.x,o.z-m.z)<.75){hit=1;break}
  if(hit){m.live=0;const d=new T.Object3D();d.scale.setScalar(0);d.updateMatrix();MINEM.setMatrixAt(m.i,d.matrix);MINEM.instanceMatrix.needsUpdate=true;const p=V(m.x,Hf(m.x,m.z)+.2,m.z);blast(p,3,.8);areaDmg(p,4.5,'mine',0,1);if(P.veh&&hyp(P.x-m.x,P.z-m.z)<4)dmgVeh(P.veh,160);gore(p)}}}
 // ---- map pictures (menu preview + minimap) ----
 function drawMap(cx,m,W,H){const X=x=>(x+140)/280*W,Z=z=>(z+180)/260*H,S=W/280,l=m.lay;cx.save();cx.fillStyle=m.col;cx.fillRect(0,0,W,H);
@@ -1396,140 +1401,190 @@ function pickCover(o,th,mode){let best=null,bs=1e9;const lim=mode==1?50:mode==2?
 function leaveCover(o){if(o.cv){o.cv.c.occ=max(0,(o.cv.c.occ||1)-1);o.cv=null}}
 function suppress(ax,ay,az,bx,by,bz){const dx=bx-ax,dy=by-ay,dz=bz-az,L=dx*dx+dy*dy+dz*dz||1;for(const o of EN.concat(AL)){if(o.dead||o.t!='sol'||o.dummy)continue;const oy=Hf(o.x,o.z)+1.1,t=clamp(((o.x-ax)*dx+(oy-ay)*dy+(o.z-az)*dz)/L,0,1);if(hyp(ax+dx*t-o.x,ay+dy*t-oy,az+dz*t-o.z)<3.2){o.sup=2+rn()*2.2;o.peek=0;o.pk=max(o.pk||0,1)}}}
 function scare(x,z,r){for(const o of EN.concat(AL))if(!o.dead&&o.t=='sol'&&!o.dummy&&hyp(o.x-x,o.z-z)<r){o.sup=3+rn()*2;o.aiT=0}}
-function upSol(o,dt){if(o.mzT>0){o.mzT-=dt;o.mz.visible=o.mzT>0}if(o.dead){leaveCover(o);if(o.fa<1.5)death(o,dt);return}if(o.dummy){o.yaw=0;o.spd=0;o.aimP=0;pose(o,dt);return}
+function upSol(o,dt){if(o.net)return;if(o.mzT>0){o.mzT-=dt;o.mz.visible=o.mzT>0}if(o.dead){leaveCover(o);if(o.fa<1.5)death(o,dt);return}if(o.dummy){o.yaw=0;o.spd=0;o.aimP=0;pose(o,dt);return}
  const px=o.x,pz=o.z;o.fl=max(0,o.fl-dt);o.sup=max(0,(o.sup||0)-dt);o.aiT=(o.aiT||0)-dt;o.st=o.st||'idle';
  if(!react(o,dt,thr(o,o.ally))){const tg=o.ally?nearE(o,95):tgt(o,95),th=tg?tg[0]:null,d=tg?tg[1]:1e9,vis=tg?tg[2]:0,scared=o.hp<(o.ally?80:55);let gx=null,gz=null;
   if(th&&vis&&o.ally&&tG-(VO.c||-99)>25){VO.c=tG;say(pick(['Контакт! Противник впереди!','Вижу противника!','Огонь по противнику!']))}if(th){if(o.aiT<=0||!o.cv){o.aiT=3.5+rn()*4.5;const mode=scared?1:(o.ally&&P.sq==2)||(!o.ally&&d>80&&rn()<.35)?2:0,nc=pickCover(o,th,mode);leaveCover(o);o.cv=nc;if(nc)nc.c.occ=(nc.c.occ||0)+1;o.pro=!nc}
    if(o.cv){gx=o.cv.x;gz=o.cv.z}
-   if(o.ally&&MODE!=6){const ax=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0],az=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq!=2&&(gx==null||hyp(gx-ax,gz-az)>(P.sq==1?12:28))){gx=ax;gz=az;leaveCover(o);o.pro=0}}}
-  else{leaveCover(o);o.pro=0;o.peek=0;if(MODE==6&&!(o.ally&&P.sq==1)){const cg=capGoal(o);if(cg){gx=cg.x+R()*6;gz=cg.z+R()*6}}else if(o.ally){gx=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0];gz=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq==2){const n=nearE(o,220,0,1);if(n){gx=n[0].x;gz=n[0].z}}}else{const sp=MODE==6?null:spotT(o,150,[P,...AL],0);if(MODE==3||sp){const t=sp?sp[0]:P;o.ig=o.ig||[R()*14,R()*14];gx=t.x+o.ig[0];gz=t.z+o.ig[1]}else{o.w+=dt;o.yaw+=sin(o.w)*dt*.3}}}
+   if(o.ally&&MODE!=6&&MODE!=7){const ax=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0],az=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq!=2&&(gx==null||hyp(gx-ax,gz-az)>(P.sq==1?12:28))){gx=ax;gz=az;leaveCover(o);o.pro=0}}}
+  else{leaveCover(o);o.pro=0;o.peek=0;if(MODE==6&&!(o.ally&&P.sq==1)){const cg=capGoal(o);if(cg){gx=cg.x+R()*6;gz=cg.z+R()*6}}else if(o.ally&&MODE==7){const n=nearE(o,400,0,1);if(n){o.ig=o.ig||[R()*14,R()*14];gx=n[0].x+o.ig[0];gz=n[0].z+o.ig[1]}}else if(o.ally){gx=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0];gz=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq==2){const n=nearE(o,220,0,1);if(n){gx=n[0].x;gz=n[0].z}}}else{const sp=MODE==6?null:spotT(o,150,[P,...AL],0);if(MODE==3||MODE==7||sp){const t=sp?sp[0]:MODE==7?netFoe(o):P;o.ig=o.ig||[R()*14,R()*14];gx=t.x+o.ig[0];gz=t.z+o.ig[1]}else{o.w+=dt;o.yaw+=sin(o.w)*dt*.3}}}
   let moving=0;if(gx!=null){const dx=gx-o.x,dz=gz-o.z,dd=hyp(dx,dz);if(dd>(th?.7:3.5)){const sp=(th?(scared?4.8:4.2):(o.ally?4.2:2.2))*(o.limp?.5:1);o.x+=dx/dd*sp*dt;o.z+=dz/dd*sp*dt;o.yaw=atan2(dx,dz);moving=1}}
   o.st=moving?'move':th?'cover':'idle';o.aimP=0;
   if(th&&!moving){o.yaw=atan2(th.x-o.x,th.z-o.z);o.aimP=atan2((th===P?Hf(P.x,P.z)+1.4+P.h:Hf(th.x,th.z)+1.3)-(Hf(o.x,o.z)+1.4),d);
    if((o.pk=(o.pk||0)-dt)<=0){if(o.peek){o.peek=0;o.pk=(scared?4.5:2.2)+rn()*3}else{o.peek=1;o.pk=1.3+rn()*1.8}}if(o.sup>0)o.peek=0;
-   if((o.peek||o.pro)&&vis&&d<90&&(o.cd-=dt)<0){o.cd=o.pro?.9+rn()*.9:.35+rn()*.55;esh(o,th,d,o.ally?(th.t=='tank'?2:25):7)}}
-  else if(th&&vis&&moving&&d<40&&(o.cd-=dt)<0&&rn()<.3){o.cd=1+rn();esh(o,th,d,o.ally?25:7)}
-  if(o.op){const hid=o.st=='cover'&&!o.peek;o.dc=(o.dc==null?(o.ally?10:5+rn()*6):o.dc)-dt*(hid?1.4:1);if(o.dc<0){if(o.ally){const n=spotT(o,170,EN,1);if(n&&DR.filter(q=>q.side).length<2){launchDr(o,n[0],1);o.dc=28+rn()*10}else o.dc=4}else{const rr=spotT(o,170,[P,...AL],0);if(rr&&DR.filter(q=>!q.side).length<3){launchDr(o,rr[0],0,rn()<.4?'bomb':'fpv');o.dc=18+rn()*14}else o.dc=3}}}}
+   if((o.peek||o.pro)&&vis&&d<90&&(o.cd-=dt)<0){o.cd=o.pro?.9+rn()*.9:.35+rn()*.55;esh(o,th,d,MODE==7?12:o.ally?(th.t=='tank'?2:25):7)}}
+  else if(th&&vis&&moving&&d<40&&(o.cd-=dt)<0&&rn()<.3){o.cd=1+rn();esh(o,th,d,MODE==7?12:o.ally?25:7)}
+  if(o.op&&MODE!=7){const hid=o.st=='cover'&&!o.peek;o.dc=(o.dc==null?(o.ally?10:5+rn()*6):o.dc)-dt*(hid?1.4:1);if(o.dc<0){if(o.ally){const n=spotT(o,170,EN,1);if(n&&DR.filter(q=>q.side).length<2){launchDr(o,n[0],1);o.dc=28+rn()*10}else o.dc=4}else{const rr=spotT(o,170,[P,...AL],0);if(rr&&DR.filter(q=>!q.side).length<3){launchDr(o,rr[0],0,rn()<.4?'bomb':'fpv');o.dc=18+rn()*14}else o.dc=3}}}}
  collide(o,.4);o.spd=damp(o.spd,hyp(o.x-px,o.z-pz)/max(dt,1e-3),8,dt);pose(o,dt)}
 
-// ================= NETWORK: LAN TEAM BATTLE =================
-// Схема: на устройстве-хосте приложение запускает маленький WebSocket-ретранслятор (порт NPORT).
-// Все игроки, включая самого хоста, подключаются к нему как обычные WebSocket-клиенты.
-// Ретранслятор пересылает каждое сообщение всем остальным, сам шлёт {t:'_hi',cid,h} при входе и {t:'_bye',cid} при выходе.
-const NPORT=47615,NVER='0.9.0',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'];
-const NET={on:0,host:0,ws:null,id:0,hid:0,ip:'',ips:[],name:'',team:0,peers:new Map(),L:{map:0,tod:0,lim:25,tl:10},sc:[0,0],seed:1,st:0,t0:0,
- dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0};
+// ================= NETWORK: КОМАНДНЫЙ БОЙ ПО WI‑FI И ИНТЕРНЕТУ =================
+// Wi‑Fi: приложение хоста запускает WebSocket-ретранслятор (порт NPORT), все подключаются к нему, включая хоста.
+// Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
+// В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
+// Хост — главный: ведёт лобби, считает время, управляет ботами.
+const NPORT=47615,NVER='0.10.0',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
+ L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
+ dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0};
+const P2P={peer:null,conns:new Map(),seq:1,link:null,retry:0};
 const r2=v=>Math.round(v*100)/100;
 function srand(a){a=(a|0)||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // ---- мост к нативному приложению (iOS: WKScriptMessageHandlerWithReply, Android: @JavascriptInterface) ----
 const NAT={kind:(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.mfnet)?'ios':window.MFNative?'android':'',
  call(cmd,a){a=a||{};try{if(this.kind=='ios')return Promise.resolve(window.webkit.messageHandlers.mfnet.postMessage(Object.assign({cmd},a)));
   if(this.kind=='android')return Promise.resolve(JSON.parse(window.MFNative.call(cmd,JSON.stringify(a))))}catch(e){return Promise.reject(e)}return Promise.reject(new Error('нет нативного модуля'))}};
-function netPeer(id){let p=NET.peers.get(id);if(!p){p={id,n:'Боец '+id,tm:0,host:0,buf:[],k:0,d:0,o:null,dm:null,tag:null,al:null,seen:-99,fc:0,dmKill:0};NET.peers.set(id,p)}return p}
-const pteam=id=>id===NET.id?NET.team:(NET.peers.get(id)||{tm:0}).tm|0;
-const pname=id=>id===NET.id?NET.name:(NET.peers.get(id)||{n:'Боец'}).n;
+function netPeer(id){let p=NET.peers.get(id);if(!p){p={id,n:'Боец '+id,tm:0,host:0,bot:0,ok:0,buf:[],k:0,d:0,o:null,dm:null,tag:null,al:null,seen:-99,fc:0,dmKill:0};NET.peers.set(id,p)}return p}
+const pinfo=id=>id===NET.id?{tm:NET.team,n:NET.name}:NET.bm.get(id)||NET.peers.get(id)||{tm:0,n:'Боец'};
+const pteam=id=>pinfo(id).tm|0,pname=id=>pinfo(id).n;
+const humans=()=>{let n=NET.id?1:0;for(const q of NET.peers.values())if(!q.bot&&q.id!==NET.id)n++;return n};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hexc=c=>'#'+c.toString(16).padStart(6,'0');
 // ---- транспорт ----
-function netSend(m){const ws=NET.ws;if(ws&&ws.readyState===1){m.f=NET.id;try{ws.send(JSON.stringify(m))}catch(e){}}}
-function netConnect(ip,asHost){netClose();NET.ip=ip;NET.host=asHost?1:0;NET.id=0;netInfo('Подключение к '+ip+'…');let ws;
+function netSend(m){m.f=NET.id;let s;try{s=JSON.stringify(m)}catch(e){return}
+ if(NET.tr=='ws'){const ws=NET.ws;if(ws&&ws.readyState===1)try{ws.send(s)}catch(e){}}
+ else if(NET.tr=='p2p'){if(NET.host){for(const c of P2P.conns.values())if(c.open)try{c.send(s)}catch(e){}}else if(P2P.link&&P2P.link.open)try{P2P.link.send(s)}catch(e){}}}
+function netIn(d){let m;if(typeof d!='string')return;try{m=JSON.parse(d)}catch(e){return}if(m&&typeof m=='object')netMsg(m)}
+// Wi‑Fi: WebSocket к ретранслятору в приложении хоста
+function netConnect(ip,asHost){netClose();NET.tr='ws';NET.ip=ip;NET.host=asHost?1:0;netInfo('Подключение к '+ip+'…');let ws;
  try{ws=new WebSocket('ws://'+ip+':'+NPORT)}catch(e){netInfo('Неверный адрес: '+ip);return}NET.ws=ws;
- const to=setTimeout(()=>{if(NET.ws===ws&&!NET.id){NET.ws=null;try{ws.close()}catch(e){}netShowConnect('Не удалось подключиться к '+ip+'. Проверь, что вы в одной Wi‑Fi сети и игра создана.')}},6000);
- ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(er){return}if(NET.ws===ws)netMsg(m)};
- ws.onclose=()=>{clearTimeout(to);if(NET.ws!==ws)return;NET.ws=null;netLost(NET.id?'Соединение с игрой потеряно':'Не удалось подключиться к '+ip)};ws.onerror=()=>{}}
-function netClose(){const ws=NET.ws;NET.ws=null;if(ws)try{ws.close()}catch(e){}clearTimeout(NET.hwait);NET.hwait=0;
- for(const p of NET.peers.values())netAvKill(p);NET.peers.clear();NET.id=0;NET.hid=0}
-function netLeave(){const h=NET.host;netClose();NET.host=0;NET.st=0;if(h&&NAT.kind)NAT.call('stop').catch(()=>{})}
+ const to=setTimeout(()=>{if(NET.ws===ws&&!NET.id){NET.ws=null;try{ws.close()}catch(e){}netShowConnect('Не удалось подключиться к '+ip+'. Проверь, что вы в одной Wi‑Fi сети и комната создана.')}},6000);
+ ws.onmessage=e=>{if(NET.ws===ws)netIn(e.data)};
+ ws.onclose=()=>{clearTimeout(to);if(NET.ws!==ws)return;NET.ws=null;netLost(NET.id?'Соединение с комнатой потеряно':'Не удалось подключиться к '+ip)};ws.onerror=()=>{}}
+// Интернет: PeerJS
+function peerOpts(){return Object.assign({debug:0},window.MF_PEER_OPTS||{})}
+const genCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=a[rn()*a.length|0];return s};
+function p2pReady(){if(window.Peer)return true;netInfo('Модуль интернет-игры не загрузился. Нужен интернет (или обнови приложение).');return false}
+function p2pHost(code,keep,tries){tries=tries|0;if(!p2pReady())return;netClose();NET.tr='p2p';NET.host=1;code=code||genCode();netInfo('Создаю комнату…');
+ const peer=P2P.peer=new window.Peer(PPRE+code,peerOpts());P2P.seq=1;
+ peer.on('open',()=>{if(P2P.peer!==peer)return;NET.code=code;netIn(JSON.stringify({t:'_hi',cid:1}))});
+ peer.on('connection',c=>{if(P2P.peer!==peer)return;c.on('open',()=>{const id=++P2P.seq;c.mfid=id;P2P.conns.set(id,c);c.send(JSON.stringify({t:'_hi',cid:id,h:{g:'mf',n:NET.name,v:NVER}}))});
+  c.on('data',d=>{if(typeof d!='string'||!c.mfid)return;for(const[k,o]of P2P.conns)if(k!==c.mfid&&o.open)try{o.send(d)}catch(e){}netIn(d)});
+  const drop=()=>{if(!c.mfid||!P2P.conns.has(c.mfid))return;P2P.conns.delete(c.mfid);const s=JSON.stringify({t:'_bye',cid:c.mfid});for(const o of P2P.conns.values())if(o.open)try{o.send(s)}catch(e){}netIn(s)};
+  c.on('close',drop);c.on('error',drop)});
+ peer.on('disconnected',()=>{if(P2P.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(P2P.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
+ peer.on('error',e=>{if(P2P.peer!==peer)return;const t=e&&e.type;
+  if(t=='unavailable-id'&&!NET.id){if(tries<8)setTimeout(()=>{if(P2P.peer===peer)p2pHost(keep?code:null,keep,tries+1)},keep?2000:10);else{netLeave();netShowConnect('Код комнаты занят, создай комнату ещё раз')}return}
+  if(!NET.id){netLeave();netShowConnect('Не удалось создать комнату: '+(t=='network'||t=='server-error'||t=='socket-error'?'нет связи с сервером комнат':(e.message||t)))}})}
+function p2pJoin(code,until){if(!p2pReady())return;netClose();NET.tr='p2p';NET.host=0;NET.code=code;until=until||performance.now()+12000;netInfo('Ищу комнату '+code+'…');
+ const peer=P2P.peer=new window.Peer(undefined,peerOpts());let opened=0;
+ const again=why=>{if(P2P.peer!==peer)return;if(performance.now()<until){setTimeout(()=>{if(P2P.peer===peer)p2pJoin(code,until)},2000)}else{netLeave();netShowConnect(why)}};
+ peer.on('open',()=>{if(P2P.peer!==peer)return;const c=P2P.link=peer.connect(PPRE+code,{reliable:true});
+  const to=setTimeout(()=>{if(P2P.link===c&&!opened)again('Не удалось соединиться с комнатой '+code)},10000);
+  c.on('open',()=>{opened=1;clearTimeout(to)});c.on('data',d=>{if(P2P.link===c)netIn(d)});
+  c.on('close',()=>{clearTimeout(to);if(P2P.link!==c)return;P2P.link=null;if(opened){const was=NET.id;netLost(was?'Связь с комнатой потеряна':'Не удалось войти в комнату');if(was&&!started&&P2P.peer===null)p2pJoin(code,performance.now()+15000)}else again('Комната '+code+' не найдена')})});
+ peer.on('error',e=>{if(P2P.peer!==peer)return;const t=e&&e.type;if(t=='peer-unavailable')again('Комната '+code+' не найдена. Проверь код.');else if(!opened)again('Нет связи с сервером комнат')})}
+function netClose(){const ws=NET.ws;NET.ws=null;if(ws)try{ws.close()}catch(e){}
+ const pr=P2P.peer;P2P.peer=null;P2P.link=null;P2P.conns.clear();if(pr)try{pr.destroy()}catch(e){}
+ clearTimeout(NET.hwait);NET.hwait=0;for(const p of NET.peers.values())netAvKill(p);NET.peers.clear();NET.id=0;NET.hid=0}
+function netLeave(){const h=NET.host&&NET.tr=='ws';netClose();NET.host=0;NET.st=0;NET.tr='';if(h&&NAT.kind)NAT.call('stop').catch(()=>{})}
 function netLost(r){netClose();if(started&&!over){end(9);return}if(started)return;netShowConnect(r)}
 // ---- сообщения ----
-function netMsg(m){if(m.f&&m.f===NET.id)return;const p=m.f?netPeer(m.f):null;
+function netBuf(p,s){const b=p.buf,l=b[b.length-1];if(l&&hyp(l.x-s.x,l.z-s.z)>8)b.length=0;s.t=performance.now();b.push(s);if(b.length>30)b.shift()}
+function netMsg(m){if(m.f&&m.f===NET.id)return;const p=m.bf?netPeer(m.bf):m.f?netPeer(m.f):null;
  switch(m.t){
- case '_hi':NET.id=m.cid;if(NET.host){NET.hid=NET.id;netSend({t:'who'});netLB()}else netSend({t:'j',n:NET.name,tm:NET.team});netUI();break;
- case '_bye':{const q=NET.peers.get(m.cid);if(q){netAvKill(q);NET.peers.delete(m.cid);if(started&&!over)kfeed(q.n+' вышел из боя')}
-  if(m.cid===NET.hid&&!NET.host){if(started&&!over){netLost();return}clearTimeout(NET.hwait);netInfo('Хост переподключается…');NET.hwait=setTimeout(()=>netLost('Хост закрыл игру'),10000)}
+ case '_hi':NET.id=m.cid;NET.peers.delete(NET.id);if(NET.host){NET.hid=NET.id;netSend({t:'who'});netLB()}else netSend({t:'j',n:NET.name,tm:NET.team});netUI();break;
+ case '_bye':{const q=NET.peers.get(m.cid);if(q){netAvKill(q);NET.peers.delete(m.cid);if(started&&!over&&q.ok)kfeed(q.n+' вышел из боя')}
+  if(m.cid===NET.hid&&!NET.host){if(started&&!over){netLost();return}clearTimeout(NET.hwait);netInfo('Хост переподключается…');NET.hwait=setTimeout(()=>netLost('Хост закрыл комнату'),10000)}
   else if(NET.host)netLB();netUI();break}
  case 'who':if(!NET.host&&!started){NET.hid=m.f;netSend({t:'j',n:NET.name,tm:NET.team})}break;
- case 'j':p.n=String(m.n||p.n).slice(0,16);p.tm=m.tm?1:0;if(NET.host)netLB();netUI();break;
+ case 'j':p.n=String(m.n||p.n).slice(0,16);p.tm=m.tm?1:0;
+  if(NET.host&&!p.ok){if(humans()>(NET.L.mp|0||99)){netSend({t:'full',to:p.id});NET.peers.delete(p.id);break}p.ok=1}
+  if(NET.host)netLB();netUI();break;
+ case 'full':if(m.to===NET.id){const tr=NET.tr;netLeave();netShowConnect('Комната заполнена — все места заняты');void tr}break;
  case 'tm':p.tm=m.tm?1:0;if(NET.host)netLB();netUI();break;
- case 'L':if(NET.host)break;NET.hid=m.f;clearTimeout(NET.hwait);NET.hwait=0;NET.L=m.L||NET.L;
-  {const keep=new Set();for(const[id,n,tm,h]of m.p||[]){if(id===NET.id)continue;const q=netPeer(id);q.n=n;q.tm=tm;q.host=h;keep.add(id)}
-   for(const[id,q]of NET.peers)if(!keep.has(id)){netAvKill(q);NET.peers.delete(id)}}
+ case 'L':if(NET.host)break;NET.hid=m.f;clearTimeout(NET.hwait);NET.hwait=0;NET.L=Object.assign(NET.L,m.L||{});
+  {const keep=new Set();for(const[id,n,tm,h]of m.p||[]){if(id===NET.id)continue;const q=netPeer(id);q.n=n;q.tm=tm;q.host=h;q.ok=1;keep.add(id)}
+   for(const[id,q]of NET.peers)if(!q.bot&&!keep.has(id)){netAvKill(q);NET.peers.delete(id)}}
   if(!started)NET.sc=m.sc||[0,0];if(m.st&&!started&&!NET.starting){NET.seed=m.seed;NET.sc=m.sc||[0,0];netStartGame(m.el||0)}netUI();break;
- case 'go':if(started||NET.host)break;NET.seed=m.seed;NET.L=m.L||NET.L;NET.sc=[0,0];for(const q of NET.peers.values()){q.k=0;q.d=0}netStartGame(0);break;
- case 's':{const a=m.a;if(!a)break;p.tm=m.tm?1:0;const b=p.buf,l=b[b.length-1];if(l&&hyp(l.x-a[0],l.z-a[1])>8)b.length=0;
-  b.push({t:performance.now(),x:a[0],z:a[1],h:a[2],yaw:a[3],pit:a[4],cr:a[5],spd:a[6],dead:a[7],d:m.d||0});if(b.length>30)b.shift();break}
+ case 'go':if(started||NET.host)break;NET.seed=m.seed;NET.L=Object.assign(NET.L,m.L||{});NET.sc=[0,0];for(const q of NET.peers.values()){q.k=0;q.d=0}netStartGame(0);break;
+ case 's':{const a=m.a;if(!a)break;p.tm=m.tm?1:0;netBuf(p,{x:a[0],z:a[1],h:a[2],yaw:a[3],pit:a[4],cr:a[5],spd:a[6],dead:a[7],d:m.d||0});break}
+ case 'B':if(NET.host||!started)break;for(const r of m.a||[]){const q=netPeer(r[0]);q.bot=1;q.n='Бот '+String(r[0]).slice(1);q.tm=r[1]?1:0;netBuf(q,{x:r[2],z:r[3],h:r[4],yaw:r[5],pit:r[6],cr:r[7],spd:r[8],dead:r[9],d:0})}break;
  case 'f':netShotRx(p,m);break;
- case 'h':if(m.to!==NET.id||NET.dead||NET.prot>0||!started||over)break;{NET.lastBy=m.f;NET.lastHd=m.hd?1:0;const o=p.o;
-  if(m.hd){const a=P.arm;P.arm=0;hurt(m.d*.8,o?o.x:null,o?o.z:null);P.arm=a}else hurt(m.d,o?o.x:null,o?o.z:null)}break;
+ case 'h':if(!started||over)break;
+  if(typeof m.to=='string'){if(!NET.host)break;const b=NET.bm.get(m.to),o=b&&b.o;if(o&&!o.dead){const s=p&&p.o;o.lh=m.hd?1:0;dmg(o,+m.d||0,{x:s?s.x:o.x,z:s?s.z:o.z,pid:m.f})}break}
+  if(m.to!==NET.id||NET.dead||NET.prot>0)break;{NET.lastBy=m.by||m.f;NET.lastHd=m.hd?1:0;const sh=m.by?pinfo(m.by):null,so=m.by?(NET.peers.get(m.by)||{}).o:p&&p.o;
+   const d=+m.d||0;if(m.hd){const a=P.arm;P.arm=0;hurt(d*.8,so?so.x:null,so?so.z:null);P.arm=a}else hurt(d,so?so.x:null,so?so.z:null);void sh}break;
  case 'k':netKill(m);break;
  case 'b':if(!started||over)break;netBlastRx(m);break;
  case 'sm':if(!started||over)break;SMK.push({x:m.x,y:Hf(m.x,m.z),z:m.z,t:26,e:0,age:0});SND.hiss(m.x,m.z);break;
  case 'dk':if(m.to===NET.id&&D&&!D.dead){blast(D.p.clone(),2.5,.5);killDrone('ДРОН СБИТ')}break;
  case 'end':NET.st=0;netFinish(m.w);break}}
-function netLB(){if(!NET.host)return;const p=[[NET.id,NET.name,NET.team,1]];for(const q of NET.peers.values())if(q.id!==NET.id)p.push([q.id,q.n,q.tm,0]);
+function netLB(){if(!NET.host)return;const p=[[NET.id,NET.name,NET.team,1]];for(const q of NET.peers.values())if(!q.bot&&q.ok)p.push([q.id,q.n,q.tm,0]);
  netSend({t:'L',p,L:NET.L,st:NET.st,seed:NET.seed,el:NET.st?performance.now()/1000-NET.t0:0,sc:NET.sc});netUI()}
 // ---- старт / конец ----
 function netHostGo(){if(!NET.host||!NET.id||started)return;NET.seed=(rn()*2e9)|0;NET.st=1;NET.sc=[0,0];for(const q of NET.peers.values()){q.k=0;q.d=0}
  netSend({t:'go',seed:NET.seed,L:NET.L});netStartGame(0)}
 function netStartGame(el){if(started||NET.starting)return;NET.starting=1;NET.on=1;NET.t0=performance.now()/1000-(el||0);NET.dead=0;NET.ended=0;NET.k=0;NET.d=0;
  CFG.mi=7;CFG.map=clamp(NET.L.map|0,0,MAPS.length-1);CFG.tod=clamp(NET.L.tod|0,0,3);CFG.team=NET.team;netInfo('Загрузка карты…');start()}
-function netSpawnInit(){const b=NB[NET.team];P.x=b[0]+R()*8;P.z=b[1]+R()*4;P.yaw=NET.team?PI:0;NET.prot=3;alive=0;
+function netSpawnInit(){const b=NB[NET.team];P.x=b[0]+R()*8;P.z=b[1]+R()*4;P.yaw=NET.team?PI:0;NET.prot=3;alive=0;P.dead=0;
  for(let i=0;i<4;i++){const x=NB[1][0]+(i-1.5)*1.6,z=NB[1][1]-3;netPick(x,z,i==3)}
- msg('Командный бой по сети · ты за '+(NET.team?'СИНИХ':'ЖЁЛТЫХ')+' · свои — с '+TEAMN[NET.team]+' изолентой',5)}
+ if(NET.host){NET.bm.clear();let n=0;for(const tm of[0,1])for(let i=0;i<(NET.L.bots|0);i++){const bid='b'+(++n),b={bid,tm,n:'Бот '+n,k:0,d:0,o:null,rt:0};NET.bm.set(bid,b);netBotSpawn(b)}}
+ msg('Командный бой · ты за '+(NET.team?'СИНИХ':'ЖЁЛТЫХ')+' · свои — с '+TEAMN[NET.team]+' изолентой',5)}
 function netPick(x,z,med){const pk=new T.Mesh(AMMOG,med?MAT.medk:MAT.ammo);pk.position.set(x,Hf(x,z)+.1,z);pk.rotation.y=rn()*3;pk.castShadow=Q>0;if(med)pk.scale.setScalar(.8);sc.add(pk);PICK.push(med?{m:pk,x,z,med:1}:{m:pk,x,z})}
 function netEnd(w){if(!NET.host||NET.ended)return;NET.ended=1;NET.st=0;netSend({t:'end',w});netFinish(w)}
 function netFinish(w){NET.st=0;if(!started||over)return;end(w<0?5:w==NET.team?1:0)}
-function netTitle(win){return win==9?'СВЯЗЬ С ИГРОЙ ПОТЕРЯНА':win==5?'НИЧЬЯ':win==1?'ПОБЕДА КОМАНДЫ':'ПОРАЖЕНИЕ'}
+function netTitle(win){return win==9?'СВЯЗЬ С КОМНАТОЙ ПОТЕРЯНА':win==5?'НИЧЬЯ':win==1?'ПОБЕДА КОМАНДЫ':'ПОРАЖЕНИЕ'}
 function netEndInfo(){return '<br>Счёт: Жёлтые '+NET.sc[0]+' : '+NET.sc[1]+' Синие<br>Твои убийства / смерти: '+NET.k+' / '+NET.d+netTable()}
-function netTable(){const L=[[NET.name,NET.team,NET.k,NET.d,1]];for(const q of NET.peers.values())L.push([q.n,q.tm,q.k,q.d,0]);L.sort((a,b)=>a[1]-b[1]||b[2]-a[2]);
- return '<table class="ntab">'+L.map(r=>'<tr'+(r[4]?' class="me"':'')+'><td><i class="nchip" style="background:#'+TEAMC[r[1]].toString(16).padStart(6,'0')+'"></i>'+esc(r[0])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</table>'}
+function netTable(){const L=[[NET.name,NET.team,NET.k,NET.d,1]];for(const q of NET.peers.values())L.push([q.n,q.tm,q.k,q.d,0]);for(const b of NET.bm.values())L.push([b.n,b.tm,b.k,b.d,0]);
+ L.sort((a,b)=>a[1]-b[1]||b[2]-a[2]);return '<table class="ntab"><tr><td></td><td>уб.</td><td>см.</td></tr>'+L.map(r=>'<tr'+(r[4]?' class="me"':'')+'><td><i class="nchip" style="background:'+hexc(TEAMC[r[1]])+'"></i>'+esc(r[0])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</table>'}
 function netEndUI(){const a=$('again'),b=$('tomenu');if(a){a.textContent='В ЛОББИ';a.onclick=netReboot}if(b)b.onclick=()=>{netLeave();location.reload()}}
-function netReboot(){try{localStorage.setItem('minifront4Net',JSON.stringify({ip:NET.host?'127.0.0.1':NET.ip,host:NET.host}))}catch(e){}location.reload()}
-function netBoard(){const e=$('pnet');if(e)e.innerHTML='<div class="nstat">Жёлтые '+NET.sc[0]+' : '+NET.sc[1]+' Синие</div>'+netTable()}
+function netReboot(){try{localStorage.setItem('minifront4Net',JSON.stringify({tr:NET.tr,ip:NET.host?'127.0.0.1':NET.ip,code:NET.code,host:NET.host}))}catch(e){}location.reload()}
+function netBoard(){const e=$('pnet');if(e)e.innerHTML='<div class="nstat">'+(NET.tr=='p2p'?'Комната '+esc(NET.code)+' · ':'')+'Жёлтые '+NET.sc[0]+' : '+NET.sc[1]+' Синие</div>'+netTable()}
 // ---- бой: урон, смерти ----
-function netCanHurt(by){if(!NET.on)return true;if(NET.dead||NET.prot>0)return false;NET.lastBy=by;NET.lastHd=0;return true}
-function netHit(o,h,src){const p=NET.peers.get(o.net);if(!p||o.dead)return;netSend({t:'h',to:p.id,d:Math.round(h),hd:o.lh?1:0});o.fl=.25;o.lh=0}
-function netDie(){if(NET.dead)return;P.hp=0;NET.dead=1;NET.respT=5;if(D)endDrone();P.aim=0;F=0;P.bleed=0;P.healT=0;
+function netCanHurt(by){if(!NET.on)return true;if(NET.dead||NET.prot>0)return false;NET.lastBy=by||NET.id;NET.lastHd=0;return true}
+function netHit(o,h,src){if(o.dead)return;netSend({t:'h',to:o.net,d:Math.round(h),hd:o.lh?1:0,by:src&&src.bid||0});o.fl=.25;o.lh=0}
+function netDie(){if(NET.dead)return;P.hp=0;NET.dead=1;P.dead=1;NET.respT=5;if(D)endDrone();P.aim=0;F=0;P.bleed=0;P.healT=0;
  const m={t:'k',v:NET.id,by:NET.lastBy||NET.id,hd:NET.lastHd};netSend(m);netKill(m);
  msg(m.by===NET.id?'Ты погиб. Возрождение через 5 с':'Тебя ликвидировал '+pname(m.by)+'. Возрождение через 5 с',4.5)}
+function netBotDie(o,src){const b=NET.bm.get(o.bid);if(!b)return;b.rt=6;
+ const by=src===P||src=='gr'||src=='art'||src=='dr'||src=='mine'?NET.id:src&&src.bid?src.bid:src&&src.pid?src.pid:o.bid;
+ const m={t:'k',v:o.bid,by,hd:o.lh?1:0};netSend(m);netKill(m)}
 function netKill(m){const vt=pteam(m.v),bt=pteam(m.by),self=m.by===m.v,tk=!self&&bt===vt;
  if(!self&&!tk)NET.sc[bt]++;else NET.sc[1-vt]++;
- if(m.v===NET.id)NET.d++;else{const q=NET.peers.get(m.v);if(q)q.d++}
- if(!self&&!tk){if(m.by===NET.id){NET.k++;P.kills++;if(m.hd)P.hs=(P.hs||0)+1;hmK=.45}else{const q=NET.peers.get(m.by);if(q)q.k++}}
+ const st=id=>id===NET.id?null:NET.bm.get(id)||NET.peers.get(id);
+ if(m.v===NET.id)NET.d++;else{const q=st(m.v);if(q)q.d++}
+ if(!self&&!tk){if(m.by===NET.id){NET.k++;P.kills++;if(m.hd)P.hs=(P.hs||0)+1;hmK=.45}else{const q=st(m.by);if(q)q.k++}}
  if(m.by===NET.id&&tk)msg('⚠ ТЫ УБИЛ СВОЕГО! Очко ушло противнику',3);
  kfeed(self?pname(m.v)+' погиб':pname(m.by)+(m.hd?' ⌖ ':' ✕ ')+pname(m.v)+(tk?' (свой)':''));
  if(NET.host&&!NET.ended&&started&&!over&&NET.L.lim&&(NET.sc[0]>=NET.L.lim||NET.sc[1]>=NET.L.lim))setTimeout(()=>netEnd(NET.sc[0]>=NET.L.lim?0:1),1200)}
 function netRespawn(){const b=NB[NET.team];if(D)endDrone();P.x=b[0]+R()*10;P.z=b[1]+R()*4;P.h=0;P.vy=0;P.vx=P.vz=0;P.yaw=NET.team?PI:0;P.pit=0;
- P.hp=100;P.arm=100;P.bleed=0;P.leg=0;P.arm2=0;P.sta=100;P.cr=0;P.healT=0;P.rl=0;P.sw=0;P.thr=0;P.aim=0;
+ P.hp=100;P.arm=100;P.bleed=0;P.leg=0;P.arm2=0;P.sta=100;P.cr=0;P.healT=0;P.rl=0;P.sw=0;P.thr=0;P.aim=0;P.dead=0;
  if(NET.W0)W.forEach((w,i)=>{if(NET.W0[i]){w.m=NET.W0[i][0];w.r=NET.W0[i][1]}});CW=0;WP=W[0];GD.forEach((g,k)=>g.g.visible=k==0);applyLoadout();P.mag=WP.mx;if(CFG.akU==2)P.gl=6;
  NET.dead=0;NET.prot=3;NET.lastBy=0;fwv=1;dmgV=0;cam.rotation.z=0;msg('Снова в строю · защита 3 с',2)}
 function netDeadCam(dt){cam.position.y=damp(cam.position.y,Hf(P.x,P.z)+.35,3,dt);cam.rotation.z=damp(cam.rotation.z,.5,2,dt);cam.updateMatrixWorld();dmgV=max(dmgV,.35)}
 function netBlastRx(m){const p=V(m.p[0],m.p[1],m.p[2]),r=+m.r||6;blast(p,max(2.5,r*.68),1);
- const sh=hBlock(p.x,p.y+.3,p.z,P.x,Hf(P.x,P.z)+1,P.z)?3.3:1,d=hyp(P.x-p.x,P.z-p.z,(Hf(P.x,P.z)+1-p.y)*.5)*sh;
+ const sh=o=>hBlock(p.x,p.y+.3,p.z,o.x,Hf(o.x,o.z)+1,o.z)?3.3:1,d=hyp(P.x-p.x,P.z-p.z,(Hf(P.x,P.z)+1-p.y)*.5)*sh(P);
  if(d<r*.8&&netCanHurt(m.f))hurt((1-d/(r*.8))*95+5,p.x,p.z);
- if(D&&!D.dead&&D.p.distanceTo(p)<r*.5){killDrone('ДРОН УНИЧТОЖЕН')}}
+ if(NET.host)for(const b of NET.bm.values()){const o=b.o;if(!o||o.dead)continue;const db=hyp(o.x-p.x,o.z-p.z)*sh(o);if(db<r)dmg(o,db<r*.5?999:(1-db/r)*260,{x:p.x,z:p.z,pid:m.f})}
+ if(D&&!D.dead&&D.p.distanceTo(p)<r*.5)killDrone('ДРОН УНИЧТОЖЕН')}
+// ---- боты (живут только у хоста, остальным рассылаются их позиции) ----
+function netBotSpawn(b){if(b.o)netBotRemove(b);const base=NB[b.tm],al=b.tm==NET.team?1:0,o=mkSol(base[0]+R()*18,base[1]+(b.tm?-1:1)*rn()*5,al);
+ o.hp=100;o.bid=b.bid;o.op=0;o.off=[R()*6,R()*6];o.yaw=b.tm?0:PI;o.g.rotation.y=o.yaw;(al?AL:EN).push(o);b.o=o;b.rt=0}
+function netBotRemove(b){const o=b.o;if(!o)return;if(o.cv&&o.cv.c)o.cv.c.occ=max(0,(o.cv.c.occ||1)-1);sc.remove(o.g);for(let i=BL.length-1;i>=0;i--)if(BL[i].userData.o===o)BL.splice(i,1);
+ for(const L of[AL,EN]){const i=L.indexOf(o);if(i>=0)L.splice(i,1)}b.o=null}
+function netFoe(o){let b=null,bd=1e9;const L=NET.dead?AL:[P,...AL];for(const t of L){if(t.dead)continue;const d=hyp(t.x-o.x,t.z-o.z);if(d<bd){bd=d;b=t}}return b||P}
 // ---- стрельба ----
 function netShot(org,dir,ed){netSend({t:'f',a:[r2(org.x),r2(org.y),r2(org.z),r2(org.x+dir.x*ed),r2(org.y+dir.y*ed),r2(org.z+dir.z*ed)],s:WP.sup?1:0})}
-function netShotRx(p,m){if(!started||over)return;const o=p.o,a=m.a;if(!a)return;const e=V(a[3],a[4],a[5]);let s=V(a[0],a[1],a[2]);
+function netShotRx(p,m){if(!started||over||!p)return;const o=p.o,a=m.a;if(!a)return;const e=V(a[3],a[4],a[5]);let s=V(a[0],a[1],a[2]);
  if(o&&!o.dead){if(!m.s){o.mzT=.06;o.mz.visible=true}o.arms.rotation.x-=.05;o.mz.getWorldPosition(V1);s=V1.clone()}
  if((p.fc++)%2==0)tracer(s,e.clone(),p.tm==NET.team?1:0);
  const L=cam.position,de=L.distanceTo(e);if(de<70)impact(e,V2.set(0,1,0),'dirt');
  const ds=hyp(a[0]-L.x,a[1]-L.y,a[2]-L.z);if(!m.s||ds<30)SND.far(a[0],a[1],a[2],p.tm==NET.team?1:0);
  if(!m.s&&p.tm!=NET.team)p.seen=tG+2;
- // свист пули рядом с головой
  if(p.tm!=NET.team&&!NET.dead){const dx=a[3]-a[0],dy=a[4]-a[1],dz=a[5]-a[2],l2=dx*dx+dy*dy+dz*dz||1,t=clamp(((L.x-a[0])*dx+(L.y-a[1])*dy+(L.z-a[2])*dz)/l2,0,1),
   cx=a[0]+dx*t-L.x,cy=a[1]+dy*t-L.y,cz=a[2]+dz*t-L.z;if(t>0&&t<1&&hyp(cx,cy,cz)<2.5&&ds>12)SND.crack(s3(a[0],1,a[2]).pan)}}
 function netRay(h,pi){const ms=[];for(const p of NET.peers.values())if(p.dm)ms.push(p.dm);if(!ms.length)return 0;const dh=RC.intersectObjects(ms,true)[0];if(!dh||(h&&dh.distance>=h.distance))return 0;
  let tg=null;for(const p of NET.peers.values()){if(!p.dm)continue;let q=dh.object;while(q){if(q===p.dm){tg=p;break}q=q.parent}if(tg)break}
  if(tg){netSend({t:'dk',to:tg.id});impact(dh.point,V2.set(0,1,0),'metal');hm=.15;if(!pi)SND.tick(1);blast(tg.dm.position.clone(),2.5,.5);sc.remove(tg.dm);tg.dm=null;tg.dmKill=performance.now()+2000;P.ddk=(P.ddk||0)+1}return 1}
 function netDrHit(dp){for(const p of NET.peers.values()){const o=p.o;if(o&&!o.dead&&hyp(o.x-dp.x,o.z-dp.z)<1.4&&dp.y<Hf(o.x,o.z)+2.2)return true}return false}
-// ---- аватары других игроков ----
+// ---- аватары других игроков и чужих ботов ----
 function netTag(name,col){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.font='bold 30px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
- x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.75)';x.strokeText(name,128,32);x.fillStyle='#'+col.toString(16).padStart(6,'0');x.fillText(name,128,32);
+ x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.75)';x.strokeText(name,128,32);x.fillStyle=hexc(col);x.fillText(name,128,32);
  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;const s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false}));s.scale.set(1.6,.4,1);s.renderOrder=999;return s}
-function netAvMake(p){const al=p.tm==NET.team,b=p.buf[p.buf.length-1];const o=mkSol(b?b.x:0,b?b.z:0,al?1:0);o.net=p.id;o.hp=100;p.o=o;p.al=al;
+function netAvMake(p){const al=p.tm==NET.team,b=p.buf[p.buf.length-1];const o=mkSol(b?b.x:0,b?b.z:0,al?1:0);o.net=p.id;o.hp=100;p.o=o;p.al=al;(al?AL:EN).push(o);
  if(al){const s=netTag(p.n,TEAMC[p.tm]);s.position.set(0,2.2,0);o.g.add(s);p.tag=s}}
-function netAvKill(p){const o=p.o;if(o){sc&&sc.remove(o.g);for(let i=BL.length-1;i>=0;i--)if(BL[i].userData.o===o)BL.splice(i,1);p.o=null;p.tag=null}if(p.dm){sc&&sc.remove(p.dm);p.dm=null}p.al=null}
-function netAv(p,dt,now){const b=p.buf,o=p.o,rt=now-110;if(!b.length)return;while(b.length>2&&b[1].t<=rt)b.shift();
+function netAvKill(p){const o=p.o;if(o){if(sc)sc.remove(o.g);for(let i=BL.length-1;i>=0;i--)if(BL[i].userData.o===o)BL.splice(i,1);for(const L of[AL,EN]){const i=L.indexOf(o);if(i>=0)L.splice(i,1)}p.o=null;p.tag=null}if(p.dm){if(sc)sc.remove(p.dm);p.dm=null}p.al=null}
+function netAv(p,dt,now){const b=p.buf,o=p.o,rt=now-(p.bot?140:110);if(!b.length)return;while(b.length>2&&b[1].t<=rt)b.shift();
  const a=b[0],c=b[1]||a,k=c===a?1:clamp((rt-a.t)/((c.t-a.t)||1),0,1);
  o.x=lerp(a.x,c.x,k);o.z=lerp(a.z,c.z,k);o.jy=max(0,lerp(a.h,c.h,k));o.yaw=alerp(a.yaw,c.yaw,k)+PI;o.aimP=clamp(lerp(a.pit,c.pit,k),-1.2,1.2);o.spd=c.spd;
  o.st=c.cr?'cover':'move';o.peek=0;o.sup=0;o.pro=0;o.rc=0;o.fl=max(0,(o.fl||0)-dt);if(o.mzT>0){o.mzT-=dt;o.mz.visible=o.mzT>0}
@@ -1543,56 +1598,63 @@ function netStep(dt){const now=performance.now();if(!NET.W0)NET.W0=W.map(w=>[w.m
  if(NET.dead){GUN.visible=false;if((NET.respT-=dt)<=0)netRespawn()}
  if((NET.sT-=dt)<=0){NET.sT=.066;netSend({t:'s',tm:NET.team,a:[r2(P.x),r2(P.z),r2(P.h),r2(P.yaw),r2(P.pit),(P.cr||D)?1:0,r2(hyp(P.vx,P.vz)),NET.dead?1:0],d:D&&!D.dead?[r2(D.p.x),r2(D.p.y),r2(D.p.z),r2(D.yaw)]:0})}
  for(const p of NET.peers.values()){if(p.o&&p.al!==(p.tm==NET.team))netAvKill(p);if(!p.o&&p.buf.length)netAvMake(p);if(p.o)netAv(p,dt,now)}
+ if(NET.host&&NET.bm.size){for(const b of NET.bm.values()){if(b.o&&b.o.dead&&b.rt>0&&(b.rt-=dt)<=0)netBotSpawn(b)}
+  if((NET.bT-=dt)<=0){NET.bT=.1;const a=[];for(const b of NET.bm.values()){const o=b.o;if(o)a.push([b.bid,b.tm,r2(o.x),r2(o.z),r2(o.jy||0),r2(o.yaw-PI),r2(o.aimP||0),((o.crv||0)>.5||(o.pr||0)>.5)?1:0,r2(o.spd||0),o.dead?1:0])}netSend({t:'B',a})}}
  if((NET.pkT-=dt)<=0){NET.pkT=40;if(!PICK.some(k=>hyp(k.x-NB[1][0],k.z-NB[1][1])<8))netPick(NB[1][0]+R()*3,NB[1][1]-3,0)}
  if(NET.host&&!NET.ended&&!over&&NET.L.tl){const el=now/1000-NET.t0;if(el>=NET.L.tl*60)netEnd(NET.sc[0]>NET.sc[1]?0:NET.sc[1]>NET.sc[0]?1:-1)}}
 const mmss=s=>{s=max(0,s|0);return floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function netHud(){const el=performance.now()/1000-NET.t0,t=NET.L.tl?NET.L.tl*60-el:el;return 'ЖЁЛТЫЕ '+NET.sc[0]+' : '+NET.sc[1]+' СИНИЕ · до '+NET.L.lim+' · '+mmss(t)+(NET.dead?' · возрождение '+Math.ceil(max(0,NET.respT))+' с':NET.prot>0?' · защита':'')}
-function netMs(){let n=1;for(const q of NET.peers.values())n++;return 'Бойцов в сети: '+n+'  ·  ты за '+(NET.team?'синих':'жёлтых')+'  ·  убито '+NET.k}
-function netMM(dot){const tc='#'+TEAMC[NET.team].toString(16).padStart(6,'0');for(const p of NET.peers.values()){const o=p.o;if(!o||o.dead)continue;if(p.tm==NET.team)dot(o.x,o.z,tc,2);else if(p.seen>tG)dot(o.x,o.z,'#ff3a2a',2)}}
-// ---- лобби и поиск ----
-function netInfo(s){const e=$('nInfo');if(e)e.textContent=s||'';const e2=$('nInfo2');if(e2)e2.textContent=s||''}
-function netShowConnect(s){$('nA').style.display='flex';$('nB').style.display='none';netInfo(s||'');$('nHostSec').style.display=NAT.kind?'':'none';$('nNoHost').style.display=NAT.kind?'none':''}
-function netUI(){if(!$('nB'))return;if(!NET.id||!NET.ws){return}$('nA').style.display='none';$('nB').style.display='flex';
- let n=1;for(const q of NET.peers.values())n++;
- $('nStat').innerHTML=(NET.host?'Ты хост. ':'Хост: <b>'+esc(pname(NET.hid))+'</b>. ')+'Бойцов: '+n+(NET.host&&NET.ips.length?'<br>Друзьям для входа вручную: IP <b>'+NET.ips.map(esc).join(', ')+'</b>':'')+(NET.st&&!started?'<br>Бой уже идёт — подключаемся…':'');
+function netMs(){return 'Игроков: '+humans()+(NET.L.bots?' · ботов: '+NET.L.bots*2:'')+'  ·  ты за '+(NET.team?'синих':'жёлтых')+'  ·  убито '+NET.k}
+function netMM(dot){const tc=hexc(TEAMC[NET.team]);for(const p of NET.peers.values()){const o=p.o;if(!o||o.dead)continue;if(p.tm==NET.team)dot(o.x,o.z,tc,p.bot?1.5:2);else if(p.seen>tG)dot(o.x,o.z,'#ff3a2a',2)}
+ for(const b of NET.bm.values()){const o=b.o;if(o&&!o.dead&&b.tm==NET.team)dot(o.x,o.z,tc,1.5)}}
+// ---- меню: лобби, поиск ----
+function netInfo(s){for(const id of['nInfo','nInfo2']){const e=$(id);if(e)e.textContent=s||''}}
+function netShowConnect(s){$('nA').style.display='flex';$('nB').style.display='none';netInfo(s||'');$('nHostLan').style.display=NAT.kind?'':'none';$('nNoHost').style.display=NAT.kind?'none':''}
+function netUI(){if(!$('nB')||!NET.id)return;$('nA').style.display='none';$('nB').style.display='flex';
+ const Ld=NET.L,n=humans();
+ $('nStat').innerHTML=(NET.tr=='p2p'?'Комната через интернет · код <b class="ncode">'+esc(NET.code)+'</b><br>':'Комната в Wi‑Fi сети'+(NET.host&&NET.ips.length?' · IP для входа вручную: <b>'+NET.ips.map(esc).join(', ')+'</b>':'')+'<br>')+
+  (NET.host?'Ты хост. ':'Хост: <b>'+esc(pname(NET.hid))+'</b>. ')+'Игроков: '+n+' из '+(Ld.mp||'∞')+(Ld.bots?' · ботов: '+Ld.bots+' + '+Ld.bots:'')+(NET.st&&!started?'<br>Бой уже идёт — подключаемся…':'');
  [...$('nTm').children].forEach(b=>b.classList.toggle('on',+b.dataset.i===NET.team));
- const L=[[NET.id,NET.name,NET.team,NET.host]];for(const q of NET.peers.values())L.push([q.id,q.n,q.tm,q.host]);
- $('nPl').innerHTML=[0,1].map(t=>'<div><small>'+(t?'Синие':'Жёлтые')+'</small>'+L.filter(r=>r[2]==t).map(r=>'<span><i class="nchip" style="background:#'+TEAMC[t].toString(16).padStart(6,'0')+'"></i>'+esc(r[1])+(r[3]?' ★':'')+(r[0]===NET.id?' (ты)':'')+'</span>').join('')+'</div>').join('');
+ const L=[[NET.id,NET.name,NET.team,NET.host]];for(const q of NET.peers.values())if(!q.bot&&q.ok)L.push([q.id,q.n,q.tm,q.host]);
+ $('nPl').innerHTML=[0,1].map(t=>'<div><small>'+(t?'Синие':'Жёлтые')+'</small>'+L.filter(r=>r[2]==t).map(r=>'<span><i class="nchip" style="background:'+hexc(TEAMC[t])+'"></i>'+esc(r[1])+(r[3]?' ★':'')+(r[0]===NET.id?' (ты)':'')+'</span>').join('')+(Ld.bots?'<span class="nbot">+ ботов: '+Ld.bots+'</span>':'')+'</div>').join('');
  $('nHostOpts').style.display=NET.host?'flex':'none';$('nCliOpts').style.display=NET.host?'none':'';$('nGo').style.display=NET.host?'':'none';
- const Ld=NET.L;$('nCliOpts').textContent='Карта: '+(MAPS[Ld.map]||MAPS[0]).n+' · '+TODN[Ld.tod|0]+' · до '+Ld.lim+' убийств · '+Ld.tl+' мин. Ждём, пока хост начнёт бой.';
- if(NET.host){if(NET.drawMaps)NET.drawMaps();[...$('nMp').children].forEach((b,i)=>b.classList.toggle('on',i==Ld.map));for(const[id,k]of[['nTd','tod'],['nLim','lim'],['nTl','tl']])[...$(id).children].forEach(b=>b.classList.toggle('on',+b.dataset.i===Ld[k]))}}
-async function netHostStart(){netInfo('Запуск сервера…');try{const r=await NAT.call('start',{port:NPORT,hello:JSON.stringify({g:'mf',n:NET.name,v:NVER})});
- if(!r||!r.ok)throw new Error((r&&r.err)||'сервер не запустился');NET.ips=r.ips||[];netConnect('127.0.0.1',1)}catch(e){netInfo('Не удалось создать игру: '+e.message)}}
+ $('nCliOpts').textContent='Карта: '+(MAPS[Ld.map]||MAPS[0]).n+' · '+TODN[Ld.tod|0]+' · до '+Ld.lim+' убийств · '+(Ld.tl?Ld.tl+' мин':'без лимита времени')+'. Ждём, пока хост начнёт бой.';
+ if(NET.host){if(NET.drawMaps)NET.drawMaps();[...$('nMp').children].forEach((b,i)=>b.classList.toggle('on',i==Ld.map));for(const[id,k]of[['nTd','tod'],['nLim','lim'],['nTl','tl'],['nMx','mp'],['nBots','bots']])[...$(id).children].forEach(b=>b.classList.toggle('on',+b.dataset.i===Ld[k]))}}
+async function netHostLan(){netInfo('Запуск сервера…');try{const r=await NAT.call('start',{port:NPORT,hello:JSON.stringify({g:'mf',n:NET.name,v:NVER})});
+ if(!r||!r.ok)throw new Error((r&&r.err)||'сервер не запустился');NET.ips=r.ips||[];netConnect('127.0.0.1',1)}catch(e){netInfo('Не удалось создать комнату: '+e.message)}}
 function netProbe(ip){return new Promise(res=>{let ws,done=0;const fin=v=>{if(done)return;done=1;clearTimeout(tm);try{ws&&ws.close()}catch(e){}res(v)},tm=setTimeout(()=>fin(null),1600);
  try{ws=new WebSocket('ws://'+ip+':'+NPORT)}catch(e){fin(null);return}ws.onmessage=e=>{try{const m=JSON.parse(e.data);fin(m.t=='_hi'&&m.h&&m.h.g=='mf'?m.h:null)}catch(er){fin(null)}};ws.onerror=()=>fin(null);ws.onclose=()=>fin(null)})}
 async function netScan(){if(NET.scan){NET.scan.stop=1;return}const S=NET.scan={stop:0,found:0};$('nScan').textContent='Стоп';$('nList').innerHTML='';
  let ips=[];if(NAT.kind){try{await NAT.call('poke');const r=await NAT.call('info');ips=(r&&r.ips)||[]}catch(e){}}
  const own=new Set(ips),subs=[...new Set(ips.filter(ip=>/^(10|172|192)\./.test(ip)).map(ip=>ip.split('.').slice(0,3).join('.')))];
  if(!subs.length)subs.push('192.168.1','192.168.0','172.20.10');const list=[];for(const s of subs)for(let i=1;i<(s=='172.20.10'?16:255);i++){const ip=s+'.'+i;if(!own.has(ip))list.push(ip)}
- let idx=0,dn=0;const upd=()=>netInfo(S.stop?'':'Ищу игры: '+(dn*100/list.length|0)+'% ('+subs.map(s=>s+'.x').join(', ')+')');upd();
- const add=(ip,h)=>{S.found++;const b=document.createElement('button');b.innerHTML='<b>'+esc(h.n||'Игра')+'</b> · '+ip;b.onclick=()=>{S.stop=1;netSaveIp(ip);netConnect(ip,0)};$('nList').appendChild(b)};
+ let idx=0,dn=0;const upd=()=>netInfo(S.stop?'':'Ищу комнаты: '+(dn*100/list.length|0)+'% ('+subs.map(s=>s+'.x').join(', ')+')');upd();
+ const add=(ip,h)=>{S.found++;const b=document.createElement('button');b.innerHTML='<b>'+esc(h.n||'Комната')+'</b> · '+ip;b.onclick=()=>{S.stop=1;netSaveIp(ip);netConnect(ip,0)};$('nList').appendChild(b)};
  const wk=async()=>{while(idx<list.length&&!S.stop){const ip=list[idx++];const h=await netProbe(ip);dn++;if(h&&!S.stop)add(ip,h);if(dn%16==0)upd()}};
- await Promise.all(Array.from({length:48},wk));NET.scan=null;$('nScan').textContent='Искать';if(!S.stop||!NET.ws)netInfo(S.found?'Найдено игр: '+S.found+'. Нажми, чтобы войти.':'Игры не найдены. Проверь, что хост создал игру и вы в одной Wi‑Fi сети, или введи IP вручную.'+(NAT.kind=='ios'?' Если iPhone спросил про доступ к локальной сети — разреши его (Настройки → Мини-Фронт → Локальная сеть).':''))}
+ await Promise.all(Array.from({length:48},wk));NET.scan=null;$('nScan').textContent='Искать';if(!S.stop||!NET.id)netInfo(S.found?'Найдено комнат: '+S.found+'. Нажми, чтобы войти.':'Комнаты не найдены. Проверь, что хост создал комнату «В Wi‑Fi сети» и вы в одной сети, или введи IP вручную.'+(NAT.kind=='ios'?' Если iPhone спросил про доступ к локальной сети — разреши (Настройки → Мини-Фронт → Локальная сеть).':''))}
 function netSaveIp(ip){$('nIp').value=ip;try{localStorage.setItem('minifront4Ip',ip)}catch(e){}}
 function netMenuInit(){let s={};try{s=JSON.parse(localStorage.getItem('minifront4NL')||'{}')||{}}catch(e){}for(const k in NET.L)if(typeof s[k]=='number')NET.L[k]=s[k];
  try{NET.name=localStorage.getItem('minifront4Nm')||''}catch(e){}if(!NET.name)NET.name='Боец-'+(100+rn()*900|0);NET.team=CFG.team|0;
- $('nName').value=NET.name;$('nName').onchange=()=>{NET.name=$('nName').value.trim().slice(0,14)||NET.name;$('nName').value=NET.name;try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}};
+ const nm=$('nName');nm.value=NET.name;const saveName=()=>{NET.name=nm.value.replace(/[<>]/g,'').trim().slice(0,14)||NET.name;nm.value=NET.name;try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}};nm.onchange=saveName;
  try{$('nIp').value=localStorage.getItem('minifront4Ip')||''}catch(e){}
- $('mNet').onclick=()=>{scr(4);rowSel('nLo','lo');if(NET.ws&&NET.id)netUI();else netShowConnect()};
+ $('mNet').onclick=()=>{scr(4);rowSel('nLo','lo');if(NET.id)netUI();else netShowConnect()};
  $('nBack').onclick=()=>{if(NET.scan)NET.scan.stop=1;netLeave();scr(0)};
- $('nHost').onclick=()=>{$('nName').onchange();netHostStart()};$('nScan').onclick=()=>{$('nName').onchange();netScan()};
- $('nJoin').onclick=()=>{$('nName').onchange();const ip=$('nIp').value.trim();if(!/^[\w.-]+$/.test(ip)){netInfo('Введи IP хоста, например 192.168.1.23');return}if(NET.scan)NET.scan.stop=1;netSaveIp(ip);netConnect(ip,0)};
+ $('nHostLan').onclick=()=>{saveName();netHostLan()};$('nHostWeb').onclick=()=>{saveName();p2pHost()};$('nScan').onclick=()=>{saveName();netScan()};
+ $('nJoin').onclick=()=>{saveName();const ip=$('nIp').value.trim();if(!/^[\w.-]+$/.test(ip)){netInfo('Введи IP хоста, например 192.168.1.23');return}if(NET.scan)NET.scan.stop=1;netSaveIp(ip);netConnect(ip,0)};
+ $('nJoinWeb').onclick=()=>{saveName();const c=$('nCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4){netInfo('Введи код комнаты от хоста (5 символов)');return}$('nCode').value=c;p2pJoin(c)};
  $('nTm').onclick=e=>{const b=e.target.closest('button');if(!b)return;NET.team=+b.dataset.i;CFG.team=NET.team;saveCfg();if(NET.host)netLB();else netSend({t:'tm',tm:NET.team});netUI()};
  const saveL=()=>{try{localStorage.setItem('minifront4NL',JSON.stringify(NET.L))}catch(e){}netLB()};
  const mp=$('nMp');mp.innerHTML=MAPS.map((m,i)=>'<button data-i="'+i+'"><canvas width="320" height="220"></canvas><span>'+m.n+'</span></button>').join('');let drawn=0;
- const draw=()=>{if(drawn)return;drawn=1;[...mp.children].forEach((b,i)=>drawMap(b.querySelector('canvas').getContext('2d'),MAPS[i],320,220))};
+ NET.drawMaps=()=>{if(drawn)return;drawn=1;[...mp.children].forEach((b,i)=>drawMap(b.querySelector('canvas').getContext('2d'),MAPS[i],320,220))};
  mp.onclick=e=>{const b=e.target.closest('button');if(!b)return;NET.L.map=+b.dataset.i;saveL()};
- for(const[id,k]of[['nTd','tod'],['nLim','lim'],['nTl','tl']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;NET.L[k]=+b.dataset.i;saveL()};
- $('nGo').onclick=netHostGo;$('nLeave').onclick=()=>{netLeave();netShowConnect('Ты вышел из лобби')};
- NET.drawMaps=draw;
+ for(const[id,k]of[['nTd','tod'],['nLim','lim'],['nTl','tl'],['nMx','mp'],['nBots','bots']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;NET.L[k]=+b.dataset.i;saveL()};
+ $('nGo').onclick=netHostGo;$('nLeave').onclick=()=>{netLeave();netShowConnect('Ты вышел из комнаты')};
  netShowConnect();
  let boot=null;try{boot=JSON.parse(localStorage.getItem('minifront4Net')||'null');localStorage.removeItem('minifront4Net')}catch(e){}
- if(boot){scr(4);rowSel('nLo','lo');if(boot.host&&NAT.kind){NAT.call('info').then(r=>{if(r&&r.running){NET.ips=r.ips||[];netConnect('127.0.0.1',1)}else netShowConnect('Сервер игры остановлен. Создай игру заново.')}).catch(()=>netShowConnect())}else if(boot.ip)netConnect(boot.ip,0)}}
+ if(boot){scr(4);rowSel('nLo','lo');
+  if(boot.tr=='p2p'&&boot.code){const go=()=>{if(!window.Peer){if((go.n=(go.n|0)+1)<20)return setTimeout(go,250)}boot.host?p2pHost(boot.code,1):p2pJoin(boot.code,performance.now()+20000)};go()}
+  else if(boot.host&&NAT.kind){NAT.call('info').then(r=>{if(r&&r.running){NET.ips=r.ips||[];netConnect('127.0.0.1',1)}else netShowConnect('Сервер комнаты остановлен. Создай комнату заново.')}).catch(()=>netShowConnect())}
+  else if(boot.ip)netConnect(boot.ip,0)}}
 
 // ================= MENU, SETTINGS, LAYOUT EDITOR =================
 function rowSel(id,key){const el=$(id);[...el.children].forEach(b=>b.classList.toggle('on',+b.dataset.i===CFG[key]));el.onclick=e=>{const b=e.target.closest('button');if(!b)return;CFG[key]=+b.dataset.i;[...el.children].forEach(x=>x.classList.toggle('on',x===b));saveCfg()}}
@@ -1636,7 +1698,7 @@ const ARS=[['АК-74М',[['akS','Прицел',['Открытый','Коллим
 function arsRender(){let h='';for(const[t,rows]of ARS){h+='<h3>'+t+'</h3>';for(const[k,lab,opt]of rows)h+='<div class="srow"><span>'+lab+'</span><div class="row">'+opt.map((o,i)=>'<button data-k="'+k+'" data-v="'+i+'" class="'+((CFG[k]|0)==i?'on':'')+'">'+o+'</button>').join('')+'</div></div>'}$('apane').innerHTML=h}
 $('apane').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.k)return;CFG[b.dataset.k]=+b.dataset.v;saveCfg();arsRender()};
 netMenuInit();
-window.__MF={NET,netSend,P,EN,AL,DR,K,VEH,MINES,get D(){return D},get started(){return started},get over(){return over},launch,detonate,returnDrone,throwGr,ew,reload,sw,toggleNV,toggleTh,toggleFl,useAct,useMed,callArt,squad,pause,fire:()=>{F=1},stop:()=>{F=0},look,dmg,get PO(){return PO},get rd(){return rd},get TUT(){return TUT},get OBJ(){return OBJ},fireGL,campStep,tutNext,die,CPT,prof,losOK,canSee,SO,Hf,HS,hBlock,hHit,blast,inHouse,get tG(){return tG},spawnDr:()=>{const e=EN.find(o=>!o.dead&&o.t=='sol'&&!o.dummy);if(e)launchDr(e,P,0)}};
+window.__MF={NET,P2P,netSend,P,EN,AL,DR,K,VEH,MINES,get D(){return D},get started(){return started},get over(){return over},launch,detonate,returnDrone,throwGr,ew,reload,sw,toggleNV,toggleTh,toggleFl,useAct,useMed,callArt,squad,pause,fire:()=>{F=1},stop:()=>{F=0},look,dmg,get PO(){return PO},get rd(){return rd},get TUT(){return TUT},get OBJ(){return OBJ},fireGL,campStep,tutNext,die,CPT,prof,losOK,canSee,SO,Hf,HS,hBlock,hHit,blast,inHouse,get tG(){return tG},spawnDr:()=>{const e=EN.find(o=>!o.dead&&o.t=='sol'&&!o.dummy);if(e)launchDr(e,P,0)}};
 }
 
 </script></body></html>
