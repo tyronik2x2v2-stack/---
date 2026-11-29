@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.minifront.game'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.minifront.game'
+        minSdk 24
+        targetSdk 34
+        // версия задаётся из GitHub Actions: -PgameVersion=0.9.0 -PbuildNumber=12
+        versionCode((project.findProperty('buildNumber') ?: '1').toString().toInteger())
+        versionName((project.findProperty('gameVersion') ?: '0.0.0').toString())
+    }
+
+    signingConfigs {
+        // постоянный ключ, чтобы новые версии ставились поверх старых без удаления (и сохранялся прогресс)
+        minifront {
+            storeFile file('minifront.keystore')
+            storePassword 'minifront'
+            keyAlias 'minifront'
+            keyPassword 'minifront'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.minifront
+        }
+        debug {
+            signingConfig signingConfigs.minifront
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        noCompress 'html', 'js'
+    }
+}
+
+dependencies {
+    implementation 'org.java-websocket:Java-WebSocket:1.5.7'
+}
