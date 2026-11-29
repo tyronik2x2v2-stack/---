@@ -1,0 +1,121 @@
+name: Build IPA
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare Xcode project
+        run: |
+          set -e
+          brew install xcodegen
+          mkdir -p App/Sources App/Web App/Assets.xcassets/AppIcon.appiconset
+          cp index.html App/Web/index.html
+          # three.js кладём внутрь приложения, чтобы игра работала без интернета
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o App/Web/three.min.js
+          sed -i '' 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' App/Web/index.html
+          sips -s format png -z 1024 1024 icon.png --out App/Assets.xcassets/AppIcon.appiconset/icon.png
+          cat > App/Assets.xcassets/Contents.json <<'EOF'
+          {"info":{"author":"xcode","version":1}}
+          EOF
+          cat > App/Assets.xcassets/AppIcon.appiconset/Contents.json <<'EOF'
+          {"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}
+          EOF
+          cat > App/Sources/AppDelegate.swift <<'EOF'
+          import UIKit
+          import WebKit
+          import AVFoundation
+
+          @main
+          class AppDelegate: UIResponder, UIApplicationDelegate {
+              var window: UIWindow?
+              func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                  try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+                  try? AVAudioSession.sharedInstance().setActive(true)
+                  window = UIWindow(frame: UIScreen.main.bounds)
+                  window?.rootViewController = GameViewController()
+                  window?.makeKeyAndVisible()
+                  UIApplication.shared.isIdleTimerDisabled = true
+                  return true
+              }
+          }
+
+          class GameViewController: UIViewController {
+              var web: WKWebView!
+              override func loadView() {
+                  let c = WKWebViewConfiguration()
+                  c.allowsInlineMediaPlayback = true
+                  c.mediaTypesRequiringUserActionForPlayback = []
+                  web = WKWebView(frame: .zero, configuration: c)
+                  web.isOpaque = false
+                  web.backgroundColor = .black
+                  web.scrollView.isScrollEnabled = false
+                  web.scrollView.bounces = false
+                  web.scrollView.contentInsetAdjustmentBehavior = .never
+                  view = web
+              }
+              override func viewDidLoad() {
+                  super.viewDidLoad()
+                  if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web") {
+                      web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+                  }
+              }
+              override var prefersStatusBarHidden: Bool { true }
+              override var prefersHomeIndicatorAutoHidden: Bool { true }
+              override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
+          }
+          EOF
+          cat > project.yml <<'EOF'
+          name: MiniFront
+          options:
+            bundleIdPrefix: com.minifront
+            deploymentTarget:
+              iOS: "15.0"
+          targets:
+            MiniFront:
+              type: application
+              platform: iOS
+              sources:
+                - path: App/Sources
+                - path: App/Assets.xcassets
+                - path: App/Web
+                  type: folder
+              info:
+                path: App/Info.plist
+                properties:
+                  CFBundleDisplayName: Мини-Фронт
+                  CFBundleShortVersionString: "0.4.0"
+                  CFBundleVersion: "1"
+                  UILaunchScreen: {}
+                  UIRequiresFullScreen: true
+                  UIStatusBarHidden: true
+                  UIViewControllerBasedStatusBarAppearance: true
+                  UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+                  UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.minifront.game
+                  ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+                  TARGETED_DEVICE_FAMILY: "1,2"
+                  SWIFT_VERSION: "5.0"
+                  CODE_SIGNING_ALLOWED: "NO"
+          EOF
+          xcodegen generate
+
+      - name: Build unsigned IPA
+        run: |
+          set -e
+          xcodebuild -project MiniFront.xcodeproj -target MiniFront -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/MiniFront.app Payload/
+          zip -qry MiniFront.ipa Payload
+          ls -la MiniFront.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiniFront-ipa
+          path: MiniFront.ipa
