@@ -35,6 +35,15 @@ public class Updater {
 
     @JavascriptInterface
     public void install(final String url, final String cbId) {
+        installMany(url, cbId);
+    }
+
+    /**
+     * 0.22.2: пробуем несколько адресов по очереди (прямая ссылка релиза, тот же файл с другим именем,
+     * страница релиза). Раньше при первой неудаче игрок видел только «сервер ответил 404».
+     */
+    @JavascriptInterface
+    public void installMany(final String urls, final String cbId) {
         // На Android 8+ система сама не даёт ставить APK из чужого источника:
         // отправляем игрока включить «Установка неизвестных приложений» для нашего приложения.
         if (Build.VERSION.SDK_INT >= 26 && !act.getPackageManager().canRequestPackageInstalls()) {
@@ -47,48 +56,60 @@ public class Updater {
             } catch (Exception ignored) { }
             return;
         }
+        final String[] list = splitUrls(urls);
         new Thread(new Runnable() {
             public void run() {
-                try {
-                    File dir = act.getExternalFilesDir(null);
-                    if (dir == null) dir = act.getFilesDir();
-                    File apk = new File(dir, "MiniFront-update.apk");
-                    if (apk.exists() && !apk.delete()) throw new Exception("не смог перезаписать файл");
-                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-                    c.setInstanceFollowRedirects(true);
-                    c.setConnectTimeout(15000);
-                    c.setReadTimeout(30000);
-                    c.setRequestProperty("User-Agent", "MiniFront-Android");
-                    c.connect();
-                    int code = c.getResponseCode();
-                    if (code != 200) throw new Exception("сервер ответил " + code);
-                    int total = c.getContentLength();
-                    InputStream in = c.getInputStream();
-                    FileOutputStream out = new FileOutputStream(apk);
-                    byte[] buf = new byte[16384];
-                    int n, done = 0, last = -1;
-                    while ((n = in.read(buf)) > 0) {
-                        out.write(buf, 0, n);
-                        done += n;
-                        if (total > 0) {
-                            int p = (int) (done * 100L / total);
-                            if (p != last) { last = p; pct(p); }
-                        }
-                    }
-                    out.flush(); out.close(); in.close();
-                    c.disconnect();
-                    if (apk.length() < 100000) throw new Exception("файл слишком маленький");
-                    pct(100);
-                    Uri uri;
+                File dir = act.getExternalFilesDir(null);
+                if (dir == null) dir = act.getFilesDir();
+                File apk = new File(dir, "MiniFront-update.apk");
+                String last = "нет адреса для скачивания";
+                for (int i = 0; i < list.length; i++) {
+                    String u = list[i];
                     try {
-                        uri = androidx.core.content.FileProvider.getUriForFile(act, act.getPackageName() + ".files", apk);
-                    } catch (Throwable t) {
-                        uri = Uri.fromFile(apk);
+                        if (apk.exists() && !apk.delete()) throw new Exception("не смог перезаписать файл");
+                        HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+                        c.setInstanceFollowRedirects(true);
+                        c.setConnectTimeout(15000);
+                        c.setReadTimeout(30000);
+                        c.setRequestProperty("User-Agent", "MiniFront-Android");
+                        c.setRequestProperty("Accept", "*/*");
+                        c.connect();
+                        int code = c.getResponseCode();
+                        if (code != 200) throw new Exception("сервер ответил " + code);
+                        long total = c.getContentLengthLong();
+                        InputStream in = c.getInputStream();
+                        FileOutputStream out = new FileOutputStream(apk);
+                        byte[] buf = new byte[16384];
+                        int n, done = 0, lastP = -1;
+                        while ((n = in.read(buf)) > 0) {
+                            out.write(buf, 0, n);
+                            done += n;
+                            if (total > 0) {
+                                int p = (int) (done * 100L / total);
+                                if (p != lastP) { lastP = p; pct(p); }
+                            }
+                        }
+                        out.flush(); out.close(); in.close();
+                        c.disconnect();
+                        long size = apk.length();
+                        if (size < 100000) throw new Exception("файл слишком маленький (" + size + " байт)");
+                        // 0.22.2: обрезанная загрузка раньше проходила проверку и установка падала непонятно
+                        if (total > 0 && size != total) throw new Exception("загрузка оборвалась на " + size + " из " + total + " байт");
+                        pct(100);
+                        Uri uri;
+                        try {
+                            uri = androidx.core.content.FileProvider.getUriForFile(act, act.getPackageName() + ".files", apk);
+                        } catch (Throwable t) {
+                            uri = Uri.fromFile(apk);
+                        }
+                        openInstaller(uri);
+                        return;
+                    } catch (Exception e) {
+                        last = String.valueOf(e.getMessage());
+                        if (i == list.length - 1) break;
                     }
-                    openInstaller(uri);
-                } catch (Exception e) {
-                    js("(function(){try{alert('Не удалось скачать обновление: " + esc(String.valueOf(e.getMessage())) + "')}catch(x){}})()");
                 }
+                js("(function(){try{alert('Не удалось скачать обновление: " + esc(last) + "')}catch(x){}})()");
             }
         }).start();
     }
@@ -106,6 +127,18 @@ public class Updater {
                 }
             }
         });
+    }
+
+    /** "'адрес1\nадрес2'" -> массив адресов (пустые и повторы выкидываем) */
+    private static String[] splitUrls(String raw) {
+        java.util.ArrayList<String> out = new java.util.ArrayList<>();
+        if (raw != null) {
+            for (String p : raw.split("[\n\r]+")) {
+                String u = p.trim();
+                if (u.length() > 8 && !out.contains(u)) out.add(u);
+            }
+        }
+        return out.toArray(new String[0]);
     }
 
     private static String esc(String s) {

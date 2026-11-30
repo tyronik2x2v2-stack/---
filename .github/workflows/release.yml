@@ -168,19 +168,24 @@ jobs:
           ls -la dist
       - name: Manifest (для кнопки «Обновить игру»)
         # update.json в main — то, что читают уже установленные приложения
+        env:
+          REPO: ${{ github.repository }}
         run: |
           set -e
           VER="${{ steps.ver.outputs.ver }}"
-          cat > dist/update.json <<EOF
-          {
-            "version": "$VER",
-            "apk": "https://github.com/${{ github.repository }}/releases/download/v$VER/MiniFront.apk",
-            "ipa": "https://github.com/${{ github.repository }}/releases/download/v$VER/MiniFront.ipa",
-            "page": "https://github.com/${{ github.repository }}/releases/tag/v$VER",
-            "notes": "Обновление $VER"
-          }
-          EOF
           mkdir -p dist
+          # файлы в манифесте только те, что реально легли в релиз: иначе кнопка «обновить» бьётся в 404
+          python3 - "$VER" <<'PY'
+          import json, os, sys
+          ver = sys.argv[1]
+          base = "https://github.com/%s/releases/download/v%s/" % (os.environ["REPO"], ver)
+          d = {"version": ver, "page": "https://github.com/%s/releases/tag/v%s" % (os.environ["REPO"], ver),
+               "notes": "Обновление " + ver}
+          if os.path.exists("dist/MiniFront.apk"): d["apk"] = base + "MiniFront.apk"
+          if os.path.exists("dist/MiniFront.ipa"): d["ipa"] = base + "MiniFront.ipa"
+          json.dump(d, open("dist/update.json", "w"), ensure_ascii=False, indent=2)
+          print(json.dumps(d, ensure_ascii=False, indent=2))
+          PY
           cp dist/update.json update.json
           cat update.json
       - name: Publish
