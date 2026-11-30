@@ -194,8 +194,14 @@ jobs:
             dist/update.json
       - name: Commit manifest
         run: |
+          set -e
+          VER="${{ steps.ver.outputs.ver }}"
+          # манифест уже в репозитории и совпадает с релизом — ничего не делаем (без лишних сборок)
+          if [ -f update.json ] && grep -q "\"version\": \"$VER\"" update.json; then
+            echo "update.json уже указывает на $VER"; exit 0
+          fi
           git config user.name "minifront-bot"
           git config user.email "bot@users.noreply.github.com"
           git add update.json
-          git diff --staged --quiet || git commit -m "update.json: v${{ steps.ver.outputs.ver }}"
+          git diff --staged --quiet || git commit -m "update.json: v$VER"
           git push
