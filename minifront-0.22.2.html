@@ -3458,7 +3458,7 @@ function updAbs(u){                       // относительный адре
  return /^https?:\/\//i.test(u)?u:'https://github.com/'+(u.charAt(0)==='/'?u.slice(1):u)}
 function updTryList(kind){                 // адреса по порядку, самые живучие — первыми
  const n=kind==='ios'?'MiniFront.ipa':'MiniFront.apk';
- const a=[updFile(n),updLatest(n)];        // сначала точный тег, потом «последний релиз»
+ const a=[updLatest(n),updFile(n)];        // сначала «последний релиз», потом точный тег
  if(kind!=='ios')a.push(updLatest('MiniFront.zip'),updFile(n)+'?filename=MiniFront.zip');
  const d=updAbs(UPD[kind==='ios'?'ipa':'apk']);
  if(d&&a.indexOf(d)<0)a.push(d);
