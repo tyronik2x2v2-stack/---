@@ -148,6 +148,21 @@ public class MainActivity extends Activity {
                         r.put("async", true);
                         break;
                     }
+                    case "open": {
+                        // внешняя ссылка (Telegram-бот магазина и т.п.) — открываем в системе, а не внутри игры
+                        final String url = a.optString("url", "");
+                        ui.post(new Runnable() {
+                            public void run() {
+                                try {
+                                    android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                                    i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    startActivity(i);
+                                } catch (Exception ignored) { }
+                            }
+                        });
+                        r.put("ok", true);
+                        break;
+                    }
                     case "http": {
                         // 0.17: общий HTTP-запрос (GET/PUT/POST с заголовками) — для панели владельца
                         // и списка модерации на GitHub; ответ придёт асинхронно в window.__httpDone

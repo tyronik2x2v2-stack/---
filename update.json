@@ -1,7 +1,7 @@
 {
-  "version": "0.17.0",
-  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.17.0/MiniFront.apk",
-  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.17.0/MiniFront.ipa",
-  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.17.0",
-  "notes": "Обновление 0.17.0: новый экран входа и регистрации, игра по сети только с аккаунтом, значок «Владелец» и панель владельца (кредиты, бан, заморозка), нож снова в руке, боты умнее и живее, размер каждой кнопки в редакторе расположения, в меню — сколько раз скачали игру."
+  "version": "0.18.0",
+  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.18.0/MiniFront.apk",
+  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.18.0/MiniFront.ipa",
+  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.18.0",
+  "notes": "Обновление 0.18.0: 3D-картинки в магазине, новая рулетка кейсов, вкладка «Донат», карты больше, выбор числа ботов, «Рубеж» больше и с новыми локациями, живее оружие и меню."
 }

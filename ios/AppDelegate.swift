@@ -77,6 +77,14 @@ class GameViewController: UIViewController, WKScriptMessageHandlerWithReply {
         case "fetch":
             // запрос к GitHub API из нативного слоя (у локального файла в WKWebView нет CORS)
             Updater.shared.fetch(b["url"] as? String ?? "") { r in replyHandler(r, nil) }
+        case "open":
+            // внешняя ссылка (Telegram-бот магазина) — открывается в Telegram или Safari
+            if let u = URL(string: b["url"] as? String ?? "") {
+                DispatchQueue.main.async { UIApplication.shared.open(u, options: [:], completionHandler: nil) }
+                replyHandler(["ok": true], nil)
+            } else {
+                replyHandler(["ok": false], nil)
+            }
         case "http":
             // 0.17: общий HTTP-запрос (GET/PUT/POST с заголовками) — панель владельца и модерация
             Updater.shared.http(b["url"] as? String ?? "", method: b["method"] as? String ?? "GET",
