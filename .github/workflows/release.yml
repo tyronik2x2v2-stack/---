@@ -160,6 +160,23 @@ jobs:
           VER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)
           echo "ver=${VER:-0.0.0}" >> "$GITHUB_OUTPUT"
           ls -la dist
+      - name: Manifest (для кнопки «Обновить игру»)
+        # update.json в main — то, что читают уже установленные приложения
+        run: |
+          set -e
+          VER="${{ steps.ver.outputs.ver }}"
+          cat > dist/update.json <<EOF
+          {
+            "version": "$VER",
+            "apk": "https://github.com/${{ github.repository }}/releases/download/v$VER/MiniFront.apk",
+            "ipa": "https://github.com/${{ github.repository }}/releases/download/v$VER/MiniFront.ipa",
+            "page": "https://github.com/${{ github.repository }}/releases/tag/v$VER",
+            "notes": "Обновление $VER"
+          }
+          EOF
+          mkdir -p dist
+          cp dist/update.json update.json
+          cat update.json
       - name: Publish
         uses: softprops/action-gh-release@v2
         with:
@@ -167,9 +184,18 @@ jobs:
           name: Мини-Фронт ${{ steps.ver.outputs.ver }}
           make_latest: true
           body: |
-            Обновление ${{ steps.ver.outputs.ver }}: кнопка «ПО СЕТИ» и список серверов.
+            Обновление ${{ steps.ver.outputs.ver }}.
+            Внутри игры есть кнопка «ОБНОВИТЬ ИГРУ»: Android сам скачивает APK и сразу открывает установку, iPhone сохраняет IPA в «Файлы».
             - **MiniFront.apk** — Android, уже подписан, ставится поверх старой версии.
             - **MiniFront.ipa** — iPhone/iPad, без подписи: подписать своим сертификатом.
           files: |
             dist/MiniFront.apk
             dist/MiniFront.ipa
+            dist/update.json
+      - name: Commit manifest
+        run: |
+          git config user.name "minifront-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add update.json
+          git diff --staged --quiet || git commit -m "update.json: v${{ steps.ver.outputs.ver }}"
+          git push

@@ -20,6 +20,7 @@ import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private Updater updater;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -43,6 +44,9 @@ public class MainActivity extends Activity {
         web.setWebChromeClient(new WebChromeClient());
         // мост для сетевой игры: window.MFNative.call(cmd, json) -> json
         web.addJavascriptInterface(new Bridge(), "MFNative");
+        // обновление игры: скачать APK и сразу открыть системную установку
+        updater = new Updater(this, web);
+        web.addJavascriptInterface(updater, "MFUpdate");
         setContentView(web);
         hideSystemUi();
         web.loadUrl("file:///android_asset/index.html");
@@ -137,6 +141,11 @@ public class MainActivity extends Activity {
             }
             return r.toString();
         }
+    }
+
+    /** прогресс скачивания обновления -> экран игры */
+    public void updPct(int p) {
+        if (web != null) web.evaluateJavascript("(function(){try{if(window.mfUpdProgress)window.mfUpdProgress(" + p + ")}catch(e){}})()", null);
     }
 
     static JSONArray ips() {

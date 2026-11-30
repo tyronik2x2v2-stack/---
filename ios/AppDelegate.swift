@@ -40,6 +40,7 @@ class GameViewController: UIViewController, WKScriptMessageHandlerWithReply {
     }
     override func viewDidLoad() {
         super.viewDidLoad()
+        Updater.shared.vc = self
         if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web") {
             web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
         }
@@ -73,6 +74,11 @@ class GameViewController: UIViewController, WKScriptMessageHandlerWithReply {
         case "poke":
             Relay.shared.poke()
             replyHandler(["ok": true], nil)
+        case "fetch":
+            // запрос к GitHub API из нативного слоя (у локального файла в WKWebView нет CORS)
+            Updater.shared.fetch(b["url"] as? String ?? "") { r in replyHandler(r, nil) }
+        case "saveFile":
+            Updater.shared.saveFile(b["url"] as? String ?? "", b["ver"] as? String ?? "new") { r in replyHandler(r, nil) }
         default:
             replyHandler(nil, "unknown command")
         }
@@ -253,5 +259,92 @@ final class Relay {
         for (_, c) in conns { c.stateUpdateHandler = nil; c.cancel() }
         conns.removeAll()
         running = false
+    }
+}
+
+// ================= 0.13: ОБНОВЛЕНИЕ — скачать IPA в «Файлы» и запросы к GitHub =================
+// В приложении WKWebView грузит локальный файл, поэтому обычный fetch к api.github.com
+// блокируется CORS. Запрос делает нативный слой, а скачанный IPA попадает в «Файлы»
+// (On My iPhone → Мини-Фронт) через UIDocumentPickerViewController.
+final class Updater: NSObject {
+    static let shared = Updater()
+    weak var vc: UIViewController?
+
+    private func js(_ code: String) {
+        DispatchQueue.main.async { [weak self] in
+            guard let web = (self?.vc?.view as? WKWebView) else { return }
+            web.evaluateJavaScript(code, completionHandler: nil)
+        }
+    }
+
+    private func pct(_ p: Int) {
+        js("(function(){try{if(window.mfUpdProgress)window.mfUpdProgress(\(p))}catch(e){}})()")
+    }
+
+    // GET-запрос к GitHub API: {"ok":true,"status":200,"text":"..."}
+    func fetch(_ url: String, reply: @escaping (Any?) -> Void) {
+        guard let u = URL(string: url) else {
+            reply(["ok": false, "status": 0, "text": "", "err": "плохой адрес"])
+            return
+        }
+        var req = URLRequest(url: u)
+        req.timeoutInterval = 12
+        req.setValue("MiniFront-iOS", forHTTPHeaderField: "User-Agent")
+        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        URLSession.shared.dataTask(with: req) { data, resp, err in
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            let text = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            if let e = err {
+                reply(["ok": false, "status": code, "text": text, "err": String(describing: e)])
+            } else {
+                reply(["ok": code == 200, "status": code, "text": text, "err": ""])
+            }
+        }.resume()
+    }
+
+    // Скачать файл и отдать в «Файлы»
+    func saveFile(_ url: String, _ ver: String, reply: @escaping (Any?) -> Void) {
+        guard let u = URL(string: url) else {
+            reply(["ok": false, "err": "плохой адрес"])
+            return
+        }
+        var req = URLRequest(url: u)
+        req.timeoutInterval = 60
+        req.setValue("MiniFront-iOS", forHTTPHeaderField: "User-Agent")
+        pct(1)
+        let task = URLSession.shared.downloadTask(with: req) { [weak self] tmp, resp, err in
+            guard let self = self else { return }
+            if let e = err {
+                reply(["ok": false, "err": String(describing: e)])
+                return
+            }
+            guard let tmp = tmp else {
+                reply(["ok": false, "err": "пустой ответ"])
+                return
+            }
+            let name = "MiniFront-\(ver).ipa"
+            let dest = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+            try? FileManager.default.removeItem(at: dest)
+            do {
+                try FileManager.default.moveItem(at: tmp, to: dest)
+            } catch {
+                reply(["ok": false, "err": "не смог сохранить: \(error.localizedDescription)"])
+                return
+            }
+            self.pct(100)
+            DispatchQueue.main.async {
+                let picker = UIDocumentPickerViewController(forExporting: [dest], asCopy: true)
+                picker.shouldShowFileExtensions = true
+                self.vc?.present(picker, animated: true, completion: nil)
+                reply(["ok": true, "file": name])
+            }
+        }
+        // прогресс по объёму
+        var obs: NSKeyValueObservation?
+        obs = task.progress.observe(\.fractionCompleted) { [weak self] pr, _ in
+            self?.pct(Int(pr.fractionCompleted * 99))
+        }
+        task.resume()
+        _ = obs
     }
 }
