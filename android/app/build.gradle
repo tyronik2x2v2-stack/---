@@ -47,4 +47,6 @@ android {
 
 dependencies {
     implementation 'org.java-websocket:Java-WebSocket:1.5.7'
+    // FileProvider — чтобы системный установщик мог прочитать скачанный APK
+    implementation 'androidx.core:core:1.13.1'
 }
