@@ -10,6 +10,10 @@ on:
       tag:
         description: 'Тег релиза, например v0.22.1'
         required: true
+      artifact:
+        description: 'Имя артефакта с IPA (по умолчанию release-ipa)'
+        required: false
+        default: 'release-ipa'
 
 jobs:
   attach:
@@ -21,7 +25,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: release-ipa
+          name: ${{ inputs.artifact || 'release-ipa' }}
           path: ipa
           run-id: ${{ inputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
