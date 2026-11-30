@@ -90,7 +90,9 @@ class GameViewController: UIViewController, WKScriptMessageHandlerWithReply {
             Updater.shared.http(b["url"] as? String ?? "", method: b["method"] as? String ?? "GET",
                                 headers: b["headers"] as? [String: Any] ?? [:], body: b["body"] as? String) { r in replyHandler(r, nil) }
         case "saveFile":
-            Updater.shared.saveFile(b["url"] as? String ?? "", b["ver"] as? String ?? "new") { r in replyHandler(r, nil) }
+            // 0.22.2: адресов может быть несколько (прямая ссылка, то же с .zip) — пробуем по очереди
+            let list = (b["url"] as? String ?? "").split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { $0.count > 8 }
+            Updater.shared.saveAny(list, b["ver"] as? String ?? "new") { r in replyHandler(r, nil) }
         default:
             replyHandler(nil, "unknown command")
         }
@@ -340,6 +342,27 @@ final class Updater: NSObject {
         }.resume()
     }
 
+    // 0.22.2: несколько адресов по очереди; в ошибке — что именно ответил сервер
+    func saveAny(_ urls: [String], _ ver: String, reply: @escaping (Any?) -> Void) {
+        guard !urls.isEmpty else {
+            reply(["ok": false, "err": "нет адреса для скачивания"])
+            return
+        }
+        var i = 0
+        func next(_ lastErr: String) {
+            if i >= urls.count {
+                reply(["ok": false, "err": lastErr.isEmpty ? "не удалось скачать файл" : lastErr])
+                return
+            }
+            let u = urls[i]; i += 1
+            saveFile(u, ver) { r in
+                if let d = r as? [String: Any], d["ok"] as? Bool == true { reply(r) }
+                else { next((r as? [String: Any])?["err"] as? String ?? "") }
+            }
+        }
+        next("")
+    }
+
     // Скачать файл и отдать в «Файлы»
     func saveFile(_ url: String, _ ver: String, reply: @escaping (Any?) -> Void) {
         guard let u = URL(string: url) else {
@@ -354,6 +377,11 @@ final class Updater: NSObject {
             guard let self = self else { return }
             if let e = err {
                 reply(["ok": false, "err": String(describing: e)])
+                return
+            }
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            guard code == 200 else {
+                reply(["ok": false, "err": "сервер ответил \(code == 0 ? "без кода" : String(code))"])
                 return
             }
             guard let tmp = tmp else {
