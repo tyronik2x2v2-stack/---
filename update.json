@@ -1,7 +1,7 @@
 {
-  "version": "0.19.0",
-  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.19.0/MiniFront.apk",
-  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.19.0/MiniFront.ipa",
-  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.19.0",
-  "notes": "Обновление 0.19.0: керамбит как в Standoff 2 — обратный хват и кручение вокруг пальца, карты ещё больше, «Рубеж» с пятью новыми локациями, плавнее оружие и интерфейс."
+  "version": "0.19.1",
+  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.19.1/MiniFront.apk",
+  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.19.1/MiniFront.ipa",
+  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.19.1",
+  "notes": "Обновление 0.19.1: донат ведёт в Telegram @qweeky, выдача покупок одной кнопкой в панели владельца. Плюс всё из 0.19.0: керамбит как в Standoff 2, карты и «Рубеж» больше."
 }
