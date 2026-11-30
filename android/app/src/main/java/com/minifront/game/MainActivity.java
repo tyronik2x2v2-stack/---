@@ -1,0 +1,306 @@
+package com.minifront.game;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.graphics.Color;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+import java.net.HttpURLConnection;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+public class MainActivity extends Activity {
+    private WebView web;
+    private Updater updater;
+    // 0.15.1: ответ на «fetch» приходит из фонового потока — мост в JS зовём в главном
+    private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        web = new WebView(this);
+        web.setBackgroundColor(Color.BLACK);
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setAllowFileAccess(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        web.setWebViewClient(new WebViewClient());
+        web.setWebChromeClient(new WebChromeClient());
+        // мост для сетевой игры: window.MFNative.call(cmd, json) -> json
+        web.addJavascriptInterface(new Bridge(), "MFNative");
+        // обновление игры: скачать APK и сразу открыть системную установку
+        updater = new Updater(this, web);
+        web.addJavascriptInterface(updater, "MFUpdate");
+        setContentView(web);
+        hideSystemUi();
+        web.loadUrl("file:///android_asset/index.html");
+    }
+
+    private void hideSystemUi() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                c.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) hideSystemUi();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (web != null) web.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.onResume();
+    }
+
+    @Override
+    public void onBackPressed() {
+        // «Назад» = пауза в игре (Esc), а не выход из приложения
+        if (web != null) web.evaluateJavascript("dispatchEvent(new KeyboardEvent('keydown',{code:'Escape'}))", null);
+    }
+
+    @Override
+    protected void onDestroy() {
+        Relay.stopServer();
+        if (web != null) web.destroy();
+        super.onDestroy();
+    }
+
+    private class Bridge {
+        @JavascriptInterface
+        public String call(String cmd, String json) {
+            JSONObject r = new JSONObject();
+            try {
+                JSONObject a = new JSONObject(json == null || json.isEmpty() ? "{}" : json);
+                switch (cmd) {
+                    case "info":
+                        r.put("ips", ips());
+                        r.put("running", Relay.isRunning());
+                        r.put("port", Relay.port());
+                        break;
+                    case "start": {
+                        int port = a.optInt("port", 47615);
+                        String err = Relay.startServer(port, a.optString("hello", "{}"));
+                        r.put("ok", err == null);
+                        r.put("err", err == null ? "" : err);
+                        r.put("ips", ips());
+                        r.put("port", port);
+                        break;
+                    }
+                    case "stop":
+                        Relay.stopServer();
+                        r.put("ok", true);
+                        break;
+                    case "pub":
+                        // игра сообщает, как сервер выглядит в списке; другие игроки увидят это при поиске по Wi‑Fi
+                        Relay.setPub(a.optString("r", ""));
+                        r.put("ok", true);
+                        break;
+                    case "poke":
+                        r.put("ok", true);
+                        break;
+                    case "fetch": {
+                        // проверка обновлений: у WebView с file:// нет CORS, запрос делает нативный слой
+                        // (как Updater.fetch на iOS) — иначе на Android баннер «вышло обновление» не появлялся
+                        final String url = a.optString("url", "");
+                        final String cbid = a.optString("cbid", "");
+                        new Thread(new Runnable() {
+                            public void run() { httpGet(url, cbid); }
+                        }).start();
+                        r.put("ok", true);
+                        r.put("async", true);
+                        break;
+                    }
+                    case "open": {
+                        // внешняя ссылка (Telegram-бот магазина и т.п.) — открываем в системе, а не внутри игры
+                        final String url = a.optString("url", "");
+                        ui.post(new Runnable() {
+                            public void run() {
+                                try {
+                                    android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                                    i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    startActivity(i);
+                                } catch (Exception ignored) { }
+                            }
+                        });
+                        r.put("ok", true);
+                        break;
+                    }
+                    case "http": {
+                        // 0.17: общий HTTP-запрос (GET/PUT/POST с заголовками) — для панели владельца
+                        // и списка модерации на GitHub; ответ придёт асинхронно в window.__httpDone
+                        final String url = a.optString("url", "");
+                        final String method = a.optString("method", "GET");
+                        final JSONObject hd = a.optJSONObject("headers");
+                        final String body = a.has("body") ? a.optString("body", null) : null;
+                        final String cbid = a.optString("cbid", "");
+                        new Thread(new Runnable() {
+                            public void run() { httpAny(url, method, hd, body, cbid); }
+                        }).start();
+                        r.put("ok", true);
+                        r.put("async", true);
+                        break;
+                    }
+                    default:
+                        r.put("ok", false);
+                        r.put("err", "unknown command");
+                }
+            } catch (Exception e) {
+                try { r.put("ok", false); r.put("err", String.valueOf(e.getMessage())); } catch (Exception ignored) { }
+            }
+            return r.toString();
+        }
+    }
+
+    /** GET с GitHub для проверки обновлений; ответ отдаём в JS через window.__updFetchDone(cbid, ok, status, text) */
+    private void httpGet(String url, String cbid) {
+        int status = 0;
+        String text = "", err = "";
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new java.net.URL(url).openConnection();
+            c.setInstanceFollowRedirects(true);
+            c.setConnectTimeout(10000);
+            c.setReadTimeout(10000);
+            c.setRequestProperty("User-Agent", "MiniFront-Android");
+            c.setRequestProperty("Accept", "application/vnd.github+json");
+            status = c.getResponseCode();
+            java.io.InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream();
+            if (in != null) {
+                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                in.close();
+                text = bo.toString("UTF-8");
+            }
+        } catch (Exception e) {
+            err = String.valueOf(e.getMessage());
+        } finally {
+            if (c != null) try { c.disconnect(); } catch (Exception ignored) { }
+        }
+        final String js = "(function(){try{if(window.__updFetchDone)window.__updFetchDone(" + q(cbid) + "," + (err.isEmpty() ? "true" : "false") + "," + status + "," + q(text) + "," + q(err) + ")}catch(e){}})()";
+        ui.post(new Runnable() {
+            public void run() { if (web != null) web.evaluateJavascript(js, null); }
+        });
+    }
+
+    /** 0.17: любой HTTP-запрос; ответ — window.__httpDone(cbid, status, text, err) */
+    private void httpAny(String url, String method, JSONObject hd, String body, String cbid) {
+        int status = 0;
+        String text = "", err = "";
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new java.net.URL(url).openConnection();
+            c.setInstanceFollowRedirects(true);
+            c.setConnectTimeout(12000);
+            c.setReadTimeout(15000);
+            c.setUseCaches(false);
+            c.setRequestMethod(method == null || method.isEmpty() ? "GET" : method.toUpperCase());
+            c.setRequestProperty("User-Agent", "MiniFront-Android");
+            c.setRequestProperty("Accept", "application/vnd.github+json");
+            if (hd != null) {
+                java.util.Iterator<String> it = hd.keys();
+                while (it.hasNext()) {
+                    String k = it.next();
+                    c.setRequestProperty(k, hd.optString(k, ""));
+                }
+            }
+            if (body != null) {
+                byte[] b = body.getBytes("UTF-8");
+                c.setDoOutput(true);
+                c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                c.setFixedLengthStreamingMode(b.length);
+                java.io.OutputStream os = c.getOutputStream();
+                os.write(b);
+                os.close();
+            }
+            status = c.getResponseCode();
+            java.io.InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream();
+            if (in != null) {
+                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                in.close();
+                text = bo.toString("UTF-8");
+            }
+        } catch (Exception e) {
+            err = String.valueOf(e.getMessage());
+        } finally {
+            if (c != null) try { c.disconnect(); } catch (Exception ignored) { }
+        }
+        final String js = "(function(){try{if(window.__httpDone)window.__httpDone(" + q(cbid) + "," + status + "," + q(text) + "," + q(err) + ")}catch(e){}})()";
+        ui.post(new Runnable() {
+            public void run() { if (web != null) web.evaluateJavascript(js, null); }
+        });
+    }
+
+    /** строка в JS-литерал */
+    private static String q(String s) {
+        if (s == null) return "''";
+        StringBuilder b = new StringBuilder("'");
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            switch (ch) {
+                case '\\': b.append("\\\\"); break;
+                case '\'': b.append("\\'"); break;
+                case '\n': b.append("\\n"); break;
+                case '\r': b.append("\\r"); break;
+                case '<': b.append("\\u003c"); break;
+                default:
+                    if (ch < 0x20) b.append(String.format("\\u%04x", (int) ch));
+                    else b.append(ch);
+            }
+        }
+        return b.append("'").toString();
+    }
+
+    /** прогресс скачивания обновления -> экран игры */
+    public void updPct(int p) {
+        if (web != null) web.evaluateJavascript("(function(){try{if(window.mfUpdProgress)window.mfUpdProgress(" + p + ")}catch(e){}})()", null);
+    }
+
+    static JSONArray ips() {
+        JSONArray out = new JSONArray();
+        for (String ip : Relay.localIps()) out.put(ip);
+        return out;
+    }
+}

@@ -1,0 +1,388 @@
+import UIKit
+import WebKit
+import AVFoundation
+import Network
+import Darwin
+
+@main
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
+        window = UIWindow(frame: UIScreen.main.bounds)
+        window?.rootViewController = GameViewController()
+        window?.makeKeyAndVisible()
+        UIApplication.shared.isIdleTimerDisabled = true
+        return true
+    }
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask { return .landscape }
+}
+
+class GameViewController: UIViewController, WKScriptMessageHandlerWithReply {
+    var web: WKWebView!
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { return .landscape }
+    override var preferredInterfaceOrientationForPresentation: UIInterfaceOrientation { return .landscapeRight }
+    override var shouldAutorotate: Bool { return true }
+    override func loadView() {
+        let c = WKWebViewConfiguration()
+        c.allowsInlineMediaPlayback = true
+        c.mediaTypesRequiringUserActionForPlayback = []
+        // мост для сетевой игры: window.webkit.messageHandlers.mfnet.postMessage({cmd:...}) -> Promise
+        c.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "mfnet")
+        web = WKWebView(frame: .zero, configuration: c)
+        web.isOpaque = false
+        web.backgroundColor = .black
+        web.scrollView.isScrollEnabled = false
+        web.scrollView.bounces = false
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        view = web
+    }
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        Updater.shared.vc = self
+        if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web") {
+            web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+        }
+    }
+    override var prefersStatusBarHidden: Bool { true }
+    override var prefersHomeIndicatorAutoHidden: Bool { true }
+    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
+        let b = message.body as? [String: Any] ?? [:]
+        let cmd = b["cmd"] as? String ?? ""
+        switch cmd {
+        case "info":
+            let s = Relay.shared.status()
+            replyHandler(["ips": NetUtil.ips(), "running": s.running, "port": Int(s.port)], nil)
+        case "start":
+            let port = UInt16(truncatingIfNeeded: (b["port"] as? NSNumber)?.intValue ?? 47615)
+            let hello = b["hello"] as? String ?? "{}"
+            Relay.shared.start(port: port, hello: hello) { err in
+                DispatchQueue.main.async {
+                    replyHandler(["ok": err == nil, "err": err ?? "", "ips": NetUtil.ips(), "port": Int(port)], nil)
+                }
+            }
+        case "stop":
+            Relay.shared.stop()
+            replyHandler(["ok": true], nil)
+        case "pub":
+            // описание сервера для списка серверов в Wi‑Fi сети
+            Relay.shared.setPub(b["r"] as? String ?? "")
+            replyHandler(["ok": true], nil)
+        case "poke":
+            Relay.shared.poke()
+            replyHandler(["ok": true], nil)
+        case "fetch":
+            // запрос к GitHub API из нативного слоя (у локального файла в WKWebView нет CORS)
+            Updater.shared.fetch(b["url"] as? String ?? "") { r in replyHandler(r, nil) }
+        case "open":
+            // внешняя ссылка (Telegram-бот магазина) — открывается в Telegram или Safari
+            if let u = URL(string: b["url"] as? String ?? "") {
+                DispatchQueue.main.async { UIApplication.shared.open(u, options: [:], completionHandler: nil) }
+                replyHandler(["ok": true], nil)
+            } else {
+                replyHandler(["ok": false], nil)
+            }
+        case "http":
+            // 0.17: общий HTTP-запрос (GET/PUT/POST с заголовками) — панель владельца и модерация
+            Updater.shared.http(b["url"] as? String ?? "", method: b["method"] as? String ?? "GET",
+                                headers: b["headers"] as? [String: Any] ?? [:], body: b["body"] as? String) { r in replyHandler(r, nil) }
+        case "saveFile":
+            Updater.shared.saveFile(b["url"] as? String ?? "", b["ver"] as? String ?? "new") { r in replyHandler(r, nil) }
+        default:
+            replyHandler(nil, "unknown command")
+        }
+    }
+}
+
+// IPv4-адреса устройства в локальных сетях (Wi‑Fi, режим модема)
+enum NetUtil {
+    static func ips() -> [String] {
+        var out: [String] = []
+        var ifaddr: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&ifaddr) == 0, let first = ifaddr else { return out }
+        defer { freeifaddrs(ifaddr) }
+        var ptr: UnsafeMutablePointer<ifaddrs>? = first
+        while let cur = ptr {
+            let ifa = cur.pointee
+            let flags = Int32(ifa.ifa_flags)
+            if let sa = ifa.ifa_addr, sa.pointee.sa_family == UInt8(AF_INET), (flags & IFF_UP) != 0, (flags & IFF_LOOPBACK) == 0 {
+                let name = String(cString: ifa.ifa_name)
+                if name.hasPrefix("en") || name.hasPrefix("bridge") || name.hasPrefix("ap") {
+                    var host = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+                    if getnameinfo(sa, socklen_t(sa.pointee.sa_len), &host, socklen_t(host.count), nil, 0, NI_NUMERICHOST) == 0 {
+                        let s = String(cString: host)
+                        if !s.hasPrefix("169.254.") && !out.contains(s) {
+                            if name == "en0" { out.insert(s, at: 0) } else { out.append(s) }
+                        }
+                    }
+                }
+            }
+            ptr = ifa.ifa_next
+        }
+        return out
+    }
+}
+
+// Ретранслятор WebSocket: каждое текстовое сообщение пересылается всем остальным подключённым.
+// При входе клиент получает {"t":"_hi","cid":N,"h":<hello>}, при выходе остальные получают {"t":"_bye","cid":N}.
+final class Relay {
+    static let shared = Relay()
+    private let q = DispatchQueue(label: "minifront.relay")
+    private var listener: NWListener?
+    private var browser: NWBrowser?
+    private var conns: [Int: NWConnection] = [:]
+    private var seq = 0
+    private var hello = "{}"
+    private var pub = ""
+    private var running = false
+    private var port: UInt16 = 47615
+
+    func status() -> (running: Bool, port: UInt16) { return q.sync { (running, port) } }
+
+    /// описание сервера (JSON), которое получают игроки при поиске в локальной сети
+    func setPub(_ json: String) { q.async { self.pub = json } }
+
+    func start(port: UInt16, hello: String, done: @escaping (String?) -> Void) {
+        q.async {
+            self.hello = hello.isEmpty ? "{}" : hello
+            if self.running && self.listener != nil && self.port == port { done(nil); return }
+            self.stopLocked()
+            self.port = port
+            self.listen(withService: true, done: done)
+        }
+    }
+
+    private func listen(withService: Bool, done: @escaping (String?) -> Void) {
+        guard let p = NWEndpoint.Port(rawValue: port) else { done("неверный порт"); return }
+        let ws = NWProtocolWebSocket.Options()
+        ws.autoReplyPing = true
+        ws.maximumMessageSize = 1 << 20
+        let params = NWParameters(tls: nil, tcp: NWProtocolTCP.Options())
+        params.allowLocalEndpointReuse = true
+        params.defaultProtocolStack.applicationProtocols.insert(ws, at: 0)
+        let l: NWListener
+        do { l = try NWListener(using: params, on: p) } catch { done("\(error)"); return }
+        // объявление через Bonjour заодно вызывает системный запрос «Доступ к локальной сети»
+        if withService { l.service = NWListener.Service(name: "MiniFront", type: "_minifront._tcp") }
+        var reported = false
+        l.stateUpdateHandler = { [weak self] st in
+            guard let self = self, self.listener === l else { return }
+            switch st {
+            case .ready, .waiting:
+                self.running = true
+                if !reported { reported = true; done(nil) }
+            case .failed(let e):
+                self.running = false
+                l.cancel()
+                self.listener = nil
+                if !reported {
+                    reported = true
+                    if withService { self.listen(withService: false, done: done) } else { done("\(e)") }
+                }
+            case .cancelled:
+                self.running = false
+            default: break
+            }
+        }
+        l.newConnectionHandler = { [weak self] c in self?.accept(c) }
+        listener = l
+        l.start(queue: q)
+    }
+
+    private func accept(_ c: NWConnection) {
+        seq += 1
+        let id = seq
+        conns[id] = c
+        c.stateUpdateHandler = { [weak self] st in
+            guard let self = self else { return }
+            switch st {
+            case .ready:
+                let extra = self.pub.isEmpty ? "" : ",\"p\":\(self.pub)"
+                self.sendText(c, "{\"t\":\"_hi\",\"cid\":\(id),\"h\":\(self.hello)\(extra)}")
+            case .failed, .cancelled: self.drop(id)
+            default: break
+            }
+        }
+        c.start(queue: q)
+        receive(c, id)
+    }
+
+    private func receive(_ c: NWConnection, _ id: Int) {
+        c.receiveMessage { [weak self] data, ctx, _, err in
+            guard let self = self else { return }
+            if err != nil { self.drop(id); return }
+            var closing = false
+            if let meta = ctx?.protocolMetadata(definition: NWProtocolWebSocket.definition) as? NWProtocolWebSocket.Metadata {
+                if meta.opcode == .close {
+                    closing = true
+                } else if meta.opcode == .text, let d = data, !d.isEmpty {
+                    for (k, o) in self.conns where k != id { self.send(o, d) }
+                }
+            }
+            if closing || (ctx?.isFinal ?? false) { self.drop(id); return }
+            if self.conns[id] != nil { self.receive(c, id) }
+        }
+    }
+
+    private func drop(_ id: Int) {
+        guard let c = conns.removeValue(forKey: id) else { return }
+        c.stateUpdateHandler = nil
+        c.cancel()
+        let msg = "{\"t\":\"_bye\",\"cid\":\(id)}"
+        for (_, o) in conns { sendText(o, msg) }
+    }
+
+    private func sendText(_ c: NWConnection, _ s: String) { send(c, Data(s.utf8)) }
+
+    private func send(_ c: NWConnection, _ d: Data) {
+        let meta = NWProtocolWebSocket.Metadata(opcode: .text)
+        let ctx = NWConnection.ContentContext(identifier: "mf", metadata: [meta])
+        c.send(content: d, contentContext: ctx, isComplete: true, completion: .contentProcessed { _ in })
+    }
+
+    // короткий поиск Bonjour — чтобы iOS сразу спросил разрешение на локальную сеть у игрока-клиента
+    func poke() {
+        q.async {
+            if self.browser != nil { return }
+            let b = NWBrowser(for: .bonjour(type: "_minifront._tcp", domain: nil), using: NWParameters())
+            b.stateUpdateHandler = { _ in }
+            b.browseResultsChangedHandler = { _, _ in }
+            self.browser = b
+            b.start(queue: self.q)
+            self.q.asyncAfter(deadline: .now() + 4) {
+                self.browser?.cancel()
+                self.browser = nil
+            }
+        }
+    }
+
+    func stop() { q.async { self.stopLocked() } }
+
+    private func stopLocked() {
+        if let l = listener {
+            l.stateUpdateHandler = nil
+            l.newConnectionHandler = nil
+            l.cancel()
+        }
+        listener = nil
+        for (_, c) in conns { c.stateUpdateHandler = nil; c.cancel() }
+        conns.removeAll()
+        running = false
+    }
+}
+
+// ================= 0.13: ОБНОВЛЕНИЕ — скачать IPA в «Файлы» и запросы к GitHub =================
+// В приложении WKWebView грузит локальный файл, поэтому обычный fetch к api.github.com
+// блокируется CORS. Запрос делает нативный слой, а скачанный IPA попадает в «Файлы»
+// (On My iPhone → Мини-Фронт) через UIDocumentPickerViewController.
+final class Updater: NSObject {
+    static let shared = Updater()
+    weak var vc: UIViewController?
+
+    private func js(_ code: String) {
+        DispatchQueue.main.async { [weak self] in
+            guard let web = (self?.vc?.view as? WKWebView) else { return }
+            web.evaluateJavaScript(code, completionHandler: nil)
+        }
+    }
+
+    private func pct(_ p: Int) {
+        js("(function(){try{if(window.mfUpdProgress)window.mfUpdProgress(\(p))}catch(e){}})()")
+    }
+
+    // GET-запрос к GitHub API: {"ok":true,"status":200,"text":"..."}
+    func fetch(_ url: String, reply: @escaping (Any?) -> Void) {
+        guard let u = URL(string: url) else {
+            reply(["ok": false, "status": 0, "text": "", "err": "плохой адрес"])
+            return
+        }
+        var req = URLRequest(url: u)
+        req.timeoutInterval = 12
+        req.setValue("MiniFront-iOS", forHTTPHeaderField: "User-Agent")
+        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        URLSession.shared.dataTask(with: req) { data, resp, err in
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            let text = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            if let e = err {
+                reply(["ok": false, "status": code, "text": text, "err": String(describing: e)])
+            } else {
+                reply(["ok": code == 200, "status": code, "text": text, "err": ""])
+            }
+        }.resume()
+    }
+
+    // 0.17: любой HTTP-запрос: {"status":200,"text":"...","err":""}
+    func http(_ url: String, method: String, headers: [String: Any], body: String?, reply: @escaping (Any?) -> Void) {
+        guard let u = URL(string: url) else {
+            reply(["status": 0, "text": "", "err": "плохой адрес"])
+            return
+        }
+        var req = URLRequest(url: u)
+        req.timeoutInterval = 15
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        req.httpMethod = method.isEmpty ? "GET" : method.uppercased()
+        req.setValue("MiniFront-iOS", forHTTPHeaderField: "User-Agent")
+        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        for (k, v) in headers { req.setValue("\(v)", forHTTPHeaderField: k) }
+        if let b = body {
+            req.httpBody = b.data(using: .utf8)
+            req.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
+        }
+        URLSession.shared.dataTask(with: req) { data, resp, err in
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            let text = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            DispatchQueue.main.async {
+                reply(["status": code, "text": text, "err": err.map { String(describing: $0) } ?? ""])
+            }
+        }.resume()
+    }
+
+    // Скачать файл и отдать в «Файлы»
+    func saveFile(_ url: String, _ ver: String, reply: @escaping (Any?) -> Void) {
+        guard let u = URL(string: url) else {
+            reply(["ok": false, "err": "плохой адрес"])
+            return
+        }
+        var req = URLRequest(url: u)
+        req.timeoutInterval = 60
+        req.setValue("MiniFront-iOS", forHTTPHeaderField: "User-Agent")
+        pct(1)
+        let task = URLSession.shared.downloadTask(with: req) { [weak self] tmp, resp, err in
+            guard let self = self else { return }
+            if let e = err {
+                reply(["ok": false, "err": String(describing: e)])
+                return
+            }
+            guard let tmp = tmp else {
+                reply(["ok": false, "err": "пустой ответ"])
+                return
+            }
+            let name = "MiniFront-\(ver).ipa"
+            let dest = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+            try? FileManager.default.removeItem(at: dest)
+            do {
+                try FileManager.default.moveItem(at: tmp, to: dest)
+            } catch {
+                reply(["ok": false, "err": "не смог сохранить: \(error.localizedDescription)"])
+                return
+            }
+            self.pct(100)
+            DispatchQueue.main.async {
+                let picker = UIDocumentPickerViewController(forExporting: [dest], asCopy: true)
+                picker.shouldShowFileExtensions = true
+                self.vc?.present(picker, animated: true, completion: nil)
+                reply(["ok": true, "file": name])
+            }
+        }
+        // прогресс по объёму
+        var obs: NSKeyValueObservation?
+        obs = task.progress.observe(\.fractionCompleted) { [weak self] pr, _ in
+            self?.pct(Int(pr.fractionCompleted * 99))
+        }
+        task.resume()
+        _ = obs
+    }
+}
