@@ -178,8 +178,10 @@ jobs:
           python3 - "$VER" <<'PY'
           import json, os, sys
           ver = sys.argv[1]
-          base = "https://github.com/%s/releases/download/v%s/" % (os.environ["REPO"], ver)
-          d = {"version": ver, "page": "https://github.com/%s/releases/tag/v%s" % (os.environ["REPO"], ver),
+          # latest/download: не зависит от порядка загрузки файлов в релиз (иначе update.json
+          # дописывается раньше, чем создан релиз, и в манифесте не остаётся ссылок на файлы)
+          base = "https://github.com/%s/releases/latest/download/" % os.environ["REPO"]
+          d = {"version": ver, "page": "https://github.com/%s/releases/latest" % os.environ["REPO"],
                "notes": "Обновление " + ver}
           if os.path.exists("dist/MiniFront.apk"): d["apk"] = base + "MiniFront.apk"
           if os.path.exists("dist/MiniFront.ipa"): d["ipa"] = base + "MiniFront.ipa"
