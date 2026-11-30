@@ -1,7 +1,7 @@
 {
-  "version": "0.20.0",
-  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.20.0/MiniFront.apk",
-  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.20.0/MiniFront.ipa",
-  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.20.0",
-  "notes": "Обновление 0.20.0: новый список серверов — таблица с вкладками, сортировкой, избранным, пингом и кнопкой «по Wi‑Fi»."
+  "version": "0.21.0",
+  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.21.0/MiniFront.apk",
+  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.21.0/MiniFront.ipa",
+  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.21.0",
+  "notes": "Обновление 0.21.0: камера «бодикам», обычные карты ещё больше и с постройками на окраинах, «Рубеж» больше и с новыми локациями. Плюс новый список серверов из 0.20.0."
 }
