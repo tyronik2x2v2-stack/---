@@ -1,7 +1,7 @@
 {
-  "version": "0.19.2",
-  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.19.2/MiniFront.apk",
-  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.19.2/MiniFront.ipa",
-  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.19.2",
-  "notes": "Обновление 0.19.2: сообщения чата через 5 секунд уезжают вверх, окно чата можно двигать и уменьшать в редакторе кнопок."
+  "version": "0.20.0",
+  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.20.0/MiniFront.apk",
+  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.20.0/MiniFront.ipa",
+  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.20.0",
+  "notes": "Обновление 0.20.0: новый список серверов — таблица с вкладками, сортировкой, избранным, пингом и кнопкой «по Wi‑Fi»."
 }
