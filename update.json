@@ -1,7 +1,7 @@
 {
   "version": "0.22.2",
-  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.22.2/MiniFront.apk",
-  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.22.2/MiniFront.ipa",
-  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.22.2",
+  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
+  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
+  "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
   "notes": "Обновление 0.22.2: кнопка «ОБНОВИТЬ ИГРУ» теперь реально скачивает файл — прямые ссылки релиза, запасные адреса и ручные ссылки вместо ошибки 404 (Android и iPhone). Акция «+200 кредитов на час» начинается с первого запуска сборки, чтобы бонус достался тем, кто обновился позже."
 }

@@ -3452,24 +3452,26 @@ function verCmp(a,b){const x=verNum(a),y=verNum(b);for(let i=0;i<3;i++){const d=
 // 0.22.2: ссылки на файлы больше не «угадываются» — по умолчанию это релиз, который точно существует
 const REL_TAG='v'+APPVER;
 function updFile(name){return 'https://github.com/'+REL_SLUG+'/releases/download/'+REL_TAG+'/'+name}
+function updLatest(name){return 'https://github.com/'+REL_SLUG+'/releases/latest/download/'+name}
 function updAbs(u){                       // относительный адрес из манифеста -> полный
  if(!u)return '';
  return /^https?:\/\//i.test(u)?u:'https://github.com/'+(u.charAt(0)==='/'?u.slice(1):u)}
-function updTryList(kind){                 // адреса по порядку: прямое имя, то же с .zip, адрес из манифеста
+function updTryList(kind){                 // адреса по порядку, самые живучие — первыми
  const n=kind==='ios'?'MiniFront.ipa':'MiniFront.apk';
- const a=[updFile(n)];
- if(kind!=='ios')a.push('https://github.com/'+REL_SLUG+'/releases/download/'+REL_TAG+'/'+n+'?filename=MiniFront.zip');
+ const a=[updFile(n),updLatest(n)];        // сначала точный тег, потом «последний релиз»
+ if(kind!=='ios')a.push(updLatest('MiniFront.zip'),updFile(n)+'?filename=MiniFront.zip');
  const d=updAbs(UPD[kind==='ios'?'ipa':'apk']);
  if(d&&a.indexOf(d)<0)a.push(d);
  return a}
 function updDocs(){                        // что показать руками, если скачать не вышло
  const n='MiniFront.apk';
- return [{n:'APK напрямую (ссылка релиза)',u:updFile(n)},
-  {n:'APK как .zip — если браузер ругается на тип файла',u:'https://github.com/'+REL_SLUG+'/releases/download/'+REL_TAG+'/'+n+'?filename=MiniFront.zip'},
+ return [{n:'APK напрямую',u:updLatest(n)},
+  {n:'APK как .zip — если браузер ругается на тип файла',u:updLatest('MiniFront.zip')},
   {n:'Страница релиза со всеми файлами',u:'https://github.com/'+REL_SLUG+'/releases/tag/'+REL_TAG}]}
-function updPick(kind){                    // один прямой адрес файла для текущей платформы
+function updPick(kind){                    // основной адрес для платформы (с запасным в updTryList)
  const d=UPD[kind==='ios'?'ipa':'apk'];
  return d?updAbs(d):updFile(kind==='ios'?'MiniFront.ipa':'MiniFront.apk')}
+function updZip(name){return 'https://github.com/'+REL_SLUG+'/releases/latest/download/'+name}
 function updOlder(){                       // сборка новее последнего релиза — тоже показываем путь к файлам
  return !UPD.latest||verCmp(UPD.ver,UPD.latest)>0}
 function updTry(url,ms){return new Promise((res,rej)=>{let done=0;const t=setTimeout(()=>{if(!done){done=1;rej(new Error('timeout'))}},ms||9000);
