@@ -52,6 +52,8 @@ jobs:
   ios:
     name: iPhone IPA
     runs-on: macos-latest
+    # macOS-раннеры иногда не выдают вовсе: IPA — бонус, релиз из-за него не срываем
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - name: Prepare Xcode project
@@ -146,6 +148,7 @@ jobs:
   publish:
     name: Publish release
     needs: [android, ios]
+    if: always() && needs.android.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -189,11 +192,12 @@ jobs:
             Обновление ${{ steps.ver.outputs.ver }}.
             Внутри игры есть кнопка «ОБНОВИТЬ ИГРУ»: Android сам скачивает APK и сразу открывает установку, iPhone сохраняет IPA в «Файлы».
             - **MiniFront.apk** — Android, уже подписан, ставится поверх старой версии.
-            - **MiniFront.ipa** — iPhone/iPad, без подписи: подписать своим сертификатом.
+            - **MiniFront.ipa** — iPhone/iPad, без подписи: подписать своим сертификатом (если файла нет — сборка для iOS в этот раз не прошла; игра и APK при этом готовы).
           files: |
             dist/MiniFront.apk
             dist/MiniFront.ipa
             dist/update.json
+          fail_on_unmatched_files: false
       - name: Commit manifest
         run: |
           set -e

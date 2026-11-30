@@ -1,7 +1,7 @@
 {
-  "version": "0.22.0",
-  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.22.0/MiniFront.apk",
-  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.22.0/MiniFront.ipa",
-  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.22.0",
-  "notes": "Обновление 0.22.0: новый дрон по фото — карбоновая Х-рама, моторы с серебристыми колоколами и медными обмотками, LiPo 6S с жёлтой обёрткой и XT60, FPV-камера на подвесе, боевая часть с крестовидным оперением и крутящиеся винты. Плюс реалистичные звуки стрельбы, шагов по грунту/снегу/бетону и перезарядки. Плюс всё из 0.21.0."
+  "version": "0.22.1",
+  "apk": "https://github.com/tyronik2x2-stack/---/releases/download/v0.22.1/MiniFront.apk",
+  "ipa": "https://github.com/tyronik2x2-stack/---/releases/download/v0.22.1/MiniFront.ipa",
+  "page": "https://github.com/tyronik2x2-stack/---/releases/tag/v0.22.1",
+  "notes": "Обновление 0.22.1: акция «+200 кредитов на час» — забери одной кнопкой в меню, достаточно ровно час с момента выхода. Плюс новый дрон по фото (карбоновая Х-рама, моторы с серебристыми колоколами, LiPo 6S с XT60, FPV-камера на подвесе, боевая часть с крестовидным оперением, крутящиеся винты) и реалистичные звуки стрельбы, шагов по грунту/снегу/бетону и перезарядки."
 }
