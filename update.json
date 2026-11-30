@@ -1,7 +1,7 @@
 {
-  "version": "0.16.0",
-  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.16.0/MiniFront.apk",
-  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.16.0/MiniFront.ipa",
-  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.16.0",
-  "notes": "Обновление 0.16.0: новая акция — каждому +700 кредитов (4 часа). Старая акция на 100 кредитов убрана. Плюс всё из 0.15: онлайн в меню, автомат вместо ножа в сети, новая анимация ножа и редкая удача 1 к 1000."
+  "version": "0.17.0",
+  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.17.0/MiniFront.apk",
+  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.17.0/MiniFront.ipa",
+  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.17.0",
+  "notes": "Обновление 0.17.0: новый экран входа и регистрации, игра по сети только с аккаунтом, значок «Владелец» и панель владельца (кредиты, бан, заморозка), нож снова в руке, боты умнее и живее, размер каждой кнопки в редакторе расположения, в меню — сколько раз скачали игру."
 }

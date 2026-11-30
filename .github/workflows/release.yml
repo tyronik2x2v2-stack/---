@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths-ignore:
       - '**.md'
+      # список модерации меняет владелец прямо из игры — новый релиз из-за этого не нужен
+      - 'moderation.json'
   workflow_dispatch:
 
 jobs:

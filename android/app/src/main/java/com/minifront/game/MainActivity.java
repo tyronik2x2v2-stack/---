@@ -148,6 +148,21 @@ public class MainActivity extends Activity {
                         r.put("async", true);
                         break;
                     }
+                    case "http": {
+                        // 0.17: общий HTTP-запрос (GET/PUT/POST с заголовками) — для панели владельца
+                        // и списка модерации на GitHub; ответ придёт асинхронно в window.__httpDone
+                        final String url = a.optString("url", "");
+                        final String method = a.optString("method", "GET");
+                        final JSONObject hd = a.optJSONObject("headers");
+                        final String body = a.has("body") ? a.optString("body", null) : null;
+                        final String cbid = a.optString("cbid", "");
+                        new Thread(new Runnable() {
+                            public void run() { httpAny(url, method, hd, body, cbid); }
+                        }).start();
+                        r.put("ok", true);
+                        r.put("async", true);
+                        break;
+                    }
                     default:
                         r.put("ok", false);
                         r.put("err", "unknown command");
@@ -187,6 +202,57 @@ public class MainActivity extends Activity {
             if (c != null) try { c.disconnect(); } catch (Exception ignored) { }
         }
         final String js = "(function(){try{if(window.__updFetchDone)window.__updFetchDone(" + q(cbid) + "," + (err.isEmpty() ? "true" : "false") + "," + status + "," + q(text) + "," + q(err) + ")}catch(e){}})()";
+        ui.post(new Runnable() {
+            public void run() { if (web != null) web.evaluateJavascript(js, null); }
+        });
+    }
+
+    /** 0.17: любой HTTP-запрос; ответ — window.__httpDone(cbid, status, text, err) */
+    private void httpAny(String url, String method, JSONObject hd, String body, String cbid) {
+        int status = 0;
+        String text = "", err = "";
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new java.net.URL(url).openConnection();
+            c.setInstanceFollowRedirects(true);
+            c.setConnectTimeout(12000);
+            c.setReadTimeout(15000);
+            c.setUseCaches(false);
+            c.setRequestMethod(method == null || method.isEmpty() ? "GET" : method.toUpperCase());
+            c.setRequestProperty("User-Agent", "MiniFront-Android");
+            c.setRequestProperty("Accept", "application/vnd.github+json");
+            if (hd != null) {
+                java.util.Iterator<String> it = hd.keys();
+                while (it.hasNext()) {
+                    String k = it.next();
+                    c.setRequestProperty(k, hd.optString(k, ""));
+                }
+            }
+            if (body != null) {
+                byte[] b = body.getBytes("UTF-8");
+                c.setDoOutput(true);
+                c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                c.setFixedLengthStreamingMode(b.length);
+                java.io.OutputStream os = c.getOutputStream();
+                os.write(b);
+                os.close();
+            }
+            status = c.getResponseCode();
+            java.io.InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream();
+            if (in != null) {
+                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                in.close();
+                text = bo.toString("UTF-8");
+            }
+        } catch (Exception e) {
+            err = String.valueOf(e.getMessage());
+        } finally {
+            if (c != null) try { c.disconnect(); } catch (Exception ignored) { }
+        }
+        final String js = "(function(){try{if(window.__httpDone)window.__httpDone(" + q(cbid) + "," + status + "," + q(text) + "," + q(err) + ")}catch(e){}})()";
         ui.post(new Runnable() {
             public void run() { if (web != null) web.evaluateJavascript(js, null); }
         });
