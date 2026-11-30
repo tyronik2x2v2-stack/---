@@ -261,7 +261,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 <div id="fpv"><i id="oRs" style="left:16px;top:12px"></i><i id="oMd" style="left:50%;top:12px;transform:translateX(-50%)">ARMED · ACRO</i><i id="oBt" style="right:16px;top:12px;text-align:right"></i><i id="oSp" style="left:16px;top:40%"></i><i id="oHm" style="right:16px;top:40%;text-align:right"></i><i id="oTm" style="left:50%;bottom:14px;transform:translateX(-50%)"></i><i id="oAh"><b></b></i><i style="left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px">-+-</i><i id="oWn" style="left:50%;top:30%;transform:translateX(-50%)"></i><button id="bx" class="b t">ПОДРЫВ</button><button id="bl" class="b t">ВОЗВРАТ</button><button id="bzm" class="b t">ZOOM</button></div>
 </div>
 <div id="menu"><canvas id="mbg"></canvas>
-<div id="home" class="scr"><div class="brand"><span class="kick">тактический FPV-шутер</span><h1>МИНИ-ФРОНТ</h1><span class="ver">0.11.0 альфа · фан-прототип</span></div>
+<div id="home" class="scr"><div class="brand"><span class="kick">тактический FPV-шутер</span><h1>МИНИ-ФРОНТ</h1><span class="ver">0.11.1 альфа · фан-прототип</span></div>
 <nav class="mnav"><button id="mCamp" class="hero">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mArs">АРСЕНАЛ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="mNet" class="netb">ПО СЕТИ<small>Список серверов или свой сервер · интернет и Wi‑Fi</small></button><button id="st">НАСТРОЙКИ</button></nav><p id="rec"></p></div>
 <div id="net" class="scr" style="display:none"><div class="shead"><button class="back" id="nBack">← Назад</button><h2>Игра по сети</h2></div>
 <div id="nA" class="npane">
@@ -1460,7 +1460,7 @@ function upSol(o,dt){if(o.net)return;if(o.mzT>0){o.mzT-=dt;o.mz.visible=o.mzT>0}
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.11.0',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.11.1',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
@@ -1653,7 +1653,7 @@ function netMM(dot){const tc=hexc(TEAMC[NET.team]);for(const p of NET.peers.valu
  for(const b of NET.bm.values()){const o=b.o;if(o&&!o.dead&&b.tm==NET.team)dot(o.x,o.z,tc,1.5)}}
 // ---- меню: лобби, поиск ----
 function netInfo(s){for(const id of['nInfo','nInfo2']){const e=$(id);if(e)e.textContent=s||''}}
-function netShowConnect(s){$('nA').style.display='flex';$('nB').style.display='none';netInfo(s||'');$('nHostLan').style.display=NAT.kind?'':'none';$('nNoHost').style.display=NAT.kind?'none':'';
+function netShowConnect(s){$('nA').style.display='flex';$('nB').style.display='none';netInfo(s||'');if(!netOpen())return;$('nHostLan').style.display=NAT.kind?'':'none';$('nNoHost').style.display=NAT.kind?'none':'';
  hubUp();if(NAT.kind&&!NET.lscan)setTimeout(()=>{if(!NET.host&&!NET.id)lanScan()},600);srvRender()}
 function netUI(){if(!$('nB')||!NET.id)return;$('nA').style.display='none';$('nB').style.display='flex';
  const Ld=NET.L,n=humans();
@@ -1729,7 +1729,8 @@ const HUDP='minifront-hub-',HUB={peer:null,open:0,host:0,mode:'',tries:0,db:{},q
 // Порталом может быть только один игрок: первый, кто открыл экран «ПО СЕТИ», поднимает peer HUDP+1,
 // остальные подключаются к нему как клиенты. Если портал занят — сразу идём клиентом;
 // если сети нет — повторяем с паузой, чтобы портал мог переехать на другое устройство.
-function hubUp(){if(!window.Peer){HUB.q=1;srvRender();return}
+const netOpen=()=>{const e=$('net');return !!e&&e.style.display!='none'};
+function hubUp(){if(!netOpen())return;if(!window.Peer){HUB.q=1;srvRender();return}
  if(HUB.peer&&!HUB.peer.destroyed&&(HUB.open||HUB.waiting))return;
  if(!HUB.mode)HUB.mode='host';
  const asHost=HUB.mode=='host',p=HUB.peer=new window.Peer(asHost?HUDP+1:undefined,{debug:0});HUB.waiting=1;
@@ -1778,7 +1779,7 @@ function lanPubTick(){if(!NET.host||!NET.id||NET.tr!='ws'||!NAT.kind)return;if((
  try{NAT.call('pub',{r:NET.pub?JSON.stringify(netPubRec()):''}).catch(()=>{})}catch(e){}}
 // раз в 2.5 с: сервер объявляет себя, а экран списка обновляется
 setInterval(()=>{try{if(NET.host&&NET.pub&&NET.id){netPubTick(2.5);lanPubTick()}
- const a=$('nA');if(a&&a.style.display!='none'&&$('menu')&&$('menu').style.display!='none'&&!NET.id)hubList()}catch(e){}},2500);
+ if(netOpen()&&!NET.id)hubList()}catch(e){}},2500);
 // ---------- поиск в Wi‑Fi ----------
 function lanProbe(ip,ms){return new Promise(res=>{let ws,fin=0,hi=null;const done=v=>{if(fin)return;fin=1;clearTimeout(tm);try{ws&&ws.close()}catch(e){}res(v)};
  const tm=setTimeout(()=>done(hi),ms||1100);try{ws=new WebSocket('ws://'+ip+':'+NPORT)}catch(e){done(null);return}
