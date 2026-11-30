@@ -77,6 +77,10 @@ class GameViewController: UIViewController, WKScriptMessageHandlerWithReply {
         case "fetch":
             // запрос к GitHub API из нативного слоя (у локального файла в WKWebView нет CORS)
             Updater.shared.fetch(b["url"] as? String ?? "") { r in replyHandler(r, nil) }
+        case "http":
+            // 0.17: общий HTTP-запрос (GET/PUT/POST с заголовками) — панель владельца и модерация
+            Updater.shared.http(b["url"] as? String ?? "", method: b["method"] as? String ?? "GET",
+                                headers: b["headers"] as? [String: Any] ?? [:], body: b["body"] as? String) { r in replyHandler(r, nil) }
         case "saveFile":
             Updater.shared.saveFile(b["url"] as? String ?? "", b["ver"] as? String ?? "new") { r in replyHandler(r, nil) }
         default:
@@ -298,6 +302,32 @@ final class Updater: NSObject {
                 reply(["ok": false, "status": code, "text": text, "err": String(describing: e)])
             } else {
                 reply(["ok": code == 200, "status": code, "text": text, "err": ""])
+            }
+        }.resume()
+    }
+
+    // 0.17: любой HTTP-запрос: {"status":200,"text":"...","err":""}
+    func http(_ url: String, method: String, headers: [String: Any], body: String?, reply: @escaping (Any?) -> Void) {
+        guard let u = URL(string: url) else {
+            reply(["status": 0, "text": "", "err": "плохой адрес"])
+            return
+        }
+        var req = URLRequest(url: u)
+        req.timeoutInterval = 15
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        req.httpMethod = method.isEmpty ? "GET" : method.uppercased()
+        req.setValue("MiniFront-iOS", forHTTPHeaderField: "User-Agent")
+        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        for (k, v) in headers { req.setValue("\(v)", forHTTPHeaderField: k) }
+        if let b = body {
+            req.httpBody = b.data(using: .utf8)
+            req.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
+        }
+        URLSession.shared.dataTask(with: req) { data, resp, err in
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            let text = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            DispatchQueue.main.async {
+                reply(["status": code, "text": text, "err": err.map { String(describing: $0) } ?? ""])
             }
         }.resume()
     }
