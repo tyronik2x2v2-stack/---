@@ -15,12 +15,16 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.net.HttpURLConnection;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private WebView web;
     private Updater updater;
+    // 0.15.1: ответ на «fetch» приходит из фонового потока — мост в JS зовём в главном
+    private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -132,6 +136,18 @@ public class MainActivity extends Activity {
                     case "poke":
                         r.put("ok", true);
                         break;
+                    case "fetch": {
+                        // проверка обновлений: у WebView с file:// нет CORS, запрос делает нативный слой
+                        // (как Updater.fetch на iOS) — иначе на Android баннер «вышло обновление» не появлялся
+                        final String url = a.optString("url", "");
+                        final String cbid = a.optString("cbid", "");
+                        new Thread(new Runnable() {
+                            public void run() { httpGet(url, cbid); }
+                        }).start();
+                        r.put("ok", true);
+                        r.put("async", true);
+                        break;
+                    }
                     default:
                         r.put("ok", false);
                         r.put("err", "unknown command");
@@ -141,6 +157,59 @@ public class MainActivity extends Activity {
             }
             return r.toString();
         }
+    }
+
+    /** GET с GitHub для проверки обновлений; ответ отдаём в JS через window.__updFetchDone(cbid, ok, status, text) */
+    private void httpGet(String url, String cbid) {
+        int status = 0;
+        String text = "", err = "";
+        HttpURLConnection c = null;
+        try {
+            c = (HttpURLConnection) new java.net.URL(url).openConnection();
+            c.setInstanceFollowRedirects(true);
+            c.setConnectTimeout(10000);
+            c.setReadTimeout(10000);
+            c.setRequestProperty("User-Agent", "MiniFront-Android");
+            c.setRequestProperty("Accept", "application/vnd.github+json");
+            status = c.getResponseCode();
+            java.io.InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream();
+            if (in != null) {
+                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                in.close();
+                text = bo.toString("UTF-8");
+            }
+        } catch (Exception e) {
+            err = String.valueOf(e.getMessage());
+        } finally {
+            if (c != null) try { c.disconnect(); } catch (Exception ignored) { }
+        }
+        final String js = "(function(){try{if(window.__updFetchDone)window.__updFetchDone(" + q(cbid) + "," + (err.isEmpty() ? "true" : "false") + "," + status + "," + q(text) + "," + q(err) + ")}catch(e){}})()";
+        ui.post(new Runnable() {
+            public void run() { if (web != null) web.evaluateJavascript(js, null); }
+        });
+    }
+
+    /** строка в JS-литерал */
+    private static String q(String s) {
+        if (s == null) return "''";
+        StringBuilder b = new StringBuilder("'");
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            switch (ch) {
+                case '\\': b.append("\\\\"); break;
+                case '\'': b.append("\\'"); break;
+                case '\n': b.append("\\n"); break;
+                case '\r': b.append("\\r"); break;
+                case '<': b.append("\\u003c"); break;
+                default:
+                    if (ch < 0x20) b.append(String.format("\\u%04x", (int) ch));
+                    else b.append(ch);
+            }
+        }
+        return b.append("'").toString();
     }
 
     /** прогресс скачивания обновления -> экран игры */

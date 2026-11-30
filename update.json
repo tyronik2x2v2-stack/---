@@ -1,7 +1,7 @@
 {
-  "version": "0.15.0",
-  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.15.0/MiniFront.apk",
-  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.15.0/MiniFront.ipa",
-  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.15.0",
-  "notes": "Обновление 0.15.0: акция — каждому +100 кредитов (4 часа), счётчики онлайна в меню, автомат вместо ножа в сетевом бою, новая анимация ножа и редкая удача 1 к 1000 (+200 кредитов)."
+  "version": "0.15.1",
+  "apk": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.15.1/MiniFront.apk",
+  "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/download/v0.15.1/MiniFront.ipa",
+  "page": "https://github.com/tyronik2x2v2-stack/---/releases/tag/v0.15.1",
+  "notes": "Обновление 0.15.1: на Android теперь появляется надпись «Доступно обновление» и обновление ставится в один тап. Плюс акция +100 кредитов, онлайн в меню, автомат вместо ножа в сети, новая анимация ножа и редкая удача 1 к 1000."
 }
