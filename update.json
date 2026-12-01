@@ -1,8 +1,8 @@
 {
-  "version": "0.22.23",
+  "version": "0.22.24",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "Обновление 0.22.23: большая оптимизация производительности игры и новая акция — 1 бесплатный Элитный кейс + 200 кредитов за просмотр ролика в TikTok.",
+  "notes": "Обновление 0.22.24: полноценное вождение от первого лица из детального 3D-салона с живым рулём, руками и приборами, 3 новых управляемых внедорожника (УАЗ-469, Тигр-М, Пикап 4×4), обновлённые машины на картах и удобные педали/кнопки вождения на телефоне.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
