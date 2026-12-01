@@ -817,7 +817,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.19</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.20</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="hPromo"><div class="pg"><b id="hPromoTx">АКЦИЯ: каждому +200 кредитов</b><button id="hPromoGo">ЗАБРАТЬ 200 КР.</button></div><div class="pbar"><i id="hPromoBar"></i></div><small id="hPromoCd">до конца акции 1:00:00</small></div>
 <nav class="mnav"><button id="mBR" class="hero">КОРОЛЕВСКАЯ БИТВА</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mNet" class="navnet">ПО СЕТИ<small>список серверов · свой сервер · интернет и Wi‑Fi</small></button><button id="mCamp">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav><div id="hOnline"><span class="ol"><i class="dot" id="olDot"></i>⬇ игру скачали: <b id="olDl">—</b> раз</span></div>
@@ -1007,7 +1007,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.19';
+const APPVER='0.22.20';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -2754,38 +2754,62 @@ function thFill(root){root.querySelectorAll('img[data-th]').forEach(im=>{const k
  thGet(k).then(u=>{if(im.dataset.th!==k)return;if(u){im.src=u;im.classList.add('on');const c=im.closest('.cimg');if(c)c.classList.add('ok')}else im.closest('.cimg')&&im.closest('.cimg').classList.add('nopic')})})}
 
 
-// ================= 0.22.18: РЫНОК ИГРОКОВ =================
+// ================= 0.22.20: РЫНОК ИГРОКОВ =================
 // Доска общая на всех. Хранилище — открытый брокер ntfy.sh (публикация без ключей, CORS открыт):
 // каждая продажа/снятие — одно короткое сообщение в общий канал, состояние собирается из них.
-// Второй канал (jsonblob) оставлен как резерв, третий режим — локально, чтобы покупки не терялись.
-// Без интернета рынок не открывается.
+// 0.22.20: убран параметр &t=... из чтения ntfy (в ntfy параметр t — это фильтр по заголовку
+// message title, из-за него при перезагрузке приходил пустой поток!), убран нестандартный заголовок
+// Cache (вызывал лишний CORS preflight), mkDraw больше не затирает minifront4Mk пустым списком
+// до загрузки, а собственные непроданные лоты хранятся в minifront4MyMk и переобъявляются.
 const MK_TOPIC='mfmarket-qweeky-27';   // канал по умолчанию (если market.json не доехал)
 const MK_PATH='market.json';
+const MK_LOCAL_KEY='minifront4Mk',MK_MY_KEY='minifront4MyMk';
 const MK={rows:[],pays:[],at:0,err:'',tab:'all',chan:'',cfg:{},msgs:0,tries:0};
 const MK_TTL=12000;
 // navigator.onLine в WebView врёт («онлайн» при мёртвой сети): сначала смотрим на собственный
 // признак связи из счётчика онлайна, потом уже на navigator.onLine
 const mkOn=()=>{try{const o=ONL;if(o&&o.net===0)return false;if(o&&o.net==1)return true}catch(e){}return !!navigator.onLine};
+const mkNormCode=c=>('c'+String(c||'')).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);
 function mkCode(){
  let base='';try{if(ACC.on&&ACC.login)base=ACC.login;else if(typeof presId==='function')base=presId()}catch(e){}
  if(!base){try{base=localStorage.getItem('minifront4Pid')||''}catch(e){}}
  if(!base){base='d'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('minifront4Pid',base)}catch(e){}}
- return ('c'+base).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20)}
+ return mkNormCode(base)}
+function mkMyRead(){
+ try{const a=JSON.parse(localStorage.getItem(MK_MY_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id):[]}catch(e){return []}}
+function mkMyWrite(arr){
+ try{localStorage.setItem(MK_MY_KEY,JSON.stringify((arr||[]).slice(0,200)))}catch(e){}}
+function mkMyPut(lot){
+ if(!lot||!lot.id)return;
+ const a=mkMyRead().filter(x=>x.id!==lot.id);
+ a.unshift({k:'l',id:lot.id,n:lot.n,cat:lot.cat,p:lot.p|0,th:lot.th,sell:lot.sell||mkNick(),code:lot.code||mkCode(),price:lot.price|0,at:lot.at||mkNow(),pubAt:lot.pubAt||mkNow()});
+ mkMyWrite(a)}
+function mkMyDel(id){if(!id)return;mkMyWrite(mkMyRead().filter(x=>x.id!==id))}
+function mkMyCodes(){
+ const set=new Set([mkCode()]);
+ try{if(ACC.on&&ACC.login)set.add(mkNormCode(ACC.login))}catch(e){}
+ try{const p=localStorage.getItem('minifront4Pid')||(typeof presId==='function'?presId():'');if(p)set.add(mkNormCode(p))}catch(e){}
+ try{for(const x of mkMyRead())if(x&&x.code)set.add(x.code)}catch(e){}
+ return [...set].filter(x=>x&&x.length>1)}
+function mkIsMe(code){return !!code&&mkMyCodes().includes(code)}
 function mkNick(){try{if(ACC.on&&ACC.nick)return ACC.nick}catch(e){}try{if(NET&&NET.name)return NET.name}catch(e){}return 'Боец'}
 function mkItem(id){try{return invAll().find(o=>o.id===String(id))||null}catch(e){return null}}
 // —— низкоуровневый запрос: свой, потому что игровой httpReq ставит GitHub-заголовки
-function mkReq(url,opt){
- const o=Object.assign({ms:12000},opt||{});
+function mkFetchWeb(url,o){
  return new Promise((res,rej)=>{
-  const k=(typeof natKind==='function')?natKind():'';
-  if(k){ // в приложении зовём через нативный мост — там нет CORS
-   try{httpReq({url:url,method:o.method||'GET',headers:o.headers||{},body:o.body,ms:o.ms}).then(res,rej);return}catch(e){}
-  }
   const ac=typeof AbortController!=='undefined'?new AbortController():null;
   const to=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},o.ms);
   fetch(url,{method:o.method||'GET',headers:o.headers||{},body:o.body,cache:'no-store',signal:ac?ac.signal:undefined})
    .then(r=>r.text().then(t=>{clearTimeout(to);res({status:r.status,text:t})}))
    .catch(e=>{clearTimeout(to);rej(e)})})}
+function mkReq(url,opt){
+ const o=Object.assign({ms:12000},opt||{});
+ const k=(typeof natKind==='function')?natKind():'';
+ if(k){ // в приложении зовём через нативный мост, а при сбое моста страхуем обычным fetch
+  try{return httpReq({url:url,method:o.method||'GET',headers:o.headers||{},body:o.body,ms:o.ms})
+   .catch(e=>typeof fetch==='function'?mkFetchWeb(url,o).catch(()=>Promise.reject(e)):Promise.reject(e))}catch(e){}
+ }
+ return mkFetchWeb(url,o)}
 // —— канал: ntfy.sh (основной). Читаем поток сообщений, пишем по одному событию.
 function mkCfg(){
  if(MK.cfg.at&&Date.now()-MK.cfg.at<600000)return Promise.resolve(MK.cfg);
@@ -2808,9 +2832,12 @@ function mkFold(list){
   else if(e.k==='s'){rows.delete(key);if(e.to&&e.sum)pays.push({pid:e.pid,to:e.to,sum:e.sum|0,item:e.item,itemId:e.itemId,from:e.from,at:e.at})}}
  return {rows:[...rows.values()].sort((a,b)=>(b.at||0)-(a.at||0)),pays:pays}}
 function mkReadNtfy(){
- const url='https://ntfy.sh/'+encodeURIComponent(mkTopic())+'/json?poll=1&since=all&t='+Date.now();
- return mkReq(url,{ms:15000,headers:{Cache:'no-store'}}).then(r=>{
+ // ВАЖНО: без &t=... (в ntfy параметр t фильтрует сообщения по title и возвращает пустоту!)
+ // и без нестандартных заголовков (чтобы браузер не слал лишний CORS preflight).
+ const url='https://ntfy.sh/'+encodeURIComponent(mkTopic())+'/json?poll=1&since=all';
+ return mkReq(url,{ms:15000}).then(r=>{
   if(r.status!=200)throw new Error('ntfy '+r.status);
+  try{if(ONL)ONL.net=1}catch(e){}
   const evs=[];
   for(const line of String(r.text||'').split('\n')){
    if(!line.trim())continue;
@@ -2819,40 +2846,83 @@ function mkReadNtfy(){
    let e=null;try{e=JSON.parse(m.message)}catch(x){continue}
    if(e&&e.k)evs.push(e)}
   MK.msgs=evs.length;
-  return mkFold(evs)})}
+  const st=mkFold(evs);st.evs=evs;
+  return st})}
 // записать одно событие в канал
 function mkPub(ev){
  const body=JSON.stringify(ev);
  return mkReq('https://ntfy.sh/'+encodeURIComponent(mkTopic()),{method:'POST',ms:12000,
   headers:{'Content-Type':'text/plain'},body:body}).then(r=>{
    if(r.status!=200&&r.status!=201)throw new Error('ntfy '+r.status);
+   try{if(ONL)ONL.net=1}catch(e){}
    return true})}
 function mkNow(){return Date.now()}
+function mkBootLocal(){
+ const map=new Map();
+ try{const c=JSON.parse(localStorage.getItem(MK_LOCAL_KEY)||'null');
+  if(c&&Array.isArray(c.rows)){for(const r of c.rows)if(r&&r.id)map.set((r.code||'')+'|'+r.id,r);
+   if(Array.isArray(c.pays)&&!MK.pays.length)MK.pays=c.pays}}catch(e){}
+ try{for(const m of mkMyRead()){
+  if(!m||!m.id||!(ECO&&ECO.own&&ECO.own[m.id]))continue;
+  const k=(m.code||mkCode())+'|'+m.id;
+  if(!map.has(k))map.set(k,{id:m.id,n:m.n,cat:m.cat,p:m.p|0,th:m.th,sell:m.sell||mkNick(),code:m.code||mkCode(),price:m.price|0,at:m.at||0})}}catch(e){}
+ const rows=[...map.values()].sort((a,b)=>(b.at||0)-(a.at||0));
+ if(rows.length&&!MK.rows.length){MK.rows=rows;if(!MK.chan)MK.chan='кэш'}
+ return rows}
+function mkMergeMine(st){
+ const evs=Array.isArray(st.evs)?st.evs:[];
+ const kept=[];
+ for(const m of mkMyRead()){
+  if(!m||!m.id||!(ECO&&ECO.own&&ECO.own[m.id]))continue;
+  const gone=evs.some(e=>(e.k==='u'||e.k==='s')&&(e.id===m.id||e.itemId===m.id)&&(e.code===m.code||e.to===m.code||mkIsMe(e.to))&&(e.at||0)>=(m.at||0));
+  if(gone)continue;
+  const hit=st.rows.find(r=>r.id===m.id&&(r.code===m.code||mkIsMe(r.code)));
+  if(hit){kept.push(Object.assign({},m,{code:hit.code,price:hit.price|0,at:hit.at||m.at}));continue}
+  const row={id:m.id,n:m.n,cat:m.cat,p:m.p|0,th:m.th,sell:m.sell||mkNick(),code:m.code||mkCode(),price:m.price|0,at:m.at||mkNow()};
+  st.rows.push(row);
+  const now=mkNow(),needPub=now-(m.pubAt||0)>20000;
+  const next=Object.assign({k:'l'},row,{pubAt:needPub?now:(m.pubAt||now)});
+  kept.push(next);
+  if(needPub)mkPub(Object.assign({k:'l'},row)).catch(()=>{})}
+ for(const r of st.rows){
+  if(r&&r.id&&mkIsMe(r.code)&&ECO&&ECO.own&&ECO.own[r.id]&&!kept.some(x=>x.id===r.id)){
+   kept.push(Object.assign({k:'l'},r,{pubAt:mkNow()}))}}
+ mkMyWrite(kept);
+ st.rows.sort((a,b)=>(b.at||0)-(a.at||0))}
 function mkLoad(force){
  if(!mkOn())return Promise.reject(new Error('нет интернета'));
  if(!force&&MK.at&&Date.now()-MK.at<MK_TTL)return Promise.resolve(MK.rows);
  MK.err='';
  return mkCfg().then(()=>mkReadNtfy()).then(st=>{
-   MK.rows=st.rows;MK.pays=st.pays;MK.at=mkNow();MK.chan='ntfy.sh';
+   MK.pays=st.pays;
    try{mkClaim(1)}catch(e){}
+   try{mkMergeMine(st)}catch(e){}
+   MK.rows=st.rows;MK.at=mkNow();MK.chan='ntfy.sh';MK.err='';
+   mkSaveLocal();
    return MK.rows})
   .catch(e1=>{
-   // резерв: локальная копия (если канал недоступен, свои же объявления не теряем)
+   // резерв: локальная копия + свои выставленные вещи (если канал недоступен, ничего не теряется)
    MK.err=(e1&&e1.message)||'нет связи';MK.chan='';
-   try{const c=JSON.parse(localStorage.getItem('minifront4Mk')||'null');
-    if(c&&Array.isArray(c.rows)){MK.rows=c.rows;MK.pays=Array.isArray(c.pays)?c.pays:[];MK.chan='локально'}}
-   catch(e){}
+   let restored=false;const map=new Map();
+   try{const c=JSON.parse(localStorage.getItem(MK_LOCAL_KEY)||'null');
+    if(c&&Array.isArray(c.rows)){restored=true;for(const r of c.rows)if(r&&r.id)map.set((r.code||'')+'|'+r.id,r);
+     MK.pays=Array.isArray(c.pays)?c.pays:[]}}catch(e){}
+   try{for(const m of mkMyRead()){
+    if(!m||!m.id||!(ECO&&ECO.own&&ECO.own[m.id]))continue;restored=true;
+    const k=(m.code||mkCode())+'|'+m.id;
+    if(!map.has(k))map.set(k,{id:m.id,n:m.n,cat:m.cat,p:m.p|0,th:m.th,sell:m.sell||mkNick(),code:m.code||mkCode(),price:m.price|0,at:m.at||0})}}catch(e){}
+   if(restored||map.size){MK.rows=[...map.values()].sort((a,b)=>(b.at||0)-(a.at||0));MK.chan='локально'}
    throw e1})}
 function mkSaveLocal(){
- try{localStorage.setItem('minifront4Mk',JSON.stringify({v:1,at:mkNow(),rows:MK.rows.slice(0,400),pays:MK.pays.slice(0,200)}))}catch(e){}}
+ try{localStorage.setItem(MK_LOCAL_KEY,JSON.stringify({v:1,at:mkNow(),rows:MK.rows.slice(0,400),pays:MK.pays.slice(0,200)}))}catch(e){}}
 // ——— вещи на продажу
 function mkMineAvail(){
  const out=[];try{for(const o of invOwned()){if(/^[kfso]0$/.test(o.id))continue;
-  if(MK.rows.some(r=>r.code===mkCode()&&r.id===o.id))continue;out.push(o)}}catch(e){}
+  if(MK.rows.some(r=>mkIsMe(r.code)&&r.id===o.id))continue;out.push(o)}}catch(e){}
  return out}
-function mkMyRows(){const me=mkCode();return MK.rows.filter(r=>r.code===me)}
+function mkMyRows(){return MK.rows.filter(r=>mkIsMe(r.code))}
 function mkCard(r){
- const it=mkItem(r.id),mine=r.code===mkCode(),ra=rarOf(r.p||(it?it.p:1)||1);
+ const it=mkItem(r.id),mine=mkIsMe(r.code),ra=rarOf(r.p||(it?it.p:1)||1);
  return '<div class="mkcard'+(mine?' mine':'')+'">'+
   '<div class="cimg"><img data-th="'+esc(r.th||(it?it.th:''))+'" alt=""><i class="rar">'+(RAR[ra]||RAR[0])[1]+'</i></div>'+
   '<b>'+esc(r.n||(it?it.n:'Вещь'))+'</b><small>'+esc(r.sell||'Боец')+'</small>'+
@@ -2861,7 +2931,7 @@ function mkCard(r){
        :'<button class="mkbuy" data-mkbuy="'+esc(r.id)+'">КУПИТЬ</button>')+'</div>'}
 function mkDraw(){
  const wrap=$('mkWrap'),list=$('mkList');if(!wrap||!list)return;
- const me=mkCode(),own=MK.rows.filter(r=>r.code===me);
+ const own=MK.rows.filter(r=>mkIsMe(r.code));
  const tabs=[['all','Всё'],['knife','Ножи'],['ksk','Отделка'],['wsk','Скины'],['fit','Форма'],['gun','Оружие'],['mine','МОИ ('+own.length+')']];
  const tb=$('mkTabs');if(tb)tb.innerHTML=tabs.map(t=>'<button data-mk="'+t[0]+'" class="'+(MK.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('');
  const at=$('mkAt');
@@ -2870,12 +2940,13 @@ function mkDraw(){
  const show=MK.tab==='mine'?own:MK.rows.filter(r=>MK.tab==='all'||r.cat===MK.tab);
  let h='<div class="mknew"><button id="mkNew">ВЫСТАВИТЬ ВЕЩЬ</button><span>при продаже пишешь только цену</span></div>';
  h+=show.length?'<div class="mkgrid">'+show.map(mkCard).join('')+'</div>'
-   :'<p class="sbe">'+(MK.tab==='mine'?'Ты пока ничего не продаёшь':(MK.err?'Рынок не ответил — нажми «ОБНОВИТЬ» ещё раз':'Пока пусто — выставь свою вещь первым'))+'</p>';
- list.innerHTML=h;thFill(list);mkSaveLocal()}
+   :'<p class="sbe">'+(MK.tab==='mine'?'Ты пока ничего не продаёшь':(MK.err?'Рынок не ответил — нажми «ОБНОВИТЬ» ещё раз':(!MK.at?'Загружаю объявления рынка…':'Пока пусто — выставь свою вещь первым')))+'</p>';
+ list.innerHTML=h;thFill(list)}
 function mkOpen(){
  if(!mkOn()){shopMsg('Рынок работает только с интернетом — включи сеть и попробуй ещё раз');
   const g=$('sgrid');if(g){g.style.display='';g.innerHTML='<p class="sbe">Рынок недоступен без интернета. Включи сеть и открой вкладку «Рынок» снова.</p>'}
   const hd=$('shopHd');if(hd)hd.textContent='Рынок';return false}
+ if(!MK.rows.length)mkBootLocal();
  MK.tab='all';mkDraw();
  $('mkWrap').style.display='block';$('sgrid').style.display='none';
  const hd=$('shopHd');if(hd)hd.textContent='Рынок';
@@ -2908,14 +2979,15 @@ function mkPrice(id){
   if(v>999999){shopMsg('Слишком большая цена');return}
   const ev={k:'l',id:id,n:o.n,cat:o.cat,p:o.p|0,th:o.th,sell:mkNick(),code:mkCode(),price:v,at:mkNow()};
   mkPub(ev).then(()=>{
-   MK.rows=MK.rows.filter(r=>!(r.code===mkCode()&&r.id===id));MK.rows.unshift(ev);MK.at=mkNow();MK.chan='ntfy.sh';MK.err='';
-   shopMsg('Выставлено: '+o.n+' за '+fmtCr(v)+' кр.');mkDraw();mkSaveLocal();
+   mkMyPut(Object.assign({},ev,{pubAt:mkNow()}));
+   MK.rows=MK.rows.filter(r=>!(mkIsMe(r.code)&&r.id===id));MK.rows.unshift(ev);MK.at=mkNow();MK.chan='ntfy.sh';MK.err='';
+   mkSaveLocal();shopMsg('Выставлено: '+o.n+' за '+fmtCr(v)+' кр.');mkDraw();
    try{aInit();os({f0:600,f1:900,d:.1,v:.1})}catch(e){}})
   .catch(e=>{shopMsg('Нет связи с рынком: '+e.message)})}}
 function mkBuy(id){
  if(!mkOn()){shopMsg('Нет интернета');return}
  mkLoad(1).then(()=>{
-  const r=MK.rows.find(x=>x.id===id&&x.code!==mkCode());if(!r){shopMsg('Объявление уже снято');return}
+  const r=MK.rows.find(x=>x.id===id&&!mkIsMe(x.code));if(!r){shopMsg('Объявление уже снято');return}
   const price=r.price|0;
   if((ECO.cr|0)<price){shopMsg('Не хватает кредитов: нужно '+fmtCr(price)+' кр.');return}
   if(!confirm('Купить «'+(r.n||id)+'» за '+fmtCr(price)+' кр.?'))return;
@@ -2924,18 +2996,18 @@ function mkBuy(id){
   ECO.cr=(ECO.cr|0)-price;ECO.own[r.id]=1;ecoSave();crBadge();
   mkPub(ev).then(()=>{
    MK.rows=MK.rows.filter(x=>!(x.id===r.id&&x.code===r.code));MK.at=mkNow();MK.chan='ntfy.sh';MK.err='';
-   shopMsg('Куплено: '+(r.n||id)+'. Продавцу записано '+fmtCr(price)+' кр.');mkDraw();mkSaveLocal();
+   mkSaveLocal();shopMsg('Куплено: '+(r.n||id)+'. Продавцу записано '+fmtCr(price)+' кр.');mkDraw();
    try{aInit();os({f0:700,f1:1150,d:.14,v:.14})}catch(e){}})
   .catch(e=>{ECO.cr=(ECO.cr|0)+price;delete ECO.own[r.id];ecoSave();crBadge();shopMsg('Нет связи: '+e.message)})})
  .catch(e=>shopMsg('Рынок недоступен: '+e.message))}
 // продавец забирает деньги: каждая покупка учитывается ровно один раз (журнал в localStorage)
 function mkClaim(quiet){
- const me=mkCode();
  let seen={};try{seen=JSON.parse(localStorage.getItem('minifront4Paid')||'{}')}catch(e){}
- const fresh=MK.pays.filter(p=>p.to===me&&p.pid&&!seen[p.pid]);
+ const fresh=MK.pays.filter(p=>mkIsMe(p.to)&&p.pid&&!seen[p.pid]);
  if(!fresh.length)return 0;
- let sum=0;const log=[];try{log=JSON.parse(localStorage.getItem('minifront4Sold')||'[]')}catch(e){}
- for(const p of fresh){seen[p.pid]=1;sum+=p.sum|0;try{delete ECO.own[p.itemId]}catch(e){}
+ let sum=0,log=[];try{log=JSON.parse(localStorage.getItem('minifront4Sold')||'[]')}catch(e){}
+ if(!Array.isArray(log))log=[];
+ for(const p of fresh){seen[p.pid]=1;sum+=p.sum|0;try{delete ECO.own[p.itemId]}catch(e){}mkMyDel(p.itemId);
   log.unshift({item:p.item,sum:p.sum|0,from:p.from,at:p.at})}
  ECO.cr=(ECO.cr|0)+sum;ecoSave();crBadge();
  try{localStorage.setItem('minifront4Paid',JSON.stringify(seen));localStorage.setItem('minifront4Sold',JSON.stringify(log.slice(0,40)))}catch(e){}
@@ -2943,10 +3015,13 @@ function mkClaim(quiet){
  return sum}
 function mkOff(id){
  if(!mkOn()){shopMsg('Нет интернета');return}
- const ev={k:'u',id:id,code:mkCode(),at:mkNow()};
+ const mine=MK.rows.find(r=>r.id===id&&mkIsMe(r.code));
+ const code=(mine&&mine.code)||mkCode();
+ const ev={k:'u',id:id,code:code,at:mkNow()};
  mkPub(ev).then(()=>{
-  MK.rows=MK.rows.filter(r=>!(r.id===id&&r.code===mkCode()));MK.at=mkNow();MK.chan='ntfy.sh';MK.err='';
-  shopMsg('Снято с продажи');mkDraw();mkSaveLocal()})
+  mkMyDel(id);
+  MK.rows=MK.rows.filter(r=>!(r.id===id&&(r.code===code||mkIsMe(r.code))));MK.at=mkNow();MK.chan='ntfy.sh';MK.err='';
+  mkSaveLocal();shopMsg('Снято с продажи');mkDraw()})
  .catch(e=>shopMsg('Нет связи: '+e.message))}
 // диагностика: что именно не отвечает (для «нет связи»)
 function mkDiag(){
@@ -3660,7 +3735,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.19',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.20',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
@@ -4995,7 +5070,7 @@ function olLive(){
  if(ONL.busy&&Date.now()-ONL.busy<12000)return;
  ONL.busy=Date.now();
  httpReq({url:'https://api.github.com/repos/'+REL_SLUG+'/contents/'+PRES_PATH+'?t='+Date.now(),ms:9000}).then(r=>{
-  if(r.status!=200)throw new Error('http '+r.status);
+  if(r.status!=200){if(r.status>0){ONL.net=1;ONL.fail=0;ONL.src='local';ONL.at=Date.now();olPaint();return}throw new Error('http '+r.status)}
   const a=JSON.parse(r.text);if(!Array.isArray(a))throw new Error('нет данных');
   const now=Date.now();let n=0;ONL.names=[];
   for(const f of a){if(!/\.json$/.test(f.name))continue;n++;
@@ -5047,14 +5122,14 @@ function promoInit(){
  setInterval(()=>{try{if(started&&NET.on)olGame(1)}catch(e){}},5000);
 }
 window.addEventListener('pagehide',()=>{try{if(started&&NET.on)olGame(0)}catch(e){}});
-accInit();updMenuInit();try{chatInit()}catch(e){console.warn(e)}
+accInit();try{mkBootLocal()}catch(e){}updMenuInit();try{chatInit()}catch(e){console.warn(e)}
 try{gyroBadge()}catch(e){}
 try{if(CFG.gyro)setTimeout(gyroSync,1200)}catch(e){}   // 0.22.6: гироскоп был включён — поднимаем сразу
 // плашка «бодикам»: дата и время записи, номер камеры от ника
 setInterval(()=>{try{body.classList.toggle('bcam',!!CFG.bc&&started&&!over);if(!CFG.bc||!started)return;const d=new Date(),z=n=>String(n).padStart(2,'0'),t=$('bcT');if(t)t.textContent=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());
  const u=$('bcU');if(u&&!u.dataset.s){let h=0;for(const ch of String((ACC&&ACC.nick)||NET.name||'X'))h=(h*31+ch.charCodeAt(0))%997;u.textContent=String(h%90+10);u.dataset.s=1}}catch(e){}},500);
 try{promoInit()}catch(e){console.warn(e)}
-Object.assign(window.__MF,{MK,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
+Object.assign(window.__MF,{MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
  promoOn,promoLeft,promoDone,promoStart,promoDropOld,promoClaim,promoOpen,promoClose,promoRender,PROMO_T0,PROMO_LEN,PROMO_SUM,PROMO_TAG,BL,AH,AS,gunAim,updAimHud,fireCenter,fireAt,get GD(){return GD},updSyncVer,ECO,ecoSave,shopRender,shopClick,invAll,invOwned,invItems,invEquip,applyLook,casePool,openCase,CASE1,CASE2,GY,gyroEv,gyroSet,gyroSync,gyroRecenter,gyroNeedPerm,gyroBadge,gyroWhy,ONL,olTick,olBoot,olLive,olPaint,olCount,olLaunch,netPlayersNow,olSeen,presNames,brKnown:brKnown,brLoad,brRows,brSubmit,brMeRow,rateOpen,rateRender,rateSort,updGate,updGateProg,updFilesReady,uWaitFor,updCheck,ICE_SERVERS,peerOpts,netWhy,isHubCode,genHub,
  lucky,knifeLucky,LUCKY_ODDS,OL,olRender,olPoll,olGame,presBeat,promoInit,netGunFix,get APPVER(){return APPVER}});
 window.__saveNm=(function(prev){return function(){if(ACC.on&&typeof NET!=='undefined'&&NET.name){NET.name=ACC.nick.slice(0,14);try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}}const e=$('nName');if(e&&ACC.on)e.value=NET.name;if(prev)try{prev()}catch(e){}}}) (window.__saveNm);

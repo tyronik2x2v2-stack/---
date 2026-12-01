@@ -235,7 +235,8 @@ public class MainActivity extends Activity {
             c.setUseCaches(false);
             c.setRequestMethod(method == null || method.isEmpty() ? "GET" : method.toUpperCase());
             c.setRequestProperty("User-Agent", "MiniFront-Android");
-            c.setRequestProperty("Accept", "application/vnd.github+json");
+            if (url != null && url.contains("github.com")) c.setRequestProperty("Accept", "application/vnd.github+json");
+            if (body != null) c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             if (hd != null) {
                 java.util.Iterator<String> it = hd.keys();
                 while (it.hasNext()) {
@@ -246,7 +247,6 @@ public class MainActivity extends Activity {
             if (body != null) {
                 byte[] b = body.getBytes("UTF-8");
                 c.setDoOutput(true);
-                c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
                 c.setFixedLengthStreamingMode(b.length);
                 java.io.OutputStream os = c.getOutputStream();
                 os.write(b);
