@@ -1,8 +1,8 @@
 {
-  "version": "0.22.16",
+  "version": "0.22.17",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "Обновление 0.22.16: игра официально доступна по ссылке — на iPhone без сертификата: tyronik2x2v2-stack.github.io/---/ , «Поделиться» → «На экран „Домой“», работает офлайн. Сайт всегда собирается из последней версии игры.",
+  "notes": "Обновление 0.22.17: в магазине появился рынок игроков. Продаёшь свою вещь — вписываешь только цену; покупаешь чужие вещи за кредиты, вещь сразу в инвентаре, деньги продавцу. Доска общая — лоты видят все игроки. Рынок открывается только при наличии интернета.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }

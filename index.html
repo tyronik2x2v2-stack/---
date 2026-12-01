@@ -401,6 +401,35 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
  background:linear-gradient(180deg,#ffd869,#e0a32e);color:#1a1404;min-height:52px;font-weight:700}
 #gateUpd button.sec{background:#1b231d;color:#dfe7dd;border:1px solid #ffffff26;font-size:14px;min-height:46px}
 #gateUpd small{font:11px/1.5 system-ui,sans-serif;opacity:.55}
+/* 0.22.17: рынок игроков */
+#mkWrap{display:none}
+.mkbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
+.mkbar b{font:15px "Russo One",sans-serif;letter-spacing:.08em;color:var(--wr)}
+.mkbar span{font:12px "PT Mono",monospace;opacity:.65}
+.mkbar button{margin-left:auto;font:12px "Russo One",sans-serif;border:1px solid #ffffff2e;background:#fff1;color:var(--fg);padding:8px 12px;border-radius:8px;cursor:pointer}
+.mktabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mktabs button{font:12px "Russo One",sans-serif;border:1px solid #ffffff22;background:#141c14;color:var(--fg);padding:7px 11px;border-radius:20px;cursor:pointer;opacity:.75}
+.mktabs button.on{background:var(--wr);color:#1a1404;opacity:1;border-color:transparent}
+.mknew{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mknew button{font:13px "Russo One",sans-serif;background:var(--wr);color:#1a1404;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+.mknew span{font:12px system-ui,sans-serif;opacity:.6}
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mkcard{background:linear-gradient(170deg,#1a2219f2,#0e130ff2);border:1.5px solid #ffffff14;border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:5px}
+.mkcard.mine{border-color:#f0b84088;box-shadow:0 0 0 1px #f0b84033 inset}
+.mkcard b{font:13px system-ui,sans-serif;line-height:1.2}
+.mkcard small{font:11px system-ui,sans-serif;opacity:.6}
+.mkcard .mkp{font:15px "PT Mono",monospace;color:var(--wr)}
+.mkcard button{font:12px "Russo One",sans-serif;border:0;border-radius:7px;padding:8px;cursor:pointer}
+.mkcard .mkbuy{background:var(--wr);color:#1a1404}
+.mkcard .mkoff{background:#ff6a5a22;color:#ffb0a6;border:1px solid #ff6a5a55}
+.mkprice{display:flex;flex-direction:column;gap:8px;max-width:380px;background:#141c14;border-left:4px solid var(--wr);padding:14px}
+.mkprice b{font:18px "Russo One",sans-serif}
+.mkprice label{font:12px system-ui,sans-serif;opacity:.7}
+.mkprice input{font:20px "PT Mono",monospace;padding:10px;background:#0b0f0c;color:#fff;border:1px solid #ffffff33;border-radius:8px}
+.mkprice .row{display:flex;gap:8px}
+.mkprice .row button{flex:1;font:13px "Russo One",sans-serif;padding:11px;border:0;border-radius:8px;cursor:pointer;background:#fff2;color:var(--fg)}
+.mkprice .row button.hero2{background:var(--wr);color:#1a1404}
+.mkhelp{font:11px system-ui,sans-serif;opacity:.55}
 /* 0.22.9: кнопка включения гироскопа */
 #gyrBtn{position:fixed;z-index:46;left:50%;bottom:calc(12px + var(--sb,0px));transform:translateX(-50%);display:none;
  font:inherit;font-size:12px;letter-spacing:.04em;padding:9px 16px;border:1px solid #ffffff2e;border-radius:999px;
@@ -779,7 +808,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.16</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.17</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="hPromo"><div class="pg"><b id="hPromoTx">АКЦИЯ: каждому +200 кредитов</b><button id="hPromoGo">ЗАБРАТЬ 200 КР.</button></div><div class="pbar"><i id="hPromoBar"></i></div><small id="hPromoCd">до конца акции 1:00:00</small></div>
 <nav class="mnav"><button id="mBR" class="hero">КОРОЛЕВСКАЯ БИТВА</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mNet" class="navnet">ПО СЕТИ<small>список серверов · свой сервер · интернет и Wi‑Fi</small></button><button id="mCamp">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav><div id="hOnline"><span class="ol"><i class="dot" id="olDot"></i>⬇ игру скачали: <b id="olDl">—</b> раз</span></div>
@@ -896,7 +925,13 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 <div class="sec"><small>Время суток</small><div class="row" id="td"><button data-i="0">Пасмурный день</button><button data-i="1">Закат</button><button data-i="2">Туманное утро</button><button data-i="3">Ночь · ПНВ</button></div></div>
 <button id="go" class="hero">НАЧАТЬ</button><div id="ld"></div>
 <p class="help">Свои и чужие выглядят одинаково — различай по цвету изоленты. Огонь по своим включён. Телефон: стик слева (до упора — бег), свайп справа — обзор, «Ещё» — РЭБ, ПНВ, тепловизор, фонарь, дым, арта, сброс-дрон, отряд, «II» — пауза. ПК: WASD, мышь, ЛКМ/ПКМ, Shift, R, 1–3, G, X, H, F, Q, Z, E, N, T, L, B, O, Esc — пауза.</p></div>
-<div id="shop" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Кейсы</h2><span class="crb2"><span class="crv">0</span> кр.</span></div><div class="tabs2" id="stab2"></div><div id="sgrid" class="sgrid"></div><p class="help" id="shopHelp"></p></div>
+<div id="shop" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2 id="shopHd">Кейсы</h2><span class="crb2"><span class="crv">0</span> кр.</span></div><div class="tabs2" id="stab2"></div><div id="sgrid" class="sgrid"></div><p class="help" id="shopHelp"></p>
+<!-- 0.22.17: рынок игроков — только при наличии интернета -->
+<div id="mkWrap" style="display:none">
+<div class="mkbar"><b id="mkOn">РЫНОК · ИГРОКИ</b><span id="mkAt">—</span><button id="mkRef">ОБНОВИТЬ</button></div>
+<div class="mktabs" id="mkTabs"></div>
+<div id="mkList"><p class="sbe">Загружаю рынок…</p></div>
+</div></div>
 <div id="rate" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Рейтинг игроков</h2><span class="crb2"><span class="crv">0</span> кр.</span></div>
 <div class="tabs2" id="rateTabs"><button data-s="k" class="on">Убийства</button><button data-s="m">Матчи</button><button data-s="kd">K/D</button><button data-s="hs">В голову</button></div>
 <div id="rateTop" class="ratetop"><p class="sbe">Загружаю таблицу…</p></div>
@@ -963,7 +998,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.16';
+const APPVER='0.22.17';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -2585,8 +2620,8 @@ function econEnd(win){const won=win==1||win==4,br=MODE==7,place=br?(won?1:alive+
 // ---- shop ----
 // 0.22.8: в магазине больше ничего не продаётся по отдельности — только кейсы.
 // Всё, что выпало, лежит в «Инвентаре»: там выбираешь, что надеть.
-let shopTab=0;const SHT=['Кейсы','Инвентарь','💎 Донат'];
-const TAB_CASES=0,TAB_INV=1,TAB_DON=2;
+let shopTab=0;const SHT=['Кейсы','Инвентарь','Рынок','💎 Донат'];
+const TAB_CASES=0,TAB_INV=1,TAB_MKT=2,TAB_DON=3;
 const RAR=[['r1','Обычный'],['r2','Редкий'],['r3','Эпический'],['r4','Легендарный']];
 // цены кейсов (дорогие: чтобы выпавшая вещь ценность имела)
 const CASE1=3500,CASE2=12000;
@@ -2709,6 +2744,163 @@ function thPump(){const it=TH.q.shift();if(!it){TH.run=0;return}const[key,res]=i
 function thFill(root){root.querySelectorAll('img[data-th]').forEach(im=>{const k=im.dataset.th;if(im.dataset.done==k)return;im.dataset.done=k;
  thGet(k).then(u=>{if(im.dataset.th!==k)return;if(u){im.src=u;im.classList.add('on');const c=im.closest('.cimg');if(c)c.classList.add('ok')}else im.closest('.cimg')&&im.closest('.cimg').classList.add('nopic')})})}
 
+
+// ================= 0.22.17: РЫНОК ИГРОКОВ =================
+// Общая доска объявлений. Продавец выбирает свою вещь и вписывает ТОЛЬКО цену, покупатель платит
+// кредиты сразу, а продавец забирает их, когда зайдёт на рынок (доска открыта всем).
+//
+// Где хранится, чтобы видели ВСЕ игроки без общего сервера:
+//   • market.json в репозитории — там лежит только id «доски»;
+//   • сама доска — открытое JSON-хранилище jsonblob.com (читают и пишут все, без ключей).
+// Ключ владельца для рынка больше не нужен: иначе выставлять вещи мог бы только владелец.
+const MK_PATH='market.json';
+const MK_API='https://jsonblob.com/api/jsonBlob/';
+const MK={rows:[],pays:[],blob:'',at:0,err:'',tab:'all',busy:0,local:0};
+const MK_TTL=12000;
+// navigator.onLine в WebView врёт («онлайн» при мёртвой сети): сначала смотрим на собственный
+// признак связи из счётчика онлайна, потом уже на navigator.onLine
+const mkOn=()=>{try{const o=ONL;if(o&&o.net===0)return false;if(o&&o.net==1)return true}catch(e){}return !!navigator.onLine};
+// постоянный код игрока: по логину аккаунта, чтобы продавцу гарантированно пришли деньги
+function mkCode(){
+ let base='';try{if(ACC.on&&ACC.login)base=ACC.login;else if(typeof presId==='function')base=presId()}catch(e){}
+ if(!base){try{base=localStorage.getItem('minifront4Pid')||''}catch(e){}}
+ if(!base){base='d'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('minifront4Pid',base)}catch(e){}}
+ return ('c'+base).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20)}
+function mkNick(){try{if(ACC.on&&ACC.nick)return ACC.nick}catch(e){}try{if(NET&&NET.name)return NET.name}catch(e){}return 'Боец'}
+function mkItem(id){try{return invAll().find(o=>o.id===String(id))||null}catch(e){return null}}
+function mkPack(){return {v:1,at:Date.now(),rows:MK.rows.slice(0,400),pays:MK.pays.slice(0,300)}}
+// --- поиск доски: id берём из market.json (кэш 10 минут), сам market.json — с raw.githubusercontent
+function mkBlobId(force){
+ if(MK.blob&&!force)return Promise.resolve(MK.blob);
+ let id='';try{const c=JSON.parse(localStorage.getItem('minifront4Mb')||'null');if(c&&c.id&&Date.now()-c.at<600000)id=c.id}catch(e){}
+ if(id){MK.blob=id;return Promise.resolve(id)}
+ return httpReq({url:'https://raw.githubusercontent.com/'+REL_SLUG+'/main/'+MK_PATH+'?t='+Date.now(),ms:12000})
+  .then(r=>{
+   if(r.status!=200)throw new Error('доска рынка не создана');
+   let d={};try{d=JSON.parse(r.text)}catch(e){}
+   if(!d||!d.blob)throw new Error('доска рынка не создана');
+   MK.blob=d.blob;try{localStorage.setItem('minifront4Mb',JSON.stringify({id:d.blob,at:Date.now()}))}catch(e){}
+   return d.blob})
+}
+function mkLoad(force){
+ if(!mkOn())return Promise.reject(new Error('нет интернета'));
+ if(!force&&MK.at&&Date.now()-MK.at<MK_TTL)return Promise.resolve(MK.rows);
+ return mkBlobId(force).then(id=>httpReq({url:MK_API+id+'?t='+Date.now(),ms:15000}))
+  .then(r=>{
+   if(r.status==404){MK.rows=[];MK.pays=[];return mkSave().then(()=>MK.rows)}
+   if(r.status!=200)throw new Error('http '+r.status);
+   let d={};try{d=JSON.parse(r.text)}catch(e){}
+   MK.rows=Array.isArray(d&&d.rows)?d.rows:[];MK.pays=Array.isArray(d&&d.pays)?d.pays:[];
+   MK.at=Date.now();MK.err='';
+   try{mkClaim(1)}catch(e){}          // заодно забираем деньги за проданное
+   return MK.rows})
+  .catch(e=>{MK.err=e.message||'нет связи';throw e})}
+function mkSave(){
+ if(MK.local){try{localStorage.setItem('minifront4Mk',JSON.stringify(mkPack()))}catch(e){}MK.at=Date.now();return Promise.resolve(true)}
+ if(!MK.blob)return mkBlobId().then(()=>mkSave());
+ return httpReq({url:MK_API+MK.blob,method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(mkPack()),ms:20000})
+  .then(r=>{if(r.status!=200&&r.status!=201)throw new Error('http '+r.status);MK.at=Date.now();return true})}
+// ——— что можно выставить: свои вещи, кроме базовых и уже выставленных
+function mkMineAvail(){
+ const out=[];try{for(const o of invOwned()){if(/^[kfso]0$/.test(o.id))continue;
+  if(MK.rows.some(r=>r.code===mkCode()&&r.id===o.id))continue;out.push(o)}}catch(e){}
+ return out}
+function mkMyRows(){const me=mkCode();return MK.rows.filter(r=>r.code===me)}
+function mkCard(r){
+ const it=mkItem(r.id),mine=r.code===mkCode(),ra=rarOf(r.p||(it?it.p:1)||1);
+ return '<div class="mkcard'+(mine?' mine':'')+'">'+
+  '<div class="cimg"><img data-th="'+esc(r.th||(it?it.th:''))+'" alt=""><i class="rar">'+(RAR[ra]||RAR[0])[1]+'</i></div>'+
+  '<b>'+esc(r.n||(it?it.n:'Вещь'))+'</b><small>'+esc(r.sell||'Боец')+'</small>'+
+  '<span class="mkp">'+fmtCr(r.price)+' кр.</span>'+
+  (mine?'<button class="mkoff" data-mkoff="'+esc(r.id)+'">СНЯТЬ</button>'
+       :'<button class="mkbuy" data-mkbuy="'+esc(r.id)+'">КУПИТЬ</button>')+'</div>'}
+function mkDraw(){
+ const wrap=$('mkWrap'),list=$('mkList');if(!wrap||!list)return;
+ const me=mkCode(),own=MK.rows.filter(r=>r.code===me);
+ const tabs=[['all','Всё'],['knife','Ножи'],['ksk','Отделка'],['wsk','Скины'],['fit','Форма'],['gun','Оружие'],['mine','МОИ ('+own.length+')']];
+ const tb=$('mkTabs');if(tb)tb.innerHTML=tabs.map(t=>'<button data-mk="'+t[0]+'" class="'+(MK.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('');
+ const at=$('mkAt');if(at)at.textContent=MK.err?('нет связи: '+MK.err):MK.at?('обновлено '+new Date(MK.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})):'загружаю…';
+ const show=MK.tab==='mine'?own:MK.rows.filter(r=>MK.tab==='all'||r.cat===MK.tab);
+ let h='<div class="mknew"><button id="mkNew">ВЫСТАВИТЬ ВЕЩЬ</button><span>при продаже пишешь только цену</span></div>';
+ h+=show.length?'<div class="mkgrid">'+show.map(mkCard).join('')+'</div>'
+   :'<p class="sbe">'+(MK.tab==='mine'?'Ты пока ничего не продаёшь':'Пока пусто — выставь свою вещь первым')+'</p>';
+ list.innerHTML=h;thFill(list)}
+function mkOpen(){
+ if(!mkOn()){shopMsg('Рынок работает только с интернетом — включи сеть и попробуй ещё раз');
+  const g=$('sgrid');if(g){g.style.display='';g.innerHTML='<p class="sbe">Рынок недоступен без интернета. Включи сеть и открой вкладку «Рынок» снова.</p>'}
+  const hd=$('shopHd');if(hd)hd.textContent='Рынок';return false}
+ MK.tab='all';mkDraw();
+ $('mkWrap').style.display='block';$('sgrid').style.display='none';
+ const hd=$('shopHd');if(hd)hd.textContent='Рынок';
+ const h=$('shopHelp');if(h)h.textContent='Рынок игроков: покупай чужие вещи и продавай свои. При продаже вводишь только цену — покупатель платит сразу.';
+ mkLoad(1).then(mkDraw).catch(mkDraw);
+ return true}
+function mkOpenTab(){shopTab=TAB_MKT;shopRender()}
+function mkSetTab(n){shopTab=n;shopRender()}
+function mkClose(){$('mkWrap').style.display='none';$('sgrid').style.display='';const hd=$('shopHd');if(hd)hd.textContent='Кейсы'}
+// ——— продажа: выбрать свою вещь и вписать только цену
+function mkSellPick(){
+ if(!mkOn()){shopMsg('Нет интернета');return}
+ const avail=mkMineAvail();
+ if(!avail.length){shopMsg('Нечего выставлять: все вещи уже на продаже или это базовые');return}
+ const L=$('mkList');
+ L.innerHTML='<div class="mknew"><button id="mkBack">← НАЗАД</button><span>выбери вещь — цену впишешь следом</span></div>'+
+  '<div class="mkgrid">'+avail.map(o=>'<div class="mkcard"><div class="cimg"><img data-th="'+esc(o.th)+'" alt=""></div>'+
+   '<b>'+esc(o.n)+'</b><small>'+esc(o.t||'')+'</small><button class="mkbuy" data-mksell="'+esc(o.id)+'">ПРОДАТЬ</button></div>').join('')+'</div>';
+ thFill(L)}
+function mkPrice(id){
+ const o=mkItem(id);if(!o)return;
+ const L=$('mkList');
+ L.innerHTML='<div class="mkprice"><b>'+esc(o.n)+'</b><small>'+esc(o.t||'')+'</small>'+
+  '<label>Цена в кредитах</label><input id="mkPriceIn" type="number" min="1" max="999999" inputmode="numeric" placeholder="например 800" value="'+(o.p||100)+'">'+
+  '<div class="row"><button id="mkDo" class="hero2">ВЫСТАВИТЬ</button><button id="mkCancel">ОТМЕНА</button></div>'+
+  '<small class="mkhelp">Ты вписываешь только цену. Деньги придут, когда кто-то купит, и заберутся при следующем заходе на рынок.</small></div>';
+ const back=$('mkCancel');if(back)back.onclick=()=>mkDraw();
+ const go=$('mkDo');if(go)go.onclick=()=>{
+  const v=Math.round(+($('mkPriceIn').value||0));
+  if(!(v>=1)){shopMsg('Впиши цену больше нуля');return}
+  if(v>999999){shopMsg('Слишком большая цена');return}
+  mkLoad(1).catch(()=>{}).then(()=>{
+   MK.rows=MK.rows.filter(r=>!(r.code===mkCode()&&r.id===id));
+   MK.rows.unshift({id:id,n:o.n,cat:o.cat,p:o.p|0,th:o.th,sell:mkNick(),code:mkCode(),price:v,at:Date.now()});
+   return mkSave()}).then(()=>{shopMsg('Выставлено: '+o.n+' за '+fmtCr(v)+' кр.');mkDraw();try{aInit();os({f0:600,f1:900,d:.1,v:.1})}catch(e){}})
+  .catch(e=>shopMsg('Не удалось выставить: '+e.message))}}
+// ——— покупка
+function mkBuy(id){
+ if(!mkOn()){shopMsg('Нет интернета');return}
+ mkLoad(1).then(()=>{
+  const r=MK.rows.find(x=>x.id===id&&x.code!==mkCode());if(!r){shopMsg('Объявление уже снято');return}
+  const price=r.price|0;
+  if((ECO.cr|0)<price){shopMsg('Не хватает кредитов: нужно '+fmtCr(price)+' кр.');return}
+  if(!confirm('Купить «'+(r.n||id)+'» за '+fmtCr(price)+' кр.?'))return;
+  const pay={pid:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),to:r.code,toNick:r.sell||'Боец',
+   sum:price,item:r.n||r.id,itemId:r.id,from:mkNick(),at:Date.now()};
+  ECO.cr=(ECO.cr|0)-price;ECO.own[r.id]=1;ecoSave();crBadge();
+  MK.rows=MK.rows.filter(x=>!(x.id===r.id&&x.code===r.code));
+  MK.pays.push(pay);
+  mkSave().then(()=>{shopMsg('Куплено: '+(r.n||id)+'. Продавцу записано '+fmtCr(price)+' кр.');mkDraw();
+    try{aInit();os({f0:700,f1:1150,d:.14,v:.14})}catch(e){}})
+  .catch(e=>{ECO.cr=(ECO.cr|0)+price;delete ECO.own[r.id];ecoSave();crBadge();shopMsg('Не прошло: '+e.message)})})
+ .catch(e=>shopMsg('Рынок недоступен: '+e.message))}
+// ——— продавец забирает деньги (по одному разу на каждую продажу) и отдаёт вещь
+function mkClaim(quiet){
+ const me=mkCode();const mine=MK.pays.filter(p=>p.to===me&&p.pid&&p.sum>0);
+ if(!mine.length)return 0;
+ const ids=new Set();let sum=0;
+ for(const p of mine){sum+=p.sum|0;ids.add(p.pid);try{delete ECO.own[p.itemId]}catch(e){}}
+ ECO.cr=(ECO.cr|0)+sum;ecoSave();crBadge();
+ // выплаченные записи убираем; те, у кого нет pid (старый формат), тоже убираем — они уже учтены
+ MK.pays=MK.pays.filter(p=>p.to!==me);
+ mkSave().catch(()=>{});
+ if(!quiet)shopMsg('За проданное: +'+fmtCr(sum)+' кр.');
+ try{const log=JSON.parse(localStorage.getItem('minifront4Sold')||'[]');
+  for(const p of mine)log.unshift({item:p.item,sum:p.sum|0,from:p.from,at:p.at});
+  localStorage.setItem('minifront4Sold',JSON.stringify(log.slice(0,40)))}catch(e){}
+ return sum}
+function mkOff(id){
+ if(!mkOn()){shopMsg('Нет интернета');return}
+ mkLoad(1).then(()=>{MK.rows=MK.rows.filter(r=>!(r.id===id&&r.code===mkCode()));return mkSave()})
+ .then(()=>{shopMsg('Снято с продажи');mkDraw()}).catch(e=>shopMsg('Не удалось: '+e.message))}
 // ================= 0.22.8: ИНВЕНТАРЬ =================
 // Здесь лежит всё, что выпало из кейсов. Выбираешь вещь и надеваешь: нож, отделка ножа,
 // скин оружия и форма применяются сразу, купленное оружие появляется в слотах в бою.
@@ -2771,6 +2963,10 @@ function cardHtml(o){const own=!!ECO.own[o.id],eq=o.eq&&(ECO.eq[o.eq]|0)==o.v,ra
 function shopRender(){questsFresh();
  $('stab2').innerHTML=SHT.map((t,i)=>'<button data-t="'+i+'" class="'+(i==shopTab?'on':'')+(i==TAB_DON?' don':'')+'">'+t+'</button>').join('');
  const g=$('sgrid');g.classList.toggle('dong',shopTab==TAB_DON);g.classList.toggle('invg',shopTab==TAB_INV);
+ // 0.22.17: рынок — отдельная вкладка, открывается только с интернетом
+ {const mw=$('mkWrap');if(mw){
+   if(shopTab==TAB_MKT){g.style.display='none';mkOpen();}else{ if(mw.style.display!=='none')mkClose(); g.style.display=''; }}}
+ if(shopTab==TAB_MKT){const h=$('shopHelp');if(h)h.textContent=mkOn()?'Рынок игроков: покупай чужие вещи и продавай свои. При продаже вводишь только цену.':'Рынок работает только с интернетом — включи сеть.';crBadge();return}
  if(shopTab==TAB_DON)g.innerHTML=donHtml();
  else if(shopTab==TAB_INV){const own=invOwned().length,tot=invAll().length;
   g.innerHTML='<div class="invbar">'+INV_CATS.map(c=>'<button data-cat="'+c[0]+'" class="'+(invCat==c[0]?'on':'')+'">'+c[1]+'</button>').join('')+
@@ -3376,7 +3572,18 @@ $('mShop').onclick=()=>{shopRender();scr(4)};$('mProf').onclick=()=>{profRender(
   const rs=$('rateSync');if(rs)rs.onclick=()=>{rs.disabled=1;brSubmit().then(()=>{shopMsg&&shopMsg('Статистика отправлена в рейтинг');rateRender()}).catch(e=>{rs.disabled=0;try{shopMsg('Не отправлено: '+e.message)}catch(er){}})};
   const gs=$('guGo');if(gs)gs.onclick=()=>{try{updGo()}catch(e){}};
  }
-$('stab2').onclick=e=>{const b=e.target.closest('button');if(!b)return;shopTab=+b.dataset.t;shopRender()};$('sgrid').onclick=e=>{const c=e.target.closest('button[data-cat]');if(c){invCat=c.dataset.cat;shopRender();return}const b=e.target.closest('button');if(b&&b.dataset.id)shopClick(b.dataset.id)};
+$('stab2').onclick=e=>{const b=e.target.closest('button');if(!b)return;shopTab=+b.dataset.t;shopRender()};
+// 0.22.17: рынок
+$('mkList').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='mkNew'){if(!mkOn()){shopMsg('Рынок только с интернетом');return}mkSellPick();return}
+ if(b.id==='mkBack'){mkDraw();return}
+ if(b.dataset.mksell){mkPrice(b.dataset.mksell);return}
+ if(b.dataset.mkbuy){mkBuy(b.dataset.mkbuy);return}
+ if(b.dataset.mkoff){mkOff(b.dataset.mkoff);return}};
+$('mkTabs').onclick=e=>{const b=e.target.closest('button[data-mk]');if(!b)return;MK.tab=b.dataset.mk;mkDraw()};
+$('mkRef').onclick=()=>{if(!mkOn()){shopMsg('Нет интернета');return}const a=$('mkAt');if(a)a.textContent='обновляю…';
+ mkLoad(1).then(()=>{mkDraw();shopMsg('Рынок обновлён')}).catch(err=>{mkDraw();shopMsg('Нет связи: '+err.message)})};$('sgrid').onclick=e=>{const c=e.target.closest('button[data-cat]');if(c){invCat=c.dataset.cat;shopRender();return}const b=e.target.closest('button');if(b&&b.dataset.id)shopClick(b.dataset.id)};
 $('cbox').onclick=e=>{if(e.target.id=='cskip'){CS.skip=1;return}if(CS.on)return;if(e.target.id=='cbox'||e.target.id=='cclose')$('cbox').style.display='none'};
 $('invx').onclick=invClose;$('bigm').onclick=()=>bigMap(0);
 addEventListener('keydown',e=>{if(!started||over)return;const c=e.code;if(invOn){e.stopImmediatePropagation();if(c=='Tab'||c=='KeyI'||c=='Escape'){e.preventDefault();invClose()}return}if($('bigm').style.display=='flex'){e.stopImmediatePropagation();if(c=='KeyJ'||c=='Escape'||c=='KeyM'){bigMap(0)}return}if(paused||e.repeat)return;
@@ -3391,7 +3598,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.16',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.17',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
@@ -4722,7 +4929,7 @@ function presNames(list){
   try{olSeen()}catch(e){}olPaint()})
 }
 function olLive(){
- if(navigator.onLine===false){ONL.src='off';olPaint();return}
+ if(navigator.onLine===false){ONL.src='off';ONL.net=0;olPaint();return}
  if(ONL.busy&&Date.now()-ONL.busy<12000)return;
  ONL.busy=Date.now();
  httpReq({url:'https://api.github.com/repos/'+REL_SLUG+'/contents/'+PRES_PATH+'?t='+Date.now(),ms:9000}).then(r=>{
@@ -4733,8 +4940,8 @@ function olLive(){
    const id=f.name.replace(/\.json$/,'');if(ONL.own[id])ONL.own[id]=now;
    // в файле отметки лежит ник — из них и собирается таблица рейтинга
    try{const d=JSON.parse(utfb64(f.content||''));if(d&&d.n)ONL.names.push({n:String(d.n).slice(0,16),k:d.k|0,d:d.d|0,at:+d.t||now})}catch(e){}}
-  ONL.n=n;ONL.src='repo';ONL.fail=0;ONL.at=now;try{presNames(a)}catch(e){}try{olSeen()}catch(e){}olPaint()
- }).catch(()=>{ONL.fail=(ONL.fail|0)+1;ONL.src='local';ONL.at=Date.now();olPaint()})
+  ONL.n=n;ONL.src='repo';ONL.net=1;ONL.fail=0;ONL.at=now;try{presNames(a)}catch(e){}try{olSeen()}catch(e){}olPaint()
+ }).catch(()=>{ONL.fail=(ONL.fail|0)+1;ONL.src='local';ONL.net=0;ONL.at=Date.now();olPaint()})
 }
 // список тех, кто заходил (для рейтинга): обновляем из папки presence и из сетевых комнат
 function olSeen(){
@@ -4785,7 +4992,7 @@ try{if(CFG.gyro)setTimeout(gyroSync,1200)}catch(e){}   // 0.22.6: гироско
 setInterval(()=>{try{body.classList.toggle('bcam',!!CFG.bc&&started&&!over);if(!CFG.bc||!started)return;const d=new Date(),z=n=>String(n).padStart(2,'0'),t=$('bcT');if(t)t.textContent=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());
  const u=$('bcU');if(u&&!u.dataset.s){let h=0;for(const ch of String((ACC&&ACC.nick)||NET.name||'X'))h=(h*31+ch.charCodeAt(0))%997;u.textContent=String(h%90+10);u.dataset.s=1}}catch(e){}},500);
 try{promoInit()}catch(e){console.warn(e)}
-Object.assign(window.__MF,{MOD,modPoll,modApply,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
+Object.assign(window.__MF,{MK,mkOpenTab,mkSetTab,mkLoad,mkSave,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkBlobId,TAB_MKT,MOD,modPoll,modApply,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
  promoOn,promoLeft,promoDone,promoStart,promoDropOld,promoClaim,promoOpen,promoClose,promoRender,PROMO_T0,PROMO_LEN,PROMO_SUM,PROMO_TAG,BL,AH,AS,gunAim,updAimHud,fireCenter,fireAt,get GD(){return GD},updSyncVer,ECO,ecoSave,shopRender,shopClick,invAll,invOwned,invItems,invEquip,applyLook,casePool,openCase,CASE1,CASE2,GY,gyroEv,gyroSet,gyroSync,gyroRecenter,gyroNeedPerm,gyroBadge,gyroWhy,ONL,olTick,olBoot,olLive,olPaint,olCount,olLaunch,netPlayersNow,olSeen,presNames,brKnown:brKnown,brLoad,brRows,brSubmit,brMeRow,rateOpen,rateRender,rateSort,updGate,updGateProg,updFilesReady,uWaitFor,updCheck,ICE_SERVERS,peerOpts,netWhy,isHubCode,genHub,
  lucky,knifeLucky,LUCKY_ODDS,OL,olRender,olPoll,olGame,presBeat,promoInit,netGunFix,get APPVER(){return APPVER}});
 window.__saveNm=(function(prev){return function(){if(ACC.on&&typeof NET!=='undefined'&&NET.name){NET.name=ACC.nick.slice(0,14);try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}}const e=$('nName');if(e&&ACC.on)e.value=NET.name;if(prev)try{prev()}catch(e){}}}) (window.__saveNm);
