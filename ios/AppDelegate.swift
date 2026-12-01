@@ -327,11 +327,11 @@ final class Updater: NSObject {
         req.cachePolicy = .reloadIgnoringLocalCacheData
         req.httpMethod = method.isEmpty ? "GET" : method.uppercased()
         req.setValue("MiniFront-iOS", forHTTPHeaderField: "User-Agent")
-        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        if url.contains("github.com") { req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept") }
+        if body != nil { req.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type") }
         for (k, v) in headers { req.setValue("\(v)", forHTTPHeaderField: k) }
         if let b = body {
             req.httpBody = b.data(using: .utf8)
-            req.setValue("application/json; charset=utf-8", forHTTPHeaderField: "Content-Type")
         }
         URLSession.shared.dataTask(with: req) { data, resp, err in
             let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
