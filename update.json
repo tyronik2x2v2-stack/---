@@ -4,5 +4,19 @@
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
   "notes": "0.22.27: кнопка «Обновить» в игре больше не зависит от iOS-сборки: Android ждёт только APK, iPhone — обновляется через браузер. Само обновление 0.22.27: как обычно (см. 0.22.26).",
-  "web": "https://tyronik2x2v2-stack.github.io/---/"
+  "web": "https://tyronik2x2v2-stack.github.io/---/",
+  "assets": [
+    {
+      "name": "MiniFront.apk",
+      "url": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk"
+    },
+    {
+      "name": "MiniFront.ipa",
+      "url": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa"
+    },
+    {
+      "name": "update.json",
+      "url": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/update.json"
+    }
+  ]
 }
