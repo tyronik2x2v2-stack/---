@@ -18,8 +18,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          ID=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/${{ inputs.tag }}" -q '.assets[]|select(.name=="update.json")|.id' || true)
-          if [ -n "$ID" ]; then gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$ID"; sleep 2; fi
+          # важно: запрос без пайпа, иначе ID остаётся пустым и старый файл не удаляется
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/${{ inputs.tag }}" --jq '.assets[] | select(.name=="update.json") | .id')
+          echo "старый update.json: ${ID:-нет}"
+          if [ -n "$ID" ]; then gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$ID"; sleep 3; fi
       - name: Upload manifest
         uses: softprops/action-gh-release@v2
         with:
