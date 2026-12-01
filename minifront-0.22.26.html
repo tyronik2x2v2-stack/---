@@ -198,7 +198,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 #menu{display:block;padding:0;background:#0b0f0c}
 #menu:before{display:none}
 #mbg{position:fixed;inset:0;width:100%;height:100%;display:block}
-.scr{position:relative;min-height:100%;padding:max(20px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) 28px max(6vw,env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px;max-width:820px}
+.scr{position:relative;min-height:100%;padding:max(20px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) 28px max(6vw,env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px;max-width:820px;overflow-anchor:none}
 /* 0.22.13: главный экран больше не «центрируется» при переполнении. flex-центрирование выталкивает
    верх содержимого за пределы прокрутки — до него нельзя доскроллить, и выглядит так, будто всё
    уехало вниз (а после магазина/назад ещё и остаётся там). safe center центрирует только когда
@@ -259,11 +259,6 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 #menu .card button.buy{background:var(--wr);color:#1a1404}#menu .card button.eq{background:var(--ac);color:#10200c}
 #smsg{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);background:#000d;padding:10px 16px;opacity:0;transition:opacity .3s;pointer-events:none;font:14px system-ui,sans-serif;z-index:30}
 /* ---- онлайн в меню, редкая удача ---- */
-#hOnline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:min(470px,100%);font:12px/1.3 "PT Mono",monospace;letter-spacing:.03em}
-#hOnline .ol{display:flex;align-items:center;gap:6px;background:#0b0f0cd9;border:1px solid #ffffff1f;padding:7px 10px;color:#cfe3b4}
-#hOnline b{color:#fff;font-size:13px}
-#hOnline i.dot{width:8px;height:8px;border-radius:50%;background:#7bbf4a;box-shadow:0 0 8px #7bbf4a}
-#hOnline i.dot.off{background:#8a8a8a;box-shadow:none}
 #updAsk{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000b;z-index:120;padding:18px}
 #updAsk .uawrap{max-width:430px;width:100%;background:#141410;border:1px solid #3b3b30;padding:16px;font:14px/1.45 system-ui,sans-serif;color:#e8e6da}
 #updAsk h2{font-size:16px;letter-spacing:.08em;margin:0 0 8px}
@@ -847,11 +842,11 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
 <div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.26</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
-<nav class="mnav"><button id="mPlay" class="hero">ИГРАТЬ<small>одиночная или по сети</small></button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav><div id="hOnline"><span class="ol"><i class="dot" id="olDot"></i>⬇ игру скачали: <b id="olDl">—</b> раз</span></div>
+<nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
 <div class="hlcol">
 <div id="hShopSig" role="button" tabindex="0" aria-label="Магазин кейсов"><b>МАГАЗИН</b><span>кейсы · инвентарь</span><small id="hShopCr">0 кр.</small></div>
-<div id="hOnBox"><i class="pulse"></i><span>сейчас в сети: <b id="hOnN">—</b></span><small id="hOnS">считаю…</small><small id="hOnD">сегодня заходили: —</small></div>
+<div id="hOnBox"><i class="pulse"></i><span>Общий онлайн: <b id="hOnN">—</b></span><small id="hOnS">считаю…</small><small id="hOnD">сегодня заходили: —</small></div>
 </div>
 <button id="mRate" class="ratebtn">🏆 РЕЙТИНГ<small>лучшие игроки по убийствам и K/D</small></button>
 <p id="rec"></p></div><div id="play" class="scr" style="display:none"><div class="shead"><button class="back" id="playBack">← Назад</button><h2>Играть</h2></div>
@@ -2907,7 +2902,7 @@ function respawn(){if(D)endDrone();if(P.veh)exitVeh();const st8=MODE==8;P.x=st8?
 // Фаза 1 «Захват»: жёлтые держатся внутри кольца у двери (мобы и союзники считаются). Пополнение синих — пока не захвачено.
 // Фаза 2 «Зачистка»: после захвата пополнение прекращается — добейте всех синих. Время на штурм — 7 минут, обе стороны возрождаются.
 const AST={pt:null,phase:0,tT:420,rT:9,pool:6,poolA:6,yc:0,tc:null,ec:null,nA:0};
-function astInit(){const tc=C(TEAMC[0]),ec=C(TEAMC[1]);AST.tc=tc;AST.ec=ec;AST.phase=0;AST.tT=420;AST.rT=9;AST.pool=6;AST.poolA=6;AST.yc=0;
+function astInit(){const tc=C(TEAMC[0]),ec=C(TEAMC[1]);AST.tc=tc;AST.ec=ec;AST.phase=0;AST.tT=420;AST.rT=9;AST.pool=6;AST.poolA=6;AST.yc=0;try{P.sq=2}catch(e){}   // по умолчанию отряд идёт в штурм
  const x=9,z=-56,y=Hf(x,z),g=new T.Group(),b=new Bld();b.col=0x777777;b.cyl(.05,.06,7,MAT.metal,0,3.5,0,'y',8);b.to(g,Q>0);
  const fm=new T.MeshLambertMaterial({color:ec,side:T.DoubleSide}),fl=new T.Mesh(new T.PlaneGeometry(1.6,1),fm);fl.position.set(.82,6.4,0);g.add(fl);
  const rm=new T.Mesh(new T.RingGeometry(5.9,6.35,48),new T.MeshBasicMaterial({color:ec,transparent:true,opacity:.52,depthWrite:false}));rm.rotation.x=-PI/2;rm.position.y=.15;g.add(rm);g.position.set(x,y,z);sc.add(g);addSO(x,z,.15,7);
@@ -2918,10 +2913,16 @@ function astInit(){const tc=C(TEAMC[0]),ec=C(TEAMC[1]);AST.tc=tc;AST.ec=ec;AST.p
  // жёлтые — на исходной позиции
  const nA=clamp(CFG.na??4,0,16);AST.nA=nA;for(let i=0;i<nA;i++){const c=i%4,r=floor(i/4),a=mkSol((c-1.5)*2.6+(R()-.5),48+r*2.4,1);a.op=i==1;a.off=[(c-1.5)*3,2+(i%2)*3+r*3.5];a.ig=[R()*5-2.5,R()*5-2.5];AL.push(a)}
  alive=EN.length}
+// 0.22.26: синие ЗАКРЕПИЛИСЬ в подъезде и не выходят из здания — стреляют из двери и изнутри.
+// Жёлтые (свои и союзники) сначала подходят к двери по проспекту, потом идут ВНУТРЬ подъезда,
+// чтобы добрать синих (вход ровно напротив дверного проёма — боты не упираются в стену).
+// Захват считается как раньше (кольцо у двери радиусом 6.1 покрывает и крытую часть у входа).
 function astGoal(o){const p=AST.pt;
- if(o.ally){if(AST.phase<2)return{x:p.x+(o.ig?o.ig[0]:0),z:p.z+(o.ig?o.ig[1]:0)};return{x:P.x+(o.off?o.off[0]:0),z:P.z+(o.off?o.off[1]:0)}}
- // синие держат подъезд: ввязываются в бой поблизости, иначе — обратно в здание
- const n=nearestFoe(o);return(n&&n.d<26)?{x:n.x,z:n.z}:{x:15.6+(o.ig?o.ig[0]*.7:0),z:-56+(o.ig?o.ig[1]*.7:0)}}
+ if(o.ally){if(AST.phase<2){
+   if(hyp(o.x-9,o.z+56)>8.5)return{x:3.2,z:-56+(o.ig?o.ig[1]*.52:0)};   // подход к двери с проспекта (по линии проёма)
+   return{x:12.2+(o.ig?o.ig[0]*.6:0),z:-56+(o.ig?o.ig[1]*.48:0)}}          // ВНУТРИ подъезда — добивай синих
+  return{x:P.x+(o.off?o.off[0]:0),z:P.z+(o.off?o.off[1]:0)}}
+ return{x:13.6+(o.ig?o.ig[0]*.9:0),z:-56+(o.ig?o.ig[1]*.9:0)}}
 function nearestFoe(o){let b=null,bd=1e9;
  if(P.hp>0){const d=hyp(P.x-o.x,P.z-o.z);if(d<bd){bd=d;b={x:P.x,z:P.z}}}
  for(const a of AL)if(!a.dead){const d=hyp(a.x-o.x,a.z-o.z);if(d<bd){bd=d;b=a}}
@@ -3081,10 +3082,10 @@ function solSep(o,dt){if(!(dt>0))dt=0;if((o.sepT=(o.sepT||0)-dt)<=0){o.sepT=.3;l
 function upSol(o,dt){if(o.net)return;if(o.mzT>0){o.mzT-=dt;o.mz.visible=o.mzT>0}if(o.dead){leaveCover(o);if(o.fa<1.5)death(o,dt);return}if(o.dummy){o.yaw=0;o.spd=0;o.aimP=0;pose(o,dt);return}
  const px=o.x,pz=o.z;o.fl=max(0,o.fl-dt);o.sup=max(0,(o.sup||0)-dt);o.aiT=(o.aiT||0)-dt;o.st=o.st||'idle';solPre(o,dt);
  if(!react(o,dt,thr(o,o.ally))){const tg=o.ally?nearE(o,95):tgt(o,95),th=tg?tg[0]:null,d=tg?tg[1]:1e9,vis=tg?tg[2]:0,scared=o.hp<(o.ally?80:55);let gx=null,gz=null;solSee(o,th,vis,dt);
-  if(th&&vis&&o.ally&&tG-(VO.c||-99)>25){VO.c=tG;say(pick(['Контакт! Противник впереди!','Вижу противника!','Огонь по противнику!']))}if(MODE==8&&!o.ally){const cg=astGoal(o);gx=cg.x+R()*2;gz=cg.z+R()*2;leaveCover(o);o.pro=0}else if(th){if(o.aiT<=0||!o.cv){o.aiT=3.5+rn()*4.5;const mode=scared?1:(o.ally&&P.sq==2)||(!o.ally&&d>80&&rn()<.35)?2:(!o.ally&&d<95&&rn()<.24)?3:0,nc=pickCover(o,th,mode);leaveCover(o);o.cv=nc;if(nc)nc.c.occ=(nc.c.occ||0)+1;o.pro=!nc}
+  if(th&&vis&&o.ally&&tG-(VO.c||-99)>25){VO.c=tG;say(pick(['Контакт! Противник впереди!','Вижу противника!','Огонь по противнику!']))}if(MODE==8&&(!o.ally||P.sq==2)){const cg=astGoal(o);gx=cg.x+R()*2;gz=cg.z+R()*2;leaveCover(o);o.pro=0}else if(th){if(o.aiT<=0||!o.cv){o.aiT=3.5+rn()*4.5;const mode=scared?1:(o.ally&&P.sq==2)||(!o.ally&&d>80&&rn()<.35)?2:(!o.ally&&d<95&&rn()<.24)?3:0,nc=pickCover(o,th,mode);leaveCover(o);o.cv=nc;if(nc)nc.c.occ=(nc.c.occ||0)+1;o.pro=!nc}
    if(o.cv){gx=o.cv.x;gz=o.cv.z}
    if(o.ally&&MODE!=6&&!NET.on){const ax=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0],az=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq!=2&&(gx==null||hyp(gx-ax,gz-az)>(P.sq==1?12:28))){gx=ax;gz=az;leaveCover(o);o.pro=0}}}
-  else{leaveCover(o);o.pro=0;o.peek=0;if(solInv(o)){gx=o.lkx;gz=o.lkz}else if(MODE==7&&!o.ally&&!NET.on){const g=brGoal(o);gx=g[0];gz=g[1]}else if(MODE==8&&!(o.ally&&P.sq==1)){const cg=astGoal(o);if(cg){gx=cg.x+R()*2;gz=cg.z+R()*2}}else if(MODE==6&&!(o.ally&&P.sq==1)){const cg=capGoal(o);if(cg){gx=cg.x+R()*6;gz=cg.z+R()*6}}else if(o.ally){gx=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0];gz=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq==2){const n=nearE(o,220,0,1);if(n){gx=n[0].x;gz=n[0].z}}}else{const sp=MODE==6?null:spotT(o,150,paList(),0);if(MODE==3||sp){const t=sp?sp[0]:P;o.ig=o.ig||[R()*14,R()*14];gx=t.x+o.ig[0];gz=t.z+o.ig[1]}else{o.w+=dt;o.yaw+=sin(o.w)*dt*.3}}}
+  else{leaveCover(o);o.pro=0;o.peek=0;if(solInv(o)){gx=o.lkx;gz=o.lkz}else if(MODE==7&&!o.ally&&!NET.on){const g=brGoal(o);gx=g[0];gz=g[1]}else if(MODE==8&&(!o.ally||P.sq==2)){const cg=astGoal(o);if(cg){gx=cg.x+R()*2;gz=cg.z+R()*2}}else if(MODE==6&&!(o.ally&&P.sq==1)){const cg=capGoal(o);if(cg){gx=cg.x+R()*6;gz=cg.z+R()*6}}else if(o.ally){gx=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0];gz=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq==2){const n=nearE(o,220,0,1);if(n){gx=n[0].x;gz=n[0].z}}}else{const sp=MODE==6?null:spotT(o,150,paList(),0);if(MODE==3||sp){const t=sp?sp[0]:P;o.ig=o.ig||[R()*14,R()*14];gx=t.x+o.ig[0];gz=t.z+o.ig[1]}else{o.w+=dt;o.yaw+=sin(o.w)*dt*.3}}}
   let moving=0;if(gx!=null){const dx=gx-o.x,dz=gz-o.z,dd=hyp(dx,dz);if(dd>(th?.7:3.5)){const sp=(th?(scared?4.8:4.2):(o.ally||o.run?4.2:2.2))*(o.limp?.5:1);o.x+=dx/dd*sp*dt;o.z+=dz/dd*sp*dt;o.yaw=atan2(dx,dz);moving=1}}
   o.st=moving?'move':th?'cover':'idle';o.aimP=0;solLook(o,th,moving);
   if(th&&!moving){o.yaw=atan2(th.x-o.x,th.z-o.z);o.aimP=atan2((th===P?Hf(P.x,P.z)+1.4+P.h:Hf(th.x,th.z)+1.3)-(Hf(o.x,o.z)+1.4),d);
@@ -3140,6 +3141,7 @@ rowSel('mi','mi');rowSel('nbS','nb');rowSel('naS','na');rowSel('lo','lo');rowSel
 // flex-раскладку главного экрана — всё уезжало вниз). Теперь список экранов явный, а #menu
 // возвращается к обычному блоку — и главный экран всегда встаёт на место.
 const MENU_SCREENS=['home','setup','camp','ars','shop','prof','brs','net','acc','upd','rate','play','solo'];
+try{if(window.history&&'scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
 const scr=n=>{
  MENU_SCREENS.forEach((id,i)=>{const e=$(id);if(e)e.style.display=i==n?'flex':'none'});
  // плашка кредитов, подпись автора и 3D-фон живут только на главном — ставим им display явно,
@@ -3155,10 +3157,12 @@ const scr=n=>{
 // и правило «на внутренних экранах прятать #crb/#by/#m3d» срабатывало и на главном: после «Назад»
 // плашка кредитов и подпись оставались в display:none, из-за чего низ меню съезжал.
 // прокрутку сбрасываем и сразу, и после перерисовки: WebView иногда восстанавливает её позже
-{const mn=$('menu');mn.scrollTop=0;mn.setAttribute('data-s',String(n));
- requestAnimationFrame(()=>{try{mn.scrollTop=0;const hm=$('home');
-  if(n===0&&hm&&hm.scrollHeight>mn.clientHeight)hm.style.justifyContent='flex-start'}catch(e){}})}
- try{olRender();if(n==0&&typeof updCheck==='function'&&navigator.onLine&&(!UPD.checked||Date.now()-UPD.checked>60000))setTimeout(()=>{try{updCheck()}catch(e){}},1200)}catch(e){}};document.querySelectorAll('.mback').forEach(b=>b.onclick=()=>scr(0));
+{const mn=$('menu');
+ const homeReset=()=>{try{mn.scrollTop=0}catch(e){}const hm=$('home');if(hm)hm.style.justifyContent='flex-start'};
+ homeReset();mn.setAttribute('data-s',String(n));
+ // WebView восстанавливает прокрутку позже рендера — сбиваем её ещё пару раз
+ requestAnimationFrame(homeReset);setTimeout(homeReset,120);setTimeout(homeReset,450)}
+ try{if(n==0&&typeof updCheck==='function'&&navigator.onLine&&(!UPD.checked||Date.now()-UPD.checked>60000))setTimeout(()=>{try{updCheck()}catch(e){}},1200)}catch(e){}};document.querySelectorAll('.mback').forEach(b=>b.onclick=()=>scr(0));
 $('mArs').onclick=()=>{arsRender();scr(3)};$('cgo').onclick=()=>{CFG.mi=5;saveCfg();start()};
 $('mBack').onclick=()=>scr(0);menuBg();
 // 0.22.25: «ИГРАТЬ» → «Одиночная» / «По сети»; все режимы — за одной кнопкой
@@ -3751,6 +3755,7 @@ function brKnown(){
  try{for(const b of NET.bm.values())if(b.n)add({n:b.n,k:b.k|0,d:b.d|0,m:0,kd:+(b.k/max(1,b.d)).toFixed(2),hs:0,sh:0,hi:0,at:Date.now(),bot:1})}catch(e){}
  try{for(const r of (ONL.names||[]))add({n:r.n,k:r.k|0,d:r.d|0,m:0,kd:+(r.k/max(1,r.d)).toFixed(2),hs:0,sh:0,hi:0,at:r.at||Date.now()})}catch(e){}
  try{const c=JSON.parse(localStorage.getItem('minifront4Lb')||'[]');for(const r of c)add(r)}catch(e){}
+ try{for(const k in (HUB&&HUB.lb||{}))add(HUB.lb[k])}catch(e){}
  return out}
 function brRows(){
  const own=brMeRow(),map=new Map();
@@ -4396,7 +4401,10 @@ const ICE_SERVERS=[
  {urls:'stun:stun.relay.metered.ca:80'},
  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},
- {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}];
+ {urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+ {urls:'turns:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+ {urls:'turns:openrelay.metered.ca:5349?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
+ {urls:'turn:openrelay.metered.ca:80?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}];
 function peerOpts(){
  // в браузере страница может быть https — тогда сигнальный сервер тоже должен быть по wss
  const secure=/^https:/i.test(location.protocol);
@@ -4499,7 +4507,9 @@ function netSpawnInit(){const b=NB[NET.team];P.x=b[0]+R()*8;P.z=b[1]+R()*4;P.yaw
  msg((NET.skill?SKILL_NAME+' · Обычный — Команда на команду':'Командный бой')+' · ты за '+(NET.team?'СИНИХ':'ЖЁЛТЫХ')+' · свои — с '+TEAMN[NET.team]+' изолентой',5)}
 function netPick(x,z,med){const pk=new T.Mesh(AMMOG,med?MAT.medk:MAT.ammo);pk.position.set(x,Hf(x,z)+.1,z);pk.rotation.y=rn()*3;pk.castShadow=Q>0;if(med)pk.scale.setScalar(.8);sc.add(pk);PICK.push(med?{m:pk,x,z,med:1}:{m:pk,x,z})}
 function netEnd(w){if(!NET.host||NET.ended)return;NET.ended=1;NET.st=0;netSend({t:'end',w});netFinish(w)}
-function netFinish(w){NET.st=0;if(!started||over)return;end(w<0?5:w==NET.team?1:0)}
+function netFinish(w){NET.st=0;try{olSeen()}catch(e){}
+ try{const rows=[];for(const q of NET.peers.values())if(q.n&&!q.bot)rows.push({n:q.n,k:q.k|0,d:q.d|0,at:Date.now()});if(rows.length)olLbMerge(rows)}catch(e){}
+ if(!started||over)return;end(w<0?5:w==NET.team?1:0)}
 function netTitle(win){return win==9?'СВЯЗЬ С СЕРВЕРОМ ПОТЕРЯНА':win==5?'НИЧЬЯ':win==1?'ПОБЕДА КОМАНДЫ':'ПОРАЖЕНИЕ'}
 function netEndInfo(){return '<br>'+(NET.skill?'Сервер: <b>'+esc(SKILL_NAME)+'</b> · Обычный — Команда на команду<br>':'')+'Счёт: Жёлтые '+NET.sc[0]+' : '+NET.sc[1]+' Синие<br>Твои убийства / смерти: '+NET.k+' / '+NET.d+netTable()}
 function netTable(){const L=[[netNm(),NET.team,NET.k,NET.d,1]];for(const q of NET.peers.values())L.push([q.n,q.tm,q.k,q.d,0]);for(const b of NET.bm.values())L.push([b.n,b.tm,b.k,b.d,0]);
@@ -4595,9 +4605,12 @@ function netInfo(s){for(const id of['nInfo','nInfo2']){const e=$(id);if(e)e.text
 const SKILL_NAME='Скилловый Сервер',SKILL_CODE='HSKILL',SKILL_MODE_TXT='Обычный · Команда на команду';
 const SKILL_L={map:0,tod:0,lim:30,tl:10,mp:16,bots:3};
 const SKILL={pickTm:-1,probing:0,joining:0,live:{h:0,map:0,tod:0,st:0,ping:null,at:0}};
+// 0.22.26: интернет — это navigator.onLine. Раньше дополнительно требовали успеха опроса
+// api.github.com (ONL.net) — под VPN он часто недоступен (блок/лимит/сброс), и игра считала,
+// что интернета нет, хотя PeerJS и серверы комнат работали. Сетевой статус присутствия теперь
+// влияет только на подпись в меню, но не гейтит вход на сервер.
 const netHasNet=()=>{
  if(typeof navigator!=='undefined'&&navigator.onLine===false)return false;
- try{const o=ONL;if(o&&o.net===0)return false;if(o&&o.net==1)return true}catch(e){}
  return typeof navigator==='undefined'?true:!!navigator.onLine};
 function skillCodeOf(slot){const s=slot|0;return s<=0?SKILL_CODE:('HSKIL'+(s+1))}
 function skillSrvRow(){
@@ -4639,7 +4652,7 @@ function skillJoinClient(code,slot,tries){
  const retry=why=>{if(P2P.peer!==peer)return;SKILL.joining=0;try{peer.destroy()}catch(e){}if(P2P.peer===peer)P2P.peer=null;P2P.link=null;
   if(!netHasNet()){netLeave();netShowConnect('Нет интернета — подключись к сети, чтобы зайти на «'+SKILL_NAME+'».');return}
   if(tries<5){setTimeout(()=>skillJoin(slot,tries+1),220+Math.floor(rn()*350))}
-  else{netLeave();netShowConnect(why||'Не удалось подключиться к «'+SKILL_NAME+'». Попробуй нажать «ВОЙТИ НА СЕРВЕР» ещё раз.')}};
+  else{netLeave();netShowConnect((why||'Не удалось подключиться к «'+SKILL_NAME+'». Попробуй нажать «ВОЙТИ НА СЕРВЕР» ещё раз.')+' Если не выходит — попробуй выключить VPN или сменить сеть.')}};
  peer.on('open',()=>{if(P2P.peer!==peer)return;const c=P2P.link=peer.connect(PPRE+code,{reliable:true});
   const to=setTimeout(()=>{if(P2P.link===c&&!opened)retry('Сервер переподключается — пробую снова…')},8500);
   c.on('open',()=>{opened=1;SKILL.joining=0;clearTimeout(to)});
@@ -4647,7 +4660,7 @@ function skillJoinClient(code,slot,tries){
   c.on('close',()=>{clearTimeout(to);if(P2P.link!==c)return;P2P.link=null;
    if(opened&&started&&!over&&NET.skill){skillMigrate();return}
    retry('Соединение с сервером прервалось')})});
- peer.on('error',e=>{if(P2P.peer!==peer)return;retry('Не удалось подключиться к «'+SKILL_NAME+'». '+netWhy(e))})}
+ peer.on('error',e=>{if(P2P.peer!==peer)return;retry('Не удалось подключиться к «'+SKILL_NAME+'». '+netWhy(e)+' Если не выходит — попробуй выключить VPN или сменить сеть.')})}
 function skillJoin(slot,tries){
  slot=slot|0;tries=tries|0;
  if(!slot&&!tries&&(SKILL.joining||NET.starting||started))return false;
@@ -4684,7 +4697,7 @@ function skillJoin(slot,tries){
   if(!NET.id){
    try{peer.destroy()}catch(er){}if(P2P.peer===peer)P2P.peer=null;NET.host=0;
    if(tries<3&&netHasNet()){setTimeout(()=>skillJoin(slot,tries+1),700*(tries+1));return}
-   netLeave();netShowConnect('Не удалось подключиться к «'+SKILL_NAME+'». '+netWhy(e))}});
+   netLeave();netShowConnect('Не удалось подключиться к «'+SKILL_NAME+'». '+netWhy(e)+' Если не выходит — попробуй выключить VPN или сменить сеть.')}});
  return true}
 function skillMigrate(){
  if(NET.migrating||!started||over||!NET.skill)return;
@@ -4805,7 +4818,19 @@ const srvAlive=(o,now)=>!!o&&(now-(o.seen||0))<(o.lan?20000:9000);
 const srvMapName=o=>(MAPS[o.map|0]||MAPS[0]).n;
 const srvLine=o=>srvMapName(o)+' · '+(TODN[o.tod|0]||'день')+' · до '+(o.lim|0)+' · '+(o.tl?o.tl+' мин':'∞');
 const srvCut=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
-const HUDP='minifront-hub-',HUB={peer:null,open:0,host:0,mode:'',tries:0,db:{},q:0,listOk:0};
+const HUDP='minifront-hub-',HUB={peer:null,open:0,host:0,mode:'',tries:0,db:{},q:0,listOk:0,lb:Object.create(null)};
+// 0.22.26: общий рейтинг для всех без GitHub — обмен строк рейтинга через тот же PeerJS-портал.
+// Кто открыл «ПО СЕТИ» хотя бы раз — загружает свой счёт и подтягивает счёт тех, кто на связи;
+// строки копятся в localStorage, так что рейтинг виден и у тех, кто офлайн.
+function lbClean(r){if(!r||!r.n)return null;const n=String(r.n).replace(/[<>&"]/g,'').trim().slice(0,16);if(!n)return null;
+ const k=Math.max(0,Math.min(1000000,r.k|0)),d=Math.max(0,Math.min(1000000,r.d|0)),m=Math.max(0,Math.min(1000000,r.m|0)),hs=Math.max(0,Math.min(1000000,r.hs|0));
+ return{n,k,d,m,hs,kd:+(k/Math.max(1,d)).toFixed(2),at:+r.at||Date.now()}}
+function lbBetter(a,b){if(!a)return b;if(b.k>a.k)return b;if(b.k==a.k&&b.d<a.d)return b;return a}
+function lbMyRow(){try{const st=ECO.st||{};const nm=(typeof ACC!=='undefined'&&ACC.on&&ACC.nick)?ACC.nick:(NET.name||'Боец');
+ return{n:String(nm).slice(0,16),k:st.k|0,d:st.d|0,m:st.m|0,hs:st.hs|0,at:Date.now()}}catch(e){return null}}
+function lbHubAdd(r){const row=lbClean(r);if(!row)return;const key=row.n.toLowerCase();HUB.lb[key]=lbBetter(HUB.lb[key],row);
+ const keys=Object.keys(HUB.lb);if(keys.length>120){keys.sort((a,b)=>(HUB.lb[a].k|0)-(HUB.lb[b].k|0));for(let i=0;i<keys.length-120;i++)delete HUB.lb[keys[i]]}}
+function lbHubList(){return Object.values(HUB.lb).sort((a,b)=>(b.k|0)-(a.k|0)).slice(0,100)}
 // Порталом может быть только один игрок: первый, кто открыл экран «ПО СЕТИ», поднимает peer HUDP+1,
 // остальные подключаются к нему как клиенты. Если портал занят — сразу идём клиентом;
 // если сети нет — повторяем с паузой, чтобы портал мог переехать на другое устройство.
@@ -4828,13 +4853,17 @@ function hubDown(){const p=HUB.peer;HUB.peer=null;HUB.open=0;HUB.host=0;HUB.mode
 function hubMsg(msg,onData){if(!HUB.open||!HUB.peer||HUB.peer.destroyed)return false;
  try{const c=HUB.peer.connect(HUDP+1,{reliable:true});c.on('open',()=>{try{c.send(msg)}catch(e){}});
   if(onData)c.on('data',onData);c.on('error',()=>{});return true}catch(e){return false}}
-function hubAsk(c){try{c.send({t:'sv',g:'mf',s:srvHubList()})}catch(e){}}
-function hubList(){const ok=hubMsg({t:'list',g:'mf'},d=>{if(typeof d=='string'){try{d=JSON.parse(d)}catch(e){return}}if(d&&d.t=='sv'&&Array.isArray(d.s)){srvFromHub(d.s);HUB.listOk=Date.now()}});
+function hubAsk(c){try{c.send({t:'sv',g:'mf',s:srvHubList(),lb:lbHubList()})}catch(e){}}
+function hubList(){const ok=hubMsg({t:'list',g:'mf',r:lbMyRow()},d=>{if(typeof d=='string'){try{d=JSON.parse(d)}catch(e){return}}if(d&&d.t=='sv'&&Array.isArray(d.s)){try{if(Array.isArray(d.lb)&&d.lb.length)olLbMerge(d.lb)}catch(e){}
+  try{olSeen()}catch(e){}
+  srvFromHub(d.s);HUB.listOk=Date.now();
+  try{const rt=$('rate');if(rt&&rt.style.display!='none'&&typeof rateRender==='function')rateRender()}catch(e){}}});
  if(!ok)hubUp();return ok}
 function hubReq(c,d){let m=d;if(typeof d=='string'){try{m=JSON.parse(d)}catch(e){return}}if(!m||m.g!='mf')return;
- if(m.t=='reg'&&m.r&&m.r.id){HUB.db[m.r.id]={r:m.r,ts:Date.now()};try{c.send({t:'ok',g:'mf'})}catch(e){}}
+ if(m.t=='lb'&&m.r){lbHubAdd(m.r);try{c.send({t:'ok',g:'mf'})}catch(e){}return}
+ if(m.t=='reg'&&m.r&&m.r.id){HUB.db[m.r.id]={r:m.r,ts:Date.now()};if(m.r.rw)lbHubAdd(m.r.rw);try{c.send({t:'ok',g:'mf'})}catch(e){}}
  else if(m.t=='unreg'&&m.r&&m.r.id){delete HUB.db[m.r.id];try{c.send({t:'ok',g:'mf'})}catch(e){}}
- else if(m.t=='sv'||m.t=='list')hubAsk(c)}
+ else if(m.t=='sv'||m.t=='list'){if(m.r)lbHubAdd(m.r);hubAsk(c)}}
 function srvHubList(){const now=Date.now(),out=[];for(const k in HUB.db){const e=HUB.db[k];if(now-e.ts>90000){delete HUB.db[k];continue}out.push(e.r)}return out.slice(0,60)}
 function srvFromHub(arr){const now=Date.now(),seen={};for(const r of arr){if(!r||!r.id)continue;seen[r.id]=1;
   const old=NET.SRV.find(q=>q.id===r.id);if(old)Object.assign(old,r,{seen:now,hubSrv:1});else NET.SRV.push(Object.assign({},r,{seen:now,hubSrv:1}))}
@@ -5715,18 +5744,6 @@ function lucky(where){
 }
 function knifeLucky(){if(!started||over)return 0;if(rn()*LUCKY_ODDS<1){lucky('knife');return 200}return 0}
 
-// ---- 0.17: низ меню — сколько раз скачали игру (APK + IPA во всех релизах на GitHub) ----
-const OL={game:0,net:0,dl:0,path:false,id:''};
-function olRender(){const n=$('olDl'),d=$('olDot');
- if(n)n.textContent=OL.dl?fmtCr(OL.dl):'—';if(d)d.className='dot'+(OL.path?'':' off')}
-function olPoll(){
- if(navigator.onLine===false){OL.path=false;olRender();return}
- httpReq({url:'https://api.github.com/repos/'+REL_SLUG+'/releases?per_page=100',ms:12000}).then(r=>{
-  if(r.status!=200)throw new Error('http '+r.status);const a=JSON.parse(r.text);if(!Array.isArray(a))throw new Error('нет данных');
-  let dl=0;a.forEach(x=>{for(const s of(x.assets||[])){const n=String(s.name||'').toLowerCase();if(n.endsWith('.apk')||n.endsWith('.ipa'))dl+=(+s.download_count||0)}});
-  OL.dl=max(dl,0);OL.net=OL.dl;OL.path=true;try{localStorage.setItem('minifront4Dl',String(OL.dl))}catch(e){}olRender()}).catch(()=>{OL.path=false;olRender()});
-}
-try{OL.dl=+localStorage.getItem('minifront4Dl')||0}catch(e){}
 // ================= 0.22.10: СКОЛЬКО СЕЙЧАС В СЕТИ =================
 // Считаем по-настоящему: каждый запущенный клиент отмечается в файле presence/<id>.json
 // в репозитории игры, а все читают папку и считают свежие отметки (до 3 минут).
@@ -5794,14 +5811,31 @@ function olLive(){
    // в файле отметки лежит ник — из них и собирается таблица рейтинга
    try{const d=JSON.parse(utfb64(f.content||''));if(d&&d.n)ONL.names.push({n:String(d.n).slice(0,16),k:d.k|0,d:d.d|0,at:+d.t||now})}catch(e){}}
   ONL.n=n;ONL.src='repo';ONL.net=1;ONL.fail=0;ONL.at=now;try{presNames(a)}catch(e){}try{olSeen()}catch(e){}olPaint()
- }).catch(()=>{ONL.fail=(ONL.fail|0)+1;ONL.src='local';ONL.net=0;ONL.at=Date.now();olPaint()})
+ }).catch(()=>{ONL.fail=(ONL.fail|0)+1;ONL.src='local';ONL.net=(navigator.onLine===false?0:1);ONL.at=Date.now();olPaint()})
 }
-// список тех, кто заходил (для рейтинга): обновляем из папки presence и из сетевых комнат
+// список тех, кто заходил (для рейтинга): presence + сетевые комнаты + строки с портала серверов.
+// Мёрдж по нику с максимумами — однажды увиденный игрок остаётся в таблице навсегда.
+function olLbMerge(rows){
+ try{
+  let cur=[];try{cur=JSON.parse(localStorage.getItem('minifront4Lb')||'[]')||[]}catch(e){cur=[]}
+  const map=new Map();
+  const put=o=>{if(!o||!o.n)return;const k=String(o.n).trim().toLowerCase();if(!k)return;
+   const row={n:String(o.n).slice(0,16),k:Math.max(0,o.k|0),d:Math.max(0,o.d|0),m:Math.max(0,o.m|0),hs:Math.max(0,o.hs|0),at:+o.at||Date.now()};
+   row.kd=+(row.k/Math.max(1,row.d)).toFixed(2);
+   const old=map.get(k);
+   if(!old||row.k>old.k||(row.k==old.k&&row.d<old.d))map.set(k,row);
+   else if(old.at<row.at)old.at=row.at};
+  for(const r of cur)put(r);
+  for(const r of (rows||[]))put(r);
+  const out=[...map.values()].sort((a,b)=>(b.k|0)-(a.k|0)).slice(0,100);
+  localStorage.setItem('minifront4Lb',JSON.stringify(out));
+  return out
+ }catch(e){return []}}
 function olSeen(){
- try{const lb=[];const push=o=>{if(o&&o.n)lb.push(o)};
-  for(const q of (NET&&NET.peers?NET.peers.values():[]))if(q.n&&!q.bot)push({n:q.n,k:q.k|0,d:q.d|0,at:Date.now()});
-  for(const f of (ONL.names||[]))push({n:(f&&f.n)||'',k:(f&&f.k)|0,d:(f&&f.d)|0,at:Date.now()});
-  if(lb.length)localStorage.setItem('minifront4Lb',JSON.stringify(lb.slice(0,60)))}catch(e){}}
+ try{const rows=[];
+  for(const q of (NET&&NET.peers?NET.peers.values():[]))if(q.n&&!q.bot)rows.push({n:q.n,k:q.k|0,d:q.d|0,at:Date.now()});
+  for(const f of (ONL.names||[]))rows.push({n:(f&&f.n)||'',k:(f&&f.k)|0,d:(f&&f.d)|0,at:f&&f.at||Date.now()});
+  if(rows.length)olLbMerge(rows)}catch(e){}}
 function olPaint(){
  const n=olCount(),e=$('hOnN'),s=$('hOnS'),dd=$('hOnD');
  if(e)e.textContent=String(n);
@@ -5813,20 +5847,19 @@ function olPaint(){
 function olTick(){olSyncLocal();try{presBeat()}catch(e){}olLive()}
 function olBoot(){olSyncLocal();try{olLaunch()}catch(e){}olLive()}
 function olGame(up){
- if(up){OL.game=(OL.game|0)+1;try{localStorage.setItem('minifront4In','1')}catch(e){}}
- else{OL.game=max(0,(OL.game|0)-1);try{localStorage.removeItem('minifront4In')}catch(e){}}
- olRender()
+ if(up){try{localStorage.setItem('minifront4In','1')}catch(e){}}
+ else{try{localStorage.removeItem('minifront4In')}catch(e){}}
+ try{olPaint()}catch(e){}
 }
 function onlineInit(){
  // 0.22.26: акция за просмотр видео удалена — старые ключи акции вычищаем на всякий случай
  try{localStorage.removeItem('minifront4Promo');localStorage.removeItem('minifront4PromoW');localStorage.removeItem('minifront4Seen')}catch(e){}
  try{if(localStorage.getItem('minifront4In')==='1')olGame(1)}catch(e){}
- olRender();
- setTimeout(()=>{try{olPoll()}catch(e){}},1800);
- // 0.22.10: живой онлайн — сразу и потом раз в минуту
+ try{olPaint()}catch(e){}
+ // 0.22.10: живой онлайн — сразу и потом каждые 10 секунд (HTTP-опрос реже, чтобы не упереться в лимит GitHub)
  setTimeout(()=>{try{olBoot()}catch(e){}},900);
+ setInterval(()=>{try{if(!document.hidden){olPaint();olSeen()}}catch(e){}},10000);
  setInterval(()=>{try{if(!document.hidden)olTick()}catch(e){}},60000);
- setInterval(()=>{try{if(!started&&!document.hidden)olPoll()}catch(e){}},600000);
  // 0.17: список модерации — при запуске и каждые 3 минуты в меню
  setTimeout(()=>{try{modPoll(1)}catch(e){}},2500);
  setInterval(()=>{try{if(!started&&!document.hidden)modPoll()}catch(e){}},180000);
@@ -5842,8 +5875,8 @@ setInterval(()=>{try{if(document.hidden)return;const on=!!(CFG.bc&&started&&!ove
  const u=$('bcU');if(u&&!u.dataset.s){let h=0;for(const ch of String((ACC&&ACC.nick)||NET.name||'X'))h=(h*31+ch.charCodeAt(0))%997;u.textContent=String(h%90+10);u.dataset.s=1}}catch(e){}},500);
 try{onlineInit()}catch(e){console.warn(e)}
 Object.assign(window.__MF,{MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
- TH,thSetup,thDispose,solHitLayer,sgNear,addSO,SGR,FX,FX_SP,fxStep,soldierLod,netAv,mkPost,updPost,openExt,HC,BL,AH,AS,gunAim,updAimHud,fireCenter,fireAt,updSyncVer,ECO,ecoSave,shopRender,shopClick,invAll,invOwned,invItems,invEquip,applyLook,casePool,openCase,CASE1,CASE2,GY,gyroEv,gyroSet,gyroSync,gyroRecenter,gyroNeedPerm,gyroBadge,gyroWhy,ONL,olTick,olBoot,olLive,olPaint,olCount,olLaunch,netPlayersNow,olSeen,presNames,brKnown:brKnown,brLoad,brRows,brSubmit,brMeRow,rateOpen,rateRender,rateSort,updGate,updGateProg,updFilesReady,uWaitFor,updCheck,ICE_SERVERS,peerOpts,netWhy,isHubCode,genHub,
- lucky,knifeLucky,LUCKY_ODDS,OL,olRender,olPoll,olGame,presBeat,onlineInit,netGunFix,APPVER});
+ TH,thSetup,thDispose,solHitLayer,sgNear,addSO,SGR,FX,FX_SP,fxStep,soldierLod,netAv,mkPost,updPost,openExt,HC,BL,AH,AS,gunAim,updAimHud,fireCenter,fireAt,updSyncVer,ECO,ecoSave,shopRender,shopClick,invAll,invOwned,invItems,invEquip,applyLook,casePool,openCase,CASE1,CASE2,GY,gyroEv,gyroSet,gyroSync,gyroRecenter,gyroNeedPerm,gyroBadge,gyroWhy,ONL,olTick,olBoot,olLive,olPaint,olCount,olLaunch,netPlayersNow,olSeen,olLbMerge,lbMyRow,HUB,presNames,brKnown:brKnown,brLoad,brRows,brSubmit,brMeRow,rateOpen,rateRender,rateSort,updGate,updGateProg,updFilesReady,uWaitFor,updCheck,ICE_SERVERS,peerOpts,netWhy,isHubCode,genHub,
+ lucky,knifeLucky,LUCKY_ODDS,olGame,presBeat,onlineInit,netGunFix,APPVER});
 Object.defineProperties(window.__MF,{GD:{get:()=>GD,configurable:true},RC:{get:()=>RC,configurable:true},CFG:{get:()=>CFG,configurable:true},Q:{get:()=>Q,set:v=>{Q=v},configurable:true},dmgV:{get:()=>dmgV,set:v=>{dmgV=v},configurable:true},alive:{get:()=>alive,configurable:true},over:{get:()=>over,configurable:true},MODE:{get:()=>MODE,configurable:true}});
 window.__saveNm=(function(prev){return function(){if(ACC.on&&typeof NET!=='undefined'&&NET.name){NET.name=ACC.nick.slice(0,14);try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}}const e=$('nName');if(e&&ACC.on)e.value=NET.name;if(prev)try{prev()}catch(e){}}}) (window.__saveNm);
 }
