@@ -1,8 +1,8 @@
 {
-  "version": "0.22.22",
+  "version": "0.22.23",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "Обновление 0.22.22: исправлен вход владельца в аккаунт Qweeky (Qweeky_Create) с сохранением всего прогресса, кредитов, VIP и мгновенной активацией статуса 👑 ВЛАДЕЛЕЦ.",
+  "notes": "Обновление 0.22.23: большая оптимизация производительности игры и новая акция — 1 бесплатный Элитный кейс + 200 кредитов за просмотр ролика в TikTok.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
