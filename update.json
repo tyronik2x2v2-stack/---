@@ -1,8 +1,8 @@
 {
-  "version": "0.22.20",
+  "version": "0.22.21",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "Обновление 0.22.20: выставленные на рынок вещи больше не пропадают после перезагрузки и рынок не становится пустым. Починено чтение общего канала рынка, сохранённые лоты открываются сразу без мигания и автоматически поддерживаются в канале.",
+  "notes": "Обновление 0.22.21: в разделе «По сети» теперь единый общий сервер «Скилловый Сервер» с режимом «Обычный — Команда на команду» (Жёлтые против Синих), открытый для всех игроков при наличии интернета.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
