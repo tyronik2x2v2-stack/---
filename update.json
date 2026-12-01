@@ -1,9 +1,9 @@
 {
-  "version": "0.22.27",
+  "version": "0.22.28",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.22.27: кнопка «Обновить» в игре больше не зависит от iOS-сборки: Android ждёт только APK, iPhone — обновляется через браузер. Само обновление 0.22.27: как обычно (см. 0.22.26).",
+  "notes": "0.22.28: исправлен съезд меню: после «Магазин → Назад» главный экран собирается точно так же, как при запуске (на широких экранах остаётся двухколоночная сетка). Всё из 0.22.27 сохранено.",
   "web": "https://tyronik2x2v2-stack.github.io/---/",
   "assets": [
     {
