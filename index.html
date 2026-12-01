@@ -840,7 +840,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.27</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.28</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -1044,7 +1044,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.27';
+const APPVER='0.22.28';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -3143,7 +3143,7 @@ rowSel('mi','mi');rowSel('nbS','nb');rowSel('naS','na');rowSel('lo','lo');rowSel
 const MENU_SCREENS=['home','setup','camp','ars','shop','prof','brs','net','acc','upd','rate','play','solo'];
 try{if(window.history&&'scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
 const scr=n=>{
- MENU_SCREENS.forEach((id,i)=>{const e=$(id);if(e)e.style.display=i==n?'flex':'none'});
+ MENU_SCREENS.forEach((id,i)=>{const e=$(id);if(e)e.style.display=i==n?'':'none'});  // пустое — пусть CSS сам выберет flex/grid (desktop-сетка главного на ≥760px), иначе inline flex глушил её после любого «Назад»
  // плашка кредитов, подпись автора и 3D-фон живут только на главном — ставим им display явно,
  // никаких CSS-селекторов по data-s (из-за них и съезжало)
  {const hm=n===0;const cb=$('crb'),by=$('by'),m3=$('m3d');
@@ -4319,7 +4319,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.27',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.28',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
