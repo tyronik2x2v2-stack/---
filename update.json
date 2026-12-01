@@ -1,9 +1,9 @@
 {
-  "version": "0.22.30",
+  "version": "0.22.31",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.22.30: честные звуки — выстрелы записаны (AR-15 / M45 / Tikka / Browning Auto-5 / PPSh-41, CC0 из The Free Firearm Sound Library) вместо синтеза; мотор машины записан (GiocoSound, Freesound, CC0) с кроссфейдом обороты idle→low→high; одноразово выключена камера «бодикам» (сильное «рыбий глаз» во весь экран принимали за поломку картинки после дрона — вернуть: Настройки → Графика → Камера «бодикам»); SW-кэш minifront-v26. Всё из 0.22.29 сохранено.",
+  "notes": "0.22.31: в одиночной игре кредиты больше не выдаются — только опыт (задания, серии и «редкая удача» тоже дают XP); сетевые матчи кредиты не потеряли; дроны теперь сбиваются стрельбой — в одиночной и в сети (раньше луч выстрела дроны просто не тестировал); SW-кэш minifront-v27. Всё из 0.22.30 сохранено.",
   "web": "https://tyronik2x2v2-stack.github.io/---/",
   "assets": [
     {
