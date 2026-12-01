@@ -4,6 +4,8 @@ name: Release (APK + IPA)
 on:
   push:
     branches: [main]
+    # коммиты ботов (веб-сборка, манифест) не должны запускать новый релиз — иначе бесконечный цикл
+    # (release → обновляет index.html → push → снова release)
     paths-ignore:
       - '**.md'
       # список модерации меняет владелец прямо из игры — новый релиз из-за этого не нужен
@@ -248,3 +250,27 @@ jobs:
           files: ipa/MiniFront.ipa
           fail_on_unmatched_files: true
           make_latest: false
+
+  # 0.22.14: веб-версия всегда совпадает с последним релизом — iPhone играет без сертификата
+  web:
+    name: Publish web build
+    needs: [android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy newest build to index.html
+        run: |
+          set -e
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          echo "web build: $SRC"
+          cp "$SRC" index.html
+      - name: Commit index.html
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          if git diff --quiet -- index.html; then echo "index.html уже актуален"; exit 0; fi
+          git add index.html
+          git commit -m "web: $(ls minifront-*.html | sort -V | tail -1) → index.html"
+          git push
