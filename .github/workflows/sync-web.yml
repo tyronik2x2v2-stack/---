@@ -1,0 +1,46 @@
+name: Sync web build
+# Кладёт последнюю сборку игры в index.html — из него собирается веб-версия (GitHub Pages).
+# Так веб-версия обновляется вручную, без нового релиза APK/IPA.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Файл сборки, например minifront-0.22.14.html (пусто — самый новый)'
+        required: false
+        default: ''
+      build:
+        description: 'Заодно собрать APK/IPA (release)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick file
+        run: |
+          set -e
+          SRC="${{ inputs.file }}"
+          if [ -z "$SRC" ]; then SRC=$(ls minifront-*.html | sort -V | tail -1); fi
+          test -f "$SRC"
+          echo "SRC=$SRC" >> "$GITHUB_ENV"
+          echo "Использую $SRC"
+      - name: Copy to index.html
+        run: cp "$SRC" index.html
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git commit -m "web: $SRC → index.html" || echo "изменений нет"
+          git push
+      - name: Trigger release build
+        if: ${{ inputs.build }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run release.yml
