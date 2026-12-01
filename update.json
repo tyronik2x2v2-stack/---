@@ -1,8 +1,8 @@
 {
-  "version": "0.22.15",
+  "version": "0.22.16",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "Обновление 0.22.15: из меню убрана кнопка «играть на iPhone» — веб-версия открывается по ссылке. Остальное как в 0.22.14: игра в браузере без сертификата и офлайн, библиотеки внутри файла, чистый кадр без искажений дрона.",
+  "notes": "Обновление 0.22.16: игра официально доступна по ссылке — на iPhone без сертификата: tyronik2x2v2-stack.github.io/---/ , «Поделиться» → «На экран „Домой“», работает офлайн. Сайт всегда собирается из последней версии игры.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }

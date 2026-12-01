@@ -36,6 +36,15 @@ jobs:
       - name: Prepare site
         run: |
           set -e
+          # index.html всегда = последняя сборка minifront-*.html. Так сайт не может «отстать»,
+          # даже если коммит с копией не доехал или сборка сделана в ветке.
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          if [ -n "$SRC" ]; then
+            echo "site build: $SRC"
+            cp "$SRC" index.html
+            VER=$(grep -o 'class="ver">[0-9.]*' index.html | grep -o '[0-9][0-9.]*' | head -1)
+            sed -i "s/\"version\": *\"[0-9.]*\"/\"version\": \"$VER\"/" update.json || true
+          fi
           mkdir -p site
           cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png update.json site/
           touch site/.nojekyll

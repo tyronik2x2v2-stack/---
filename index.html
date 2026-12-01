@@ -779,7 +779,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.15</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.16</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="hPromo"><div class="pg"><b id="hPromoTx">АКЦИЯ: каждому +200 кредитов</b><button id="hPromoGo">ЗАБРАТЬ 200 КР.</button></div><div class="pbar"><i id="hPromoBar"></i></div><small id="hPromoCd">до конца акции 1:00:00</small></div>
 <nav class="mnav"><button id="mBR" class="hero">КОРОЛЕВСКАЯ БИТВА</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mNet" class="navnet">ПО СЕТИ<small>список серверов · свой сервер · интернет и Wi‑Fi</small></button><button id="mCamp">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav><div id="hOnline"><span class="ol"><i class="dot" id="olDot"></i>⬇ игру скачали: <b id="olDl">—</b> раз</span></div>
@@ -929,7 +929,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 <button id="guGo" type="button">ОБНОВИТЬ ИГРУ</button>
 <button id="guWeb" type="button">ИГРАТЬ В БРАУЗЕРЕ</button>
 <button id="guRetry" type="button" class="sec">СКАЧАТЬ ЕЩЁ РАЗ</button>
-<small>Твой прогресс, кредиты и покупки сохранятся. На Android файл скачается сам и сразу откроется установка. На iPhone сертификат не нужен: «ИГРАТЬ В БРАУЗЕРЕ» открывает актуальную версию — её же можно добавить на экран «Домой».</small></div></div>
+<small>Твой прогресс, кредиты и покупки сохранятся. Android: файл скачается сам и сразу откроется установка. iPhone: «ОТКРЫТЬ ВЕБ-ВЕРСИЮ» — свежая версия в браузере, сертификат не нужен, ссылку можно добавить на экран «Домой».</small></div></div>
 <div id="updAsk"><div class="uawrap"><h2 id="updAskH">ОБНОВЛЕНИЕ</h2><div id="updAskT">Скачивание не удалось</div>
 <div class="ualist" id="updAskL"></div><small class="uahelp">Открой ссылку — файл скачается в «Загрузки». На Android: разреши установку из браузера и открой APK. На iPhone: подпиши IPA (AltStore, Sideloadly, Xcode).</small>
 <div class="uarow"><button id="updAskGo" type="button">СКАЧАТЬ ЕЩЁ РАЗ</button><button id="updAskX" class="sec" type="button">ЗАКРЫТЬ</button></div></div></div>
@@ -963,7 +963,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.15';
+const APPVER='0.22.16';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -3391,7 +3391,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.15',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.16',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
@@ -3996,7 +3996,10 @@ const natKind=()=>(typeof NAT!=='undefined'&&NAT.kind)||'';
 // играть без сертификата: открыл ссылку — играешь, «На экран „Домой“» — запускается как приложение
 // и работает без интернета. Сюда же ведёт обязательное обновление на iOS.
 const WEB_URL='https://tyronik2x2v2-stack.github.io/---/';
-const webGo=()=>{try{window.open(WEB_URL,'_blank','noopener')||(location.href=WEB_URL)}catch(e){location.href=WEB_URL}};
+const webGo=()=>{
+ // если игра уже открыта в браузере с того же адреса — просто перезагружаем страницу (свежая версия)
+ try{if(natKind()===''&&/tyronik2x2v2-stack\.github\.io$/.test(location.hostname)){location.reload();return}}catch(e){}
+ try{window.open(WEB_URL,'_blank','noopener')||(location.href=WEB_URL)}catch(e){location.href=WEB_URL}};
 // В приложении GitHub API зовём через нативный слой (у WebView свой origin и CORS), в браузере — обычным fetch.
 // 0.15.1: Android отвечает АСИНХРОННО через window.__updFetchDone — раньше запрос уходил
 // в неизвестную команду моста, проверка молча падала и надпись «вышло обновление» не появлялась.
