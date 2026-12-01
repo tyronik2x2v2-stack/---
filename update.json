@@ -1,8 +1,8 @@
 {
-  "version": "0.22.26",
+  "version": "0.22.27",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.22.26: убрана акция за просмотр видео; картинка больше не пиксельная (полное внутреннее разрешение, ровный рендер на слабых и в сети); «Штурм подъезда» — синие держат подъезд, жёлтые идут в штурм; кнопка «НАЧАТЬ БОЙ»; рейтинг у всех игроков; вход на сервер под VPN работает; на главном — «Общий онлайн» (каждые 10 секунд).",
+  "notes": "0.22.27: кнопка «Обновить» в игре больше не зависит от iOS-сборки: Android ждёт только APK, iPhone — обновляется через браузер. Само обновление 0.22.27: как обычно (см. 0.22.26).",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
