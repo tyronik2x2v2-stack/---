@@ -401,11 +401,6 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
  background:linear-gradient(180deg,#ffd869,#e0a32e);color:#1a1404;min-height:52px;font-weight:700}
 #gateUpd button.sec{background:#1b231d;color:#dfe7dd;border:1px solid #ffffff26;font-size:14px;min-height:46px}
 #gateUpd small{font:11px/1.5 system-ui,sans-serif;opacity:.55}
-/* 0.22.14: кнопка веб-версии (для iPhone — играть без сертификата) */
-#mWeb{display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid #7fd4ff55;background:#0f1a1fdd;
- color:#dff1ff;padding:10px 14px!important;border-left:4px solid #7fd4ff!important;
- font-family:"Russo One",sans-serif;font-size:16px!important;letter-spacing:.06em;min-height:52px;cursor:pointer}
-#mWeb small{font:11px/1.3 system-ui,sans-serif;letter-spacing:0;opacity:.7}
 /* 0.22.9: кнопка включения гироскопа */
 #gyrBtn{position:fixed;z-index:46;left:50%;bottom:calc(12px + var(--sb,0px));transform:translateX(-50%);display:none;
  font:inherit;font-size:12px;letter-spacing:.04em;padding:9px 16px;border:1px solid #ffffff2e;border-radius:999px;
@@ -784,7 +779,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.14</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.15</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="hPromo"><div class="pg"><b id="hPromoTx">АКЦИЯ: каждому +200 кредитов</b><button id="hPromoGo">ЗАБРАТЬ 200 КР.</button></div><div class="pbar"><i id="hPromoBar"></i></div><small id="hPromoCd">до конца акции 1:00:00</small></div>
 <nav class="mnav"><button id="mBR" class="hero">КОРОЛЕВСКАЯ БИТВА</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mNet" class="navnet">ПО СЕТИ<small>список серверов · свой сервер · интернет и Wi‑Fi</small></button><button id="mCamp">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav><div id="hOnline"><span class="ol"><i class="dot" id="olDot"></i>⬇ игру скачали: <b id="olDl">—</b> раз</span></div>
@@ -793,7 +788,6 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 <div id="hShopSig" role="button" tabindex="0" aria-label="Магазин кейсов"><b>МАГАЗИН</b><span>кейсы · инвентарь</span><small id="hShopCr">0 кр.</small></div>
 <div id="hOnBox"><i class="pulse"></i><span>сейчас в сети: <b id="hOnN">—</b></span><small id="hOnS">считаю…</small><small id="hOnD">сегодня заходили: —</small></div>
 </div>
-<button id="mWeb" class="webbtn">🌐 ИГРАТЬ НА iPhone<small>без сертификата · в браузере · ставится на экран «Домой»</small></button>
 <button id="mRate" class="ratebtn">🏆 РЕЙТИНГ<small>лучшие игроки по убийствам и K/D</small></button>
 <p id="rec"></p></div><div id="net" class="scr" style="display:none"><div class="shead"><button class="back" id="nBack">← Назад</button><h2>Игра по сети</h2></div>
 <div id="nA" class="npane">
@@ -969,7 +963,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.14';
+const APPVER='0.22.15';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -3378,7 +3372,6 @@ $('mShop').onclick=()=>{shopRender();scr(4)};$('mProf').onclick=()=>{profRender(
   if(hs){hs.onclick=openShop;hs.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openShop()}}}
   const mr=$('mRate');if(mr)mr.onclick=()=>{if(typeof rateOpen==='function')rateOpen()};
   // 0.22.14: iPhone — играть без сертификата в браузере
-  const mw=$('mWeb');if(mw)mw.onclick=()=>{try{window.open(WEB_URL,'_blank','noopener')||(location.href=WEB_URL)}catch(e){location.href=WEB_URL}};
   const rt=$('rateTabs');if(rt)rt.onclick=e=>{const b=e.target.closest('button[data-s]');if(b)rateSort(b.dataset.s)};
   const rs=$('rateSync');if(rs)rs.onclick=()=>{rs.disabled=1;brSubmit().then(()=>{shopMsg&&shopMsg('Статистика отправлена в рейтинг');rateRender()}).catch(e=>{rs.disabled=0;try{shopMsg('Не отправлено: '+e.message)}catch(er){}})};
   const gs=$('guGo');if(gs)gs.onclick=()=>{try{updGo()}catch(e){}};
@@ -3398,7 +3391,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.14',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.15',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
