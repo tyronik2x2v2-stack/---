@@ -1,8 +1,8 @@
 {
-  "version": "0.22.21",
+  "version": "0.22.22",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "Обновление 0.22.21: в разделе «По сети» теперь единый общий сервер «Скилловый Сервер» с режимом «Обычный — Команда на команду» (Жёлтые против Синих), открытый для всех игроков при наличии интернета.",
+  "notes": "Обновление 0.22.22: исправлен вход владельца в аккаунт Qweeky (Qweeky_Create) с сохранением всего прогресса, кредитов, VIP и мгновенной активацией статуса 👑 ВЛАДЕЛЕЦ.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }

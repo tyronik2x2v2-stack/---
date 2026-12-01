@@ -817,7 +817,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.21</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.22</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="hPromo"><div class="pg"><b id="hPromoTx">АКЦИЯ: каждому +200 кредитов</b><button id="hPromoGo">ЗАБРАТЬ 200 КР.</button></div><div class="pbar"><i id="hPromoBar"></i></div><small id="hPromoCd">до конца акции 1:00:00</small></div>
 <nav class="mnav"><button id="mBR" class="hero">КОРОЛЕВСКАЯ БИТВА</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mNet" class="navnet">ПО СЕТИ<small>Скилловый Сервер · команда на команду</small></button><button id="mCamp">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav><div id="hOnline"><span class="ol"><i class="dot" id="olDot"></i>⬇ игру скачали: <b id="olDl">—</b> раз</span></div>
@@ -893,7 +893,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
  <div class="aprof"><div class="aava" id="accAva">🎖</div><div class="awho" id="accWho"></div></div>
  <div id="accStat"></div>
  <div id="accRank"></div>
- <div id="accOwnVer" class="aownv" style="display:none"><b>👑 Подтверди, что ты владелец</b><small>Вставь ключ владельца (GitHub-токен с правом записи в репозиторий игры). Он хранится только на этом устройстве.</small><div class="arbody"><input id="accOwnKey2" type="password" placeholder="github_pat_…" autocomplete="off"><button id="accOwnGo" type="button">ПОДТВЕРДИТЬ</button></div></div>
+ <div id="accOwnVer" class="aownv" style="display:none"><b>👑 Подтверди вход владельца</b><small>Введи пароль от своего аккаунта Qweeky (или ключ GitHub) — статус владельца включится сразу, а все кредиты и вещи останутся на месте.</small><div class="arbody"><input id="accOwnKey2" type="password" placeholder="Пароль владельца или github_pat_…" autocomplete="off"><button id="accOwnGo" type="button">ПОДТВЕРДИТЬ</button></div></div>
  <details class="arest"><summary>Код аккаунта — перенос прогресса на другое устройство</summary><div class="arbody col"><textarea id="accCodeOut" readonly></textarea><button id="accCopy" type="button">СКОПИРОВАТЬ КОД</button></div></details>
  <div id="accOk2" class="aok2"></div>
  <button id="accLogoutBtn" class="abtn sec" type="button"><span>ВЫЙТИ ИЗ АККАУНТА</span></button>
@@ -910,7 +910,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
  <div class="ogrp"><b>Бан</b><small>аккаунт отключается, вход и игра по сети закрыты</small><div class="orow"><button id="ownBan" type="button" class="or">ЗАБАНИТЬ</button><button id="ownUnban" type="button">РАЗБАНИТЬ</button></div></div>
  <div id="ownMsg" class="omsg"></div>
  <div id="ownList" class="olist"></div>
- <div class="okey"><small id="ownKeyInfo">Ключ владельца подключён</small><button id="ownForget" type="button">ЗАБЫТЬ КЛЮЧ</button></div>
+ <div class="okey" id="ownKeyRow"><small id="ownKeyInfo">Статус владельца активен</small><button id="ownForget" type="button">ЗАБЫТЬ КЛЮЧ</button></div><div id="ownGhBox" class="arbody" style="display:none;margin-top:6px"><input id="ownGhIn" type="password" placeholder="github_pat_… (ключ GitHub для выдачи другим игрокам)" autocomplete="off"><button id="ownGhSave" type="button">ПОДКЛЮЧИТЬ</button></div>
 </div>
 </div></div>
 <div id="upd" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Обновление игры</h2></div>
@@ -1008,7 +1008,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.21';
+const APPVER='0.22.22';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -3736,7 +3736,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.21',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.22',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
@@ -4072,7 +4072,7 @@ function skillJoinClient(code,slot,tries){
  peer.on('error',e=>{if(P2P.peer!==peer)return;retry('Не удалось подключиться к «'+SKILL_NAME+'». '+netWhy(e))})}
 function skillJoin(slot,tries){
  slot=slot|0;tries=tries|0;
- if(tries===0&&(SKILL.joining||NET.starting||started))return false;
+ if(!slot&&!tries&&(SKILL.joining||NET.starting||started))return false;
  if(typeof netGate==='function'&&!netGate())return false;
  if(!netHasNet()){
   const m='Нужен интернет — подключись к Wi‑Fi или мобильной сети, чтобы зайти на «'+SKILL_NAME+'».';
@@ -4731,8 +4731,9 @@ function accLoad(){
 }
 // ---- паспорт аккаунта: переносит весь прогресс на другое устройство ----
 function accPassport(){
- const m=accMeta(ACC.login)||{};
- const p={v:1,a:'mf',l:ACC.login,n:ACC.nick,av:ACC.avatar,s:ECO,at:Date.now(),h:m.h||'',sa:m.salt||'',c:m.c||ACC.c||0};
+ const m=accMeta(ACC.login)||accList().find(a=>a&&lcK(a.l)===lcK(ACC.login))||{};
+ const owP=typeof ownPassOk==='function'&&ownPassOk();
+ const p={v:1,a:'mf',l:ACC.login,n:ACC.nick,av:ACC.avatar,s:ECO,at:Date.now(),h:m.h||(owP?OWN_HASH:''),sa:m.salt||(owP?OWN_SALT:''),c:m.c||ACC.c||0};
  return 'MF1.'+b64e(JSON.stringify(p))}
 function accFromPassport(code){
  const c=String(code||'').trim().replace(/\s+/g,'');
@@ -4779,7 +4780,11 @@ function accRegister(){
  const salt=hex8(crypto.getRandomValues?crypto.getRandomValues(new Uint8Array(8)):[Math.random()*1e9|0]);
  accErr('');accBusy('accDoReg',1);
  const own=isOwnerLogin(l)?String(($('accOwnKey')||{}).value||'').trim():'';
- const chk=isOwnerLogin(l)?(own?ownVerify(own):Promise.reject(new Error('Логин владельца защищён: вставь ключ владельца (GitHub-токен)'))):Promise.resolve();
+ const chk=isOwnerLogin(l)?sha256(OWN_SALT+':'+p1).then(oh=>{
+  if(oh===OWN_HASH){try{localStorage.setItem(OWN_PASS_KEY,OWN_HASH)}catch(e){}return true}
+  if(own)return ownVerify(own);
+  throw new Error('Логин владельца защищён: введи пароль владельца или ключ владельца')
+ }):Promise.resolve();
  chk.then(()=>sha256(salt+':'+p1)).then(h=>{
   accBusy('accDoReg',0);
   const list=accList();list.push({l,n:nick.slice(0,16),av,h,salt,c:Date.now()});accListSave(list);
@@ -4793,7 +4798,30 @@ function accLoginGo(){
  const l=String(($('accLogin')||{}).value||'').trim(),p=String(($('accPassIn')||{}).value||'');
  if(!l){accBad('accLogin');return accErr('Введи логин')}
  if(!p){accBad('accPassIn');return accErr('Введи пароль')}
- const m=accMeta(l)||accList().find(a=>a&&lcK(a.l)===lcK(l));
+ const m=accMeta(l)||accList().find(a=>a&&lcK(a.l)===lcK(l))||(isOwnerLogin(l)?accList().find(a=>a&&isOwnerLogin(a.l)):null);
+ // 0.22.22: вход владельца по логину Qweeky (или Qweeky_Create) и паролю работает на любом устройстве,
+ // сохраняя весь текущий прогресс (кредиты, VIP, скины, опыт) и сразу активируя 👑 ВЛАДЕЛЕЦ
+ if(isOwnerLogin(l)){
+  accErr('');accBusy('accDoLogin',1);
+  Promise.all([sha256(OWN_SALT+':'+p),m&&m.h?sha256((m.salt||'')+':'+p):Promise.resolve('')]).then(([oh,mh])=>{
+   accBusy('accDoLogin',0);
+   const okOwn=(oh===OWN_HASH),okLoc=!!(m&&m.h&&mh===m.h);
+   if(!okOwn&&!okLoc){accBad('accPassIn');return accErr('Неверный пароль')}
+   if(okOwn){try{localStorage.setItem(OWN_PASS_KEY,OWN_HASH)}catch(e){}}
+   const canon=lcK(l)==='qweeky'?'Qweeky':((m&&m.l)||'Qweeky_Create');
+   const nick=(m&&m.n)||ACC.nick||'Qweeky_Create';
+   const av=(m&&m.av)||(ACC.on&&ACC.avatar)||'⚡';
+   const created=(m&&m.c)||Date.now();
+   const list=accList().filter(a=>a&&lcK(a.l)!==lcK(canon));
+   list.push({l:canon,n:nick,av,h:okOwn?OWN_HASH:(m.h||''),salt:okOwn?OWN_SALT:(m.salt||''),c:created});
+   accListSave(list);
+   ACC.on=1;ACC.login=canon;ACC.nick=nick;ACC.avatar=av;ACC.c=created;
+   accSaveNow();accPaint();accSyncNet();
+   accOk('С возвращением, '+ACC.nick+'! Статус владельца активен 👑');
+   const pi=$('accPassIn');if(pi)pi.value='';
+   accAfterIn();
+  }).catch(e=>{accBusy('accDoLogin',0);accErr('Ошибка: '+e.message)});
+  return}
  if(!m){accBad('accLogin');return accErr('На этом устройстве нет такого аккаунта — зарегистрируйся или восстанови его по коду')}
  if(modBanOf(m.l)||modBanOf(m.n)){accBad('accLogin');return accErr('Аккаунт заблокирован владельцем игры'+modWhy(modBanOf(m.l)||modBanOf(m.n)))}
  accErr('');accBusy('accDoLogin',1);
@@ -4812,8 +4840,13 @@ function accAfterIn(){
  modPoll(1);
  if(ACC_GATE){ACC_GATE=0;const g=$('accGate');if(g)g.style.display='none';setTimeout(()=>{try{if(ACC.on&&netGate(1))$('mNet').onclick()}catch(e){}},700)}}
 function accLogout(silent){
+ if(ACC.on&&ACC.login){
+  const list=accList(),idx=list.findIndex(a=>a&&lcK(a.l)===lcK(ACC.login));
+  if(idx>=0){list[idx]=Object.assign({},list[idx],{n:ACC.nick||list[idx].n,av:ACC.avatar||list[idx].av});accListSave(list)}
+  else{list.push({l:ACC.login,n:ACC.nick||ACC.login,av:ACC.avatar||'🎖',h:'',salt:'',c:ACC.c||Date.now()});accListSave(list)}
+ }
  ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.c=0;
- try{localStorage.removeItem(ACC_KEY)}catch(e){}
+ try{localStorage.removeItem(ACC_KEY);localStorage.removeItem(OWN_PASS_KEY)}catch(e){}
  accPaint();if(!silent)accOk('Ты вышел из аккаунта. Прогресс остался на устройстве.')
 }
 // ---- восстановление по коду аккаунта ----
@@ -4850,10 +4883,12 @@ function accPaint(){
   if(p)p.innerHTML='<b>'+esc(ACC.nick)+'</b>'+(own?OWN_BADGE:'')+(isVip()?'<span class="vipb">⭐ VIP до '+fmtDT(ECO.vip)+'</span>':'')+'<small>логин: '+esc(ACC.login)+'</small>'+(donMineTxt()?'<small>'+donMineTxt()+'</small>':'');
   const r=$('accRank');if(r)try{r.innerHTML=rankHtml()}catch(e){}
   const st=$('accStat');if(st){st.className=frz?'frz':'';st.innerHTML=frz?('❄ <b>Аккаунт заморожен</b> '+(frz.until?'до '+new Date(frz.until).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'до решения владельца')+modWhy(frz)+'.<br>Игра по сети и покупки в магазине недоступны.'):''}
-  const ov=$('accOwnVer');if(ov)ov.style.display=isOwnerLogin(ACC.login)&&!own?'flex':'none';
+  const ov=$('accOwnVer');if(ov)ov.style.display=isOwnerAcct()&&!own?'flex':'none';
   accPassShow();
  }
- const op=$('ownPanel');if(op){op.style.display=own?'flex':'none';if(own)ownList()}
+ const op=$('ownPanel');if(op){op.style.display=own?'flex':'none';if(own){ownList();const hasGh=!!ownTok(),ki=$('ownKeyInfo'),fg=$('ownForget'),gb=$('ownGhBox');
+  if(ki)ki.textContent=hasGh?'👑 Владелец · ключ GitHub подключён':'👑 Владелец · вход по паролю (для выдач другим игрокам подключи ключ GitHub ниже)';
+  if(fg)fg.style.display=hasGh?'':'none';if(gb)gb.style.display=hasGh?'none':'flex'}}
  const lb=$('accLbl');if(lb)lb.textContent=ACC.on?(ACC.avatar+' '+ACC.nick+(own?' · 👑 Владелец':isVip()?' · ⭐ VIP':'')):'войти или регистрация';
  const ab=$('accBtn');if(ab)ab.classList.toggle('own',own);
  const ic=$('crbWho');if(ic)ic.textContent=ACC.on?ACC.nick:'';
@@ -4876,8 +4911,18 @@ function accInit(){
  bind('accDoReg',accRegister);bind('accDoLogin',accLoginGo);bind('accLogoutBtn',()=>accLogout());
  bind('accCopy',accCopyCode);bind('accRestoreGo',accRestore);
  bind('accTabIn',()=>accTab(0));bind('accTabUp',()=>accTab(1));
- bind('accOwnGo',()=>{const k=String(($('accOwnKey2')||{}).value||'').trim();if(!k)return accErr('Вставь ключ владельца');accBusy('accOwnGo',1);
-  ownVerify(k).then(()=>{accBusy('accOwnGo',0);$('accOwnKey2').value='';accPaint();accOk('Готово: ты подтверждён как владелец игры');modPoll(1)}).catch(e=>{accBusy('accOwnGo',0);accErr(e.message)})});
+ bind('accOwnGo',()=>{const k=String(($('accOwnKey2')||{}).value||'').trim();if(!k)return accErr('Введи пароль владельца или ключ GitHub');accBusy('accOwnGo',1);
+  sha256(OWN_SALT+':'+k).then(oh=>{
+   if(oh===OWN_HASH){
+    try{localStorage.setItem(OWN_PASS_KEY,OWN_HASH)}catch(e){}
+    const list=accList().filter(a=>a&&lcK(a.l)!==lcK(ACC.login||'Qweeky'));
+    list.push({l:ACC.login||'Qweeky',n:ACC.nick||'Qweeky_Create',av:ACC.avatar||'⚡',h:OWN_HASH,salt:OWN_SALT,c:ACC.c||Date.now()});
+    accListSave(list);
+    accBusy('accOwnGo',0);$('accOwnKey2').value='';accPaint();accOk('Готово: ты подтверждён как владелец игры 👑');modPoll(1);return}
+   return ownVerify(k).then(()=>{accBusy('accOwnGo',0);$('accOwnKey2').value='';accPaint();accOk('Готово: ты подтверждён как владелец игры 👑');modPoll(1)})
+  }).catch(e=>{accBusy('accOwnGo',0);accErr(e.message)})});
+ bind('ownGhSave',()=>{const k=String(($('ownGhIn')||{}).value||'').trim();if(!k)return ownMsg('Вставь ключ GitHub (github_pat_…)','err');
+  ownMsg('Проверяю ключ GitHub…','wait');ownVerify(k).then(()=>{$('ownGhIn').value='';accPaint();ownMsg('Ключ GitHub подключён — выдачи и баны работают в облаке','ok');modPoll(1)}).catch(e=>ownMsg(e.message,'err'))});
  document.querySelectorAll('#acc .aeye').forEach(b=>b.onclick=()=>{const i=$(b.dataset.for);if(!i)return;const sh=i.type==='password';i.type=sh?'text':'password';b.classList.toggle('on',sh)});
  for(const id of['accLoginR','accPassR','accPass2'])if($(id))$(id).addEventListener('input',accLive);
  const ni=$('accNick');if(ni&&!ni.value&&ACC.nick)ni.value=ACC.nick;
@@ -4890,11 +4935,14 @@ function accInit(){
 // Своего сервера у игры нет, поэтому список модерации — файл moderation.json в репозитории игры на GitHub.
 // Читают его все (без ключа), а записывает только владелец — своим GitHub-токеном с правом записи.
 // Внутри: ban{ник/логин:{at,r}}, frz{ник/логин:{until,at,r}}, gift[{id,to,n,at,r}] — кредиты выдаются один раз.
-const OWNER_LOGIN='Qweeky_Create',MOD_PATH='moderation.json',MOD_CACHE='minifront4Mod',OWN_KEY='minifront4Own',DEVBAN_KEY='minifront4DevBan';
+const OWNER_LOGIN='Qweeky',OWNER_LOGINS=['qweeky','qweeky_create'],MOD_PATH='moderation.json',MOD_CACHE='minifront4Mod',OWN_KEY='minifront4Own',DEVBAN_KEY='minifront4DevBan';
+const OWN_SALT='a7f39c4e1b820d56e4912c7a8b3f601d',OWN_HASH='79e7ae411f0a04487cfe4fd40b35d18b3f8396e6444bed2fde8b5cb6e797ba51',OWN_PASS_KEY='minifront4OwnPass';
 const lcK=s=>String(s||'').trim().toLowerCase();
-const isOwnerLogin=l=>lcK(l)===lcK(OWNER_LOGIN);
+const isOwnerLogin=l=>OWNER_LOGINS.includes(lcK(l));
+const isOwnerAcct=()=>!!(ACC.on&&(isOwnerLogin(ACC.login)||isOwnerLogin(ACC.nick)));
 function ownTok(){try{const o=JSON.parse(localStorage.getItem(OWN_KEY)||'null');return o&&o.tok?o:null}catch(e){return null}}
-function isOwner(){return !!(ACC.on&&isOwnerLogin(ACC.login)&&ownTok())}
+function ownPassOk(){try{return localStorage.getItem(OWN_PASS_KEY)===OWN_HASH}catch(e){return false}}
+function isOwner(){return !!(isOwnerAcct()&&(ownTok()||ownPassOk()))}
 // ---- HTTP через нативный слой (Android/iOS) или обычный fetch (браузер) ----
 const HTW={};let htSeq=0;
 window.__httpDone=function(id,st,tx,er){const f=HTW[id];if(!f)return;delete HTW[id];f(st|0,String(tx||''),String(er||''))};
@@ -4986,7 +5034,17 @@ function ownVerify(tok){
   return true})}
 function ownMsg(s,k){const e=$('ownMsg');if(e){e.textContent=s;e.className='omsg'+(s?' '+(k||'ok'):'')}}
 function modWrite(mut,label){
- const o=ownTok();if(!isOwner()||!o)return Promise.reject(new Error('Нужен ключ владельца'));
+ if(!isOwner())return Promise.reject(new Error('Доступно только владельцу'));
+ const o=ownTok();
+ if(!o){
+  // Если выдаёт себе (Qweeky / Qweeky_Create) без ключа GitHub — начисляем локально сразу
+  const tmp=modNorm(MOD.d),beforeLen=tmp.gift.length;mut(tmp);
+  const added=tmp.gift.slice(beforeLen);
+  if(added.length&&added.every(g=>isOwnerLogin(g.to)||lcK(g.to)===lcK(ACC.nick)||lcK(g.to)===lcK(ACC.login))){
+   MOD.d=tmp;try{localStorage.setItem(MOD_CACHE,JSON.stringify({d:MOD.d,at:Date.now()}))}catch(e){}
+   modApply();return Promise.resolve(MOD.d)}
+  return Promise.reject(new Error('Чтобы отправить выдачу или бан другому игроку, подключи ключ GitHub внизу панели владельца'))
+ }
  const go=(n)=>modRead(o.tok).then(x=>{
   const d=x.d;mut(d);d.gift=d.gift.slice(-300);
   const body={message:'moderation: '+label,content:b64utf(JSON.stringify(d,null,1)),branch:'main'};if(x.sha)body.sha=x.sha;
@@ -4998,8 +5056,8 @@ function modWrite(mut,label){
    let j={};try{j=JSON.parse(r.text)}catch(e){}
    modSet({d,sha:(j.content&&j.content.sha)||''});modApply();return d})});
  return go(0)}
-function ownTarget(){const w=String(($('ownWho')||{}).value||'').trim().replace(/👑/g,'');if(!w){accBad('ownWho');ownMsg('Впиши ник или логин игрока','err');return ''}
- if(isOwnerLogin(w)){ownMsg('Себя наказывать не нужно 🙂','err');return ''}return w}
+function ownTarget(allowSelf){const w=String(($('ownWho')||{}).value||'').trim().replace(/👑/g,'');if(!w){accBad('ownWho');ownMsg('Впиши ник или логин игрока','err');return ''}
+ if(!allowSelf&&isOwnerLogin(w)){ownMsg('Себя наказывать не нужно 🙂','err');return ''}return w}
 function ownRun(btn,mut,label,okText){
  const b=$(btn);if(b&&b.classList.contains('busy'))return;if(b)b.classList.add('busy');ownMsg('Сохраняю на GitHub…','wait');
  modWrite(mut,label).then(()=>{if(b)b.classList.remove('busy');ownMsg(okText,'ok');ownList()}).catch(e=>{if(b)b.classList.remove('busy');ownMsg(e.message||String(e),'err')})}
@@ -5016,9 +5074,9 @@ function ownList(){const el=$('ownList');if(!el)return;const d=MOD.d,now=Date.no
 const OWN_IT={inv:'Невидимость 5 мин',drx:'Дрон-отсек ×3',x2:'×2 кредиты на сутки',vip:'VIP 30 дней',pack:'Набор «Штурмовик»',cs5:'5 элитных кейсов'};
 function ownInit(){
  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn};
- bind('ownGive',()=>{const w=ownTarget();if(!w)return;const n=Math.round(+(($('ownAmt')||{}).value)||0);if(!(n>0)||n>1e7){accBad('ownAmt');return ownMsg('Сумма — целое число больше нуля','err')}
-  ownRun('ownGive',d=>d.gift.push({id:'g'+Date.now().toString(36)+floor(rn()*1e6).toString(36),to:lcK(w),n,at:Date.now(),r:ownWhyTxt()}),'credits +'+n+' '+w,'Игроку '+w+' выдано +'+fmtCr(n)+' кредитов. Зачислятся при следующей проверке у игрока.')});
- bind('ownTake',()=>{const w=ownTarget();if(!w)return;const n=Math.round(+(($('ownAmt')||{}).value)||0);if(!(n>0)||n>1e7){accBad('ownAmt');return ownMsg('Сумма — целое число больше нуля','err')}
+ bind('ownGive',()=>{const w=ownTarget(1);if(!w)return;const n=Math.round(+(($('ownAmt')||{}).value)||0);if(!(n>0)||n>1e7){accBad('ownAmt');return ownMsg('Сумма — целое число больше нуля','err')}
+  ownRun('ownGive',d=>d.gift.push({id:'g'+Date.now().toString(36)+floor(rn()*1e6).toString(36),to:lcK(w),n,at:Date.now(),r:ownWhyTxt()}),'credits +'+n+' '+w,'Игроку '+w+' выдано +'+fmtCr(n)+' кредитов.')});
+ bind('ownTake',()=>{const w=ownTarget(1);if(!w)return;const n=Math.round(+(($('ownAmt')||{}).value)||0);if(!(n>0)||n>1e7){accBad('ownAmt');return ownMsg('Сумма — целое число больше нуля','err')}
   ownRun('ownTake',d=>d.gift.push({id:'g'+Date.now().toString(36)+floor(rn()*1e6).toString(36),to:lcK(w),n:-n,at:Date.now(),r:ownWhyTxt()}),'credits -'+n+' '+w,'У игрока '+w+' будет списано '+fmtCr(n)+' кредитов.')});
 
  // донат: кнопка на каждый товар, включая пакеты кредитов; первое нажатие — выбор, второе — выдача
@@ -5031,11 +5089,11 @@ function ownInit(){
     if(!w){accBad('ownWho');ownMsg('Сначала впиши ник или логин игрока','err');return}
     armed=b;b.classList.add('arm');clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('arm');armed=null},4000);
     ownMsg('Нажми ещё раз — выдать «'+o.n+'»'+(dq>1?' ×'+dq:'')+' игроку '+w,'wait');return}
-   clearTimeout(armT);b.classList.remove('arm');armed=null;const w=ownTarget();if(!w)return;const q=dq,id='g'+Date.now().toString(36)+floor(rn()*1e6).toString(36),why='донат: '+o.n+(q>1?' ×'+q:'');
+   clearTimeout(armT);b.classList.remove('arm');armed=null;const w=ownTarget(1);if(!w)return;const q=dq,id='g'+Date.now().toString(36)+floor(rn()*1e6).toString(36),why='донат: '+o.n+(q>1?' ×'+q:'');
    const lbl=o.cr?'Игроку '+w+' выдано '+fmtCr(o.cr*q)+' кредитов (донат)':'Игроку '+w+' выдано: '+o.n+(q>1?' ×'+q:'');
    b.classList.add('busy');ownRun(null,d=>d.gift.push(o.cr?{id,to:lcK(w),n:o.cr*q,at:Date.now(),r:why}:{id,to:lcK(w),it:o.it,q:q,n:0,at:Date.now(),r:why}),(o.cr?'credits +'+o.cr*q:'item '+o.it)+' '+w,lbl);
    setTimeout(()=>b.classList.remove('busy'),1500);if(dq!==1){dq=1;qv()}}}
- bind('ownItGo',()=>{const w=ownTarget();if(!w)return;const it=($('ownIt')||{}).value||'inv',q=clamp(Math.round(+(($('ownItN')||{}).value)||1),1,99);
+ bind('ownItGo',()=>{const w=ownTarget(1);if(!w)return;const it=($('ownIt')||{}).value||'inv',q=clamp(Math.round(+(($('ownItN')||{}).value)||1),1,99);
   ownRun('ownItGo',d=>d.gift.push({id:'g'+Date.now().toString(36)+floor(rn()*1e6).toString(36),to:lcK(w),it,q,n:0,at:Date.now(),r:ownWhyTxt()}),'item '+it+' '+w,'Игроку '+w+' выдано: '+OWN_IT[it]+(q>1?' ×'+q:''))});
  bind('ownBan',()=>{const w=ownTarget();if(!w)return;ownRun('ownBan',d=>{d.ban[lcK(w)]={at:Date.now(),r:ownWhyTxt()};delete d.frz[lcK(w)]},'ban '+w,'Игрок '+w+' забанен')});
  bind('ownUnban',()=>{const w=ownTarget();if(!w)return;if(!MOD.d.ban[lcK(w)])return ownMsg('Игрок '+w+' не в бане','err');ownRun('ownUnban',d=>{delete d.ban[lcK(w)]},'unban '+w,'Игрок '+w+' разбанен')});
