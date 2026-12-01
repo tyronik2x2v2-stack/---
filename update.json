@@ -1,8 +1,8 @@
 {
-  "version": "0.22.18",
+  "version": "0.22.19",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "Обновление 0.22.18: рынок починен — вместо молчавшего хранилища теперь открытый канал, кнопка «СВЯЗЬ?» показывает, что именно не отвечает, а при обрыве видны свои лоты из локальной копии. Продажа по-прежнему только цена.",
+  "notes": "Обновление 0.22.19: починены картинки в рынке — раньше превью растягивалось на весь экран и закрывало кнопки, из-за чего нельзя было продать скин или форму. Теперь картинка всегда в рамке карточки, кнопки нажимаются.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }

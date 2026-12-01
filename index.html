@@ -413,9 +413,14 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 .mknew{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .mknew button{font:13px "Russo One",sans-serif;background:var(--wr);color:#1a1404;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
 .mknew span{font:12px system-ui,sans-serif;opacity:.6}
-.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-items:start}
+.mkcard{position:relative;z-index:0}
+.mkcard button{position:relative;z-index:2}
 .mkcard{background:linear-gradient(170deg,#1a2219f2,#0e130ff2);border:1.5px solid #ffffff14;border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:5px}
 .mkcard.mine{border-color:#f0b84088;box-shadow:0 0 0 1px #f0b84033 inset}
+.mkcard .cimg{aspect-ratio:16/10;border-radius:8px;background:radial-gradient(120% 90% at 50% 30%,#2c3a2a,#0a0d0a 75%)}
+.mkcard .cimg .rar{font-size:9px;padding:2px 5px}
+.mkcard img{pointer-events:none}          /* картинка не должна перехватывать нажатия */
 .mkcard b{font:13px system-ui,sans-serif;line-height:1.2}
 .mkcard small{font:11px system-ui,sans-serif;opacity:.6}
 .mkcard .mkp{font:15px "PT Mono",monospace;color:var(--wr)}
@@ -616,7 +621,11 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 .card:hover{transform:translateY(-2px)}
 .card .cimg{position:relative;aspect-ratio:2/1;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,var(--rc2,#2c3a2a),#0a0d0a 75%)}
 .card .cimg::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rc,#8a9a80);box-shadow:0 0 14px var(--rc,#8a9a80)}
-.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.94);transition:opacity .35s,transform .45s cubic-bezier(.2,1.3,.4,1)}
+/* 0.22.19: .cimg обязан быть контейнером. В рынке класс использовался без «.card»-обёртки,
+   и абсолютная картинка позиционировалась от страницы — растягивалась на весь экран и
+   перекрывала кнопки (нельзя было продать скин). Теперь правило общее и с размерами. */
+.cimg{position:relative;display:block;width:100%;max-width:100%;aspect-ratio:2/1;overflow:hidden;border-radius:10px}
+.cimg img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;opacity:0;transform:scale(.94);transition:opacity .35s,transform .45s cubic-bezier(.2,1.3,.4,1)}
 .cimg img.on{opacity:1;transform:none}
 .cimg::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#ffffff12 50%,#fff0 70%);background-size:220% 100%;animation:thLd 1.2s linear infinite}
 .cimg.ok::before,.cimg.nopic::before{display:none}
@@ -808,7 +817,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.18</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.19</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="hPromo"><div class="pg"><b id="hPromoTx">АКЦИЯ: каждому +200 кредитов</b><button id="hPromoGo">ЗАБРАТЬ 200 КР.</button></div><div class="pbar"><i id="hPromoBar"></i></div><small id="hPromoCd">до конца акции 1:00:00</small></div>
 <nav class="mnav"><button id="mBR" class="hero">КОРОЛЕВСКАЯ БИТВА</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mNet" class="navnet">ПО СЕТИ<small>список серверов · свой сервер · интернет и Wi‑Fi</small></button><button id="mCamp">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav><div id="hOnline"><span class="ol"><i class="dot" id="olDot"></i>⬇ игру скачали: <b id="olDl">—</b> раз</span></div>
@@ -998,7 +1007,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.18';
+const APPVER='0.22.19';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -3651,7 +3660,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.18',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.19',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
