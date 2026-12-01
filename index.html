@@ -817,10 +817,10 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.20</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.21</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="hPromo"><div class="pg"><b id="hPromoTx">АКЦИЯ: каждому +200 кредитов</b><button id="hPromoGo">ЗАБРАТЬ 200 КР.</button></div><div class="pbar"><i id="hPromoBar"></i></div><small id="hPromoCd">до конца акции 1:00:00</small></div>
-<nav class="mnav"><button id="mBR" class="hero">КОРОЛЕВСКАЯ БИТВА</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mNet" class="navnet">ПО СЕТИ<small>список серверов · свой сервер · интернет и Wi‑Fi</small></button><button id="mCamp">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav><div id="hOnline"><span class="ol"><i class="dot" id="olDot"></i>⬇ игру скачали: <b id="olDl">—</b> раз</span></div>
+<nav class="mnav"><button id="mBR" class="hero">КОРОЛЕВСКАЯ БИТВА</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mNet" class="navnet">ПО СЕТИ<small>Скилловый Сервер · команда на команду</small></button><button id="mCamp">КАМПАНИЯ</button><button id="mPlay">БЫСТРЫЙ БОЙ</button><button id="mSurv">ВЫЖИВАНИЕ</button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="mTut">ОБУЧЕНИЕ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav><div id="hOnline"><span class="ol"><i class="dot" id="olDot"></i>⬇ игру скачали: <b id="olDl">—</b> раз</span></div>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
 <div class="hlcol">
 <div id="hShopSig" role="button" tabindex="0" aria-label="Магазин кейсов"><b>МАГАЗИН</b><span>кейсы · инвентарь</span><small id="hShopCr">0 кр.</small></div>
@@ -830,15 +830,16 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 <p id="rec"></p></div><div id="net" class="scr" style="display:none"><div class="shead"><button class="back" id="nBack">← Назад</button><h2>Игра по сети</h2></div>
 <div id="nA" class="npane">
 <div class="sec"><small>Твой никнейм</small><div class="row"><input id="nName" class="nin" maxlength="14" autocomplete="off" placeholder="Твой ник"><button id="nNameOk">ОК</button></div></div>
-<div class="sec sbw" id="sbw"><div class="sbh"><b>СПИСОК СЕРВЕРОВ</b><span class="sbs">Игроков в сети: <b id="sbOn">0</b><br>Серверы: <b id="sbCnt">0</b></span></div>
-<div class="sbt" id="sbTabs"><button type="button" data-f="all" class="on">ВСЕ</button><button type="button" data-f="pub">ИНТЕРНЕТ</button><button type="button" data-f="wifi">WI‑FI</button><button type="button" data-f="fav">ИЗБРАННОЕ</button><button type="button" data-f="rec">НЕДАВНИЕ</button></div>
-<div class="sbtab"><div class="sbhd" id="sbHd"><span class="c-fv">★</span><span class="c-tp"></span><span class="c-nm" data-s="nm">СЕРВЕРЫ <i id="sbN">0</i></span><span class="c-mp" data-s="mp">КАРТА</span><span class="c-pl" data-s="pl">ИГРОКИ</span><span class="c-md" data-s="md">РЕЖИМ</span><span class="c-pg" data-s="pg">ПИНГ</span></div><div id="nServers" class="sbl"><p class="sbe">Подключаюсь к порталу серверов…</p></div></div>
-<div class="sbf"><button type="button" id="sbInfo">О СЕРВЕРЕ</button><button type="button" id="sbWifi" class="wf">📶 ПО WI‑FI</button><i></i><button type="button" id="nRefresh">ОБНОВИТЬ</button><button type="button" id="sbJoin" class="go">ПОДКЛЮЧИТЬСЯ</button></div>
+<div class="sec"><small>Сторона и снаряжение</small><div class="row" id="skTm"><button type="button" data-tm="-1" class="on">Автобаланс</button><button type="button" data-tm="0">Жёлтые</button><button type="button" data-tm="1">Синие</button></div><div class="row" id="skLo" style="margin-top:6px"><button type="button" data-i="0">Штурмовик</button><button type="button" data-i="1">Дроновод</button><button type="button" data-i="2">Стрелок</button></div></div>
+<div class="sec sbw" id="sbw"><div class="sbh"><b>ЕДИНЫЙ ОНЛАЙН-СЕРВЕР</b><span class="sbs">Игроков на сервере: <b id="sbOn">0</b><br>Серверы: <b id="sbCnt">1</b></span></div>
+<div class="sbt" id="sbTabs" style="display:none"><button type="button" data-f="all" class="on">ВСЕ</button><button type="button" data-f="pub">ИНТЕРНЕТ</button><button type="button" data-f="wifi">WI‑FI</button><button type="button" data-f="fav">ИЗБРАННОЕ</button><button type="button" data-f="rec">НЕДАВНИЕ</button></div>
+<div class="sbtab"><div class="sbhd" id="sbHd"><span class="c-fv">★</span><span class="c-tp"></span><span class="c-nm" data-s="nm">СЕРВЕР <i id="sbN">1</i></span><span class="c-mp" data-s="mp">КАРТА</span><span class="c-pl" data-s="pl">ИГРОКИ</span><span class="c-md" data-s="md">РЕЖИМ</span><span class="c-pg" data-s="pg">ПИНГ</span></div><div id="nServers" class="sbl"></div></div>
+<div class="sbf"><button type="button" id="sbInfo">О СЕРВЕРЕ</button><button type="button" id="sbWifi" class="wf" style="display:none">📶 ПО WI‑FI</button><i></i><button type="button" id="nRefresh">ОБНОВИТЬ</button><button type="button" id="sbJoin" class="go">ВОЙТИ НА СЕРВЕР</button></div>
 <div class="sbd" id="sbDet"></div><p class="srvnote" id="nScanNote"></p></div>
-<div class="sec"><small>Создать свой сервер</small><div class="row"><button id="nHostPub" class="hero">ПУБЛИЧНЫЙ СЕРВЕР</button><button id="nHostLan">В WI‑FI СЕТИ</button></div>
+<div class="sec" style="display:none"><small>Создать свой сервер</small><div class="row"><button id="nHostPub" class="hero">ПУБЛИЧНЫЙ СЕРВЕР</button><button id="nHostLan">В WI‑FI СЕТИ</button></div>
 <p class="help">Публичный сервер увидят все игроки — вход в один тап по кнопке «Войти». «В Wi‑Fi сети» — без интернета, только в приложении на iPhone или Android.</p>
 <p class="help" id="nNoHost" style="display:none">Сервер «В Wi‑Fi сети» можно создать только в приложении на iPhone или Android.</p></div>
-<div class="sec"><div class="srvhead"><small style="margin:0">Войти по коду или IP</small></div><div class="row"><input id="nCode" class="nin ncodein" maxlength="7" placeholder="H4F2K" autocomplete="off" autocapitalize="characters"><button id="nJoinWeb">ВОЙТИ</button></div><div class="row" style="margin-top:6px"><input id="nIp" class="nin" placeholder="IP: 192.168.1.23" inputmode="decimal" autocomplete="off"><button id="nJoin">ПО IP</button><button id="nScan">ИСКАТЬ В WI‑FI</button></div><div id="nList" class="nlist"></div><p class="help">Код комнаты (5 символов) даёт хост, если он не публиковал сервер в списке.</p></div>
+<div class="sec" style="display:none"><div class="srvhead"><small style="margin:0">Войти по коду или IP</small></div><div class="row"><input id="nCode" class="nin ncodein" maxlength="7" placeholder="H4F2K" autocomplete="off" autocapitalize="characters"><button id="nJoinWeb">ВОЙТИ</button></div><div class="row" style="margin-top:6px"><input id="nIp" class="nin" placeholder="IP: 192.168.1.23" inputmode="decimal" autocomplete="off"><button id="nJoin">ПО IP</button><button id="nScan">ИСКАТЬ В WI‑FI</button></div><div id="nList" class="nlist"></div><p class="help">Код комнаты (5 символов) даёт хост, если он не публиковал сервер в списке.</p></div>
 <p class="help" id="nInfo"></p></div>
 <div id="nB" class="npane" style="display:none">
 <div class="nstat" id="nStat"></div>
@@ -1007,7 +1008,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.20';
+const APPVER='0.22.21';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -2116,7 +2117,7 @@ addEventListener('keydown',e=>{if(!started||over)return;const c=e.code;if(c=='Es
 addEventListener('keyup',e=>{K[e.code]=0});
 addEventListener('blur',()=>{for(const k in K)K[k]=0;F=0});
 // ---------- build & menu ----------
-function build(){Q=clamp(CFG.q|0,0,2);TOD=TODS[clamp(CFG.tod|0,0,3)];NIGHT=TOD.night?1:0;MODE=CFG.mi|0;CI=clamp(CFG.camp|0,0,CAMP.length-1);if(MODE==5)TOD=TODS[CAMP[CI].tod],NIGHT=TOD.night?1:0;MAPD=MODE==7?BRMAP:MAPS[MODE==5?CAMP[CI].map:MODE==4?0:clamp(CFG.map|0,0,MAPS.length-1)];LAY=MAPD.lay;if(MAPD.br){[BX0,BX1,BZ0,BZ1]=BRBND;SUPP[0]=SUPP[1]=4000}WXT=CFG.wx?CFG.wx:(MAPD.snow?3:1);DIF=DIFFS[clamp(CFG.diff|0,0,2)];if(NIGHT)body.classList.add('night');
+function build(){Q=clamp(CFG.q|0,0,2);TOD=TODS[clamp(CFG.tod|0,0,3)];NIGHT=TOD.night?1:0;MODE=CFG.mi|0;CI=clamp(CFG.camp|0,0,CAMP.length-1);if(MODE==5)TOD=TODS[CAMP[CI].tod],NIGHT=TOD.night?1:0;MAPD=(MODE==7&&!NET.on)?BRMAP:MAPS[MODE==5?CAMP[CI].map:MODE==4?0:clamp(CFG.map|0,0,MAPS.length-1)];LAY=MAPD.lay;if(MAPD.br){[BX0,BX1,BZ0,BZ1]=BRBND;SUPP[0]=SUPP[1]=4000}WXT=CFG.wx?CFG.wx:(MAPD.snow?3:1);DIF=DIFFS[clamp(CFG.diff|0,0,2)];if(NIGHT)body.classList.add('night');
  rd=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=TOD.exp;rd.autoClear=false;rd.shadowMap.enabled=Q>0&&!!CFG.shd;rd.shadowMap.type=Q>1?T.PCFSoftShadowMap:T.PCFShadowMap;
  ANISO=min(8,rd.capabilities.getMaxAnisotropy());PRmax=min(devicePixelRatio||1,Q==2?2:Q==1?1.5:1)*clamp(CFG.rs,50,100)/100;PR=PRmax;
  sc=new T.Scene();cam=new T.PerspectiveCamera(75,1,.08,[380,620,900][CFG.vd??2]);cam.rotation.order='YXZ';sc.add(cam);SUND=V(...TOD.sun).normalize();
@@ -3735,7 +3736,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.20',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.21',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
@@ -3786,7 +3787,7 @@ function chatInit(){
   if(c=='Enter'||c=='NumpadEnter'){e.preventDefault();e.stopImmediatePropagation();chatOpen()}},true);
  setInterval(()=>{body.classList.toggle('netc',!!(started&&NET.on&&!over))},500)}
 function netNm(){return(typeof isOwner==='function'&&isOwner()?'👑':typeof isVip==='function'&&isVip()?'⭐':'')+NET.name}
-function netJ(){return{t:'j',n:NET.name,tm:NET.team,ow:typeof isOwner==='function'&&isOwner()?1:0,vp:typeof isVip==='function'&&isVip()?1:0,lg:(typeof ACC!=='undefined'&&ACC.on)?ACC.login:''}}
+function netJ(){return{t:'j',n:NET.name,tm:NET.team,autoTm:(NET.skill&&SKILL.pickTm<0)?1:0,ow:typeof isOwner==='function'&&isOwner()?1:0,vp:typeof isVip==='function'&&isVip()?1:0,lg:(typeof ACC!=='undefined'&&ACC.on)?ACC.login:''}}
 function netPeer(id){let p=NET.peers.get(id);if(!p){p={id,n:'Боец '+id,tm:0,host:0,bot:0,ok:0,buf:[],k:0,d:0,o:null,dm:null,tag:null,al:null,seen:-99,fc:0,dmKill:0};NET.peers.set(id,p)}return p}
 const pinfo=id=>id===NET.id?{tm:NET.team,n:NET.name}:NET.bm.get(id)||NET.peers.get(id)||{tm:0,n:'Боец'};
 const pteam=id=>pinfo(id).tm|0,pname=id=>pinfo(id).n;
@@ -3861,12 +3862,12 @@ function p2pJoin(code,until){if(!p2pReady())return;netClose();NET.tr='p2p';NET.h
  peer.on('error',e=>{if(P2P.peer!==peer)return;const t=e&&e.type;
   if(t=='peer-unavailable')again('Комната '+code+' не найдена. Проверь код.');
   else if(!opened)again(netWhy(e))})}
-function netClose(){if(NET.host&&NET.pub)netPublish(0);NET.pub=0;NET.srvName='';NET.pubT=0;if(NET.lscan)NET.lscan.stop=1;
+function netClose(){if(NET.host&&NET.pub)netPublish(0);NET.pub=0;if(!NET.skill)NET.srvName='';NET.pubT=0;if(NET.lscan)NET.lscan.stop=1;
  const ws=NET.ws;NET.ws=null;if(ws)try{ws.close()}catch(e){}
  const pr=P2P.peer;P2P.peer=null;P2P.link=null;P2P.conns.clear();if(pr)try{pr.destroy()}catch(e){}
  clearTimeout(NET.hwait);NET.hwait=0;for(const p of NET.peers.values())netAvKill(p);NET.peers.clear();NET.id=0;NET.hid=0}
-function netLeave(){const h=NET.host&&NET.tr=='ws';netClose();NET.SRV.length=0;NET.LAN.length=0;NET.srvRec=0;NET.host=0;NET.st=0;NET.tr='';if(h&&NAT.kind)NAT.call('stop').catch(()=>{})}
-function netLost(r){netClose();if(started&&!over){end(9);return}if(started)return;netShowConnect(r)}
+function netLeave(){const h=NET.host&&NET.tr=='ws';NET.skill=0;NET.migrating=0;SKILL.joining=0;netClose();NET.SRV.length=0;NET.LAN.length=0;NET.srvRec=0;NET.host=0;NET.st=0;NET.tr='';if(h&&NAT.kind)NAT.call('stop').catch(()=>{})}
+function netLost(r){if(NET.skill&&started&&!over&&netHasNet()&&!NET.migrating){skillMigrate();return}NET.skill=0;NET.migrating=0;netClose();if(started&&!over){end(9);return}if(started)return;netShowConnect(r)}
 // ---- сообщения ----
 function netBuf(p,s){const b=p.buf,l=b[b.length-1];if(l&&hyp(l.x-s.x,l.z-s.z)>8)b.length=0;s.t=performance.now();b.push(s);if(b.length>30)b.shift()}
 function netMsg(m){if(m.f&&m.f===NET.id)return;const p=m.bf?netPeer(m.bf):m.f?netPeer(m.f):null;
@@ -3874,20 +3875,23 @@ function netMsg(m){if(m.f&&m.f===NET.id)return;const p=m.bf?netPeer(m.bf):m.f?ne
  case '_hi':NET.id=m.cid;NET.peers.delete(NET.id);if(NET.host){NET.hid=NET.id;netSend({t:'who'});netLB()}
   else{if(m.h&&m.h.g=='mf')NET.ver=m.h.v||NVER;if(m.p&&m.p.id)NET.srvRec=m.p;netSend(netJ())}netUI();break;
  case '_bye':{const q=NET.peers.get(m.cid);if(q){netAvKill(q);NET.peers.delete(m.cid);if(started&&!over&&q.ok)kfeed(q.n+' вышел из боя')}
-  if(m.cid===NET.hid&&!NET.host){if(started&&!over){netLost();return}clearTimeout(NET.hwait);netInfo('Хост переподключается…');NET.hwait=setTimeout(()=>netLost('Хост закрыл комнату'),10000)}
+  if(m.cid===NET.hid&&!NET.host){if(NET.skill&&started&&!over){skillMigrate();return}if(started&&!over){netLost();return}clearTimeout(NET.hwait);netInfo('Переподключение к серверу…');NET.hwait=setTimeout(()=>netLost('Связь с сервером потеряна'),10000)}
   else if(NET.host)netLB();netUI();break}
  case 'who':if(!NET.host&&!started){NET.hid=m.f;netSend(netJ())}break;
  case 'j':p.n=String(m.n||p.n).replace(/👑|⭐/g,'').slice(0,15);if(m.ow)p.n='👑'+p.n;else if(m.vp)p.n='⭐'+p.n;p.lg=String(m.lg||'').slice(0,16);p.tm=m.tm?1:0;
   if(NET.host&&typeof modBanOf==='function'&&(modBanOf(p.lg)||modBanOf(m.n)||modFrzOf(p.lg)||modFrzOf(m.n))){netSend({t:'kick',to:p.id});NET.peers.delete(p.id);netLB();netUI();break}
-  if(NET.host&&!p.ok){if(humans()>(NET.L.mp|0||99)){netSend({t:'full',to:p.id});NET.peers.delete(p.id);break}p.ok=1}
+  if(NET.host&&!p.ok){if(humans()>(NET.L.mp|0||99)){netSend({t:'full',to:p.id});NET.peers.delete(p.id);break}
+   if(NET.skill){let c0=NET.team===0?1:0,c1=NET.team===1?1:0;for(const q of NET.peers.values())if(!q.bot&&q.ok&&q.id!==p.id){if(q.tm)c1++;else c0++}
+    if(m.autoTm||Math.abs((p.tm?c1+1-c0:c0+1-c1))>1)p.tm=c0<=c1?0:1}
+   p.ok=1;if(started&&!over)kfeed(p.n+' зашёл на «'+SKILL_NAME+'»')}
   if(NET.host)netLB();netUI();break;
  case 'kick':if(m.to===NET.id){netLeave();netShowConnect('Владелец игры закрыл тебе доступ к игре по сети')}break;
  case 'chat':chatRx(m,p);break;
- case 'full':if(m.to===NET.id){const tr=NET.tr;netLeave();netShowConnect('Комната заполнена — все места заняты');void tr}break;
+ case 'full':if(m.to===NET.id){if(NET.skill&&(NET.skillSlot|0)<8){const ns=(NET.skillSlot|0)+1;skillJoin(ns,0);break}const tr=NET.tr;netLeave();netShowConnect('Сервер заполнен — попробуй через минуту');void tr}break;
  case 'tm':p.tm=m.tm?1:0;if(NET.host)netLB();netUI();break;
 
  case 'L':if(NET.host)break;NET.hid=m.f;clearTimeout(NET.hwait);NET.hwait=0;NET.L=Object.assign(NET.L,m.L||{});
-  {const keep=new Set();for(const[id,n,tm,h]of m.p||[]){if(id===NET.id)continue;const q=netPeer(id);q.n=n;q.tm=tm;q.host=h;q.ok=1;keep.add(id)}
+  {const keep=new Set();for(const[id,n,tm,h]of m.p||[]){if(id===NET.id){const nt=tm?1:0;if(!started){NET.team=nt;CFG.team=nt}continue}const q=netPeer(id);q.n=n;q.tm=tm;q.host=h;q.ok=1;keep.add(id)}
    for(const[id,q]of NET.peers)if(!q.bot&&!keep.has(id)){netAvKill(q);NET.peers.delete(id)}}
   if(!started)NET.sc=m.sc||[0,0];if(m.st&&!started&&!NET.starting){NET.seed=m.seed;NET.sc=m.sc||[0,0];netStartGame(m.el||0)}netUI();break;
  case 'go':if(started||NET.host)break;NET.seed=m.seed;NET.L=Object.assign(NET.L,m.L||{});NET.sc=[0,0];for(const q of NET.peers.values()){q.k=0;q.d=0}netStartGame(0);break;
@@ -3914,17 +3918,17 @@ function netStartGame(el){if(started||NET.starting)return;NET.starting=1;NET.on=
 function netSpawnInit(){const b=NB[NET.team];P.x=b[0]+R()*8;P.z=b[1]+R()*4;P.yaw=NET.team?PI:0;NET.prot=3;alive=0;P.dead=0;
  for(let i=0;i<4;i++){const x=NB[1][0]+(i-1.5)*1.6,z=NB[1][1]-3;netPick(x,z,i==3)}
  if(NET.host){NET.bm.clear();let n=0;for(const tm of[0,1])for(let i=0;i<(NET.L.bots|0);i++){const bid='b'+(++n),b={bid,tm,n:'Бот '+n,k:0,d:0,o:null,rt:0};NET.bm.set(bid,b);netBotSpawn(b)}}
- msg('Командный бой · ты за '+(NET.team?'СИНИХ':'ЖЁЛТЫХ')+' · свои — с '+TEAMN[NET.team]+' изолентой',5)}
+ msg((NET.skill?SKILL_NAME+' · Обычный — Команда на команду':'Командный бой')+' · ты за '+(NET.team?'СИНИХ':'ЖЁЛТЫХ')+' · свои — с '+TEAMN[NET.team]+' изолентой',5)}
 function netPick(x,z,med){const pk=new T.Mesh(AMMOG,med?MAT.medk:MAT.ammo);pk.position.set(x,Hf(x,z)+.1,z);pk.rotation.y=rn()*3;pk.castShadow=Q>0;if(med)pk.scale.setScalar(.8);sc.add(pk);PICK.push(med?{m:pk,x,z,med:1}:{m:pk,x,z})}
 function netEnd(w){if(!NET.host||NET.ended)return;NET.ended=1;NET.st=0;netSend({t:'end',w});netFinish(w)}
 function netFinish(w){NET.st=0;if(!started||over)return;end(w<0?5:w==NET.team?1:0)}
-function netTitle(win){return win==9?'СВЯЗЬ С КОМНАТОЙ ПОТЕРЯНА':win==5?'НИЧЬЯ':win==1?'ПОБЕДА КОМАНДЫ':'ПОРАЖЕНИЕ'}
-function netEndInfo(){return '<br>Счёт: Жёлтые '+NET.sc[0]+' : '+NET.sc[1]+' Синие<br>Твои убийства / смерти: '+NET.k+' / '+NET.d+netTable()}
+function netTitle(win){return win==9?'СВЯЗЬ С СЕРВЕРОМ ПОТЕРЯНА':win==5?'НИЧЬЯ':win==1?'ПОБЕДА КОМАНДЫ':'ПОРАЖЕНИЕ'}
+function netEndInfo(){return '<br>'+(NET.skill?'Сервер: <b>'+esc(SKILL_NAME)+'</b> · Обычный — Команда на команду<br>':'')+'Счёт: Жёлтые '+NET.sc[0]+' : '+NET.sc[1]+' Синие<br>Твои убийства / смерти: '+NET.k+' / '+NET.d+netTable()}
 function netTable(){const L=[[netNm(),NET.team,NET.k,NET.d,1]];for(const q of NET.peers.values())L.push([q.n,q.tm,q.k,q.d,0]);for(const b of NET.bm.values())L.push([b.n,b.tm,b.k,b.d,0]);
  L.sort((a,b)=>a[1]-b[1]||b[2]-a[2]);return '<table class="ntab"><tr><td></td><td>уб.</td><td>см.</td></tr>'+L.map(r=>'<tr'+(r[4]?' class="me"':'')+'><td><i class="nchip" style="background:'+hexc(TEAMC[r[1]])+'"></i>'+esc(r[0])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</table>'}
-function netEndUI(){const a=$('again'),b=$('tomenu');if(a){a.textContent='В ЛОББИ';a.onclick=netReboot}if(b)b.onclick=()=>{netLeave();location.reload()}}
-function netReboot(){try{localStorage.setItem('minifront4Net',JSON.stringify({tr:NET.tr,ip:NET.host?'127.0.0.1':NET.ip,code:NET.code,host:NET.host,pub:NET.pub,srvName:NET.srvName,tags:NET.tags,team:NET.team}))}catch(e){}location.reload()}
-function netBoard(){const e=$('pnet');if(e)e.innerHTML='<div class="nstat">'+(NET.tr=='p2p'?'Комната '+esc(NET.code)+' · ':'')+'Жёлтые '+NET.sc[0]+' : '+NET.sc[1]+' Синие</div>'+netTable()}
+function netEndUI(){const a=$('again'),b=$('tomenu');if(a){a.textContent=NET.skill?'СНОВА НА СЕРВЕР':'В ЛОББИ';a.onclick=netReboot}if(b)b.onclick=()=>{netLeave();location.reload()}}
+function netReboot(){try{localStorage.setItem('minifront4Net',JSON.stringify(NET.skill?{skill:1,pickTm:SKILL.pickTm,lo:CFG.lo}:{tr:NET.tr,ip:NET.host?'127.0.0.1':NET.ip,code:NET.code,host:NET.host,pub:NET.pub,srvName:NET.srvName,tags:NET.tags,team:NET.team}))}catch(e){}location.reload()}
+function netBoard(){const e=$('pnet');if(e)e.innerHTML='<div class="nstat">'+(NET.skill?esc(SKILL_NAME)+' · Команда на команду · ':(NET.tr=='p2p'?'Комната '+esc(NET.code)+' · ':''))+'Жёлтые '+NET.sc[0]+' : '+NET.sc[1]+' Синие</div>'+netTable()}
 // ---- бой: урон, смерти ----
 function netCanHurt(by){if(!NET.on)return true;if(NET.dead||NET.prot>0)return false;NET.lastBy=by||NET.id;NET.lastHd=0;return true}
 function netHit(o,h,src){if(o.dead)return;netSend({t:'h',to:o.net,d:Math.round(h),hd:o.lh?1:0,by:src&&src.bid||0});o.fl=.25;o.lh=0}
@@ -4009,10 +4013,143 @@ function netMM(dot){const tc=hexc(TEAMC[NET.team]);for(const p of NET.peers.valu
  for(const b of NET.bm.values()){const o=b.o;if(o&&!o.dead&&b.tm==NET.team)dot(o.x,o.z,tc,1.5)}}
 // ---- меню: лобби, поиск ----
 function netInfo(s){for(const id of['nInfo','nInfo2']){const e=$(id);if(e)e.textContent=s||''}}
+// 0.22.21: единый общий сервер «Скилловый Сервер» (Обычный — Команда на команду) для всех, у кого есть интернет
+const SKILL_NAME='Скилловый Сервер',SKILL_CODE='HSKILL',SKILL_MODE_TXT='Обычный · Команда на команду';
+const SKILL_L={map:0,tod:0,lim:30,tl:10,mp:16,bots:3};
+const SKILL={pickTm:-1,probing:0,joining:0,live:{h:0,map:0,tod:0,st:0,ping:null,at:0}};
+const netHasNet=()=>{
+ if(typeof navigator!=='undefined'&&navigator.onLine===false)return false;
+ try{const o=ONL;if(o&&o.net===0)return false;if(o&&o.net==1)return true}catch(e){}
+ return typeof navigator==='undefined'?true:!!navigator.onLine};
+function skillCodeOf(slot){const s=slot|0;return s<=0?SKILL_CODE:('HSKIL'+(s+1))}
+function skillSrvRow(){
+ const on=netHasNet(),lv=SKILL.live||{};
+ const myH=(NET.skill&&NET.id)?humans():(on?(lv.h|0):0);
+ const st=(NET.skill&&NET.st)?1:(on?(lv.st|0):0);
+ return{id:SKILL_CODE,room:SKILL_CODE,name:SKILL_NAME,tags:'',modeLabel:SKILL_MODE_TXT,
+  map:(lv.map!=null?lv.map:SKILL_L.map)|0,tod:(lv.tod!=null?lv.tod:SKILL_L.tod)|0,
+  lim:SKILL_L.lim,tl:SKILL_L.tl,bots:SKILL_L.bots,mp:SKILL_L.mp,
+  h:myH,hub:0,st,ver:NVER,tr:'p2p',lan:0,skill:1,online:on?1:0,
+  ping:on?lv.ping:null,seen:Date.now()}}
+function skillProbe(force){
+ if(SKILL.probing||NET.id||!netHasNet()||!window.Peer)return false;
+ if(!force&&SKILL.live.at&&Date.now()-SKILL.live.at<5000)return false;
+ SKILL.probing=1;
+ const t0=performance.now();let done=0,p=null,c=null;
+ const fin=(h,st,mp,ping)=>{if(done)return;done=1;SKILL.probing=0;clearTimeout(tm);
+  try{if(c)c.close()}catch(e){}try{if(p)p.destroy()}catch(e){}
+  SKILL.live={h:h|0,st:st?1:0,map:mp|0,tod:0,ping:ping!=null?ping:SKILL.live.ping,at:Date.now()};
+  if($('nServers'))srvRender()};
+ const tm=setTimeout(()=>fin(SKILL.live.h||0,SKILL.live.st||0,SKILL.live.map||0,null),3500);
+ try{p=new window.Peer(undefined,peerOpts())}catch(e){fin(0,0,0,null);return false}
+ p.on('open',()=>{if(done)return;try{c=p.connect(PPRE+SKILL_CODE,{reliable:true})}catch(e){fin(0,0,0,null);return}
+  c.on('data',d=>{let m=d;if(typeof m=='string'){try{m=JSON.parse(d)}catch(e){return}}
+   if(m&&m.t=='_hi'){const ms=Math.max(1,Math.round(performance.now()-t0)),r=m.p||{};fin(r.h||1,r.st||1,r.map||0,ms)}});
+  c.on('error',()=>fin(0,0,0,null))});
+ p.on('error',e=>{const t=e&&e.type;if(t=='peer-unavailable')fin(0,0,0,Math.max(1,Math.round(performance.now()-t0)));else fin(0,0,0,null)});
+ return true}
+function skillBindHost(peer,code){
+ peer.on('connection',c=>{if(P2P.peer!==peer)return;
+  c.on('open',()=>{const id=++P2P.seq;c.mfid=id;P2P.conns.set(id,c);c.send(JSON.stringify({t:'_hi',cid:id,h:{g:'mf',n:NET.name,v:NVER},p:netPubRec()}))});
+  c.on('data',d=>{if(typeof d!='string'){try{d=JSON.stringify(d)}catch(e){return}}if(!d||!c.mfid)return;for(const[k,o]of P2P.conns)if(k!==c.mfid&&o.open)try{o.send(d)}catch(e){}netIn(d)});
+  const drop=()=>{if(!c.mfid||!P2P.conns.has(c.mfid))return;P2P.conns.delete(c.mfid);const s=JSON.stringify({t:'_bye',cid:c.mfid});for(const o of P2P.conns.values())if(o.open)try{o.send(s)}catch(e){}netIn(s)};
+  c.on('close',drop);c.on('error',drop)});
+ peer.on('disconnected',()=>{if(P2P.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(P2P.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)})}
+function skillJoinClient(code,slot,tries){
+ tries=tries|0;const peer=P2P.peer=new window.Peer(undefined,peerOpts());let opened=0;
+ NET.tr='p2p';NET.host=0;NET.code=code;NET.skill=1;NET.skillSlot=slot|0;
+ const retry=why=>{if(P2P.peer!==peer)return;SKILL.joining=0;try{peer.destroy()}catch(e){}if(P2P.peer===peer)P2P.peer=null;P2P.link=null;
+  if(!netHasNet()){netLeave();netShowConnect('Нет интернета — подключись к сети, чтобы зайти на «'+SKILL_NAME+'».');return}
+  if(tries<5){setTimeout(()=>skillJoin(slot,tries+1),220+Math.floor(rn()*350))}
+  else{netLeave();netShowConnect(why||'Не удалось подключиться к «'+SKILL_NAME+'». Попробуй нажать «ВОЙТИ НА СЕРВЕР» ещё раз.')}};
+ peer.on('open',()=>{if(P2P.peer!==peer)return;const c=P2P.link=peer.connect(PPRE+code,{reliable:true});
+  const to=setTimeout(()=>{if(P2P.link===c&&!opened)retry('Сервер переподключается — пробую снова…')},8500);
+  c.on('open',()=>{opened=1;SKILL.joining=0;clearTimeout(to)});
+  c.on('data',d=>{if(P2P.link===c)netIn(d)});
+  c.on('close',()=>{clearTimeout(to);if(P2P.link!==c)return;P2P.link=null;
+   if(opened&&started&&!over&&NET.skill){skillMigrate();return}
+   retry('Соединение с сервером прервалось')})});
+ peer.on('error',e=>{if(P2P.peer!==peer)return;retry('Не удалось подключиться к «'+SKILL_NAME+'». '+netWhy(e))})}
+function skillJoin(slot,tries){
+ slot=slot|0;tries=tries|0;
+ if(tries===0&&(SKILL.joining||NET.starting||started))return false;
+ if(typeof netGate==='function'&&!netGate())return false;
+ if(!netHasNet()){
+  const m='Нужен интернет — подключись к Wi‑Fi или мобильной сети, чтобы зайти на «'+SKILL_NAME+'».';
+  netInfo(m);srvNote(m);srvRender();return false}
+ if(!p2pReady())return false;
+ SKILL.joining=1;
+ netSaveName();
+ if(typeof ACC!=='undefined'&&ACC.on&&ACC.nick){NET.name=String(ACC.nick).slice(0,14);const inp=$('nName');if(inp)inp.value=NET.name}
+ const code=skillCodeOf(slot);
+ netClose();
+ NET.skill=1;NET.skillSlot=slot;NET.migrating=0;
+ NET.L=Object.assign({},SKILL_L);NET.srvName=SKILL_NAME;NET.tags='';NET.pub=1;
+ NET.team=SKILL.pickTm>=0?SKILL.pickTm:0;CFG.team=NET.team;
+ netInfo('Подключаюсь к «'+SKILL_NAME+'» (Обычный · Команда на команду)…');
+ srvNote('Вход на «'+SKILL_NAME+'»…');
+ const peer=P2P.peer=new window.Peer(PPRE+code,peerOpts());
+ NET.tr='p2p';NET.host=1;NET.code=code;P2P.seq=1;
+ peer.on('open',()=>{if(P2P.peer!==peer)return;
+  SKILL.joining=0;
+  NET.code=code;NET.skill=1;NET.srvName=SKILL_NAME;NET.pub=1;
+  skillBindHost(peer,code);
+  netIn(JSON.stringify({t:'_hi',cid:1}));
+  if(NET.pub)netPublish(1);
+  // Сразу запускаем режим «Обычный — Команда на команду» без ожидания в лобби
+  netHostGo()});
+ peer.on('error',e=>{if(P2P.peer!==peer)return;const t=e&&e.type;
+  if(t=='unavailable-id'&&!NET.id){
+   try{peer.destroy()}catch(er){}if(P2P.peer===peer)P2P.peer=null;NET.host=0;
+   skillJoinClient(code,slot,tries);return}
+  SKILL.joining=0;
+  if(!NET.id){
+   try{peer.destroy()}catch(er){}if(P2P.peer===peer)P2P.peer=null;NET.host=0;
+   if(tries<3&&netHasNet()){setTimeout(()=>skillJoin(slot,tries+1),700*(tries+1));return}
+   netLeave();netShowConnect('Не удалось подключиться к «'+SKILL_NAME+'». '+netWhy(e))}});
+ return true}
+function skillMigrate(){
+ if(NET.migrating||!started||over||!NET.skill)return;
+ if(!netHasNet()){NET.skill=0;end(9);return}
+ NET.migrating=1;
+ const slot=NET.skillSlot|0,code=skillCodeOf(slot);
+ const pr=P2P.peer;P2P.peer=null;P2P.link=null;P2P.conns.clear();if(pr)try{pr.destroy()}catch(e){}
+ clearTimeout(NET.hwait);NET.hwait=0;
+ for(const p of NET.peers.values())netAvKill(p);NET.peers.clear();
+ for(const b of NET.bm.values())netBotRemove(b);NET.bm.clear();
+ NET.id=0;NET.hid=0;NET.host=0;
+ const step=tries=>{
+  if(over||!started){NET.migrating=0;return}
+  if(!netHasNet()){NET.migrating=0;NET.skill=0;end(9);return}
+  const peer=P2P.peer=new window.Peer(PPRE+code,peerOpts());
+  NET.tr='p2p';NET.host=1;NET.code=code;P2P.seq=1;
+  peer.on('open',()=>{if(P2P.peer!==peer)return;
+   NET.migrating=0;NET.host=1;NET.id=1;NET.hid=1;NET.st=1;NET.pub=1;NET.srvName=SKILL_NAME;
+   skillBindHost(peer,code);
+   let n=0;for(const tm of[0,1])for(let i=0;i<(NET.L.bots|0);i++){const bid='b'+(++n),b={bid,tm,n:'Бот '+n,k:0,d:0,o:null,rt:0};NET.bm.set(bid,b);netBotSpawn(b)}
+   netLB()});
+  peer.on('error',e=>{if(P2P.peer!==peer)return;const t=e&&e.type;
+   try{peer.destroy()}catch(er){}if(P2P.peer===peer)P2P.peer=null;NET.host=0;
+   if(t=='unavailable-id'){
+    const cp=P2P.peer=new window.Peer(undefined,peerOpts());let ok=0;
+    cp.on('open',()=>{if(P2P.peer!==cp)return;const c=P2P.link=cp.connect(PPRE+code,{reliable:true});
+     const to=setTimeout(()=>{if(P2P.link===c&&!ok){try{cp.destroy()}catch(er){}if(P2P.peer===cp)P2P.peer=null;P2P.link=null;
+      if(tries<4)setTimeout(()=>step(tries+1),200+Math.floor(rn()*300));else{NET.migrating=0;NET.skill=0;end(9)}}},5000);
+     c.on('open',()=>{ok=1;NET.migrating=0;clearTimeout(to)});
+     c.on('data',d=>{if(P2P.link===c)netIn(d)});
+     c.on('close',()=>{clearTimeout(to);if(P2P.link!==c)return;P2P.link=null;if(ok&&started&&!over&&NET.skill)skillMigrate()})});
+    cp.on('error',()=>{try{cp.destroy()}catch(er){}if(P2P.peer===cp)P2P.peer=null;
+     if(tries<4)setTimeout(()=>step(tries+1),200+Math.floor(rn()*300));else{NET.migrating=0;NET.skill=0;end(9)}});
+    return}
+   if(tries<4)setTimeout(()=>step(tries+1),400*(tries+1));
+   else{NET.migrating=0;NET.skill=0;end(9)}})};
+ setTimeout(()=>step(0),120+Math.floor(rn()*280))}
 function netShowConnect(s){
- if(!window.Peer)lanKick();               // iOS: разрешение локальной сети нужно даже без модуля
- $('nA').style.display='flex';$('nB').style.display='none';netInfo(s||'');if(!netOpen())return;$('nHostLan').style.display=NAT.kind?'':'none';$('nNoHost').style.display=NAT.kind?'none':'';
- hubUp();if(NAT.kind&&!NET.lscan)setTimeout(()=>{if(!NET.host&&!NET.id)lanScan()},600);srvRender()}
+ $('nA').style.display='flex';$('nB').style.display='none';netInfo(s||'');
+ SBW.sel=SKILL_CODE;
+ if(!netOpen()){srvRender();return}
+ if(netHasNet())skillProbe(0);
+ srvRender()}
 function netUI(){if(!$('nB')||!NET.id)return;$('nA').style.display='none';$('nB').style.display='flex';
  const Ld=NET.L,n=humans();
  $('nStat').innerHTML=(NET.tr=='p2p'?'Сервер через интернет · '+(NET.pub?'виден в списке серверов · ':'вход по коду · ')+'код <b class="ncode">'+esc(NET.code)+'</b><br>':'Сервер в Wi‑Fi сети'+(NET.ips.length?' · IP для входа: <b>'+NET.ips.map(esc).join(', ')+'</b>':'')+'<br>')+
@@ -4034,7 +4171,11 @@ function netMenuInit(){let s={};try{s=JSON.parse(localStorage.getItem('minifront
  const nm=$('nName');nm.value=NET.name;const saveName=()=>{NET.name=nm.value.replace(/[<>]/g,'').trim().slice(0,14)||NET.name;nm.value=NET.name;try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}};nm.onchange=saveName;
  try{$('nIp').value=localStorage.getItem('minifront4Ip')||''}catch(e){}
  window.__saveNm=saveName;
- $('mNet').onclick=()=>{if(typeof netGate==='function'&&!netGate())return;modPoll(1);scr(7);rowSel('nLo','lo');if(NET.id)netUI();else netShowConnect();srvRefresh()};
+ $('mNet').onclick=()=>{if(typeof netGate==='function'&&!netGate())return;modPoll(1);if(typeof ACC!=='undefined'&&ACC.on&&ACC.nick){NET.name=String(ACC.nick).slice(0,14);nm.value=NET.name}scr(7);rowSel('nLo','lo');if($('skLo'))rowSel('skLo','lo');if(NET.id&&!started)netUI();else netShowConnect();srvRefresh()};
+ if($('skLo'))rowSel('skLo','lo');
+ const skTm=$('skTm');if(skTm)skTm.onclick=e=>{const b=e.target.closest('button[data-tm]');if(!b)return;SKILL.pickTm=+b.dataset.tm;[...skTm.children].forEach(x=>x.classList.toggle('on',x===b));if(SKILL.pickTm>=0){NET.team=SKILL.pickTm;CFG.team=NET.team;saveCfg()}};
+ addEventListener('online',()=>{if(netOpen()){netInfo('');skillProbe(1);srvRender()}});
+ addEventListener('offline',()=>{if(netOpen())srvRender()});
  $('nBack').onclick=()=>{if(NET.lscan)NET.lscan.stop=1;netLeave();scr(0)};
  $('nHostPub').onclick=()=>{saveName();netHostPub()};$('nHostLan').onclick=()=>{saveName();netHostLan()};
  $('nScan').onclick=()=>{saveName();lanScan()};$('nRefresh').onclick=()=>{netInfo('');srvRefresh(false)};
@@ -4060,8 +4201,9 @@ function netMenuInit(){let s={};try{s=JSON.parse(localStorage.getItem('minifront
  $('nGo').onclick=netHostGo;$('nLeave').onclick=()=>{netLeave();netShowConnect('Ты вышел из сервера');srvRefresh()};
  netShowConnect();
  let boot=null;try{boot=JSON.parse(localStorage.getItem('minifront4Net')||'null');localStorage.removeItem('minifront4Net')}catch(e){}
- if(boot){scr(7);rowSel('nLo','lo');if(boot.pub){NET.pub=1;NET.srvName=boot.srvName||'';NET.tags=boot.tags||'';NET.pubT=0}
-  if(boot.tr=='p2p'&&boot.code){const go=()=>{if(!window.Peer){if((go.n=(go.n|0)+1)<20)return setTimeout(go,250)}boot.host?p2pHost(boot.code,1):p2pJoin(boot.code,performance.now()+20000)};go()}
+ if(boot){scr(7);rowSel('nLo','lo');if($('skLo'))rowSel('skLo','lo');if(boot.pub){NET.pub=1;NET.srvName=boot.srvName||'';NET.tags=boot.tags||'';NET.pubT=0}
+  if(boot.skill){if(typeof boot.pickTm=='number')SKILL.pickTm=boot.pickTm;const go=()=>{if(!window.Peer){if((go.n=(go.n|0)+1)<20)return setTimeout(go,250)}skillJoin(0,0)};setTimeout(go,0)}
+  else if(boot.tr=='p2p'&&boot.code){const go=()=>{if(!window.Peer){if((go.n=(go.n|0)+1)<20)return setTimeout(go,250)}boot.host?p2pHost(boot.code,1):p2pJoin(boot.code,performance.now()+20000)};go()}
   else if(boot.host&&NAT.kind){NAT.call('info').then(r=>{if(r&&r.running){NET.ips=r.ips||[];netConnect('127.0.0.1',1)}else netShowConnect('Сервер комнаты остановлен. Создай комнату заново.')}).catch(()=>netShowConnect())}
   else if(boot.ip)netConnect(boot.ip,0)}}
 
@@ -4138,8 +4280,8 @@ function netPubTick(dt){if(!NET.host||!NET.pub||!NET.id)return;if((NET.pubT-=dt)
 function lanPubTick(){if(!NET.host||!NET.id||NET.tr!='ws'||!NAT.kind)return;if((NET.lanT=(NET.lanT||0)-1)>0)return;NET.lanT=6;
  try{NAT.call('pub',{r:NET.pub?JSON.stringify(netPubRec()):''}).catch(()=>{})}catch(e){}}
 // раз в 2.5 с: сервер объявляет себя, а экран списка обновляется
-setInterval(()=>{try{if(NET.host&&NET.pub&&NET.id){netPubTick(2.5);lanPubTick()}
- if(netOpen()&&!NET.id){hubList();lanTouch()}}catch(e){}},2500);
+setInterval(()=>{try{if(NET.host&&NET.pub&&NET.id&&HUB.open){netPubTick(2.5);lanPubTick()}
+ if(netOpen()&&!NET.id&&netHasNet())skillProbe(0)}catch(e){}},6000);
 // ---------- поиск в Wi‑Fi ----------
 // iOS отдаёт адреса и локальные соединения только после разрешения «Локальная сеть».
 // Приложение умеет показать системный запрос (команда poke) — зовём её до сканирования и до входа по IP.
@@ -4189,54 +4331,35 @@ await Promise.all(Array.from({length:48},wk));NET.lscan=null;srvRender();
  else if(!NET.LAN.length&&!NET.host)srvNote(NAT.kind=='ios'
   ?'Серверов не видно. На iPhone разреши «Локальная сеть»: Настройки → Мини-Фронт → Локальная сеть. Ещё проверь, что оба устройства в одной Wi‑Fi сети (не в гостевой и без «изоляции клиентов»).'
   :'Серверов не видно. Проверь, что оба устройства в одной Wi‑Fi сети, а на устройстве-хосте создан сервер «В WI‑FI СЕТИ».')}
-// ---------- отрисовка списка ----------
-function srvRows(){const now=Date.now(),out=[];const me=netPubRec();
- for(let i=NET.SRV.length-1;i>=0;i--)if(!srvAlive(NET.SRV[i],now))NET.SRV.splice(i,1);
- for(let i=NET.LAN.length-1;i>=0;i--)if(!srvAlive(NET.LAN[i],now))NET.LAN.splice(i,1);
- if(NET.host&&NET.id&&(NET.pub||NET.tr=='ws'))out.push(Object.assign({mine:1},me,{lan:NET.tr=='ws'?1:0,seen:now}));
- for(const o of NET.LAN)out.push(o);
- for(const o of NET.SRV)if(!(NET.host&&o.id===me.id))out.push(o);
- out.sort((a,b)=>(b.mine?1:0)-(a.mine?1:0)||(srvFull(a)?1:0)-(srvFull(b)?1:0)||srvPlayers(b)-srvPlayers(a));
- return out}
-// браузер серверов: вкладки, сортировка по колонкам, выбор строки, «О сервере», «Подключиться»
-const SBW={f:'all',sort:'pl',dn:1,sel:null};
+// ---------- 0.22.21: единый сервер «Скилловый Сервер» ----------
+function srvRows(){return[skillSrvRow()]}
+const SBW={f:'all',sort:'pl',dn:1,sel:SKILL_CODE};
 const sbKey=o=>String(o.name||'').split(' · ')[0].trim().toLowerCase();
 function sbList(k){try{const a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function sbSave(k,a){try{localStorage.setItem(k,JSON.stringify(a.slice(0,30)))}catch(e){}}
 const sbFav=()=>sbList('minifront4Fav'),sbRec=()=>sbList('minifront4Rec');
-function sbMode(o){const t=String(o.tags||'');return t.indexOf('!')>=0?'ХАРД':t.indexOf('$')>=0?'МЯСО':t.indexOf('#')>=0?'НОВ':t.indexOf('~')>=0?'Б/П':'КОМ'}
-function sbPing(o){return o.lan?(o.ping!=null?o.ping:null):(o.mine?0:null)}
+function sbMode(o){if(o&&o.skill)return 'КОМ';const t=String((o&&o.tags)||'');return t.indexOf('!')>=0?'ХАРД':t.indexOf('$')>=0?'МЯСО':t.indexOf('#')>=0?'НОВ':t.indexOf('~')>=0?'Б/П':'КОМ'}
+function sbPing(o){return o&&o.ping!=null?o.ping:(o&&o.mine?0:null)}
 function srvRender(){const el=$('nServers');if(!el)return;
- if(NET.host){el.innerHTML='<p class="sbe">Ты создал сервер. Ниже настрой его и нажми «НАЧАТЬ БОЙ» — игроки найдут его в списке.</p>';srvNote('');sbFoot([]);return}
- const all=srvRows(),scan=NET.lscan,fav=sbFav(),rec=sbRec();
- let rows=all.filter(o=>SBW.f=='all'||(SBW.f=='pub'&&!o.lan)||(SBW.f=='wifi'&&o.lan)||(SBW.f=='fav'&&fav.includes(sbKey(o)))||(SBW.f=='rec'&&rec.includes(sbKey(o))));
- const k=SBW.sort,sg=SBW.dn?-1:1;
- rows.sort((x,y)=>{if(x.mine!==y.mine)return(y.mine?1:0)-(x.mine?1:0);
-  if(k=='pg'){const a=sbPing(x),c=sbPing(y);if(a==null||c==null)return(a==null?1:0)-(c==null?1:0);return(a-c)*sg}
-  if(k=='nm')return String(x.name).localeCompare(String(y.name))*sg;if(k=='mp')return srvMapName(x).localeCompare(srvMapName(y))*sg;if(k=='md')return sbMode(x).localeCompare(sbMode(y))*sg;
-  return(srvPlayers(x)-srvPlayers(y))*sg});
- const on=all.reduce((n,o)=>n+srvPlayers(o),0);$('sbOn')&&($('sbOn').textContent=on);$('sbCnt')&&($('sbCnt').textContent=all.length);$('sbN')&&($('sbN').textContent=rows.length);
- document.querySelectorAll('#sbHd [data-s]').forEach(h=>{h.classList.toggle('on',h.dataset.s==SBW.sort);h.classList.toggle('dn',h.dataset.s==SBW.sort&&!!SBW.dn)});
- if(SBW.sel&&!all.find(o=>o.id===SBW.sel))SBW.sel=null;
- // 0.22.6: пустой список больше не выглядит как «сломалось» — пишем, что делать
- const why=!navigator.onLine?'Похоже, интернета нет (или он пропал). Включи Wi‑Fi или мобильные данные и нажми «ОБНОВИТЬ».':
-  (!HUB.open&&HUB.q)?'Сервис списка серверов сейчас недоступен (бывает в мобильной сети и в Wi‑Fi с фильтрацией). Попробуй «ОБНОВИТЬ» или зайди по коду/в Wi‑Fi сети.':
-  (!HUB.open?'Соединяюсь с сервисом списка серверов…':(!HUB.listOk?'Жду ответ от сервиса списка…':''));
- if(!rows.length){el.innerHTML='<p class="sbe">'+(scan?'Ищу серверы в Wi‑Fi сети… '+Math.round(scan.done/scan.all*100)+'%':SBW.f=='wifi'?'В Wi‑Fi сети серверов не найдено. Нажми «📶 ПО WI‑FI», чтобы поискать.':SBW.f=='fav'?'В избранном пусто — нажми ★ у сервера.':SBW.f=='rec'?'Ты ещё никуда не заходил.':'Серверов пока нет. Создай свой — он сразу появится в списке у других игроков.')+'</p>'+(why?'<p class="sbe why">'+why+'</p>':'')}
- else el.innerHTML=rows.map(o=>{const full=srvFull(o),p=sbPing(o),tg=o.tags?tagName(o.tags):'';
-  return '<div class="sbr'+(o.id===SBW.sel?' sel':'')+(full?' full':'')+'" data-srv="'+esc(o.id)+'">'+
-   '<span class="c-fv'+(fav.includes(sbKey(o))?' on':'')+'" data-fav="1">★</span><span class="c-tp">'+(o.lan?'📶':'🌐')+'</span>'+
-   '<span class="c-nm"><b'+(o.mine?' class="me"':'')+'>'+esc(srvCut(String(o.name||'Сервер').split(' · ')[0],30))+'</b>'+(tg&&tg!='Обычный бой'?'<i class="tg">'+esc(tg)+'</i>':'')+(o.st?'<i class="run">● бой</i>':'')+'</span>'+
-   '<span class="c-mp">'+esc(srvMapName(o))+'</span><span class="c-pl">'+srvPlayers(o)+' ('+(o.mp|0||12)+')</span><span class="c-md">'+sbMode(o)+'</span>'+
-   '<span class="c-pg '+(p==null?'':p<60?'pg1':p<150?'pg2':'pg3')+'">'+(p==null?'—':p)+'</span></div>'}).join('');
- if(scan)srvNote('Ищу в Wi‑Fi: '+Math.round(scan.done/scan.all*100)+'%');else srvNote('');
+ const all=srvRows(),o=all[0],hasNet=netHasNet(),fav=sbFav();
+ SBW.sel=SKILL_CODE;
+ const on=srvPlayers(o);$('sbOn')&&($('sbOn').textContent=on);$('sbCnt')&&($('sbCnt').textContent=1);$('sbN')&&($('sbN').textContent=1);
+ const p=sbPing(o);
+ el.innerHTML='<div class="sbr sel'+(hasNet?'':' full')+'" data-srv="'+esc(o.id)+'">'+
+  '<span class="c-fv'+(fav.includes(sbKey(o))?' on':'')+'" data-fav="1">★</span><span class="c-tp">🌐</span>'+
+  '<span class="c-nm"><b>'+esc(SKILL_NAME)+'</b><i class="tg">'+esc(SKILL_MODE_TXT)+'</i>'+(hasNet?'<i class="run">● '+(o.st?'идёт бой':'открыт для всех')+'</i>':'<i class="tg">нет интернета</i>')+'</span>'+
+  '<span class="c-mp">'+esc(srvMapName(o))+'</span><span class="c-pl">'+on+' ('+(o.mp|0||16)+')</span><span class="c-md">КОМ</span>'+
+  '<span class="c-pg '+(p==null?'':p<60?'pg1':p<150?'pg2':'pg3')+'">'+(p==null?'—':p)+'</span></div>'+
+  (!hasNet?'<p class="sbe why">Нет интернета. Подключись к Wi‑Fi или мобильной сети и нажми «ОБНОВИТЬ», чтобы зайти на «'+esc(SKILL_NAME)+'».</p>':'');
+ srvNote(hasNet?'Режим: Обычный — Команда на команду (Жёлтые против Синих). Заходить могут все игроки, у кого есть интернет.':'«'+SKILL_NAME+'» доступен только при наличии интернета.');
  sbFoot(all);if($('sbDet')&&$('sbDet').classList.contains('on'))sbInfo(1)}
-function sbFoot(all){const o=(all||srvRows()).find(q=>q.id===SBW.sel),j=$('sbJoin'),i=$('sbInfo');if(j)j.disabled=!o||srvFull(o);if(i)i.disabled=!o}
-function sbInfo(keep){const box=$('sbDet');if(!box)return;const o=srvRows().find(q=>q.id===SBW.sel);
- if(!o||(!keep&&box.classList.contains('on'))){box.classList.remove('on');return}box.classList.add('on');const p=sbPing(o);
- box.innerHTML='<b>'+esc(String(o.name||'Сервер').split(' · ')[0])+'</b><div class="kv"><span>Подключение</span><span>'+(o.lan?'📶 Wi‑Fi'+(o.ip?' · '+esc(String(o.ip)):''):'🌐 интернет'+(o.room?' · код '+esc(o.room):''))+'</span>'+
-  '<span>Карта</span><span>'+esc(srvMapName(o))+' · '+esc(TODN[o.tod|0]||'день')+'</span><span>Игроки</span><span>'+srvPlayers(o)+' из '+(o.mp|0||12)+(o.bots?' · ботов в команде: '+(o.bots|0):'')+'</span>'+
-  '<span>Правила</span><span>'+esc(tagName(o.tags))+' · до '+(o.lim|0)+' убийств · '+(o.tl?o.tl+' мин':'без лимита времени')+'</span><span>Статус</span><span>'+(o.st?'идёт бой — можно зайти':'лобби')+'</span><span>Пинг</span><span>'+(p==null?'нет данных':p+' мс')+'</span>'+(o.ver?'<span>Версия</span><span>'+esc(o.ver)+'</span>':'')+'</div>'}
+function sbFoot(all){const o=(all||srvRows())[0],j=$('sbJoin'),i=$('sbInfo'),ok=!!o&&netHasNet();if(j){j.disabled=!ok;j.textContent=ok?'ВОЙТИ НА СЕРВЕР':'НУЖЕН ИНТЕРНЕТ'}if(i)i.disabled=!o}
+function sbInfo(keep){const box=$('sbDet');if(!box)return;const o=srvRows()[0];
+ if(!o||(!keep&&box.classList.contains('on'))){box.classList.remove('on');return}box.classList.add('on');const p=sbPing(o),hasNet=netHasNet();
+ box.innerHTML='<b>'+esc(SKILL_NAME)+'</b><div class="kv"><span>Доступ</span><span>'+(hasNet?'🌐 открыт для всех (интернет подключён)':'⚠ нужен интернет')+'</span>'+
+  '<span>Режим</span><span>Обычный — Команда на команду (Жёлтые против Синих)</span>'+
+  '<span>Карта</span><span>'+esc(srvMapName(o))+' · '+esc(TODN[o.tod|0]||'день')+'</span><span>Игроки</span><span>'+srvPlayers(o)+' из '+(o.mp|0||16)+' · ботов в команде: '+(o.bots|0)+'</span>'+
+  '<span>Правила</span><span>Обычный бой · до '+(o.lim|0)+' убийств · '+(o.tl?o.tl+' мин':'без лимита времени')+'</span><span>Статус</span><span>'+(hasNet?(o.st?'идёт бой — вход открыт':'готов к бою — вход открыт'):'ожидание интернета')+'</span><span>Пинг</span><span>'+(p==null?'проверка…':p+' мс')+'</span><span>Версия</span><span>'+esc(NVER)+'</span></div>'}
 function sbInit(){const el=$('nServers');if(!el)return;let lastT=0,lastId='';
  el.onclick=e=>{const r=e.target.closest('[data-srv]');if(!r)return;const id=r.dataset.srv;
   if(e.target.closest('[data-fav]')){const o=srvRows().find(q=>q.id===id);if(o){const k=sbKey(o),f=sbFav(),i=f.indexOf(k);if(i>=0)f.splice(i,1);else f.unshift(k);sbSave('minifront4Fav',f)}srvRender();return}
@@ -4264,13 +4387,8 @@ async function lanTouch(){
  }
  srvRender()
 }
-function srvRefresh(noScan){if(!NET.host){if(HUB.open)hubList();else hubUp();if(!noScan&&NAT.kind&&!NET.lscan)lanScan();else lanTouch();srvRender()}}
-function srvJoin(id){const o=srvRows().find(q=>q.id===id)||NET.LAN.find(q=>q.id===id)||NET.SRV.find(q=>q.id===id);
- if(!o){srvNote('Сервер пропал из списка — обнови его и попробуй снова');srvRefresh();return}
- if(srvFull(o)){srvNote('Сервер заполнен — все места заняты');return}
- netSaveName();if(o.mine){scr(7);return}
- if(o.lan&&o.ip){let ip=String(o.ip);if(ip.indexOf(':')<0)ip+=':'+NPORT;netSaveIp(ip.split(':')[0]);netConnect(ip,0);return}
- if(o.room||isHubCode(o.id)){p2pJoin(o.room||o.id)}else srvNote('Этот сервер больше не отвечает — обнови список')}
+function srvRefresh(){if(!NET.id&&netHasNet())skillProbe(1);srvRender()}
+function srvJoin(id){void id;return skillJoin(0,0)}
 function netSaveName(){const e=$('nName');if(!e)return;const v=e.value.replace(/[<>]/g,'').trim().slice(0,14);if(v){NET.name=v;try{localStorage.setItem('minifront4Nm',NET.name)}catch(er){}}}
 // ---------- создание своего сервера ----------
 // Сервер по интернету. Если сервер комнат недоступен (мобильная сеть, фильтр провайдера, сбойный DNS),
@@ -4294,7 +4412,7 @@ function netGunStart(){if(MODE!=7)return;for(const k in AMMO)AMMO[k]=0;AMMO['545
 
 
 netMenuInit();
-Object.assign(window.__MF,{NET,P2P,netSend,netIn,chatSend,chatOpen,chatClose,netConnect,netClose,netLeave,netHostLan,HUB,NAT,netPubRec,netPublish,hubList,hubUp,srvRows,srvRender,lanScan,srvJoin,srand,netMenuInit,dmg,hurt,netCanHurt,netEnd,get netStarted(){return started},get netOver(){return over},get netMode(){return MODE}});
+Object.assign(window.__MF,{NET,P2P,SKILL,SKILL_NAME,SKILL_CODE,SKILL_L,netHasNet,skillJoin,skillProbe,skillMigrate,netSend,netIn,chatSend,chatOpen,chatClose,netConnect,netClose,netLeave,netHostLan,HUB,NAT,netPubRec,netPublish,hubList,hubUp,srvRows,srvRender,lanScan,srvJoin,srand,netMenuInit,dmg,hurt,netCanHurt,netEnd});Object.defineProperties(window.__MF,{netStarted:{get:()=>started,configurable:true},netOver:{get:()=>over,configurable:true},netMode:{get:()=>MODE,configurable:true},mapName:{get:()=>MAPD&&MAPD.n,configurable:true}});
 window.__MF12=window.__MF;
 
 // ================= 0.13: ОБНОВЛЕНИЕ ИГРЫ ПРЯМО ИЗ ПРИЛОЖЕНИЯ =================
@@ -4847,14 +4965,14 @@ function modApply(){
  accPaint()}
 // замороженный аккаунт не покупает в магазине
 function modShopBlock(){const f=modFrz();if(!f)return false;try{shopMsg('❄ Аккаунт заморожен — магазин недоступен')}catch(e){}return true}
-// вход в «По сети»: нужен аккаунт, без бана и заморозки
+// 0.22.21: вход в «По сети» на «Скилловый Сервер» открыт ВСЕМ без бана и заморозки
 function netGate(quiet){
  const db=devBan();
  if(db&&!isOwner()){if(!quiet)modBanShow(db,'на этом устройстве');return false}
- if(!ACC.on){if(quiet)return false;ACC_GATE=1;scr(8);accTab(0);accPaint();const g=$('accGate');if(g)g.style.display='flex';
-  try{$('menu').scrollTop=0}catch(e){}return false}
- const b=modBan();if(b){modApply();return false}
- const f=modFrz();if(f){if(!quiet){scr(8);accPaint();accErr('❄ Аккаунт заморожен — игра по сети недоступна'+(f.until?' до '+new Date(f.until).toLocaleString('ru-RU'):''))}return false}
+ if(ACC.on){
+  const b=modBan();if(b){modApply();return false}
+  const f=modFrz();if(f){if(!quiet){scr(8);accPaint();accErr('❄ Аккаунт заморожен — игра по сети недоступна'+(f.until?' до '+new Date(f.until).toLocaleString('ru-RU'):''))}return false}
+ }
  return true}
 // ---- владелец: подтверждение ключа и запись в moderation.json ----
 function ownVerify(tok){
