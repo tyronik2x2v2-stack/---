@@ -40,7 +40,10 @@ jobs:
           cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png update.json site/
           touch site/.nojekyll
           ls -la site | head
+      # enablement: true — если Pages ещё не включён в настройках репозитория, workflow включит его сам
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
