@@ -1,0 +1,276 @@
+name: Release (APK + IPA)
+# Выпуск обновления: собирает приложения для Android и iPhone и публикует релиз
+# с готовыми файлами MiniFront.apk и MiniFront.ipa.
+on:
+  push:
+    branches: [main]
+    # коммиты ботов (веб-сборка, манифест) не должны запускать новый релиз — иначе бесконечный цикл
+    # (release → обновляет index.html → push → снова release)
+    paths-ignore:
+      - '**.md'
+      # список модерации меняет владелец прямо из игры — новый релиз из-за этого не нужен
+      - 'moderation.json'
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Prepare game files
+        run: |
+          set -e
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          if [ -z "$SRC" ]; then SRC=index.html; fi
+          echo "Using game file: $SRC"
+          VER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)
+          if [ -z "$VER" ]; then VER=0.0.0; fi
+          echo "GAMEVER=$VER" >> "$GITHUB_ENV"
+          mkdir -p android/app/src/main/assets
+          cp "$SRC" android/app/src/main/assets/index.html
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o android/app/src/main/assets/three.min.js
+          sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' android/app/src/main/assets/index.html
+          curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o android/app/src/main/assets/peerjs.min.js
+          sed -i 's#https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js#peerjs.min.js#' android/app/src/main/assets/index.html
+      - name: Build APK
+        working-directory: android
+        run: |
+          gradle assembleRelease --no-daemon -PgameVersion="$GAMEVER" -PbuildNumber="$GITHUB_RUN_NUMBER"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/MiniFront.apk"
+          ls -la "$GITHUB_WORKSPACE/MiniFront.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: MiniFront.apk
+
+  ios:
+    name: iPhone IPA
+    runs-on: macos-latest
+    # macOS-раннеры иногда не выдают вовсе: IPA — бонус, релиз из-за него не срываем
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Xcode project
+        run: |
+          set -e
+          brew install xcodegen
+          mkdir -p App/Sources App/Web App/Assets.xcassets/AppIcon.appiconset
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          if [ -z "$SRC" ]; then SRC=index.html; fi
+          VER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)
+          if [ -z "$VER" ]; then VER=0.0.0; fi
+          echo "GAMEVER=$VER" >> "$GITHUB_ENV"
+          cp "$SRC" App/Web/index.html
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o App/Web/three.min.js
+          sed -i '' 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' App/Web/index.html
+          curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o App/Web/peerjs.min.js
+          sed -i '' 's#https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js#peerjs.min.js#' App/Web/index.html
+          cp -R ios/. App/Sources/
+          for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do sips -s format png -z $n $n icon.png --out App/Assets.xcassets/AppIcon.appiconset/icon-$n.png >/dev/null; done
+          printf '%s' '{"info":{"author":"xcode","version":1}}' > App/Assets.xcassets/Contents.json
+          cat > App/Assets.xcassets/AppIcon.appiconset/Contents.json <<'EOF'
+          {"images":[
+          {"size":"20x20","idiom":"iphone","filename":"icon-40.png","scale":"2x"},{"size":"20x20","idiom":"iphone","filename":"icon-60.png","scale":"3x"},
+          {"size":"29x29","idiom":"iphone","filename":"icon-58.png","scale":"2x"},{"size":"29x29","idiom":"iphone","filename":"icon-87.png","scale":"3x"},
+          {"size":"40x40","idiom":"iphone","filename":"icon-80.png","scale":"2x"},{"size":"40x40","idiom":"iphone","filename":"icon-120.png","scale":"3x"},
+          {"size":"60x60","idiom":"iphone","filename":"icon-120.png","scale":"2x"},{"size":"60x60","idiom":"iphone","filename":"icon-180.png","scale":"3x"},
+          {"size":"20x20","idiom":"ipad","filename":"icon-20.png","scale":"1x"},{"size":"20x20","idiom":"ipad","filename":"icon-40.png","scale":"2x"},
+          {"size":"29x29","idiom":"ipad","filename":"icon-29.png","scale":"1x"},{"size":"29x29","idiom":"ipad","filename":"icon-58.png","scale":"2x"},
+          {"size":"40x40","idiom":"ipad","filename":"icon-40.png","scale":"1x"},{"size":"40x40","idiom":"ipad","filename":"icon-80.png","scale":"2x"},
+          {"size":"76x76","idiom":"ipad","filename":"icon-76.png","scale":"1x"},{"size":"76x76","idiom":"ipad","filename":"icon-152.png","scale":"2x"},
+          {"size":"83.5x83.5","idiom":"ipad","filename":"icon-167.png","scale":"2x"},
+          {"size":"1024x1024","idiom":"ios-marketing","filename":"icon-1024.png","scale":"1x"}],"info":{"author":"xcode","version":1}}
+          EOF
+          cat > project.yml <<'EOF'
+          name: MiniFront
+          options:
+            bundleIdPrefix: com.minifront
+            deploymentTarget:
+              iOS: "15.0"
+          targets:
+            MiniFront:
+              type: application
+              platform: iOS
+              sources:
+                - path: App/Sources
+                - path: App/Assets.xcassets
+                - path: App/Web
+                  type: folder
+              info:
+                path: App/Info.plist
+                properties:
+                  CFBundleDisplayName: Мини-Фронт
+                  CFBundleShortVersionString: "GAMEVER"
+                  CFBundleVersion: "BUILDNUM"
+                  CFBundleIconName: AppIcon
+                  UILaunchScreen: {}
+                  UIRequiresFullScreen: true
+                  UIStatusBarHidden: true
+                  UIViewControllerBasedStatusBarAppearance: true
+                  UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
+                  UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
+                  NSLocalNetworkUsageDescription: "Нужно для игры по сети с друзьями в одной Wi-Fi сети"
+                  NSBonjourServices: [_minifront._tcp]
+                  NSAppTransportSecurity:
+                    NSAllowsArbitraryLoads: true
+                    NSAllowsLocalNetworking: true
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.minifront.game
+                  ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+                  ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: "YES"
+                  TARGETED_DEVICE_FAMILY: "1,2"
+                  SWIFT_VERSION: "5.0"
+                  CODE_SIGNING_ALLOWED: "NO"
+          EOF
+          sed -i '' "s/BUILDNUM/${GITHUB_RUN_NUMBER}/;s/GAMEVER/${VER}/" project.yml
+          xcodegen generate
+      - name: Build unsigned IPA
+        run: |
+          set -e
+          xcodebuild -project MiniFront.xcodeproj -target MiniFront -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/MiniFront.app Payload/
+          zip -qry MiniFront.ipa Payload
+          ls -la MiniFront.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-ipa
+          path: MiniFront.ipa
+
+  publish:
+    name: Publish release
+    needs: [android]
+    if: always() && needs.android.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Version
+        id: ver
+        run: |
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          VER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)
+          echo "ver=${VER:-0.0.0}" >> "$GITHUB_OUTPUT"
+          ls -la dist
+      - name: Manifest (для кнопки «Обновить игру»)
+        # update.json в main — то, что читают уже установленные приложения
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          VER="${{ steps.ver.outputs.ver }}"
+          mkdir -p dist
+          # файлы в манифесте только те, что реально легли в релиз: иначе кнопка «обновить» бьётся в 404
+          python3 - "$VER" <<'PY'
+          import json, os, sys
+          ver = sys.argv[1]
+          # latest/download: не зависит от порядка загрузки файлов в релиз (иначе update.json
+          # дописывается раньше, чем создан релиз, и в манифесте не остаётся ссылок на файлы)
+          base = "https://github.com/%s/releases/latest/download/" % os.environ["REPO"]
+          d = {"version": ver, "page": "https://github.com/%s/releases/latest" % os.environ["REPO"],
+               "notes": "Обновление " + ver}
+          if os.path.exists("dist/MiniFront.apk"): d["apk"] = base + "MiniFront.apk"
+          if os.path.exists("dist/MiniFront.ipa"): d["ipa"] = base + "MiniFront.ipa"
+          json.dump(d, open("dist/update.json", "w"), ensure_ascii=False, indent=2)
+          print(json.dumps(d, ensure_ascii=False, indent=2))
+          PY
+          cp dist/update.json update.json
+          cat update.json
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.ver }}
+          name: Мини-Фронт ${{ steps.ver.outputs.ver }}
+          make_latest: true
+          body: |
+            Обновление ${{ steps.ver.outputs.ver }}.
+            Внутри игры есть кнопка «ОБНОВИТЬ ИГРУ»: Android сам скачивает APK и сразу открывает установку, iPhone сохраняет IPA в «Файлы».
+            - **MiniFront.apk** — Android, уже подписан, ставится поверх старой версии.
+            - **MiniFront.ipa** — iPhone/iPad, без подписи: подписать своим сертификатом (если файла нет — сборка для iOS в этот раз не прошла; игра и APK при этом готовы).
+          files: |
+            dist/MiniFront.apk
+            dist/MiniFront.ipa
+            dist/update.json
+          fail_on_unmatched_files: false
+      - name: Commit manifest
+        run: |
+          set -e
+          VER="${{ steps.ver.outputs.ver }}"
+          # манифест уже в репозитории и совпадает с релизом — ничего не делаем (без лишних сборок)
+          if [ -f update.json ] && grep -q "\"version\": \"$VER\"" update.json; then
+            echo "update.json уже указывает на $VER"; exit 0
+          fi
+          git config user.name "minifront-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add update.json
+          git diff --staged --quiet || git commit -m "update.json: v$VER"
+          git push
+
+  # IPA подкладывается к уже выпущенному релизу, когда macOS-сборка доедет до конца.
+  # Версию берём из самого свежего minifront-*.html — так же, как это делает publish.
+  attach-ipa:
+    name: Attach IPA to release
+    needs: [ios, publish]
+    if: needs.ios.result == 'success' && needs.publish.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-ipa
+          path: ipa
+      - name: Show files
+        run: |
+          set -e
+          ls -la ipa
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          echo "GAMEVER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)" >> "$GITHUB_ENV"
+      - name: Upload IPA
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.GAMEVER }}
+          files: ipa/MiniFront.ipa
+          fail_on_unmatched_files: true
+          make_latest: false
+
+  # 0.22.14: веб-версия всегда совпадает с последним релизом — iPhone играет без сертификата
+  web:
+    name: Publish web build
+    needs: [android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy newest build to index.html
+        run: |
+          set -e
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          echo "web build: $SRC"
+          cp "$SRC" index.html
+      - name: Commit index.html
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          if git diff --quiet -- index.html; then echo "index.html уже актуален"; exit 0; fi
+          git add index.html
+          git commit -m "web: $(ls minifront-*.html | sort -V | tail -1) → index.html"
+          git push

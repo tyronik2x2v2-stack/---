@@ -1,6 +1,9 @@
 name: Build IPA
 on:
+  # на main собирается и публикуется релиз (.github/workflows/release.yml),
+  # а здесь — артефакты для проверки на ветках
   push:
+    branches-ignore: [main]
   workflow_dispatch:
 jobs:
   build:
@@ -23,6 +26,10 @@ jobs:
           # three.js кладём внутрь приложения, чтобы игра работала без интернета
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o App/Web/three.min.js
           sed -i '' 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' App/Web/index.html
+          # PeerJS — для комнат через интернет
+          curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o App/Web/peerjs.min.js
+          sed -i '' 's#https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js#peerjs.min.js#' App/Web/index.html
+          # список серверов работает и без интернета: PeerJS лежит внутри приложения
           for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do sips -s format png -z $n $n icon.png --out App/Assets.xcassets/AppIcon.appiconset/icon-$n.png >/dev/null; done
           cat > App/Assets.xcassets/Contents.json <<'EOF'
           {"info":{"author":"xcode","version":1}}
@@ -40,54 +47,8 @@ jobs:
           {"size":"83.5x83.5","idiom":"ipad","filename":"icon-167.png","scale":"2x"},
           {"size":"1024x1024","idiom":"ios-marketing","filename":"icon-1024.png","scale":"1x"}],"info":{"author":"xcode","version":1}}
           EOF
-          cat > App/Sources/AppDelegate.swift <<'EOF'
-          import UIKit
-          import WebKit
-          import AVFoundation
-
-          @main
-          class AppDelegate: UIResponder, UIApplicationDelegate {
-              var window: UIWindow?
-              func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-                  try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
-                  try? AVAudioSession.sharedInstance().setActive(true)
-                  window = UIWindow(frame: UIScreen.main.bounds)
-                  window?.rootViewController = GameViewController()
-                  window?.makeKeyAndVisible()
-                  UIApplication.shared.isIdleTimerDisabled = true
-                  return true
-              }
-              func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask { return .landscape }
-          }
-
-          class GameViewController: UIViewController {
-              var web: WKWebView!
-              override var supportedInterfaceOrientations: UIInterfaceOrientationMask { return .landscape }
-              override var preferredInterfaceOrientationForPresentation: UIInterfaceOrientation { return .landscapeRight }
-              override var shouldAutorotate: Bool { return true }
-              override func loadView() {
-                  let c = WKWebViewConfiguration()
-                  c.allowsInlineMediaPlayback = true
-                  c.mediaTypesRequiringUserActionForPlayback = []
-                  web = WKWebView(frame: .zero, configuration: c)
-                  web.isOpaque = false
-                  web.backgroundColor = .black
-                  web.scrollView.isScrollEnabled = false
-                  web.scrollView.bounces = false
-                  web.scrollView.contentInsetAdjustmentBehavior = .never
-                  view = web
-              }
-              override func viewDidLoad() {
-                  super.viewDidLoad()
-                  if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web") {
-                      web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
-                  }
-              }
-              override var prefersStatusBarHidden: Bool { true }
-              override var prefersHomeIndicatorAutoHidden: Bool { true }
-              override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
-          }
-          EOF
+          # нативный код приложения (WebView + сервер для игры по сети) лежит в ios/
+          cp ios/*.swift App/Sources/
           cat > project.yml <<'EOF'
           name: MiniFront
           options:
@@ -116,6 +77,11 @@ jobs:
                   UIViewControllerBasedStatusBarAppearance: true
                   UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
                   UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
+                  NSLocalNetworkUsageDescription: "Нужно для игры по сети с друзьями в одной Wi-Fi сети"
+                  NSBonjourServices: [_minifront._tcp]
+                  NSAppTransportSecurity:
+                    NSAllowsArbitraryLoads: true
+                    NSAllowsLocalNetworking: true
               settings:
                 base:
                   PRODUCT_BUNDLE_IDENTIFIER: com.minifront.game

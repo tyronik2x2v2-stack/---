@@ -1,0 +1,108 @@
+name: Build IPA (по кнопке)
+# macOS-раннеры не всегда достаются push-сборкам — этот запуск запрашивает сборку IPA вручную
+# и сразу прикладывает файл к релизу той версии, что лежит в репозитории.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    name: Build unsigned IPA (0.22.3)
+    runs-on: macos-latest
+    # macOS-раннеры иногда не выдают вовсе: IPA — бонус, релиз из-за него не срываем
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Xcode project
+        run: |
+          set -e
+          brew install xcodegen
+          mkdir -p App/Sources App/Web App/Assets.xcassets/AppIcon.appiconset
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          if [ -z "$SRC" ]; then SRC=index.html; fi
+          VER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)
+          if [ -z "$VER" ]; then VER=0.0.0; fi
+          echo "GAMEVER=$VER" >> "$GITHUB_ENV"
+          cp "$SRC" App/Web/index.html
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o App/Web/three.min.js
+          sed -i '' 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' App/Web/index.html
+          curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o App/Web/peerjs.min.js
+          sed -i '' 's#https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js#peerjs.min.js#' App/Web/index.html
+          cp -R ios/. App/Sources/
+          for n in 20 29 40 58 60 76 80 87 120 152 167 180 1024; do sips -s format png -z $n $n icon.png --out App/Assets.xcassets/AppIcon.appiconset/icon-$n.png >/dev/null; done
+          printf '%s' '{"info":{"author":"xcode","version":1}}' > App/Assets.xcassets/Contents.json
+          cat > App/Assets.xcassets/AppIcon.appiconset/Contents.json <<'EOF'
+          {"images":[
+          {"size":"20x20","idiom":"iphone","filename":"icon-40.png","scale":"2x"},{"size":"20x20","idiom":"iphone","filename":"icon-60.png","scale":"3x"},
+          {"size":"29x29","idiom":"iphone","filename":"icon-58.png","scale":"2x"},{"size":"29x29","idiom":"iphone","filename":"icon-87.png","scale":"3x"},
+          {"size":"40x40","idiom":"iphone","filename":"icon-80.png","scale":"2x"},{"size":"40x40","idiom":"iphone","filename":"icon-120.png","scale":"3x"},
+          {"size":"60x60","idiom":"iphone","filename":"icon-120.png","scale":"2x"},{"size":"60x60","idiom":"iphone","filename":"icon-180.png","scale":"3x"},
+          {"size":"20x20","idiom":"ipad","filename":"icon-20.png","scale":"1x"},{"size":"20x20","idiom":"ipad","filename":"icon-40.png","scale":"2x"},
+          {"size":"29x29","idiom":"ipad","filename":"icon-29.png","scale":"1x"},{"size":"29x29","idiom":"ipad","filename":"icon-58.png","scale":"2x"},
+          {"size":"40x40","idiom":"ipad","filename":"icon-40.png","scale":"1x"},{"size":"40x40","idiom":"ipad","filename":"icon-80.png","scale":"2x"},
+          {"size":"76x76","idiom":"ipad","filename":"icon-76.png","scale":"1x"},{"size":"76x76","idiom":"ipad","filename":"icon-152.png","scale":"2x"},
+          {"size":"83.5x83.5","idiom":"ipad","filename":"icon-167.png","scale":"2x"},
+          {"size":"1024x1024","idiom":"ios-marketing","filename":"icon-1024.png","scale":"1x"}],"info":{"author":"xcode","version":1}}
+          EOF
+          cat > project.yml <<'EOF'
+          name: MiniFront
+          options:
+            bundleIdPrefix: com.minifront
+            deploymentTarget:
+              iOS: "15.0"
+          targets:
+            MiniFront:
+              type: application
+              platform: iOS
+              sources:
+                - path: App/Sources
+                - path: App/Assets.xcassets
+                - path: App/Web
+                  type: folder
+              info:
+                path: App/Info.plist
+                properties:
+                  CFBundleDisplayName: Мини-Фронт
+                  CFBundleShortVersionString: "GAMEVER"
+                  CFBundleVersion: "BUILDNUM"
+                  CFBundleIconName: AppIcon
+                  UILaunchScreen: {}
+                  UIRequiresFullScreen: true
+                  UIStatusBarHidden: true
+                  UIViewControllerBasedStatusBarAppearance: true
+                  UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
+                  UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
+                  NSLocalNetworkUsageDescription: "Нужно для игры по сети с друзьями в одной Wi-Fi сети"
+                  NSBonjourServices: [_minifront._tcp]
+                  NSAppTransportSecurity:
+                    NSAllowsArbitraryLoads: true
+                    NSAllowsLocalNetworking: true
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.minifront.game
+                  ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+                  ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: "YES"
+                  TARGETED_DEVICE_FAMILY: "1,2"
+                  SWIFT_VERSION: "5.0"
+                  CODE_SIGNING_ALLOWED: "NO"
+          EOF
+          sed -i '' "s/BUILDNUM/${GITHUB_RUN_NUMBER}/;s/GAMEVER/${VER}/" project.yml
+          xcodegen generate
+      - name: Build unsigned IPA
+        run: |
+          set -e
+          xcodebuild -project MiniFront.xcodeproj -target MiniFront -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/MiniFront.app Payload/
+          zip -qry MiniFront.ipa Payload
+          ls -la MiniFront.ipa
+      - name: Attach IPA to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.GAMEVER }}
+          files: MiniFront.ipa
+          fail_on_unmatched_files: true
+          make_latest: false

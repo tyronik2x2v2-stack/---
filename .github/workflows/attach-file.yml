@@ -1,0 +1,28 @@
+name: Attach file
+# Прикладывает файл из репозитория к уже выпущенному релизу (например update.json).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Тег релиза, например v0.22.2'
+        required: true
+      path:
+        description: 'Путь к файлу в репозитории'
+        required: false
+        default: 'update.json'
+
+jobs:
+  attach:
+    name: Attach file to release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          files: ${{ inputs.path }}
+          fail_on_unmatched_files: true
+          make_latest: false

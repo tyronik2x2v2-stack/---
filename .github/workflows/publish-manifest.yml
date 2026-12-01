@@ -1,0 +1,35 @@
+name: Publish manifest
+# Заливает update.json из репозитория в релиз так, что старый файл заменяется.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Тег релиза, например v0.22.11'
+        required: true
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove old asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          # важно: запрос без пайпа, иначе ID остаётся пустым и старый файл не удаляется
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/${{ inputs.tag }}" --jq '.assets[] | select(.name=="update.json") | .id')
+          echo "старый update.json: ${ID:-нет}"
+          if [ -n "$ID" ]; then gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$ID"; sleep 3; fi
+      - name: Upload manifest
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          files: update.json
+          fail_on_unmatched_files: true
+          make_latest: false
+      - name: Verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "${{ inputs.tag }}" --json assets -q '.assets[]|"\(.name) \(.size)"'
