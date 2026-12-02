@@ -1,9 +1,9 @@
 {
-  "version": "0.22.38",
+  "version": "0.22.39",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.22.38 «Скорость»: оптимизация на телефонах — аппаратное сглаживание канваса выключено (сцена и так идёт в MSAA-цель), свёртка-реверб (ConvolverNode, IR 2,4 с) больше не нагружает мобильный CPU (осталась на ПК), убран stencil-буфер, адаптивное разрешение подстраивается быстрее (шаг ±15%). Картинка: тёплый сдвиг света в плёночном проходе, виньетка глубже. АК-74М звучит настоящими записями: выстрел — сэмплы АК-47 из The Free Firearm Sound Library (CC0-1.0, buddingmonkey/FreeFirearmsSFXLibrary), перезарядка — записанные сэмплы такелажа автомата из fc_weapons (zees-games, звуки CC0; на iOS остаётся прежние WAV-записи). В составе всё из 0.22.37 «Связь» (сигналинг через ntfy.sh). SW-кэш minifront-v34.",
+  "notes": "0.22.39 «Грохот»: АК-74М звучит как настоящий АК — глубокий «удар в грудь» (88→27 Гц) и «тело» выстрела, громкость записи повышена, питч глубже, новая запись-лид из той же CC0-библиотеки (The Free Firearm Sound Library). В составе всё из 0.22.38 «Скорость» (оптимизация рендера/звука на телефонах, тёплый тон, ntfy-сигналинг). SW-кэш minifront-v35.",
   "web": "https://tyronik2x2v2-stack.github.io/---/",
   "assets": [
     {
