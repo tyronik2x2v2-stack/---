@@ -1,9 +1,9 @@
 {
-  "version": "0.22.39",
+  "version": "0.22.40",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.22.39 «Грохот»: АК-74М звучит как настоящий АК — глубокий «удар в грудь» (88→27 Гц) и «тело» выстрела, громкость записи повышена, питч глубже, новая запись-лид из той же CC0-библиотеки (The Free Firearm Sound Library). В составе всё из 0.22.38 «Скорость» (оптимизация рендера/звука на телефонах, тёплый тон, ntfy-сигналинг). SW-кэш minifront-v35.",
+  "notes": "0.22.40 «Стороны»: бойцы — настоящие 3D-модели вместо процедурных. Жёлтые — Украина (модель «Ukrainian Soldier», doctortex, CC BY 4.0), синие — Россия (модель «Soldier Full Tactical Gear», DanlyVostok, CC BY 4.0), флаг на груди у каждого бойца, подписи сторон переименованы. В составе всё из 0.22.39 «Грохот» (АК-74М с записями настоящего АК). SW-кэш minifront-v36.",
   "web": "https://tyronik2x2v2-stack.github.io/---/",
   "assets": [
     {
