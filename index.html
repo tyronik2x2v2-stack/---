@@ -845,7 +845,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.36</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.37</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -1049,7 +1049,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.36';
+const APPVER='0.22.37';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -2228,7 +2228,10 @@ function fireCenter(){RC.setFromCamera({x:0,y:0},cam);const org=RC.ray.origin,di
    dmg(o,(o.t=='tank'?WP.tk:o.depot?WP.bd*.08:o.dead?0:hd?WP.hd:WP.bd)*bFall(h.distance),'pl');SND.tick(1)}}}
 function fire(){if(WP.melee){if(!P.sprint&&!P.br)melee();return}if(P.rl>0||P.cd>0||P.sw>0||P.thr>0||P.sprint||D||P.veh||P.healT>0||P.br)return;if(P.mag<1){if(!P.dry){SND.dry();P.dry=1}reload();return}
  P.mag--;P.cd=WP.rt;P.shots++;SND.shot(CW,WP.sup);heard(P,WP.sup?22:85,EN);const kk=WP.kick*(P.cr?.75:1)*(P.aimT>.5?.8:1);P.pit=min(1.4,P.pit+kk*.55);P.yaw+=(sin(P.shots*.9+CW*1.7)*.55+R()*.45)*kk*.5;GA.rpv+=kk*9;GA.kzv+=WP.kick*7;GA.krv+=WP.kick*14;GA.hkv+=(R()*1.6+sin(P.shots*1.3)*.4)*WP.kick*22;if(CFG.bc)BC.krv+=R()*WP.kick*34;
-  const np=WP.pel||1;muzzle();for(let pi=0;pi<np;pi++)fireCenter()}
+  const np=WP.pel||1;muzzle();
+  if(np>1){const ca=(WP.sp||.05)*1.7,ts=Math.tan(cam.fov*PI/360);// 0.22.37: конус дроби — центр больше не «одна точка»
+   for(let pi=0;pi<np;pi++){const an=rn()*PI*2,rr=Math.sqrt(rn())*ca;fireAt(innerWidth/2+Math.cos(an)*rr/ts*innerHeight/2,innerHeight/2+Math.sin(an)*rr/ts*innerHeight/2)}}
+  else fireCenter()}
 function ray1(k,pi){RC.setFromCamera({x:R()*2*k,y:R()*2*k},cam);
  let h=null;for(const it of RC.intersectObjects(BL,false)){const o=it.object.userData.o;if(o&&(o.dead||o.t=='veh'))continue;h=it;break}if(NET.on&&netRay(h,pi))return;const o=h&&h.object.userData.o;
  const org=RC.ray.origin,dir=RC.ray.direction;
@@ -4581,7 +4584,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.36',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.37',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
@@ -4672,7 +4675,197 @@ function peerOpts(){
  const secure=/^https:/i.test(location.protocol);
  return Object.assign({debug:0,secure,config:{iceServers:ICE_SERVERS,iceCandidatePoolSize:4}},window.MF_PEER_OPTS||{});
 }
-// понятная причина, почему не вышло (вместо «нет связи с сервером комнат»)
+// ====== 0.22.37: сигналинг через ntfy.sh (резерв на случай мёртвого облака PeerJS) ======
+// Весь онлайн-мультиплеер висел на бесплатном сигнальном облаке PeerJS (0.peerjs.com).
+// У части игроков оно не отвечает (блок/фильтрация/отключение сервиса) — комната не создаётся,
+// хотя интернет есть. Теперь обмен SDP/ICE идёт через ntfy.sh — тот же открытый брокер,
+// что и у «Рынка игроков». Сам игровой трафик — напрямую по WebRTC, как и раньше; через ntfy
+// проходят только килогабайты установочных сообщений (заявка/ответ/кандидаты).
+// Транспорт выбирается сам: ntfy (WebSocket-стрим, без опроса) или, если стрим не поднялся,
+// экономный HTTP-опрос (хост: раз в 5 с); MF_SIG='peerjs' возвращает облачный режим для диагностики.
+// Бесплатный ntfy.sh: ~250 сообщений в сутки на IP и 60 запросов в «корзине» (+1 за 5 с).
+// Поэтому публикаций мало (без периодических «я жив»):
+// хост отвечает «hi» на каждый «who» — этого достаточно для обнаружения сервера.
+const NTS_POLL=1000,NTS_HOSTPOLL=5000,NTS_WIN=90000,NTS_CLAIM=2200,NTS_HOST_WAIT=9000,NTS_ANS_WAIT=15000;
+const ntsRoom=r=>'minifront-sig-'+String(r||'').toLowerCase().replace(/[^a-z0-9_-]/g,'-').slice(0,64);
+const ntsId=()=>{const s='abcdefghjkmnpqrstuvwxyz23456789';let r='';for(let i=0;i<10;i++)r+=s[Math.random()*s.length|0];return r};
+const ntsNow=()=>Date.now();
+const ntsCmp=(a,b)=>((a.at||0)-(b.at||0))||(String(a.id)<String(b.id)?-1:1);
+function ntsStrip(sdp){return String(sdp||'').split(/\r?\n/).filter(l=>l.indexOf('a=candidate')!==0).join('\n')}
+function ntsReq(url,opt,ms){opt=opt||{};ms=ms||10000;
+ return new Promise((res,rej)=>{let fin=0;try{const x=new XMLHttpRequest();
+  x.open(opt.method||'GET',url,true);x.timeout=ms;
+  if(opt.headers)for(const k in opt.headers)x.setRequestHeader(k,opt.headers[k]);
+  x.onload=()=>{if(fin)return;fin=1;res({status:x.status,text:x.responseText||''})};
+  x.onerror=()=>{if(fin)return;fin=1;rej(new Error('сеть'))};
+  x.ontimeout=()=>{if(fin)return;fin=1;rej(new Error('timeout'))};
+  x.send(opt.body!=null?opt.body:null)}catch(e){fin=1;rej(e)}})}
+function ntsPub(room,obj){if(!obj.id)obj.id=ntsId();if(!obj.at)obj.at=ntsNow();if(!obj.mid)obj.mid=ntsId();
+ return ntsReq('https://ntfy.sh/'+encodeURIComponent(ntsRoom(room)),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(obj)},12000)
+ .then(r=>{if(r.status!=200&&r.status!=201)throw new Error('ntfy '+r.status);return 1})}
+function ntsRead(room){return ntsReq('https://ntfy.sh/'+encodeURIComponent(ntsRoom(room))+'/json?poll=1&since=all',{},12000)
+ .then(r=>{if(r.status!=200)throw new Error('ntfy '+r.status);const out=[];const now=ntsNow();
+  for(const line of String(r.text||'').split('\n')){if(!line.trim())continue;let m=null;try{m=JSON.parse(line)}catch(e){continue}
+   if(!m||m.event!=='message'||!m.message)continue;let e=null;try{e=JSON.parse(m.message)}catch(x){continue}
+   if(e&&e.k&&e.room===room&&Math.abs(now-(e.at||0))<NTS_WIN)out.push(e)}
+  return out})}
+class MFNTConn{
+ // совместим с PeerJS DataConnection (то, что реально читает игра)
+ constructor(peer,remoteId){this.peer=peer;this.remoteId=remoteId;this.open=false;this._ev={};this._buf={};this._pc=null;this._dc=null}
+ on(ev,fn){const l=this._ev[ev]||(this._ev[ev]=[]);l.push(fn);
+  if(ev==='open'&&this.open)setTimeout(()=>{try{fn()}catch(e){}},0); // открылся до подписки — не терять событие
+  return this}
+ _fire(ev,a){const l=this._ev[ev];if(!l)return;for(const f of l){try{f(a)}catch(e){}}}
+ _bind(dc,pc){this._dc=dc;this._pc=pc;
+  if(dc.readyState==='open'){this.open=true;setTimeout(()=>this._fire('open'),0)}
+  dc.onopen=()=>{this.open=true;this._fire('open')};
+  dc.onclose=()=>{this.open=false;this._fire('close')};
+  dc.onerror=()=>{this._fire('error',{type:'webrtc'})};
+  dc.onmessage=ev=>{let d=ev.data;if(typeof d!=='string')return;let m=null;try{m=JSON.parse(d)}catch(x){}
+   if(m&&m.__p===1){const b=this._buf[m.id]||(this._buf[m.id]={n:0,parts:{}});b.parts[m.i]=m.d;b.n++;
+    if(b.n>=m.n){let s2='';for(let i=0;i<m.n;i++)s2+=b.parts[i];delete this._buf[m.id];this._recv(s2)}return}
+   this._recv(d)}};
+ _recv(s2){this._fire('data',s2)}
+ send(s){if(!this._dc||this._dc.readyState!=='open')return;
+  const str=(typeof s==='string')?s:(function(){try{return JSON.stringify(s)}catch(e){return''}})();
+  if(!str)return;
+  if(str.length<=15000){try{this._dc.send(str)}catch(e){}return}
+  const id=ntsId(),n=Math.ceil(str.length/9000);
+  for(let i=0;i<n;i++){try{this._dc.send(JSON.stringify({__p:1,id,i,n,d:str.substr(i*9000,9000)}))}catch(e){}}}
+ close(){try{if(this._dc)this._dc.close()}catch(e){}try{if(this._pc)this._pc.close()}catch(e){}}
+}
+class MFNTPeer{
+ // совместим с PeerJS Peer по той части API, которую использует игра
+ constructor(id,opts){
+  this.destroyed=false;this._ev={};this._id=id||null;this._my=ntsId();this._role='idle';
+  this._pollT=null;this._errT=0;this._seen=new Set();this._ws=null;this._wsOk=0;this._room=this._id||'';
+  this._parts=new Map();this._conns=new Set();this._pc=null;this._candQ=[];this._conn=null;
+  this._claimAt=0;this._hostId=null;this._hostWaitT=null;this._ansWaitT=null;this._hostPollMs=NTS_HOSTPOLL;
+  if(this._id)this._claim();
+  else setTimeout(()=>{if(!this.destroyed)this._fire('open',this._my)},0);
+ }
+ on(ev,fn){(this._ev[ev]||(this._ev[ev]=[])).push(fn);return this}
+ _fire(ev,a){const l=this._ev[ev];if(!l)return;for(const f of l){try{f(a)}catch(e){}}}
+ _mark(m){const k=(m&&m.mid)||JSON.stringify(m)||'';if(!k)return false;if(this._seen.has(k))return true;this._seen.add(k);if(this._seen.size>1500)this._seen.clear();return false}
+ _pcMake(){try{return new RTCPeerConnection({iceServers:ICE_SERVERS,iceCandidatePoolSize:4,bundlePolicy:'max-bundle'})}catch(e){return null}}
+ _upsert(m){if(!m||!m.id)return;const cur=this._parts.get(m.id);const e={at:m.at||0,id:m.id,host:(m.k==='hi'&&m.role==='host')||(cur?cur.host:false)};
+  if(!cur)this._parts.set(m.id,e);else{cur.host=cur.host||e.host;if(ntsCmp(e,cur)<0){cur.at=e.at;cur.host=e.host||cur.host}}}
+ _gc(){const lim=ntsNow()-NTS_WIN;for(const[k,v]of this._parts)if((v.at||0)<lim)this._parts.delete(k)}
+ _best(){let b=null;this._gc();for(const[,v]of this._parts){if(!b||ntsCmp(v,b)<0)b=v}return b}
+ // ---- входящий канал: WebSocket-стрим (если ntfy.sh его принял), иначе HTTP-опрос ----
+ _subscribe(room){this._room=room;if(this._ws||typeof WebSocket==='undefined')return;
+  try{const ws=this._ws=new WebSocket('wss://ntfy.sh/'+encodeURIComponent(ntsRoom(room))+'/ws?since=all');
+   ws.onopen=()=>{this._wsOk=1;this._stopPoll()};
+   ws.onmessage=ev=>{let m=null;try{m=JSON.parse(ev.data)}catch(e){return}
+    if(!m||m.event!=='message'||!m.message)return;let e=null;try{e=JSON.parse(m.message)}catch(x){return}
+    if(e&&e.k&&e.room===room&&Math.abs(ntsNow()-(e.at||0))<NTS_WIN)this._onMsgs([e])};
+   ws.onerror=()=>{try{ws.close()}catch(e){}};
+   ws.onclose=()=>{if(this._ws===ws){this._ws=null;this._wsOk=0;if(!this.destroyed)this._startPoll()}}}
+  catch(e){this._ws=null}}
+ _startPoll(){this._stopPoll();const ms=this._role==='host'?this._hostPollMs:NTS_POLL;this._pollT=setInterval(()=>this._pollOnce(),ms)}
+ _stopPoll(){if(this._pollT)clearInterval(this._pollT);this._pollT=null}
+ _pollOnce(){const room=this._id||this._room;if(!room)return;
+  ntsRead(room).then(msgs=>this._onMsgs(msgs)).catch(()=>{if(this._role==='cand'){this._errT++;if(this._errT>5)this._die('network')}})}
+ _onMsgs(msgs){if(this.destroyed||!msgs)return;
+  if(this._role==='cand')this._candMsgs(msgs);else if(this._role==='host')this._hostMsgs(msgs);else if(this._role==='client')this._clientMsgs(msgs)}
+ _candMsgs(msgs){this._errT=0;
+  for(const m of msgs){if(this._mark(m))continue;this._upsert(m);
+   if(m.k==='who'&&m.id!==this._my)this._publish({k:'hi',room:this._id,id:this._my,role:'cand'}).catch(()=>{})}
+  this._claimStep()}
+ _hostMsgs(msgs){for(const m of msgs){if(this._mark(m))continue;
+   if(m.k==='offer'&&(m.to===this._my||m.to==='*'))this._answer(m);
+   else if(m.k==='cand'&&m.to===this._my)this._routeCand(m);
+   else if(m.k==='who'&&m.id!==this._my)this._say()}}
+ _clientMsgs(msgs){this._errT=0;
+  for(const m of msgs){if(this._mark(m))continue;
+   if(m.k==='hi'&&m.role==='host'&&m.id){this._hostId=m.id;this._upsert(m)}
+   else if(m.k==='cand'&&m.to===this._my)this._qCand(m);
+   else if(m.k==='answer'&&m.to===this._my)this._applyAnswer(m)}
+  if(this._hostId&&!this._pc)this._sendOffer(this._conn,this._room)}
+ _say(){if(this.destroyed||this._role!=='host')return;this._publish({k:'hi',room:this._id,id:this._my,role:'host'}).catch(()=>{})}
+ _publish(o){return ntsPub(o.room,o)}
+ // ---- фаза 1: заявка на фиксированный ID комнаты (первый нажавший — хост) ----
+ _claim(){
+  const room=this._id;this._role='cand';this._claimAt=ntsNow();
+  this._publish({k:'cand',room,id:this._my}).catch(()=>{});
+  this._publish({k:'who',room,id:this._my}).catch(()=>{});
+  this._hostWaitT=setTimeout(()=>this._claimStep(),NTS_CLAIM);
+  this._subscribe(room);this._startPoll();
+ }
+ _claimStep(){
+  if(this.destroyed||this._role!=='cand')return;
+  for(const[,v]of this._parts)if(v.host&&v.id!==this._my){this._die('unavailable-id');return}
+  const b=this._best();
+  const waited=ntsNow()-this._claimAt>=NTS_CLAIM;
+  if(waited&&(!b||b.id===this._my)){this._becomeHost();return}
+  if(b&&b.id!==this._my&&ntsCmp(b,{at:this._claimAt,id:this._my})<0)this._die('unavailable-id')}
+ _becomeHost(){
+  if(this.destroyed||this._role!=='cand')return;
+  this._role='host';this._stopPoll();clearTimeout(this._hostWaitT);
+  this._subscribe(this._id);this._startPoll();
+  this._say();
+  this._fire('open',this._id)}
+ _answer(offer){
+  try{
+   const room=offer.room,pc=this._pcMake();if(!pc)return;
+   const conn=new MFNTConn(this,offer.from);conn._pc=pc;this._conns.add(conn);
+   pc.onicecandidate=e=>{if(e.candidate&&!this.destroyed)this._publish({k:'cand',room,to:offer.from,from:this._my,c:{candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex}}).catch(()=>{})};
+   pc.ondatachannel=ev=>{const dc=ev.channel;conn._bind(dc,pc);
+    dc.onopen=()=>{conn.open=true;conn._fire('open');this._fire('connection',conn)}};
+   pc.setRemoteDescription({type:'offer',sdp:offer.sdp}).then(()=>{const q=conn._candQ;conn._candQ=[];for(const c of (q||[])){try{pc.addIceCandidate(new RTCIceCandidate(c))}catch(e){}}return pc.createAnswer()}).then(a=>pc.setLocalDescription(a)).then(()=>{
+    this._publish({k:'answer',room,to:offer.from,from:this._my,sdp:ntsStrip(pc.localDescription.sdp)}).catch(()=>{})}).catch(()=>{});
+  }catch(e){}
+ }
+ // ---- режим клиента ----
+ connect(remote){
+  const room=String(remote||'');const conn=new MFNTConn(this,remote);this._conn=conn;this._role='client';
+  const fail=t=>{if(this.destroyed)return;this._stopPoll();this._closeWs();this._fire('error',{type:t||'network'})};
+  this._ansWaitT=setTimeout(()=>{if(this._conn===conn&&!conn.open)fail(this._pc?'timeout':'peer-unavailable')},NTS_ANS_WAIT);
+  this._hostWaitT=setTimeout(()=>{if(this._conn===conn&&!this._pc)fail('peer-unavailable')},NTS_HOST_WAIT);
+  this._publish({k:'who',room,id:this._my}).catch(()=>{});
+  this._subscribe(room);this._startPoll();
+  return conn}
+ _sendOffer(conn,room){
+  if(this._pc)return;
+  try{
+   const pc=this._pcMake();if(!pc){this._fire('error',{type:'browser-incompatible'});return}
+   this._pc=pc;conn._pc=pc;
+   const dc=pc.createDataChannel('mf',{ordered:true});conn._bind(dc,pc);
+   pc.onicecandidate=e=>{if(e.candidate&&!this.destroyed)this._publish({k:'cand',room,to:this._hostId||'*',from:this._my,c:{candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex}}).catch(()=>{})};
+   pc.createOffer().then(o=>pc.setLocalDescription(o)).then(()=>{
+    this._publish({k:'offer',room,to:this._hostId,from:this._my,sdp:ntsStrip(pc.localDescription.sdp)}).catch(()=>{})}).catch(()=>{});
+  }catch(e){}
+ }
+ _applyAnswer(m){
+  if(!this._pc)return;
+  this._pc.setRemoteDescription({type:'answer',sdp:m.sdp}).then(()=>{this._stopPoll();const q=this._candQ;this._candQ=[];for(const c of q)this._addCand(c)}).catch(()=>{})}
+ _qCand(m){const c=m.c;if(!c)return;if(!this._pc||!this._pc.remoteDescription){this._candQ.push(c);return}this._addCand(c)}
+ _routeCand(m){const c=m.c;if(!c)return;
+  if(this._conn&&m.from===this._conn.remoteId){this._qCand(m);return}
+  for(const conn of this._conns){if(conn.remoteId!==m.from)continue;
+   const pc=conn._pc;if(!pc){(conn._candQ||(conn._candQ=[])).push(c);return}
+   if(pc.remoteDescription){try{pc.addIceCandidate(new RTCIceCandidate(c))}catch(e){}}
+   else{(conn._candQ||(conn._candQ=[])).push(c)}
+   return}}
+ _addCand(c){try{this._pc.addIceCandidate(new RTCIceCandidate(c))}catch(e){}}
+ _closeWs(){const ws=this._ws;this._ws=null;this._wsOk=0;if(ws)try{ws.close()}catch(e){}}
+ _die(t){this._role='dead';this._stopPoll();this._closeWs();clearTimeout(this._hostWaitT);clearTimeout(this._ansWaitT);this._fire('error',{type:t||'network'})}
+ // ---- совместимость с API PeerJS ----
+ destroy(){if(this.destroyed)return;this.destroyed=true;this._stopPoll();this._closeWs();clearTimeout(this._hostWaitT);clearTimeout(this._ansWaitT);
+  for(const c of this._conns)try{c.close()}catch(e){}
+  this._conns.clear();if(this._conn)try{this._conn.close()}catch(e){}
+  try{if(this._pc)this._pc.close()}catch(e){}
+  this._fire('close')}
+ reconnect(){}
+}
+function mkPeer(id,opts){
+ const want=window.MF_SIG||'ntfy';
+ if(want!=='peerjs'&&typeof RTCPeerConnection!=='undefined'){
+  try{return new MFNTPeer(id,opts)}catch(e){/* откат к PeerJS */}
+ }
+ if(!window.Peer)throw new Error('PeerJS не загружен');
+ return new window.Peer(id,opts||peerOpts())}
+// понятная причина, почему не вышло (вместо «нет связи с сервером комнат»)// понятная причина, почему не вышло (вместо «нет связи с сервером комнат»)
 function netWhy(e){
  const t=e&&e.type?String(e.type):'';const m=String((e&&e.message)||'');
  if(t=='peer-unavailable')return 'Комната не найдена. Проверь код — хост мог закрыть комнату.';
@@ -4683,9 +4876,9 @@ function netWhy(e){
  return 'Не удалось подключиться'+(t?': '+t:'')+(m?' · '+m:'');
 }
 const genCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=a[rn()*a.length|0];return s};
-function p2pReady(){if(window.Peer)return true;netInfo('Модуль интернет-игры не загрузился. Нужен интернет (или обнови приложение).');return false}
+function p2pReady(){if(typeof RTCPeerConnection!=='undefined'||window.Peer)return true;netInfo('Модуль интернет-игры не загрузился. Нужен интернет (или обнови приложение).');return false}
 function p2pHost(code,keep,tries){tries=tries|0;if(!p2pReady())return;netClose();NET.tr='p2p';NET.host=1;code=code||genCode();netInfo('Создаю комнату…');
- const peer=P2P.peer=new window.Peer(PPRE+code,peerOpts());P2P.seq=1;
+ const peer=P2P.peer=mkPeer(PPRE+code,peerOpts());P2P.seq=1;
  peer.on('open',()=>{if(P2P.peer!==peer)return;NET.code=code;try{localStorage.setItem('minifront4Code',code)}catch(e){}netIn(JSON.stringify({t:'_hi',cid:1}));if(NET.pub)netPublish(1)});
  peer.on('connection',c=>{if(P2P.peer!==peer)return;c.on('open',()=>{const id=++P2P.seq;c.mfid=id;P2P.conns.set(id,c);c.send(JSON.stringify({t:'_hi',cid:id,h:{g:'mf',n:NET.name,v:NVER},p:netPubRec()}))});
   c.on('data',d=>{if(typeof d!='string'){try{d=JSON.stringify(d)}catch(e){return}}if(!d||!c.mfid)return;for(const[k,o]of P2P.conns)if(k!==c.mfid&&o.open)try{o.send(d)}catch(e){}netIn(d)});
@@ -4701,7 +4894,7 @@ function p2pHost(code,keep,tries){tries=tries|0;if(!p2pReady())return;netClose()
     setTimeout(()=>{if(!NET.id&&!NET.host)p2pHost(keep?code:null,keep,tries)},1200*P2P.retry);return}
    netLeave();netShowConnect('Не удалось создать комнату. '+netWhy(e))}})}
 function p2pJoin(code,until){if(!p2pReady())return;netClose();NET.tr='p2p';NET.host=0;NET.code=code;until=until||performance.now()+25000;netInfo('Ищу комнату '+code+'…');
- const peer=P2P.peer=new window.Peer(undefined,peerOpts());let opened=0;
+ const peer=P2P.peer=mkPeer(undefined,peerOpts());let opened=0;
  const again=why=>{if(P2P.peer!==peer)return;if(performance.now()<until){setTimeout(()=>{if(P2P.peer===peer)p2pJoin(code,until)},2000)}else{netLeave();netShowConnect(why)}};
  peer.on('open',()=>{if(P2P.peer!==peer)return;const c=P2P.link=peer.connect(PPRE+code,{reliable:true});
   const to=setTimeout(()=>{if(P2P.link===c&&!opened)again('Не удалось соединиться с комнатой '+code)},10000);
@@ -4885,7 +5078,7 @@ function skillSrvRow(){
   h:myH,hub:0,st,ver:NVER,tr:'p2p',lan:0,skill:1,online:on?1:0,
   ping:on?lv.ping:null,seen:Date.now()}}
 function skillProbe(force){
- if(SKILL.probing||NET.id||!netHasNet()||!window.Peer)return false;
+ if(SKILL.probing||NET.id||!netHasNet())return false;
  if(!force&&SKILL.live.at&&Date.now()-SKILL.live.at<5000)return false;
  SKILL.probing=1;
  const t0=performance.now();let done=0,p=null,c=null;
@@ -4894,7 +5087,7 @@ function skillProbe(force){
   SKILL.live={h:h|0,st:st?1:0,map:mp|0,tod:0,ping:ping!=null?ping:SKILL.live.ping,at:Date.now()};
   if($('nServers'))srvRender()};
  const tm=setTimeout(()=>fin(SKILL.live.h||0,SKILL.live.st||0,SKILL.live.map||0,null),3500);
- try{p=new window.Peer(undefined,peerOpts())}catch(e){fin(0,0,0,null);return false}
+ try{p=mkPeer(undefined,peerOpts())}catch(e){fin(0,0,0,null);return false}
  p.on('open',()=>{if(done)return;try{c=p.connect(PPRE+SKILL_CODE,{reliable:true})}catch(e){fin(0,0,0,null);return}
   c.on('data',d=>{let m=d;if(typeof m=='string'){try{m=JSON.parse(d)}catch(e){return}}
    if(m&&m.t=='_hi'){const ms=Math.max(1,Math.round(performance.now()-t0)),r=m.p||{};fin(r.h||1,r.st||1,r.map||0,ms)}});
@@ -4909,7 +5102,7 @@ function skillBindHost(peer,code){
   c.on('close',drop);c.on('error',drop)});
  peer.on('disconnected',()=>{if(P2P.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(P2P.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)})}
 function skillJoinClient(code,slot,tries){
- tries=tries|0;const peer=P2P.peer=new window.Peer(undefined,peerOpts());let opened=0;
+ tries=tries|0;const peer=P2P.peer=mkPeer(undefined,peerOpts());let opened=0;
  NET.tr='p2p';NET.host=0;NET.code=code;NET.skill=1;NET.skillSlot=slot|0;
  const retry=why=>{if(P2P.peer!==peer)return;SKILL.joining=0;try{peer.destroy()}catch(e){}if(P2P.peer===peer)P2P.peer=null;P2P.link=null;
   if(!netHasNet()){netLeave();netShowConnect('Нет интернета — подключись к сети, чтобы зайти на «'+SKILL_NAME+'».');return}
@@ -4941,7 +5134,7 @@ function skillJoin(slot,tries){
  NET.team=SKILL.pickTm>=0?SKILL.pickTm:0;CFG.team=NET.team;
  netInfo('Подключаюсь к «'+SKILL_NAME+'» (Обычный · Команда на команду)…');
  srvNote('Вход на «'+SKILL_NAME+'»…');
- const peer=P2P.peer=new window.Peer(PPRE+code,peerOpts());
+ const peer=P2P.peer=mkPeer(PPRE+code,peerOpts());
  NET.tr='p2p';NET.host=1;NET.code=code;P2P.seq=1;
  peer.on('open',()=>{if(P2P.peer!==peer)return;
   SKILL.joining=0;
@@ -4974,7 +5167,7 @@ function skillMigrate(){
  const step=tries=>{
   if(over||!started){NET.migrating=0;return}
   if(!netHasNet()){NET.migrating=0;NET.skill=0;end(9);return}
-  const peer=P2P.peer=new window.Peer(PPRE+code,peerOpts());
+  const peer=P2P.peer=mkPeer(PPRE+code,peerOpts());
   NET.tr='p2p';NET.host=1;NET.code=code;P2P.seq=1;
   peer.on('open',()=>{if(P2P.peer!==peer)return;
    NET.migrating=0;NET.host=1;NET.id=1;NET.hid=1;NET.st=1;NET.pub=1;NET.srvName=SKILL_NAME;
@@ -4984,7 +5177,7 @@ function skillMigrate(){
   peer.on('error',e=>{if(P2P.peer!==peer)return;const t=e&&e.type;
    try{peer.destroy()}catch(er){}if(P2P.peer===peer)P2P.peer=null;NET.host=0;
    if(t=='unavailable-id'){
-    const cp=P2P.peer=new window.Peer(undefined,peerOpts());let ok=0;
+    const cp=P2P.peer=mkPeer(undefined,peerOpts());let ok=0;
     cp.on('open',()=>{if(P2P.peer!==cp)return;const c=P2P.link=cp.connect(PPRE+code,{reliable:true});
      const to=setTimeout(()=>{if(P2P.link===c&&!ok){try{cp.destroy()}catch(er){}if(P2P.peer===cp)P2P.peer=null;P2P.link=null;
       if(tries<4)setTimeout(()=>step(tries+1),200+Math.floor(rn()*300));else{NET.migrating=0;NET.skill=0;end(9)}}},5000);
@@ -5055,8 +5248,8 @@ function netMenuInit(){let s={};try{s=JSON.parse(localStorage.getItem('minifront
  netShowConnect();
  let boot=null;try{boot=JSON.parse(localStorage.getItem('minifront4Net')||'null');localStorage.removeItem('minifront4Net')}catch(e){}
  if(boot){scr(7);rowSel('nLo','lo');if($('skLo'))rowSel('skLo','lo');if(boot.pub){NET.pub=1;NET.srvName=boot.srvName||'';NET.tags=boot.tags||'';NET.pubT=0}
-  if(boot.skill){if(typeof boot.pickTm=='number')SKILL.pickTm=boot.pickTm;const go=()=>{if(!window.Peer){if((go.n=(go.n|0)+1)<20)return setTimeout(go,250)}skillJoin(0,0)};setTimeout(go,0)}
-  else if(boot.tr=='p2p'&&boot.code){const go=()=>{if(!window.Peer){if((go.n=(go.n|0)+1)<20)return setTimeout(go,250)}boot.host?p2pHost(boot.code,1):p2pJoin(boot.code,performance.now()+20000)};go()}
+  if(boot.skill){if(typeof boot.pickTm=='number')SKILL.pickTm=boot.pickTm;skillJoin(0,0)}
+  else if(boot.tr=='p2p'&&boot.code){boot.host?p2pHost(boot.code,1):p2pJoin(boot.code,performance.now()+20000)}
   else if(boot.host&&NAT.kind){NAT.call('info').then(r=>{if(r&&r.running){NET.ips=r.ips||[];netConnect('127.0.0.1',1)}else netShowConnect('Сервер комнаты остановлен. Создай комнату заново.')}).catch(()=>netShowConnect())}
   else if(boot.ip)netConnect(boot.ip,0)}}
 
@@ -5097,10 +5290,10 @@ function lbHubList(){return Object.values(HUB.lb).sort((a,b)=>(b.k|0)-(a.k|0)).s
 // остальные подключаются к нему как клиенты. Если портал занят — сразу идём клиентом;
 // если сети нет — повторяем с паузой, чтобы портал мог переехать на другое устройство.
 const netOpen=()=>{const e=$('net');return !!e&&e.style.display!='none'};
-function hubUp(){if(!netOpen())return;if(!window.Peer){HUB.q=1;srvRender();return}
+function hubUp(){if(!netOpen())return;
  if(HUB.peer&&!HUB.peer.destroyed&&(HUB.open||HUB.waiting))return;
  if(!HUB.mode)HUB.mode='host';
- const asHost=HUB.mode=='host',p=HUB.peer=new window.Peer(asHost?HUDP+1:undefined,{debug:0});HUB.waiting=1;
+ const asHost=HUB.mode=='host',p=HUB.peer=mkPeer(asHost?HUDP+1:undefined,peerOpts());HUB.waiting=1;
  const fail=delay=>{HUB.waiting=0;try{p.destroy()}catch(e){}if(HUB.peer===p)HUB.peer=null;HUB.open=0;HUB.host=0;setTimeout(hubUp,delay)};
  p.on('open',()=>{if(HUB.peer!==p)return;HUB.waiting=0;HUB.open=1;HUB.host=asHost?1:0;HUB.tries=0;HUB.q=0;
   if(NET.host&&NET.pub)netPublish(1);else if($('nServers'))hubList();srvRender()});
@@ -5265,7 +5458,7 @@ function netSaveName(){const e=$('nName');if(!e)return;const v=e.value.replace(/
 function netHostPub(){
  netSaveName();NET.srvName=NET.srvName||(NET.name.split('-')[0]+', сервер');NET.pub=1;
  P2P.retry=0;
- if(window.Peer&&window.Peer.prototype){
+ {
   let code=genHub();try{const last=localStorage.getItem('minifront4Code');if(isHubCode(last))code=last}catch(e){}
   netInfo('Создаю сервер…');p2pHost(code,1);return}
  // нет модуля интернета — пробуем локальный сервер (Android и iPhone умеют)
