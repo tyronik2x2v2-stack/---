@@ -1,9 +1,9 @@
 {
-  "version": "0.22.40",
+  "version": "0.22.41",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "ipa": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.ipa",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.22.40 «Стороны»: бойцы — настоящие 3D-модели вместо процедурных. Жёлтые — Украина (модель «Ukrainian Soldier», doctortex, CC BY 4.0), синие — Россия (модель «Soldier Full Tactical Gear», DanlyVostok, CC BY 4.0), флаг на груди у каждого бойца, подписи сторон переименованы. В составе всё из 0.22.39 «Грохот» (АК-74М с записями настоящего АК). SW-кэш minifront-v36.",
+  "notes": "0.22.41 «Изолента»: на обеих 3D-моделях вернулись командные метки — ободок на каске, повязки на бицепсах и бёдрах, пояс и крест изоленты на груди (жёлтая — Украина, синяя — Россия); метки крепятся к костям и следуют анимации. В составе всё из 0.22.40 «Стороны» (настоящие 3D-бойцы) и 0.22.39 «Грохот». SW-кэш minifront-v37.",
   "web": "https://tyronik2x2v2-stack.github.io/---/",
   "assets": [
     {
