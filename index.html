@@ -849,7 +849,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.7</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.8</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5521,7 +5521,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.24.7';
+const APPVER='0.24.8';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -9974,7 +9974,11 @@ function ntsReq(url,opt,ms){opt=opt||{};ms=ms||10000;
   x.onerror=()=>{if(fin)return;fin=1;rej(new Error('сеть'))};
   x.ontimeout=()=>{if(fin)return;fin=1;rej(new Error('timeout'))};
   x.send(opt.body!=null?opt.body:null)}catch(e){fin=1;rej(e)}})}
-function ntsPub(room,obj){if(!obj.id)obj.id=ntsId();if(!obj.at)obj.at=ntsNow();if(!obj.mid)obj.mid=ntsId();
+// 0.24.8: если ntfy.sh не принимает сообщения (лимит 429, блок), раньше ошибка глоталась: каждый игрок молча
+// «становился сервером» сам для себя и никого не видел. Теперь — повтор, а при отказе вход идёт через облако PeerJS.
+const NTS_BAD={at:0};
+function ntsPub(room,obj,re){return ntsPub0(room,obj).catch(e=>{if(re)throw e;return new Promise(r=>setTimeout(r,900)).then(()=>ntsPub0(room,obj)).catch(e2=>{NTS_BAD.at=Date.now();throw e2})})}
+function ntsPub0(room,obj){if(!obj.id)obj.id=ntsId();if(!obj.at)obj.at=ntsNow();if(!obj.mid)obj.mid=ntsId();
  return ntsReq('https://ntfy.sh/'+encodeURIComponent(ntsRoom(room)),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(obj)},12000)
  .then(r=>{if(r.status!=200&&r.status!=201)throw new Error('ntfy '+r.status);return 1})}
 function ntsRead(room){return ntsReq('https://ntfy.sh/'+encodeURIComponent(ntsRoom(room))+'/json?poll=1&since=all',{},12000)
@@ -10061,7 +10065,8 @@ class MFNTPeer{
  // ---- фаза 1: заявка на фиксированный ID комнаты (первый нажавший — хост) ----
  _claim(){
   const room=this._id;this._role='cand';this._claimAt=ntsNow();
-  this._publish({k:'cand',room,id:this._my}).catch(()=>{});
+  this._pubOk=0;
+  this._publish({k:'cand',room,id:this._my}).then(()=>{this._pubOk=1}).catch(()=>{if(!this.destroyed&&this._role==='cand')this._die('ntfy-limit')});
   this._publish({k:'who',room,id:this._my}).catch(()=>{});
   this._hostWaitT=setTimeout(()=>this._claimStep(),NTS_CLAIM);
   this._subscribe(room);this._startPoll();
@@ -10071,6 +10076,8 @@ class MFNTPeer{
   for(const[,v]of this._parts)if(v.host&&v.id!==this._my){this._die('unavailable-id');return}
   const b=this._best();
   const waited=ntsNow()-this._claimAt>=NTS_CLAIM;
+  // своя заявка ещё не дошла до ntfy — хостом не становимся (иначе сидим одни на «пустом» сервере)
+  if(waited&&!this._pubOk){if(ntsNow()-this._claimAt>NTS_CLAIM+9000)this._die('ntfy-limit');else{clearTimeout(this._hostWaitT);this._hostWaitT=setTimeout(()=>this._claimStep(),700)}return}
   if(waited&&(!b||b.id===this._my)){this._becomeHost();return}
   if(b&&b.id!==this._my&&ntsCmp(b,{at:this._claimAt,id:this._my})<0)this._die('unavailable-id')}
  _becomeHost(){
@@ -10096,7 +10103,7 @@ class MFNTPeer{
   const fail=t=>{if(this.destroyed)return;this._stopPoll();this._closeWs();this._fire('error',{type:t||'network'})};
   this._ansWaitT=setTimeout(()=>{if(this._conn===conn&&!conn.open)fail(this._pc?'timeout':'peer-unavailable')},NTS_ANS_WAIT);
   this._hostWaitT=setTimeout(()=>{if(this._conn===conn&&!this._pc)fail('peer-unavailable')},NTS_HOST_WAIT);
-  this._publish({k:'who',room,id:this._my}).catch(()=>{});
+  this._publish({k:'who',room,id:this._my}).catch(()=>fail('ntfy-limit'));
   this._subscribe(room);this._startPoll();
   return conn}
  _sendOffer(conn,room){
@@ -10133,7 +10140,7 @@ class MFNTPeer{
  reconnect(){}
 }
 function mkPeer(id,opts){
- const want=window.MF_SIG||'ntfy';
+ const want=window.MF_SIG||((NTS_BAD.at&&Date.now()-NTS_BAD.at<600000&&window.Peer)?'peerjs':'ntfy');
  if(want!=='peerjs'&&typeof RTCPeerConnection!=='undefined'){
   try{return new MFNTPeer(id,opts)}catch(e){/* откат к PeerJS */}
  }
@@ -10143,6 +10150,7 @@ function mkPeer(id,opts){
 function netWhy(e){
  const t=e&&e.type?String(e.type):'';const m=String((e&&e.message)||'');
  if(t=='peer-unavailable')return 'Комната не найдена. Проверь код — хост мог закрыть комнату.';
+ if(t=='ntfy-limit')return 'Сервис связи (ntfy.sh) не принимает сообщения с твоей сети — переключаюсь на запасной.';
  if(t=='network'||t=='socket-error'||t=='socket-closed'||t=='server-error')return 'Сервер комнат не отвечает. Интернет есть, но этот сервис недоступен (бывает в мобильной сети и в Wi‑Fi с фильтрацией). Попробуй ещё раз или создай сервер в Wi‑Fi сети.';
  if(t=='browser-incompatible')return 'Этот браузер не умеет играть по интернету.';
  if(t=='webrtc')return 'Не удалось установить соединение (закрытый порт или строгий провайдер). Попробуй Wi‑Fi или другую сеть.';
@@ -11522,13 +11530,19 @@ try{ONL.own=JSON.parse(localStorage.getItem('minifront4Pown')||'{}')||{}}catch(e
 // канал ntfy.sh, а все читают из канала отметки за последние 3 минуты и считают РАЗНЫХ игроков, отметившихся за 150 с.
 // Закрыл игру — отметки прекращаются (плюс «ушёл» при закрытии), и через 2–3 минуты игрок пропадает из счётчика.
 // Раньше считались все файлы-отметки в репозитории, в том числе давно старые, — число было не настоящим.
-const OL_TOPIC='mfonline-qweeky-1',OL_WIN=150;
-function olBeat(bye){if(navigator.onLine===false)return;
+// 0.24.8: отметки съедали суточный лимит ntfy.sh на IP (у мобильных операторов один IP на многих) — а через ntfy же
+// идёт вход на сервер. Теперь отметка раз в 5 минут, только в меню, не во время входа/сетевого боя и не больше 40 в сутки.
+const OL_TOPIC='mfonline-qweeky-1',OL_WIN=390;
+function olBeatOk(bye){try{if(typeof NET!=='undefined'&&(NET.id||NET.starting||(typeof SKILL!=='undefined'&&SKILL.joining)||(typeof P2P!=='undefined'&&P2P.peer)))return false}catch(e){}
+ const now=Date.now();if(bye)return ONL.beatAt&&now-ONL.beatAt<OL_WIN*1000;if(ONL.beatAt&&now-ONL.beatAt<290000)return false;
+ let q={};try{q=JSON.parse(localStorage.getItem('mfOlB')||'{}')||{}}catch(e){}const d=new Date().toDateString();if(q.d!==d)q={d,n:0};if(q.n>=40)return false;
+ q.n++;try{localStorage.setItem('mfOlB',JSON.stringify(q))}catch(e){}return true}
+function olBeat(bye){if(navigator.onLine===false||!olBeatOk(bye))return;if(!bye)ONL.beatAt=Date.now();else ONL.beatAt=0;
  const body=JSON.stringify({i:ONL.me,g:started&&!over?1:0,v:APPVER,x:bye?1:0});
  if(bye){try{navigator.sendBeacon&&navigator.sendBeacon('https://ntfy.sh/'+OL_TOPIC,body)}catch(e){}return}
  httpReq({url:'https://ntfy.sh/'+OL_TOPIC,method:'POST',body,ms:10000}).then(r=>{if(r.status==429)ONL.beatOff=Date.now()+600000}).catch(()=>{})}
-function olNtfy(){if(navigator.onLine===false){ONL.src='off';ONL.net=0;olPaint();return}
- httpReq({url:'https://ntfy.sh/'+OL_TOPIC+'/json?poll=1&since=3m',ms:10000}).then(r=>{if(r.status!=200)throw new Error('http '+r.status);
+function olNtfy(){if(navigator.onLine===false){ONL.src='off';ONL.net=0;olPaint();return}try{if(started||NET.id||SKILL.joining||P2P.peer)return}catch(e){}
+ httpReq({url:'https://ntfy.sh/'+OL_TOPIC+'/json?poll=1&since=7m',ms:10000}).then(r=>{if(r.status!=200)throw new Error('http '+r.status);
   const now=Date.now()/1000,last=new Map();
   for(const ln of String(r.text||'').split('\n')){if(!ln)continue;try{const m=JSON.parse(ln);if(m.event!=='message')continue;const d=JSON.parse(m.message||'{}');if(!d||!d.i)continue;
    const id=String(d.i).slice(0,24),o=last.get(id);if(!o||o.t<m.time)last.set(id,{t:+m.time||0,x:d.x|0,g:d.g|0})}catch(e){}}
@@ -11622,7 +11636,7 @@ function onlineInit(){
  setInterval(()=>{try{if(!document.hidden){olPaint();olSeen()}}catch(e){}},10000);
  setInterval(()=>{try{if(!document.hidden)olTick()}catch(e){}},60000);
  // 0.24.6: живой онлайн из канала — каждые 20 секунд; при возврате в игру — сразу отметка и пересчёт; при закрытии — «ушёл»
- setInterval(()=>{try{if(!document.hidden)olNtfy()}catch(e){}},20000);
+ setInterval(()=>{try{if(!document.hidden)olNtfy()}catch(e){}},60000);
  document.addEventListener('visibilitychange',()=>{try{if(document.hidden)olBeat(1);else{olBeat();setTimeout(olNtfy,1200)}}catch(e){}});
  addEventListener('pagehide',()=>{try{olBeat(1)}catch(e){}});
  // 0.17: список модерации — при запуске и каждые 3 минуты в меню
