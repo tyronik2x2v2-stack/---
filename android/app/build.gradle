@@ -11,7 +11,15 @@ android {
         minSdk 24
         targetSdk 34
         // версия задаётся из GitHub Actions: -PgameVersion=0.9.0 -PbuildNumber=12
-        versionCode((project.findProperty('buildNumber') ?: '1').toString().toInteger())
+        // 0.23.0: versionCode считается из версии игры (0.23.0 -> 230000), а не из номера прогона CI.
+        // Раньше у разных сборок (релиз / ветка) номера шли вразнобой (156 против 87), и Android
+        // отказывался ставить «более старый» пакет. Теперь новая версия всегда больше прежних (до 0.22.41 было <= 156).
+        versionCode({
+            def v = (project.findProperty('gameVersion') ?: '').toString()
+            def m = v =~ /^(\d+)\.(\d+)\.(\d+)/
+            if (m.find()) return m.group(1).toInteger() * 1000000 + m.group(2).toInteger() * 10000 + m.group(3).toInteger() * 100
+            return (project.findProperty('buildNumber') ?: '1').toString().toInteger()
+        }())
         versionName((project.findProperty('gameVersion') ?: '0.0.0').toString())
     }
 
