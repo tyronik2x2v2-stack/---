@@ -427,7 +427,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 .mknew button{font:13px "Russo One",sans-serif;background:var(--wr);color:#1a1404;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
 .mknew span{font:12px system-ui,sans-serif;opacity:.6}
 .mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-items:start}
-/* 0.24.0: живое меню и рынок — плавные переходы экранов, отклик кнопок, «блик» главной кнопки, карточки с подъёмом и свечением редкости */.scr{animation:scrIn .32s cubic-bezier(.2,.9,.3,1) both}@keyframes scrIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}.mnav button,.scard,.mkcard,.btn,.tabs2 button,.mktabs button{transition:transform .14s cubic-bezier(.2,.9,.3,1),filter .14s,box-shadow .2s,border-color .2s}.mnav button:active,.scard:active,.mkcard button:active,.btn:active,.tabs2 button:active,.mktabs button:active{transform:scale(.965);filter:brightness(1.25)}@media(hover:hover){.mnav button:hover{transform:translateX(4px);border-left-color:#f0b840}.scard:hover,.mkcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px #0008}}.hero{position:relative;overflow:hidden}.hero:after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-45%;background:linear-gradient(100deg,#fff0,#fff6,#fff0);animation:heroGl 3.6s ease-in-out infinite}@keyframes heroGl{0%,55%{left:-45%}100%{left:120%}}.mkcard{animation:cardIn .38s cubic-bezier(.2,.9,.3,1) both}.mkgrid .mkcard:nth-child(2){animation-delay:.04s}.mkgrid .mkcard:nth-child(3){animation-delay:.08s}.mkgrid .mkcard:nth-child(4){animation-delay:.12s}.mkgrid .mkcard:nth-child(n+5){animation-delay:.16s}.mkcard.q2{border-color:#4f8fe066}.mkcard.q3{border-color:#a45ae088;box-shadow:0 0 18px #a45ae022}.mkcard.q4{border-color:#f0b840aa;box-shadow:0 0 22px #f0b84033;animation:cardIn .38s both,legGlow 2.4s ease-in-out infinite}@keyframes legGlow{50%{box-shadow:0 0 30px #f0b84066}}.mkfil{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}.mkfil input,.mkfil select{flex:1;min-width:120px;background:#0e130fe6;color:#e9ead8;border:1px solid #ffffff22;border-radius:9px;padding:8px 10px;font:13px system-ui,sans-serif}.mkfil small{opacity:.7;font:12px system-ui,sans-serif}.mkcard .mkp{font-weight:700}.mkcard .mkcheap{font:10px system-ui,sans-serif;color:#9fdc7a}.mkcard{position:relative;z-index:0}
+/* 0.24.0: живое меню и рынок — плавные переходы экранов, отклик кнопок, «блик» главной кнопки, карточки с подъёмом и свечением редкости */.scr{animation:scrIn .32s cubic-bezier(.2,.9,.3,1) both}@keyframes scrIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}.mnav button,.scard,.mkcard,.btn,.tabs2 button,.mktabs button{transition:transform .14s cubic-bezier(.2,.9,.3,1),filter .14s,box-shadow .2s,border-color .2s}.mnav button:active,.scard:active,.mkcard button:active,.btn:active,.tabs2 button:active,.mktabs button:active{transform:scale(.965);filter:brightness(1.25)}@media(hover:hover){.mnav button:hover{transform:translateX(4px);border-left-color:#f0b840}.scard:hover,.mkcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px #0008}}.hero{position:relative;overflow:hidden}.hero:after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-45%;background:linear-gradient(100deg,#fff0,#fff6,#fff0);animation:heroGl 3.6s ease-in-out infinite}@keyframes heroGl{0%,55%{left:-45%}100%{left:120%}}.mkcard{animation:cardIn .38s cubic-bezier(.2,.9,.3,1) both}.mkgrid .mkcard:nth-child(2){animation-delay:.04s}.mkgrid .mkcard:nth-child(3){animation-delay:.08s}.mkgrid .mkcard:nth-child(4){animation-delay:.12s}.mkgrid .mkcard:nth-child(n+5){animation-delay:.16s}.mkcard.q2{border-color:#4f8fe066}.mkcard.q3{border-color:#a45ae088;box-shadow:0 0 18px #a45ae022}.mkcard.q4{border-color:#f0b840aa;box-shadow:0 0 22px #f0b84033;animation:cardIn .38s both,legGlow 2.4s ease-in-out infinite}@keyframes legGlow{50%{box-shadow:0 0 30px #f0b84066}}.mkfil{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}.mkfil input,.mkfil select{flex:1;min-width:120px;background:#0e130fe6;color:#e9ead8;border:1px solid #ffffff22;border-radius:9px;padding:8px 10px;font:13px system-ui,sans-serif}.mkfil small{opacity:.7;font:12px system-ui,sans-serif}.mkcard .mkp{font-weight:700}.mkcard .mkcheap{font:10px system-ui,sans-serif;color:#9fdc7a}#uiAsk{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:#000a;backdrop-filter:blur(2px)}#uiAsk.on{display:flex;animation:scrIn .2s both}#uiAsk .ua{width:min(360px,86vw);background:linear-gradient(170deg,#1d261b,#10150f);border:1px solid #f0b84066;border-left:4px solid #f0b840;border-radius:14px;padding:16px 16px 14px;box-shadow:0 18px 50px #000c}#uiAsk p{margin:0 0 14px;font:15px/1.4 system-ui,sans-serif;color:#eeeedd}#uiAsk .row{display:flex;gap:8px}#uiAsk button{flex:1;padding:12px;border:0;border-radius:10px;font:700 14px system-ui,sans-serif;letter-spacing:.06em}#uiAsk .uaY{background:#f0b840;color:#1a1404}#uiAsk .uaN{background:#ffffff1a;color:#e9ead8}.mkcard{position:relative;z-index:0}
 .mkcard button{position:relative;z-index:2}
 .mkcard{background:linear-gradient(170deg,#1a2219f2,#0e130ff2);border:1.5px solid #ffffff14;border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:5px}
 .mkcard.mine{border-color:#f0b84088;box-shadow:0 0 0 1px #f0b84033 inset}
@@ -845,7 +845,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.1</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5517,7 +5517,8 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.24.0';
+const APPVER='0.24.1';
+// 0.24.1: покупка на рынке на iPhone (своё окно подтверждения вместо confirm(), который WKWebView молча отклонял); дорогие скины и ножи из кейсов выпадают в разы реже.
 // 0.24.0 «Фронт»: карты в ~4,6 раза больше (разрушенные деревни, окопы, блокпосты, сожжённые колонны, воронки, лесополосы, далёкий бой), фото-материалы Poly Haven (CC0),
 // руки при броске гранаты и перевязке, бросок у ботов, экран FPV-дрона (OSD-шрифт VT323, OFL; аналоговые помехи), «Витязь» — модель АКС-74У (Vlasov Daniil, CC BY 4.0), живое меню и рынок, фиксы.
 // 0.23.1 «Бодикам»: камера на груди (толчки шагов, тяжёлый доворот, сильнее объектив), без прицела, ствол с инерцией, пуля летит по стволу;
@@ -8367,9 +8368,9 @@ function shopItems(t){
  if(t==TAB_INV)return invItems();
  if(t==TAB_DON)return[];
  // дорогие кейсы: 3 500 и 12 000 кредитов
- return[{id:'case1',n:'Военный кейс',p:CASE1,d:'Случайный нож, отделка, скин или форма. Шанс легендарки — 12%',ic:'case',th:'case1'},
-        {id:'case3',n:'Арсенал',p:CASE3,d:'Только скины оружия и ножи. Шанс легендарки — ~15%',ic:'case3',th:'case3'},
-        {id:'case4',n:'Ветеран',p:CASE4,d:'Только редкое и лучше: ножи, отделка, скины, форма. Шанс легендарки ~18%',ic:'case4',th:'case4'},
+ return[{id:'case1',n:'Военный кейс',p:CASE1,d:'Случайный нож, отделка, скин или форма. Шанс легендарки ~0,7%, ножа ~3%',ic:'case',th:'case1'},
+        {id:'case3',n:'Арсенал',p:CASE3,d:'Только скины оружия, ножи и отделка. Шанс легендарки ~1,2%, ножа ~5%',ic:'case3',th:'case3'},
+        {id:'case4',n:'Ветеран',p:CASE4,d:'Только редкое и лучше: ножи, отделка, скины, форма. Шанс легендарки ~2%, ножа ~7%',ic:'case4',th:'case4'},
         {id:'case2',n:'Элитный кейс',p:CASE2,d:'Только легендарное и эпическое: керамбит, бабочка, золото, неон, дамаск',ic:'case2',th:'case2'}]}
 function drawKnifeIcon(cv,ty,f){const x=cv.getContext('2d'),W2=cv.width,H2=cv.height;x.clearRect(0,0,W2,H2);const S=[[[0,-.012],[.125,-.012],[.168,.004],[.12,.016],[0,.016]],[[0,-.013],[.14,-.013],[.162,.006],[.136,.016],[0,.016]],[[0,-.012],[.115,-.014],[.156,.007],[.1,.015],[0,.015]],[[0,.011],[0,-.012],[.105,-.05],[.085,-.03],[0,.011]],[[0,-.01],[.13,-.01],[.152,.004],[.11,.011],[0,.011]],[[0,-.02],[.26,-.022],[.315,.012],[.24,.024],[0,.022]],[[0,-.011],[.17,-.012],[.205,.004],[.15,.017],[0,.015]]][ty];
  const L=ty==5?.43:ty==6?.34:.29,k=W2*.86/L,ox=W2*.06+.12*k,oy=H2*.55;const fcol=['#c8ccd0','#222326','#8a8a8e','#e8b850','#7a40ff','#b01828','#3a3d44'][f]||'#c8ccd0';const g=x.createLinearGradient(ox,oy-20,ox+.16*k,oy+20);g.addColorStop(0,fcol);g.addColorStop(.5,f==4?'#30e0ff':f==0?'#f4f6f8':fcol);g.addColorStop(1,fcol);
@@ -8726,13 +8727,19 @@ function mkPrice(id){
    mkSaveLocal();shopMsg('Выставлено: '+o.n+' за '+fmtCr(v)+' кр.');mkDraw();
    try{aInit();os({f0:600,f1:900,d:.1,v:.1})}catch(e){}})
   .catch(e=>{shopMsg('Нет связи с рынком: '+e.message)})}}
+// 0.24.1: окно подтверждения внутри игры. В приложении для iPhone системные confirm()/alert() не показываются
+// (WKWebView без своего обработчика молча отвечает «нет») — из-за этого покупка на рынке тихо отменялась.
+function uiAsk(text,ok,no){return new Promise(res=>{let w=$('uiAsk');if(!w){w=document.createElement('div');w.id='uiAsk';w.innerHTML='<div class="ua"><p></p><div class="row"><button class="uaY"></button><button class="uaN"></button></div></div>';document.body.appendChild(w)}
+ w.querySelector('p').textContent=text;const y=w.querySelector('.uaY'),n=w.querySelector('.uaN');y.textContent=ok||'ДА';n.textContent=no||'ОТМЕНА';
+ const done=v=>{w.classList.remove('on');y.onclick=n.onclick=w.onclick=null;res(v)};y.onclick=e=>{e.stopPropagation();done(true)};n.onclick=e=>{e.stopPropagation();done(false)};w.onclick=e=>{if(e.target===w)done(false)};
+ void w.offsetWidth;w.classList.add('on')})}
 function mkBuy(id){
  if(!mkOn()){shopMsg('Нет интернета');return}
  mkLoad(1).then(()=>{
   const r=MK.rows.find(x=>x.id===id&&!mkIsMe(x.code));if(!r){shopMsg('Объявление уже снято');return}
   const price=r.price|0;
   if((ECO.cr|0)<price){shopMsg('Не хватает кредитов: нужно '+fmtCr(price)+' кр.');return}
-  if(!confirm('Купить «'+(r.n||id)+'» за '+fmtCr(price)+' кр.?'))return;
+  return uiAsk('Купить «'+(r.n||id)+'» за '+fmtCr(price)+' кр.?','КУПИТЬ','ОТМЕНА').then(ok=>{if(!ok)return;if((ECO.cr|0)<price){shopMsg('Не хватает кредитов: нужно '+fmtCr(price)+' кр.');return}
   const pid='p'+mkNow().toString(36)+Math.random().toString(36).slice(2,6);
   const ev={k:'s',id:r.id,code:r.code,to:r.code,pid:pid,sum:price,item:r.n||r.id,itemId:r.id,from:mkNick(),at:mkNow()};
   ECO.cr=(ECO.cr|0)-price;ECO.own[r.id]=1;ecoSave();crBadge();
@@ -8740,7 +8747,7 @@ function mkBuy(id){
    MK.rows=MK.rows.filter(x=>!(x.id===r.id&&x.code===r.code));MK.at=mkNow();MK.chan='ntfy.sh';MK.err='';
    mkSaveLocal();shopMsg('Куплено: '+(r.n||id)+'. Продавцу записано '+fmtCr(price)+' кр.');mkDraw();
    try{aInit();os({f0:700,f1:1150,d:.14,v:.14})}catch(e){}})
-  .catch(e=>{ECO.cr=(ECO.cr|0)+price;delete ECO.own[r.id];ecoSave();crBadge();shopMsg('Нет связи: '+e.message)})})
+  .catch(e=>{ECO.cr=(ECO.cr|0)+price;delete ECO.own[r.id];ecoSave();crBadge();shopMsg('Нет связи: '+e.message)})})})
  .catch(e=>shopMsg('Рынок недоступен: '+e.message))}
 // продавец забирает деньги: каждая покупка учитывается ровно один раз (журнал в localStorage)
 function mkClaim(quiet){
@@ -8869,7 +8876,7 @@ function casePool(){const pool=[];KNV.forEach((k,i)=>i&&pool.push({id:'k'+i,n:k.
 function openCase(it){if(CS.on)return;const free=it.id=='case2'&&(ECO.fcase|0)>0;
  if(!free&&ECO.cr<it.p){shopMsg('Не хватает кредитов: нужно '+fmtCr(it.p)+' кр.');return}
  const pool=casePool();let cand=pool.filter(p=>!ECO.own[p.id]&&(it.id!='case2'||p.p>=1000)&&(it.id!='case3'||(p.id[0]=='k'||p.id[0]=='f'||p.id[0]=='s'))&&(it.id!='case4'||p.p>=400)),win=null;
- if(cand.length){const wt=c=>it.id=='case4'?(c.p>=1300?4.5:c.p>=800?1.6:1)/c.p:(it.id=='case3'&&c.p>=1200?1.483:1)/c.p;let tot=0;cand.forEach(c=>tot+=wt(c));let r=rn()*tot;win=cand.find(c=>(r-=wt(c))<=0)||cand[0]}
+ if(cand.length){const wt=c=>Math.pow(400/c.p,2.2)*(c.id[0]=='k'?.35:1)*(it.id=='case4'?(c.p>=1300?1.3:c.p>=800?1.15:1):1);/* 0.24.1: дорогое и ножи — заметно реже */let tot=0;cand.forEach(c=>tot+=wt(c));let r=rn()*tot;win=cand.find(c=>(r-=wt(c))<=0)||cand[0]}
  if(free)ECO.fcase=(ECO.fcase|0)-1;else ECO.cr-=it.p;ecoSave();crBadge();
  const look=it.id=='case2'?pool.filter(p=>p.p>=1000):it.id=='case4'?pool.filter(p=>p.p>=400):pool,N=46,WI=40,items=[];
  for(let i=0;i<N;i++)items.push(i==WI&&win?win:look[floor(rn()*look.length)]);
