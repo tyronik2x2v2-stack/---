@@ -1,7 +1,7 @@
 {
-  "version": "0.24.3",
+  "version": "0.24.4",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.24.3: своя анимация бинта (намотка на предплечье) и аптечки (подсумок, шприц-тюбик в бедро); помехи на экране дрона теперь на весь экран, без чистых полос по бокам. SW-кэш minifront-v43.",
+  "notes": "0.24.4: нож держат скачанные руки (как у автомата); модель «Танто»; новая «Бабочка» с флипом при доставании и осмотре; графика: резкость, свечение, цветокоррекция, без радужных краёв. SW-кэш minifront-v44.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
