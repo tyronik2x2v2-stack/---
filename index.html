@@ -843,7 +843,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.34</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.22.35</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn" style="display:none">ОБНОВИТЬ ИГРУ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -1047,7 +1047,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.22.34';
+const APPVER='0.22.35';
 let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
@@ -1708,6 +1708,18 @@ function buildPP(){const g=new T.Group(),b=new Bld(),G=MAT.gun,PL=MAT.poly;
  const bolt=new T.Group();g.add(bolt);const bb=new Bld();bb.box(.03,.012,.016,G,.042,-.052,-.08);bb.to(bolt);
  const ej=new T.Object3D();ej.position.set(.03,-.045,-.05);g.add(ej);const fh=flashG(g,V(0,-.065,-.59),.06);const ar=fpArms(g,V(0,-.16,.06),V(0,-.1,-.3));
  return{g,mag,bolt,ej,fh,...ar,hip:[.15,-.105,-.32],ads:[0,0,-.02],magR:mag.position.clone(),hR:V(0,-.1,-.3),bR:V(.07,-.055,-.09)}}
+function buildSKS(){const g=new T.Group(),b=new Bld(),G=MAT.gun,W=MAT.wood;
+ b.box(.046,.068,.3,G,0,-.09,-.02);b.box(.044,.02,.28,G,0,-.05,-.01);
+ b.cyl(.0115,.0115,.52,G,0,-.085,-.5,'z',10);b.cyl(.015,.015,.075,G,0,-.085,-.79,'z',12);b.col=0x050505;b.box(.03,.006,.05,G,0,-.07,-.79);b.col=null;b.cyl(.01,.01,.26,G,0,-.058,-.27,'z',8);
+ b.box(.052,.052,.34,W,0,-.09,-.22);for(let i=0;i<3;i++)b.box(.054,.012,.04,MAT.rubber,0,-.075,-.14-i*.07); // цевьё
+ b.box(.048,.016,.2,W,0,-.04,-.16);
+ b.box(.04,.045,.3,W,0,-.085,.13);b.box(.036,.1,.04,W,0,-.145,.23);b.box(.044,.18,.03,W,0,-.17,.3,-.2,0,0);b.box(.046,.11,.045,MAT.rubber,0,-.175,.37,-.22,0,0); // ложа
+ b.box(.05,.02,.014,G,0,-.036,-.06);b.box(.006,.028,.012,G,0,-.011,-.12); // целик и мушка
+ b.box(.006,.006,.075,G,0,-.13,-.02);b.box(.005,.022,.006,G,0,-.115,-.01,-.25,0,0);b.to(g);
+ const mag=new T.Group();mag.position.set(0,-.118,.015);g.add(mag);const mb=new Bld();mb.box(.032,.19,.075,G,0,-.095,0,.06,0,0);mb.to(mag); // пачечный магазин 10 п.
+ const bolt=new T.Group();g.add(bolt);const bb=new Bld();bb.box(.028,.012,.016,G,.04,-.062,-.07);bb.to(bolt);
+ const ej=new T.Object3D();ej.position.set(.03,-.052,-.045);g.add(ej);const fh=flashG(g,V(0,-.065,-.86),.07);const ar=fpArms(g,V(0,-.165,.07),V(0,-.125,-.32));
+ return{g,mag,bolt,ej,fh,...ar,hip:[.15,-.085,-.32],ads:[0,0,-.16],magR:mag.position.clone(),hR:V(0,-.125,-.32),bR:V(.062,-.07,-.085)}}
 function buildAS32(){const g=new T.Group(),b=new Bld(),G=MAT.gun,PL=MAT.poly,RB=MAT.rubber;
  b.box(.052,.082,.46,G,0,-.075,-.05);b.box(.048,.075,.17,G,0,-.078,.245);b.box(.012,.032,.3,G,0,-.02,-.03);b.box(.03,.03,.2,G,0,-.006,0);
  b.cyl(.011,.011,.3,G,0,-.068,-.365,'z',12);b.cyl(.017,.017,.055,G,0,-.068,-.54,'z',12);b.col=0x050505;b.box(.034,.006,.05,G,0,-.073,-.54);b.col=null;
@@ -1742,9 +1754,9 @@ function attach(){const G=MAT.gun,PL=MAT.poly,a=GD[0],p=GD[1],s=GD[2];let b;
  if(CFG.ppU){b=new Bld();b.box(.03,.085,.032,PL,0,-.14,-.33,.12,0,0);b.to(p.g);p.hR.set(0,-.155,-.33)}
  if(CFG.svM){b=new Bld();b.cyl(.022,.022,.24,G,0,-.085,-1.28,'z',14);b.to(s.g);s.fh.position.z=-1.42}
  GD.forEach(d=>d.la.position.copy(d.hR))}
-function guns(){GUN=new T.Group();gcam.add(GUN);GD=[buildAK(),buildPP(),buildSVD(),buildSaiga(),buildAK12(),buildPKP(),buildVSS(),buildKnife(),buildAS32()];attach();GD.forEach((d,i)=>{GUN.add(d.g);d.g.visible=!i});
+function guns(){GUN=new T.Group();gcam.add(GUN);GD=[buildAK(),buildPP(),buildSVD(),buildSaiga(),buildAK12(),buildPKP(),buildVSS(),buildKnife(),buildAS32(),buildSKS()];attach();GD.forEach((d,i)=>{GUN.add(d.g);d.g.visible=!i});
  FPG=new T.Group();TPL.gren.forEach(p=>FPG.add(new T.Mesh(p.geo,p.mat)));FPG.scale.setScalar(1.2);FPG.visible=false;gcam.add(FPG)}
-function templates(){const tc=TEAMC[CFG.team|0],te=TEAMC[1-(CFG.team|0)];MAT.tapeP.color.set(tc);const cv=v=>v%2?MAT.camoA:MAT.camoE;TPL.solA=[0,1,2,3].map(v=>solTpl(cv(v),tc,v));TPL.solE=[0,1,2,3].map(v=>solTpl(cv(v+1),te,v+1));TPL.tank=tankTpl();TPL.drone=droneTpl();TPL.gren=grenTpl();TPL.vehs=[0,1,2].map(vehTpl);TPL.jeep=TPL.vehs[0];{const b=new Bld();b.cyl(.025,.025,.11,MAT.smk,0,0,0,'y',10);b.cyl(.009,.011,.022,MAT.gun,0,.065,0,'y',8);TPL.smk=b.groups()}MARKG=new T.ConeGeometry(.1,.22,4);MARKG.rotateX(PI)}
+function templates(){const tc=TEAMC[CFG.team|0],te=TEAMC[1-(CFG.team|0)];MAT.tapeP.color.set(tc);const cv=v=>v%2?MAT.camoA:MAT.camoE;TPL.solA=[0,1,2,3].map(v=>solTpl(cv(v),tc,v));TPL.solE=[0,1,2,3].map(v=>solTpl(cv(v+1),te,v+1));TPL.tank=tankTpl();TPL.drone=droneTpl();TPL.gren=grenTpl();TPL.vehs=[0,1,2,3].map(vehTpl);TPL.jeep=TPL.vehs[0];{const b=new Bld();b.cyl(.025,.025,.11,MAT.smk,0,0,0,'y',10);b.cyl(.009,.011,.022,MAT.gun,0,.065,0,'y',8);TPL.smk=b.groups()}MARKG=new T.ConeGeometry(.1,.22,4);MARKG.rotateX(PI)}
 
 // ================= AUDIO =================
 const A={c:null,droneBuf:null,sb:null};
@@ -1964,7 +1976,7 @@ function dmg(o,h,src){if(o.dead)return;if(o.net){netHit(o,h,src);return}if(o.t==
   const y=o.g.rotation.y;if(CFG.blood){const bd=decal(MAT.bloodD,o.x+sin(y)*f*.9,o.z+cos(y)*f*.9,(1.2+rn()*.6)*(CFG.blood==2?1.5:1),rn()*TAU,1);bd.scale.setScalar(.25);GROW.push({m:bd,t:0})}if(src=='dr'||src=='gr'||src=='art'||src=='mine')gore(V(o.x,Hf(o.x,o.z)+1,o.z),null,1);
   if(!o.ally&&MODE==7&&!NET.on)brDrop(o);else if(!o.ally){const x=o.x+.6,z=o.z,pk=new T.Mesh(AMMOG,MAT.ammo);pk.position.set(x,Hf(x,z)+.1,z);pk.rotation.y=rn()*3;pk.castShadow=Q>0;sc.add(pk);PICK.push({m:pk,x,z});if(rn()<.25&&!o.dummy){const mx=o.x-.6,mk=new T.Mesh(AMMOG,MAT.medk);mk.position.set(mx,Hf(mx,z)+.1,z);mk.scale.setScalar(.8);sc.add(mk);PICK.push({m:mk,x:mx,z,med:1})}}}
  else tankDie(o)}
-function hurt(d,sx,sz){if(over)return;if(NET.on&&NET.dead)return;if(P.arm>0){const a=min(P.arm/1.2,d*ARMK);P.arm=max(0,P.arm-a*1.2);d-=a;SND.armor()}P.hp-=d;if(d>=5&&rn()<.3&&!P.bleed){P.bleed=1;P.bleedT=1.4}bloodScreen(d);limbHit(d);dmgV=min(1,dmgV+d/30);SND.hurt();shk=max(shk,min(.6,d/50));if(sx!=null)dirInd(sx,sz);if(P.hp<=0)die()}
+function hurt(d,sx,sz){if(over)return;if(NET.on&&NET.dead)return;if(P.arm>0){const a=min(P.arm/1.2,d*ARMK);P.arm=max(0,P.arm-a*1.2);d-=a;SND.armor()}P.hp-=d;if(d>=5&&rn()<.3&&!P.bleed){P.bleed=1;P.bleedT=1.4}bloodScreen(d);limbHit(d);dmgV=min(1,dmgV+d/30);SND.hurt();if(P.hp<35&&P.hp>0&&tG-(HC.hw||-99)>12){HC.hw=tG;try{say('Ранен! Нужна аптечка!')}catch(e){}}shk=max(shk,min(.6,d/50));if(sx!=null)dirInd(sx,sz);if(P.hp<=0)die()}
 function areaDmg(p,r,src,tk,ff){if(NET.on)netSend({t:'b',p:[r2(p.x),r2(p.y),r2(p.z)],r});const sh=o=>hBlock(p.x,p.y+.3,p.z,o.x,Hf(o.x,o.z)+1,o.z)?3.3:1;for(const o of EN){if(o.dead||o.net)continue;const d=hyp(o.x-p.x,o.z-p.z)*(o.t=='tank'?1:sh(o));if(o.t=='tank'){if(tk&&d<r*.75)dmg(o,tk,src)}else if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
  if(ff)for(const o of AL){if(o.dead||o.net)continue;const d=hyp(o.x-p.x,o.z-p.z)*sh(o);if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
  for(const b of EN_B)if(!b.dead){const db=hyp(b.x-p.x,b.z-p.z);if(db<r)dmg(b,(1-db/r)*300,src)}const d=hyp(P.x-p.x,P.z-p.z,(Hf(P.x,P.z)+1-p.y)*.5)*sh(P);if(d<r*.8&&netCanHurt(NET.id))hurt((1-d/(r*.8))*95+5,p.x,p.z)}
@@ -2421,6 +2433,7 @@ function hud(dt){msgT-=dt;hm-=dt;hmK-=dt;dmgV=max(0,dmgV-dt*1.2);fwv=max(0,fwv-d
  cls(body,'bGl','hasgl',CW==0&&CFG.akU==2&&!D);cls(body,'bSc','scout',!!(D&&D.type=='scout'));tx('wv',MODE==7?(NET.on?netHud():brHud()):MODE==6?capHud():MODE==8?astHud():MODE==5?'ЗАДАЧА: '+objText():MODE==3?'ВОЛНА '+P.wave+' · СЧЁТ '+(P.score+P.kills*100)+(alive<=0&&P.waveT>0?' · следующая через '+Math.ceil(P.waveT)+' с':''):ART.on?'АРТУДАР: '+(ART.t>0?ART.t.toFixed(1)+' с':'идёт залп'):'');
  if(msgT>0)tx('ms',msgS);else if(MODE==7)tx('ms',NET.on?netMs():'Живых: '+(alive+(P.hp>0?1:0))+'  ·  Убийств: '+P.kills);else{let alv=0;for(let i=0;i<AL.length;i++)if(!AL[i].dead)alv++;tx('ms','Врагов: '+alive+'  ·  Свои: '+alv)}
  tx('bd','Дрон ×'+P.dr);tx('be',P.ewC>0?Math.ceil(P.ewC)+' с':'РЭБ');cls(EL.be,'beC','cd',P.ewC>0);
+ {let tk=null,tkd=1e9;for(const q of EN)if(q.t=='tank'&&!q.dead){const d=hyp(q.x-P.x,q.z-P.z);if(d<tkd){tkd=d;tk=q}}if(tk&&tkd<170&&tG-(HC.tank||-99)>20){HC.tank=tG;try{say('Танк впереди!',1)}catch(e){}}}
  // 0.22.9: классический прицел в центре экрана
  updAimHud(dt);
  sty('hmk','opacity',hm>0?'1':'0');cls(EL.hmk,'hmkK','k',hmK>0);
@@ -2496,14 +2509,14 @@ const MAPS=[
   veh:[[8,46,0,0],[-12,38,.3,1],[13,40,-.2,2]],barrels:14,roads:[[0,18,0,148,9],[0,-32,0,164,9]],pod:[9,-56]}},
  {n:'Нефтебаза',d:'Резервуары, трубы и взрывоопасные бочки. Дерись у цистерн ночью',col:'#47453f',ind:1,trees:.08,grass:.18,lay:{houses:[],
   bags:[[-4,-70,.2],[6,-88,-.2],[-10,-36,.3],[18,-50,-.2]],crates:[[-10,-62],[8,-52],[-22,-92],[26,-30],[4,-110]],cars:[[-4,-34,.4],[12,-84,-.6]],trucks:[[-16,-52,.2,0],[18,-100,-.3,1]],hedge:[],tr:[],tower:[[-40,8],[42,-60]],
-  veh:[[8,46,0,0]],mines:[],barrels:26,
+  veh:[[8,46,0,0],[-6,26,.2,3]],mines:[],barrels:26,
   wh:[[-8,-28,0,14,9,7,1],[24,-64,.4,12,8,7,0]],
   silo:[[-42,-30],[-50,-38],[-45,-24],[44,-96],[36,-108],[10,-70],[20,-76]],
   cont:[[-6,-52,.05,0],[-6,-52,.05,1,1],[-18,-78,.15,2],[14,-40,-.1,3],[2,-96,.2,1],[-30,-110,.3,0]],
   fence:[[-36,-14,-36,-70],[36,-14,36,-70],[-36,-108,-8,-108],[8,-108,36,-108]]}},
  {n:'Каменный карьер',d:'Открытый карьер: дробилка, бетонные силосы, зона взрывов',col:'#59544b',ind:1,trees:.03,grass:.1,lay:{houses:[],
   bags:[[-4,-34,.3],[8,-58,-.1],[-16,-88,.2]],crates:[[-14,-66],[12,-74],[28,-116],[-26,-110]],cars:[[-6,-20,.2]],trucks:[[16,-124,.1,0]],hedge:[],tr:[],tower:[[34,-64]],
-  veh:[[8,46,0,0]],mines:[[-24,-30,24,2,10]],barrels:10,
+  veh:[[8,46,0,0],[-14,30,-.15,3]],mines:[[-24,-30,24,2,10]],barrels:10,
   wh:[[0,-104,0,20,11,8,0]],
   silo:[[-14,-118],[0,-126],[14,-118]],
   cont:[[-22,-84,.1,2],[22,-92,-.15,1],[-30,-52,.2,0],[26,-40,.05,3],[-8,-140,.1,0]],
@@ -2568,21 +2581,22 @@ Object.assign(SND,{door(){nz({d:.12,f0:900,f1:300,v:.3});os({ty:'square',f0:180,
 const VEH_SPECS=[
  {nm:'УАЗ-469',sn:'УАЗ-469',col:0x4e5f36,trim:0x232622,maxSpd:25.5,revSpd:8,acc:11.2,hpMax:330,wb:2.5,wx:.92,wz:1.25,wr:.4,eye:[.4,1.56,-.05],whl:[.4,1.3,.3],gpos:[.4,1.355,.446]},
  {nm:'Тигр-М',sn:'ТИГР-М',col:0x585b40,trim:0x1e211d,maxSpd:23.8,revSpd:7.5,acc:9.6,hpMax:460,wb:2.76,wx:1.02,wz:1.38,wr:.46,eye:[.45,1.65,-.03],whl:[.45,1.39,.32],gpos:[.45,1.445,.466]},
- {nm:'Пикап 4×4',sn:'ПИКАП 4×4',col:0x3b464e,trim:0x1b1e21,maxSpd:28.2,revSpd:9.2,acc:12.6,hpMax:300,wb:2.62,wx:.94,wz:1.31,wr:.41,eye:[.4,1.54,-.02],whl:[.4,1.29,.33],gpos:[.4,1.345,.472]}
+ {nm:'Пикап 4×4',sn:'ПИКАП 4×4',col:0x3b464e,trim:0x1b1e21,maxSpd:28.2,revSpd:9.2,acc:12.6,hpMax:300,wb:2.62,wx:.94,wz:1.31,wr:.41,eye:[.4,1.54,-.02],whl:[.4,1.29,.33],gpos:[.4,1.345,.472]},
+ {nm:'Урал-4320',sn:'УРАЛ-4320',col:0x4a5142,trim:0x191b19,maxSpd:18.5,revSpd:7,acc:7.6,hpMax:620,wb:3.15,wx:1.15,wz:1.62,wr:.52,eye:[.43,1.95,-.14],whl:[.43,1.66,.32],gpos:[.43,1.705,.78]}
 ];
 const _VQ1=new T.Quaternion(),_VQ2=new T.Quaternion(),_VE1=new T.Euler(0,0,0,'YXZ'),_VV1=new T.Vector3(),_VV2=new T.Vector3(),_VV3=new T.Vector3(),_VY=new T.Vector3(0,1,0);
 function vehTpl(kind=0){
  const S=VEH_SPECS[kind]||VEH_SPECS[0],pm=MAT.carPaint,dm=MAT.dash,lm=MAT.leather,cm=MAT.chrome,mm=MAT.metal,Rr={sp:S};
- const W2=kind===1?1.0:kind===2?.91:.89,eyX=S.eye[0],eyY=S.eye[1];
+ const W2=kind===1?1.0:kind===2?.91:kind===3?1.06:.89,K1=(kind===1||kind===3)?1:0,eyX=S.eye[0],eyY=S.eye[1];
  // 1. Открытый кузов (стойки, капот, крылья, двери, крыша, бамперы, зеркала, обвес)
  let b=new Bld();
  b.col=S.trim;b.box(W2*1.86,.16,3.96,mm,0,.56,0);b.box(W2*1.2,.14,3.6,mm,0,.44,0); // рама и мосты
- for(const sz of[S.wz,-S.wz])b.cyl(.055,.055,S.wx*1.95,mm,0,S.wr,sz,'x',8);
+ for(const sz of(kind===3?[S.wz,0,-S.wz]:[S.wz,-S.wz]))b.cyl(.055,.055,S.wx*1.95,mm,0,S.wr,sz,'x',8);
  // Капот и моторный отсек
  b.col=S.col;
  b.box(W2*1.88,.54,1.34,pm,0,.9,1.32); // боковины моторного отсека
- b.box(W2*1.76,.14,1.28,pm,0,1.22+(kind===1?.1:0),1.33,-.055,0,0); // покатый рельефный капот
- b.box(W2*.46,.05,1.12,pm,0,1.29+(kind===1?.1:0),1.32,-.055,0,0); // центральная выштамповка капота
+ b.box(W2*1.76,.14,1.28,pm,0,1.22+(K1?.1:0),1.33,-.055,0,0); // покатый рельефный капот
+ b.box(W2*.46,.05,1.12,pm,0,1.29+(K1?.1:0),1.32,-.055,0,0); // центральная выштамповка капота
  for(const s of[-1,1]){
   b.col=S.col;
   // Передние и задние расширители арок + пороги
@@ -2594,15 +2608,15 @@ function vehTpl(kind=0){
   b.col=0x1e2022;b.box(.04,.045,.16,cm,s*(W2+.03),1.12,-.28); // ручки дверей
   // Передние стойки лобового стекла (A-pillars), средние (B-pillars) и задние (C-pillars)
   b.col=S.col;
-  b.box(.075,.66,.085,pm,s*(W2-.05),1.57+(kind===1?.08:0),.63,-.28,0,s*.05); // A-pillar
-  b.box(.08,.64,.1,pm,s*(W2-.04),1.58+(kind===1?.08:0),-.48); // B-pillar
+  b.box(.075,.66,.085,pm,s*(W2-.05),1.57+(K1?.08:0),.63,-.28,0,s*.05); // A-pillar
+  b.box(.08,.64,.1,pm,s*(W2-.04),1.58+(K1?.08:0),-.48); // B-pillar
   // Боковые зеркала заднего вида на кронштейнах (видно из салона!)
-  b.col=0x1b1d1e;b.box(.14,.035,.035,mm,s*(W2+.05),1.34+(kind===1?.08:0),.64);
-  b.box(.045,.2,.14,mm,s*(W2+.11),1.39+(kind===1?.08:0),.62,0,s*-.18,0);
-  b.col=null;b.box(.015,.17,.115,MAT.mirror,s*(W2+.108),1.39+(kind===1?.08:0),.608,0,s*-.18,0);
+  b.col=0x1b1d1e;b.box(.14,.035,.035,mm,s*(W2+.05),1.34+(K1?.08:0),.64);
+  b.box(.045,.2,.14,mm,s*(W2+.11),1.39+(K1?.08:0),.62,0,s*-.18,0);
+  b.col=null;b.box(.015,.17,.115,MAT.mirror,s*(W2+.108),1.39+(K1?.08:0),.608,0,s*-.18,0);
  }
  // Рамка лобового стекла сверху + козырёк
- b.col=S.col;b.box(W2*1.84,.08,.12,pm,0,1.9+(kind===1?.1:0),.54);
+ b.col=S.col;b.box(W2*1.84,.08,.12,pm,0,1.9+(K1?.1:0),.54);
  if(kind===1)b.box(.06,.58,.07,pm,0,1.66,.64,-.26,0,0); // центральная бронеперемычка «Тигра»
  // Задняя часть кузова по типу машины
  if(kind===0){ // УАЗ-469: борта + каркас тента с открытыми боковыми/задним окнами + запаска + канистра
@@ -2623,6 +2637,16 @@ function vehTpl(kind=0){
   b.col=0x2a2d24;b.tor(.38,.045,mm,0,2.11,-.38,PI/2,0,0,8,18);b.box(.54,.05,.54,pm,0,2.14,-.72,-.28,0,0); // люк на крыше
   b.col=0x1c1e1c;b.box(W2*2.02,.22,.24,mm,0,.72,2.12);b.cyl(.09,.09,.36,mm,0,.74,2.22,'x',10); // лебёдка
   b.box(W2*2.0,.18,.18,mm,0,.7,-2.1);b.cyl(.43,.43,.26,MAT.tire,.36,1.18,-2.18,'z',16);
+ }else if(kind===3){ // Урал-4320: грузовая платформа, высокий тент, запаска на корме
+  b.col=S.col;for(const s of[-1,1])b.box(.11,.72,1.92,pm,s*(W2-.03),1.02,-1.06); // борта
+  b.box(W2*1.88,.72,.1,pm,0,1.02,-2.0);                                        // задний борт
+  b.col=null;b.box(W2*1.86,.09,2.62,MAT.tarp,0,2.07,-.8);                     // крыша тента
+  for(const s of[-1,1])b.box(.07,.2,2.58,MAT.tarp,s*(W2-.05),1.96,-.8);        // скругление тента
+  b.box(W2*1.84,.15,.09,MAT.tarp,0,1.99,-2.0);                                 // задняя дуга
+  b.col=0x222522;b.box(W2*2.0,.22,.22,mm,0,.7,2.1);b.cyl(.11,.11,.4,mm,0,.73,2.21,'x',10); // бампер с лебёдкой
+  b.box(W2*1.98,.16,.2,mm,0,.68,-2.09);                                        // задний бампер
+  b.col=0x1b1c1e;b.cyl(.46,.46,.26,MAT.tire,.4,1.14,-2.21,'z',16);b.col=S.col;b.cyl(.22,.22,.28,pm,.4,1.14,-2.21,'z',10); // запаска
+  for(let i=-2;i<=2;i++)b.box(.1,.05,2.34,MAT.plank,i*.42,2.13,-.8)             // рейки на крыше
  }else{ // Пикап 4×4: двойная кабина + открытый кузов с ящиком БК и экспедиционным багажником на крыше
   b.col=S.col;b.box(W2*1.84,.1,1.18,pm,0,1.91,-.02); // крыша кабины
   for(const s of[-1,1])b.box(.09,.64,.16,pm,s*(W2-.04),1.58,-.56,.08,0,0); // задняя стойка кабины
@@ -2635,10 +2659,10 @@ function vehTpl(kind=0){
   b.col=0x1c1d1f;b.cyl(.38,.38,.22,MAT.tire,.38,.78,-1.52,'y',14,.22,0,0);
  }
  // Радиаторная решётка, эмблема, поворотники, номерной знак и глушитель
- const fz=kind===1?2.04:1.98,rz=kind===1?-2.05:-1.99;
- b.col=0x151718;b.box(W2*1.42,.42,.07,mm,0,1.04+(kind===1?.08:0),fz);
- b.col=0x9aa2a8;for(let i=-3;i<=3;i++)b.box(.035,.34,.08,cm,i*W2*.17,1.04+(kind===1?.08:0),fz+.01);
- for(const s of[-1,1]){b.col=null;b.box(.14,.08,.05,MAT.amber,s*W2*.8,1.02,fz+.01);b.tor(.11,.016,cm,s*W2*.62,1.08+(kind===1?.06:0),fz+.02,0,0,0,6,14)}
+ const fz=kind===1?2.04:kind===3?2.02:1.98,rz=kind===1?-2.05:kind===3?-2.08:-1.99;
+ b.col=0x151718;b.box(W2*1.42,.42,.07,mm,0,1.04+(K1?.08:0),fz);
+ b.col=0x9aa2a8;for(let i=-3;i<=3;i++)b.box(.035,.34,.08,cm,i*W2*.17,1.04+(K1?.08:0),fz+.01);
+ for(const s of[-1,1]){b.col=null;b.box(.14,.08,.05,MAT.amber,s*W2*.8,1.02,fz+.01);b.tor(.11,.016,cm,s*W2*.62,1.08+(K1?.06:0),fz+.02,0,0,0,6,14)}
  b.col=0xebe8dc;b.box(.44,.1,.03,MAT.plain,0,.68,fz+.1);b.box(.44,.1,.03,MAT.plain,-.42,.7,rz-.08);
  b.col=0x55585c;b.cyl(.045,.045,.42,cm,-.58,.48,rz-.02,'z',8);
  b.col=null;Rr.body=b.groups();
@@ -2670,9 +2694,9 @@ function vehTpl(kind=0){
  b.col=0x2a2d30;for(const[dx,w]of[[.09,.06],[-.01,.08],[-.1,.05]])b.box(w,.1,.02,mm,eyX+dx,.74,.48,-.45,0,0);
  b.col=0x1e2022;b.cyl(.016,.018,.24,mm,.09,.87,-.02,'z',6,-.42,0,0); // рычаг ручника
  // Салонное зеркало заднего вида под потолком + солнцезащитные козырьки
- b.col=0x1c1f21;b.box(.03,.09,.03,dm,0,1.84+(kind===1?.1:0),.53);b.box(.24,.065,.025,dm,0,1.79+(kind===1?.1:0),.52,0,.14,0);
- b.col=null;b.box(.22,.052,.028,MAT.mirror,0,1.79+(kind===1?.1:0),.517,0,.14,0);
- b.col=0x262928;for(const s of[-1,1])b.box(.36,.05,.02,dm,s*.42,1.86+(kind===1?.1:0),.51,.15,0,0);
+ b.col=0x1c1f21;b.box(.03,.09,.03,dm,0,1.84+(K1?.1:0),.53);b.box(.24,.065,.025,dm,0,1.79+(K1?.1:0),.52,0,.14,0);
+ b.col=null;b.box(.22,.052,.028,MAT.mirror,0,1.79+(K1?.1:0),.517,0,.14,0);
+ b.col=0x262928;for(const s of[-1,1])b.box(.36,.05,.02,dm,s*.42,1.86+(K1?.1:0),.51,.15,0,0);
  // Анатомические передние сиденья (водительское слева +X, пассажирское справа -X) + задний диван
  for(const sx of[eyX,-eyX]){
   b.col=0x2c2a26;b.box(.48,.12,.48,lm,sx,.8,-.08); // подушка
@@ -2689,15 +2713,15 @@ function vehTpl(kind=0){
  b=new Bld();b.col=null;
  if(kind===1){for(const s of[-1,1])b.box(W2*.82,.54,.025,MAT.vglass,s*W2*.45,1.65,.63,-.26,0,0)}
  else b.box(W2*1.68,.56,.025,MAT.vglass,0,1.59,.62,-.28,0,0);
- b.box(W2*1.56,.46,.025,MAT.vglass,0,1.56,kind===2?-.57:-1.91,kind===0?.14:0,0,0);
- for(const s of[-1,1])b.box(.025,.48,1.02,MAT.vglass,s*(W2-.04),1.55+(kind===1?.06:0),.06);
+ if(kind!==3)b.box(W2*1.56,.46,.025,MAT.vglass,0,1.56,kind===2?-.57:-1.91,kind===0?.14:0,0,0);
+ for(const s of[-1,1])b.box(.025,.48,1.02,MAT.vglass,s*(W2-.04),1.55+(K1?.06:0),.06);
  Rr.glass=b.groups();
 
  // 4. Фары (дневной/ночной режим), стоп-сигналы и огни заднего хода
- b=new Bld();for(const s of[-1,1])b.cyl(.095,.095,.045,MAT.ledW,s*W2*.62,1.08+(kind===1?.06:0),fz+.02,'z',12);
+ b=new Bld();for(const s of[-1,1])b.cyl(.095,.095,.045,MAT.ledW,s*W2*.62,1.08+(K1?.06:0),fz+.02,'z',12);
  if(kind===2)for(let i=-1.5;i<=1.5;i++)b.box(.14,.06,.04,MAT.ledW,i*.24,2.03,.44); // люстра на крыше пикапа
  Rr.headOn=b.groups();
- b=new Bld();for(const s of[-1,1])b.cyl(.095,.095,.045,MAT.headDim,s*W2*.62,1.08+(kind===1?.06:0),fz+.02,'z',12);
+ b=new Bld();for(const s of[-1,1])b.cyl(.095,.095,.045,MAT.headDim,s*W2*.62,1.08+(K1?.06:0),fz+.02,'z',12);
  Rr.headOff=b.groups();
  b=new Bld();for(const s of[-1,1])b.box(.2,.11,.045,MAT.tailOff,s*W2*.74,1.02,rz-.01);Rr.tailOff=b.groups();
  b=new Bld();for(const s of[-1,1])b.box(.2,.11,.05,MAT.tailOn,s*W2*.74,1.02,rz-.012);Rr.tailOn=b.groups();
@@ -2732,7 +2756,7 @@ function vehTpl(kind=0){
  return Rr}
 
 function mkJeep(x,z,ry,kind){
- const kd=kind!=null?kind%3:VEH.length%3,tp=TPL.vehs[kd]||TPL.vehs[0],S=tp.sp,g=new T.Group();
+ const kd=kind!=null?kind%4:VEH.length%4,tp=TPL.vehs[kd]||TPL.vehs[0],S=tp.sp,g=new T.Group();
  const v={t:'veh',kind:kd,nm:S.nm,sn:S.sn,sp:S,ally:1,g,x,z,yaw:ry,spd:0,vx:0,vz:0,steer:0,wheelAng:0,hp:S.hpMax,hpMax:S.hpMax,
   dead:0,hm:[],wh:[],fireT:0,lights:NIGHT?1:0,braking:0,rev:0,hb:0,gear:'N',rpm:.18,suspY:0,suspV:0,pitchS:0,rollS:0,skidT:0,wipT:0};
  g.rotation.order='YXZ';
@@ -2766,7 +2790,8 @@ function mkJeep(x,z,ry,kind){
  const armL=new T.Group(),armR=new T.Group();tp.arm.forEach(p=>{armL.add(new T.Mesh(p.geo,p.mat));armR.add(new T.Mesh(p.geo,p.mat))});
  stH.visible=armL.visible=armR.visible=false;stW.add(stH);colG.add(stW);hull.add(colG,armL,armR);v.colG=colG;v.stW=stW;v.stHands=stH;v.armL=armL;v.armR=armR;
  // 4 колеса с независимым поворотом передней оси
- for(const[sx,sz]of[[1,S.wz],[-1,S.wz],[1,-S.wz],[-1,-S.wz]]){const pv=new T.Group(),spG=new T.Group();pv.position.set(sx*S.wx,S.wr,sz);pv.add(spG);tp.wheel.forEach(p=>{const m=new T.Mesh(p.geo,p.mat);m.castShadow=Q>0;spG.add(m)});g.add(pv);v.wh.push({pv,sp:spG,f:sz>0,sx})}
+ const WHS=kd==3?[[1,S.wz],[-1,S.wz],[1,0],[-1,0],[1,-S.wz],[-1,-S.wz]]:[[1,S.wz],[-1,S.wz],[1,-S.wz],[-1,-S.wz]];
+ for(const[sx,sz]of WHS){const pv=new T.Group(),spG=new T.Group();pv.position.set(sx*S.wx,S.wr,sz);pv.add(spG);tp.wheel.forEach(p=>{const m=new T.Mesh(p.geo,p.mat);m.castShadow=Q>0;spG.add(m)});g.add(pv);v.wh.push({pv,sp:spG,f:sz>0,sx})}
  sc.add(g);VEH.push(v);placeVeh(v);return v}
 
 function placeVeh(v){
@@ -2971,7 +2996,7 @@ function wxInit(){if(WXT<2)return;const rain=WXT==2,N=floor((rain?[800,1600,2600
 function wxStep(dt){if(!WX)return;const a=WX.pos.array,L=cam.position,N=WX.N,S=26;if(WX.rain){for(let i=0;i<N;i++){const k=i*6;let x=a[k],y=a[k+1],z=a[k+2];y-=24*dt;x+=2*dt;if(y<L.y-12||abs(x-L.x)>S||abs(z-L.z)>S){x=L.x+R()*2*S;z=L.z+R()*2*S;y=L.y+6+rn()*16}a[k]=x;a[k+1]=y;a[k+2]=z;a[k+3]=x-.06;a[k+4]=y+.55;a[k+5]=z}}
  else for(let i=0;i<N;i++){const k=i*3;let x=a[k],y=a[k+1],z=a[k+2];y-=1.4*dt;x+=(sin(tG*.7+i)*.6+.8)*dt;z+=cos(tG*.5+i*1.3)*.4*dt;if(y<L.y-10||abs(x-L.x)>S||abs(z-L.z)>S){x=L.x+R()*2*S;z=L.z+R()*2*S;y=L.y-4+rn()*18}a[k]=x;a[k+1]=y;a[k+2]=z}WX.pos.needsUpdate=true}
 // ---- supply, barrels ----
-function resupply(){if(P.supC>0){msg('Ящик пуст, жди '+Math.ceil(P.supC)+' с',1.2);return}const L=LOADS[CFG.lo];{const FU={'545':L[0],'9':150,'762r':60,'12':48,'939':60};for(const k in FU)AMMO[k]=max(AMMO[k]|0,FU[k])}P.gr=max(P.gr,L[2]);P.med=max(P.med,L[3]);P.smk=max(P.smk,2);P.arm=100;if(CFG.akU==2)P.gl=max(P.gl,6);P.supC=45;msg('Пополнено: патроны, гранаты, аптечки, бронеплиты',2);SND.pick();if(TUT.on)TUT.sup=1}
+function resupply(){if(P.supC>0){msg('Ящик пуст, жди '+Math.ceil(P.supC)+' с',1.2);return}const L=LOADS[CFG.lo];{const FU={'545':L[0],'9':150,'762r':60,'12':48,'939':60,'76239':60};for(const k in FU)AMMO[k]=max(AMMO[k]|0,FU[k])}P.gr=max(P.gr,L[2]);P.med=max(P.med,L[3]);P.smk=max(P.smk,2);P.arm=100;if(CFG.akU==2)P.gl=max(P.gl,6);P.supC=45;msg('Пополнено: патроны, гранаты, аптечки, бронеплиты',2);SND.pick();if(TUT.on)TUT.sup=1}
 function barrelBoom(o){o.dead=1;sc.remove(o.g);o.so.r=0;const p=V(o.x,Hf(o.x,o.z)+.6,o.z);blast(p,5.5,1);areaDmg(p,6.5,P,20,1);for(let i=0;i<10;i++)fxS(TX.fire,new T.Color(3,1.4,.4),V(o.x+R()*3,Hf(o.x,o.z)+.2,o.z+R()*3),V(R(),1+rn()*2,R()),1.5+rn()*2,1,2,1,1);
  for(const b of EN_B)if(!b.dead&&b!==o&&hyp(b.x-o.x,b.z-o.z)<5)setTimeout(()=>{if(!b.dead)barrelBoom(b)},250+rn()*300)}
 // ---- pause ----
@@ -3427,10 +3452,10 @@ function shopItems(t){
  return[{id:'case1',n:'Военный кейс',p:CASE1,d:'Случайный нож, отделка, скин или форма. Шанс легендарки — 12%',ic:'case',th:'case1'},
         {id:'case3',n:'Арсенал',p:CASE3,d:'Только скины оружия и ножи. Шанс легендарки — ~15%',ic:'case3',th:'case3'},
         {id:'case2',n:'Элитный кейс',p:CASE2,d:'Только легендарное и эпическое: керамбит, бабочка, золото, неон, дамаск',ic:'case2',th:'case2'}]}
-function drawKnifeIcon(cv,ty,f){const x=cv.getContext('2d'),W2=cv.width,H2=cv.height;x.clearRect(0,0,W2,H2);const S=[[[0,-.012],[.125,-.012],[.168,.004],[.12,.016],[0,.016]],[[0,-.013],[.14,-.013],[.162,.006],[.136,.016],[0,.016]],[[0,-.012],[.115,-.014],[.156,.007],[.1,.015],[0,.015]],[[0,.011],[0,-.012],[.105,-.05],[.085,-.03],[0,.011]],[[0,-.01],[.13,-.01],[.152,.004],[.11,.011],[0,.011]],[[0,-.02],[.26,-.022],[.315,.012],[.24,.024],[0,.022]]][ty];
- const L=ty==5?.43:.29,k=W2*.86/L,ox=W2*.06+.12*k,oy=H2*.55;const fcol=['#c8ccd0','#222326','#8a8a8e','#e8b850','#7a40ff','#b01828'][f];const g=x.createLinearGradient(ox,oy-20,ox+.16*k,oy+20);g.addColorStop(0,fcol);g.addColorStop(.5,f==4?'#30e0ff':f==0?'#f4f6f8':fcol);g.addColorStop(1,fcol);
+function drawKnifeIcon(cv,ty,f){const x=cv.getContext('2d'),W2=cv.width,H2=cv.height;x.clearRect(0,0,W2,H2);const S=[[[0,-.012],[.125,-.012],[.168,.004],[.12,.016],[0,.016]],[[0,-.013],[.14,-.013],[.162,.006],[.136,.016],[0,.016]],[[0,-.012],[.115,-.014],[.156,.007],[.1,.015],[0,.015]],[[0,.011],[0,-.012],[.105,-.05],[.085,-.03],[0,.011]],[[0,-.01],[.13,-.01],[.152,.004],[.11,.011],[0,.011]],[[0,-.02],[.26,-.022],[.315,.012],[.24,.024],[0,.022]],[[0,-.011],[.17,-.012],[.205,.004],[.15,.017],[0,.015]]][ty];
+ const L=ty==5?.43:ty==6?.34:.29,k=W2*.86/L,ox=W2*.06+.12*k,oy=H2*.55;const fcol=['#c8ccd0','#222326','#8a8a8e','#e8b850','#7a40ff','#b01828','#3a3d44'][f]||'#c8ccd0';const g=x.createLinearGradient(ox,oy-20,ox+.16*k,oy+20);g.addColorStop(0,fcol);g.addColorStop(.5,f==4?'#30e0ff':f==0?'#f4f6f8':fcol);g.addColorStop(1,fcol);
  x.fillStyle=g;x.beginPath();S.forEach((p,i)=>{const px=ox+p[0]*k,py=oy-p[1]*k;i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.fill();
- x.fillStyle=ty==5?'#5a3a22':ty>=3?'#2a2a2a':'#1a1a1a';x.fillRect(ox-.12*k,oy-.012*k,.12*k,.026*k);x.fillStyle='#555';x.fillRect(ox-.006*k,oy-.022*k,.01*k,.044*k)}
+ x.fillStyle=ty==5?'#5a3a22':ty==6?'#d06018':ty>=3?'#2a2a2a':'#1a1a1a';x.fillRect(ox-.12*k,oy-.012*k,.12*k,.026*k);if(ty==6){x.fillStyle='#161616';for(let i=0;i<3;i++)x.fillRect(ox-.115*k+i*.04*k,oy-.013*k,.012*k,.028*k)}x.fillStyle='#555';x.fillRect(ox-.006*k,oy-.022*k,.01*k,.044*k)}
 
 // ================= картинки товаров: рендер настоящих моделей игры =================
 // Один маленький WebGL-рендер в студийном свете; готовые картинки кэшируются на время сессии.
@@ -3471,7 +3496,7 @@ function thShot(obj,o){o=o||{};const s=TH.s,cam=TH.cam,root=new T.Group();root.a
  return out.toDataURL('image/png')}
 const thTmp=m=>{m.userData.tmpMat=1;return m};
 function thMat(o){return new T.MeshStandardMaterial(o)}
-function thGun(i,skin){const gd=[buildAK,buildPP,buildSVD,buildSaiga,buildAK12,buildPKP,buildVSS,buildKnife,buildAS32][i]();
+function thGun(i,skin){const gd=[buildAK,buildPP,buildSVD,buildSaiga,buildAK12,buildPKP,buildVSS,buildKnife,buildAS32,buildSKS][i]();
  for(const k of['ra','la','fh'])if(gd[k]&&gd[k].parent)gd[k].parent.remove(gd[k]);
  if(skin){const t=patTex(pat('w',skin)),rp=new Map();
   for(const m0 of[MAT.poly,MAT.plum,MAT.wood]){const m=m0.clone();m.map=t.map;m.color.setRGB(1,1,1);if(skin==8||skin==12){m.metalness=1;m.roughness=.28}if(skin==7){m.emissive=C(0x2a0a5a);m.emissiveIntensity=.6}rp.set(m0,m)}
@@ -4061,15 +4086,16 @@ W.push({n:'АК-12 + коллиматор',mx:30,rt:.085,sp:.024,sa:.0016,bd:42,
  {n:'ВСС «Винторез»',mx:20,rt:.11,sp:.03,sa:.0011,bd:56,hd:175,tk:2,rl:2.3,rle:2.9,zm:22,gz:38,kick:.011,m:20,r:60,am:'939',sup:1,scope:1,snd:1},
  {n:'Нож',mx:0,rt:.5,sp:.02,sa:.02,bd:62,hd:110,tk:0,rl:1,rle:1,zm:75,gz:62,kick:0,m:0,r:0,melee:1,snd:0});
 W.push({n:'АС-32 «Каратель»',mx:30,rt:.082,sp:.02,sa:.0017,bd:36,hd:92,tk:2,rl:2.1,rle:2.7,zm:46,gz:38,kick:.014,m:30,r:180,am:'545',snd:0});
-const KNIFE_I=7,AMN={'545':'5,45×39','9':'9×19','762r':'7,62×54R','12':'12/76','939':'9×39'};
-const AMMO={'545':0,'9':0,'762r':0,'12':0,'939':0};
+W.push({n:'СКС',mx:10,rt:.1,sp:.012,sa:.0009,bd:40,hd:95,tk:1,rl:2.1,rle:2.5,zm:42,gz:38,kick:.02,m:10,r:100,am:'76239',snd:2});
+const KNIFE_I=7,AMN={'545':'5,45×39','9':'9×19','762r':'7,62×54R','12':'12/76','939':'9×39','76239':'7,62×39'};
+const AMMO={'545':0,'9':0,'762r':0,'12':0,'939':0,'76239':0};
 Object.defineProperty(P,'res',{configurable:true,get(){return WP&&WP.melee?0:(AMMO[WP?WP.am:'545']|0)},set(v){if(WP&&!WP.melee)AMMO[WP.am]=max(0,v|0)}});
 {const _s=SND.shot;SND.shot=(k,sup)=>{const w=W[k];if(w&&w.melee)return;_s(w&&w.snd!=null?w.snd:k,sup||(w&&w.sup))}}
-const KNV=[{n:'Штык-нож 6Х5',p:0},{n:'Танто',p:400},{n:'НР-2 «Разведчик»',p:600},{n:'Керамбит',p:1200},{n:'Бабочка',p:1500},{n:'Мачете',p:900}];
-const KFIN=[{n:'Сталь',p:0},{n:'Чёрный',p:200},{n:'Дамаск',p:700},{n:'Золото',p:1500},{n:'Неон',p:1000},{n:'Рубин',p:1200}];
-const WSKN=[{n:'Заводской',p:0},{n:'Цифра',p:300},{n:'Мультикам',p:450},{n:'Тигр',p:600},{n:'Красная линия',p:900},{n:'Карбон',p:700},{n:'Дамаск',p:1100},{n:'Неон',p:1300},{n:'Золото',p:2500},{n:'Арктика',p:350},{n:'Глубокий рейд',p:550},{n:'Багровый закат',p:650},{n:'Магнетит',p:800},{n:'Кислота',p:750},{n:'Пепельная цифра',p:350}];
-const FITN=[{n:'Стандарт',p:0},{n:'Цифра',p:300},{n:'Мультикам',p:500},{n:'Горка',p:400},{n:'Чёрный спецназ',p:700},{n:'Зимний',p:350},{n:'Пустыня',p:450},{n:'Глубокий рейд',p:600},{n:'Пепельно-дымчатая',p:550}];
-const GUNSHOP=[{i:4,p:1200},{i:5,p:1800},{i:6,p:1600}];
+const KNV=[{n:'Штык-нож 6Х5',p:0},{n:'Танто',p:400},{n:'НР-2 «Разведчик»',p:600},{n:'Керамбит',p:1200},{n:'Бабочка',p:1500},{n:'Мачете',p:900},{n:'Тигр',p:800}];
+const KFIN=[{n:'Сталь',p:0},{n:'Чёрный',p:200},{n:'Дамаск',p:700},{n:'Золото',p:1500},{n:'Неон',p:1000},{n:'Рубин',p:1200},{n:'Горная цифра',p:900}];
+const WSKN=[{n:'Заводской',p:0},{n:'Цифра',p:300},{n:'Мультикам',p:450},{n:'Тигр',p:600},{n:'Красная линия',p:900},{n:'Карбон',p:700},{n:'Дамаск',p:1100},{n:'Неон',p:1300},{n:'Золото',p:2500},{n:'Арктика',p:350},{n:'Глубокий рейд',p:550},{n:'Багровый закат',p:650},{n:'Магнетит',p:800},{n:'Кислота',p:750},{n:'Пепельная цифра',p:350},{n:'Метель',p:700},{n:'Багрец',p:650}];
+const FITN=[{n:'Стандарт',p:0},{n:'Цифра',p:300},{n:'Мультикам',p:500},{n:'Горка',p:400},{n:'Чёрный спецназ',p:700},{n:'Зимний',p:350},{n:'Пустыня',p:450},{n:'Глубокий рейд',p:600},{n:'Пепельно-дымчатая',p:550},{n:'Буря',p:750},{n:'Песчаная буря',p:400}];
+const GUNSHOP=[{i:4,p:1200},{i:5,p:1800},{i:6,p:1600},{i:9,p:850}];
 // pattern functions (u,v in 0..1) -> [r,g,b,h]; shared by 3D textures and shop swatches
 function pat(kind,id){const cm=(cols,k0,sd)=>(u,v,x,y)=>{const a=fbm(u*k0,v*k0,4,sd,k0),b=fbm(u*k0*2+3,v*k0*2,3,sd+2,k0*2),c=fbm(u*k0*3,v*k0*3,3,sd+4,k0*3);let k=cols[0];if(a>.55)k=cols[1];if(b>.6)k=cols[2];if(c>.63&&a<.58)k=cols[3];return[k[0],k[1],k[2],a*.4]};
  const dig=(cols,k0,sd)=>(u,v,x,y)=>{const q=8,gx=floor(u*q*4)/(q*4),gy=floor(v*q*4)/(q*4),a=fbm(gx*k0,gy*k0,3,sd,k0),b=fbm(gx*k0*2+5,gy*k0*2,2,sd+3,k0*2);let k=cols[0];if(a>.52)k=cols[1];if(b>.58)k=cols[2];if(a<.4&&b<.45)k=cols[3];return[k[0],k[1],k[2],.2]};
@@ -4087,7 +4113,9 @@ function pat(kind,id){const cm=(cols,k0,sd)=>(u,v,x,y)=>{const a=fbm(u*k0,v*k0,4
   case 11:return cm([[.32,.09,.09],[.2,.05,.06],[.55,.16,.1],[.09,.09,.12]],5,43);
   case 12:return cm([[.16,.07,.18],[.28,.1,.3],[.42,.16,.44],[.07,.04,.1]],5,45);
   case 13:return dig([[.16,.3,.06],[.42,.72,.14],[.08,.12,.03],[.02,.03,.02]],4,47);
-  case 14:return dig([[.32,.32,.33],[.46,.46,.47],[.2,.2,.21],[.12,.12,.13]],5,49);}
+  case 14:return dig([[.32,.32,.33],[.46,.46,.47],[.2,.2,.21],[.12,.12,.13]],5,49);
+  case 16:return cm([[.8,.81,.84],[.66,.68,.72],[.92,.93,.95],[.47,.49,.55]],5,55);
+  case 17:return cm([[.3,.07,.06],[.45,.13,.1],[.6,.22,.15],[.16,.05,.05]],5,57);}
  if(kind=='f')switch(id){
   case 1:return dig([[.35,.38,.28],[.22,.27,.17],[.48,.45,.34],[.12,.13,.1]],6,31);
   case 2:return cm([[.55,.47,.33],[.4,.42,.27],[.33,.24,.15],[.18,.15,.1]],6,33);
@@ -4096,13 +4124,16 @@ function pat(kind,id){const cm=(cols,k0,sd)=>(u,v,x,y)=>{const a=fbm(u*k0,v*k0,4
   case 5:return cm([[.9,.91,.93],[.72,.74,.76],[.56,.6,.62],[.97,.97,.98]],6,37);
   case 6:return cm([[.74,.62,.44],[.64,.52,.36],[.84,.74,.56],[.52,.42,.3]],5,39);
   case 7:return cm([[.1,.16,.17],[.06,.1,.11],[.2,.3,.31],[.04,.05,.06]],7,51);
-  case 8:return cm([[.24,.24,.26],[.16,.16,.18],[.36,.36,.4],[.44,.44,.47]],6,53);}
+  case 8:return cm([[.24,.24,.26],[.16,.16,.18],[.36,.36,.4],[.44,.44,.47]],6,53);
+  case 10:return cm([[.14,.16,.2],[.24,.27,.35],[.36,.4,.5],[.09,.1,.13]],6,59);
+  case 11:return cm([[.56,.46,.3],[.66,.55,.4],[.76,.66,.52],[.4,.32,.2]],5,61);}
  if(kind=='k')switch(id){
   case 1:return()=>[.08,.08,.09,.2];
   case 2:return(u,v)=>{const w=sin((v*10+fbm(u*5,v*3,4,41,5)*6)*TAU)*.5+.5,c=.3+w*.45;return[c,c,c*1.04,w]};
   case 3:return()=>[1,.72,.25,0];
   case 4:return(u,v)=>{const t=sst(0,1,u);return[lerp(.9,.1,t),lerp(.1,.9,t),1,0]};
-  case 5:return(u,v)=>{const a=fbm(u*4,v*4,3,43,4);return[.6+a*.2,.03,.08,a]};}
+  case 5:return(u,v)=>{const a=fbm(u*4,v*4,3,43,4);return[.6+a*.2,.03,.08,a]};
+  case 7:return dig([[.3,.3,.32],[.45,.45,.48],[.19,.19,.2],[.1,.1,.11]],4,63);}
  return null}
 function patTex(f,n=128){return gen(n,(u,v,q,x,y)=>{const c=f(u,v,x,y),s=.92+hsh(x,y,5)*.1;q[0]=c[0]*s;q[1]=c[1]*s;q[2]=c[2]*s;q[3]=c[3]},{n:1})}
 function swatch(cv,f){const x=cv.getContext('2d'),W2=cv.width,H2=cv.height,im=x.createImageData(W2,H2);for(let j=0;j<H2;j++)for(let i=0;i<W2;i++){const c=f(i/W2,j/H2,i,j),k=(j*W2+i)*4;im.data[k]=clamp(c[0]*255,0,255);im.data[k+1]=clamp(c[1]*255,0,255);im.data[k+2]=clamp(c[2]*255,0,255);im.data[k+3]=255}x.putImageData(im,0,0)}
@@ -4146,18 +4177,19 @@ function buildVSS(){const g=new T.Group(),b=new Bld(),G=MAT.gun,WD=MAT.wood;
  const mag=new T.Group();mag.position.set(0,-.12,-.1);g.add(mag);const mb=new Bld();mb.box(.026,.12,.05,MAT.plum,0,-.055,0,.08,0,0);mb.col=0x111111;mb.box(.03,.008,.054,G,0,-.115,-.005,.08,0,0);mb.col=null;mb.to(mag);
  const bolt=new T.Group();g.add(bolt);const bb=new Bld();bb.box(.028,.012,.016,G,.04,-.07,-.06);bb.to(bolt);
  return gunRet(g,mag,bolt,-.05,-.66,.03,V(0,-.16,.06),V(0,-.11,-.25),[.16,-.08,-.33],[0,0,-.22],V(.065,-.075,-.08))}
-function kBladeMat(f){const p=f==1?{c:0x1c1c1e,r:.45,m:.7}:f==3?{c:0xe8b850,r:.18,m:1,env:1.6}:f==5?{c:0xb01828,r:.15,m:.6,env:1.4}:{c:0xc8ccd0,r:.22,m:1,env:1.5};const pf=pat('k',f);if(pf&&(f==2||f==4||f==5))p.map=patTex(pf,128).map;if(f==4){p.em=0x401060;p.ei=1}if(p.map)p.c=0xffffff;return MS(p)}
+function kBladeMat(f){const p=f==1?{c:0x1c1c1e,r:.45,m:.7}:f==3?{c:0xe8b850,r:.18,m:1,env:1.6}:f==5?{c:0xb01828,r:.15,m:.6,env:1.4}:{c:0xc8ccd0,r:.22,m:1,env:1.5};const pf=pat('k',f);if(pf&&(f==2||f==4||f==5||f==7))p.map=patTex(pf,128).map;if(f==4){p.em=0x401060;p.ei=1}if(p.map)p.c=0xffffff;return MS(p)}
 function bladeGeo(pts,th){const s=new T.Shape();pts.forEach((p,i)=>{if(p.length==4){s.quadraticCurveTo(p[0],p[1],p[2],p[3])}else i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1])});const g=new T.ExtrudeGeometry(s,{depth:th,bevelEnabled:true,bevelThickness:th*.45,bevelSize:.0018,bevelSegments:1,curveSegments:10});g.translate(0,0,-th/2);g.rotateY(PI/2);return g}
 const KRB={"x": -0.9, "y": 0.6, "z": 0.2, "px": 0.004, "py": -0.112, "pz": 0.058};
 function buildKnife(){const ty=ECO.eq.knife|0,f=ECO.eq.ksk|0,g=new T.Group(),k=new T.Group();g.add(k);const BM=kBladeMat(f),H=ty==3||ty==4?MAT.poly:ty==5?MAT.wood:MAT.rubber,G=MAT.gun,b=new Bld();
- const S=[[[0,-.012],[.125,-.012],[.16,-.006,.168,.004],[.12,.016],[0,.016]],[[0,-.013],[.14,-.013],[.162,.006],[.136,.016],[0,.016]],[[0,-.012],[.115,-.014],[.15,-.004,.156,.007],[.1,.015],[0,.015]],[[0,.011],[0,-.012],[.07,-.02,.105,-.05],[.085,-.03],[.05,-.005,0,.011]],[[0,-.01],[.13,-.01],[.15,-.004,.152,.004],[.11,.011],[0,.011]],[[0,-.02],[.26,-.022],[.31,-.01,.315,.012],[.24,.024],[0,.022]]][ty];
+ const S=[[[0,-.012],[.125,-.012],[.16,-.006,.168,.004],[.12,.016],[0,.016]],[[0,-.013],[.14,-.013],[.162,.006],[.136,.016],[0,.016]],[[0,-.012],[.115,-.014],[.15,-.004,.156,.007],[.1,.015],[0,.015]],[[0,.011],[0,-.012],[.07,-.02,.105,-.05],[.085,-.03],[.05,-.005,0,.011]],[[0,-.01],[.13,-.01],[.15,-.004,.152,.004],[.11,.011],[0,.011]],[[0,-.02],[.26,-.022],[.31,-.01,.315,.012],[.24,.024],[0,.022]],[[0,-.011],[.16,-.012],[.205,.004],[.15,.018],[0,.016]]][ty];
  const bl=new T.Mesh(bladeGeo(S,ty==5?.004:.0035),BM);bl.position.set(0,.002,-.006);k.add(bl);
  if(ty==0){b.box(.05,.012,.012,G,0,0,0);b.box(.024,.034,.11,H,0,-.002,.06);for(let i=0;i<6;i++)b.box(.026,.004,.008,G,0,.0,.02+i*.015);b.cyl(.009,.009,.02,G,0,-.002,.12,'z',10);b.box(.006,.012,.04,G,0,.014,.04)}
  else if(ty==1){b.box(.04,.01,.01,G,0,0,0);b.box(.022,.03,.11,H,0,-.002,.06);for(let i=0;i<4;i++)b.box(.024,.032,.006,G,0,-.002,.025+i*.025);b.cyl(.007,.007,.012,G,0,-.002,.118,'z',8)}
  else if(ty==2){b.box(.03,.01,.012,G,0,0,0);b.cyl(.014,.012,.1,H,0,-.002,.056,'z',12);b.cyl(.012,.012,.012,G,0,-.002,.112,'z',12);b.cyl(.004,.004,.04,G,0,-.016,.03,'z',6)}
  else if(ty==3){b.box(.018,.026,.09,H,0,-.004,.045,.25,0,0);b.add(new T.TorusGeometry(.017,.005,8,18),G,M4(0,-.012,.105,0,PI/2,0))}
  else if(ty==4){for(const s of[-1,1]){b.box(.008,.026,.12,H,s*.009,-.002,.065);for(let i=0;i<4;i++)b.box(.009,.008,.008,G,s*.009,-.002,.025+i*.026)}b.cyl(.004,.004,.026,G,0,-.002,.006,'x',8);b.cyl(.004,.004,.026,G,0,-.002,.124,'x',8)}
- else{b.box(.03,.012,.012,G,0,0,0);b.box(.024,.034,.12,H,0,-.004,.065);b.cyl(.006,.006,.03,G,0,-.004,.125,'x',8)}
+ else if(ty==5){b.box(.03,.012,.012,G,0,0,0);b.box(.024,.034,.12,H,0,-.004,.065);b.cyl(.006,.006,.03,G,0,-.004,.125,'x',8)}
+ else{b.box(.032,.012,.012,G,0,0,0);b.col=0xd06018;b.box(.026,.036,.115,H,0,-.004,.058);for(const s of[-1,1])for(let i=0;i<3;i++){b.col=0x161616;b.box(.006,.008,.014,G,s*.014,-.004,.028+i*.034,-.3,0,s*.35)}b.col=0x161616;b.cyl(.008,.008,.026,G,0,-.004,.13,'z',10);b.cyl(.012,.012,.012,G,0,0,0,'z',10)}
  b.to(k);k.position.set(0,-.15,.0);k.rotation.set(.55,0,-.05);let kn=k,ks=null;
  if(ty==3){// керамбит держим как в Standoff: кольцо на указательном, рукоять в кулаке, клинок выходит снизу и загибается вперёд
   g.remove(k);const pv=new T.Group(),sp=new T.Group();pv.rotation.order='YXZ';g.add(pv);pv.add(sp);sp.add(k);
@@ -4294,8 +4326,8 @@ function lootDrop(k,n){const a=rn()*TAU,x=P.x+cos(a)*.9,z=P.z+sin(a)*.9;lootAdd(
 // ================= LOOT =================
 const LOOT=[];let LTPL=null,GLINT=null;
 function lootTpl(){LTPL={};const B=(fn)=>{const b=new Bld();fn(b);const g=new T.Group();b.to(g,Q>0);return g};
- for(let i=0;i<8;i++){const gd=GD[i],c=gd.g.clone(true),skip=new Set([gd.ra,gd.la,gd.fh,gd.ej].map(o=>gd.g.children.indexOf(o)));c.children=c.children.filter((o,j)=>!skip.has(j));c.position.set(0,0,0);c.rotation.set(0,0,0);const w=new T.Group();c.rotation.set(0,0,PI/2);c.position.y=.06;w.add(c);LTPL['g'+i]=w}
- const ac={'545':0xb08a3a,'9':0x3a6a9a,'762r':0x9a3a2a,'12':0x8a2a8a,'939':0x2a8a6a};for(const t in ac)LTPL['a'+t]=B(b=>{b.box(.3,.16,.18,MAT.ammo,0,.08,0);b.col=ac[t];b.box(.31,.04,.19,MAT.medk,0,.11,0)});
+ for(let i=0;i<10;i++){const gd=GD[i],c=gd.g.clone(true),skip=new Set([gd.ra,gd.la,gd.fh,gd.ej].map(o=>gd.g.children.indexOf(o)));c.children=c.children.filter((o,j)=>!skip.has(j));c.position.set(0,0,0);c.rotation.set(0,0,0);const w=new T.Group();c.rotation.set(0,0,PI/2);c.position.y=.06;w.add(c);LTPL['g'+i]=w}
+ const ac={'545':0xb08a3a,'9':0x3a6a9a,'762r':0x9a3a2a,'12':0x8a2a8a,'939':0x2a8a6a,'76239':0xb0482a};for(const t in ac)LTPL['a'+t]=B(b=>{b.box(.3,.16,.18,MAT.ammo,0,.08,0);b.col=ac[t];b.box(.31,.04,.19,MAT.medk,0,.11,0)});
  LTPL.med=B(b=>{b.box(.32,.16,.22,MAT.medk,0,.08,0);b.col=0xc01818;b.box(.06,.162,.18,MAT.medk,0,.08,0);b.box(.2,.162,.06,MAT.medk,0,.08,0)});LTPL.band=B(b=>{b.cyl(.045,.045,.1,MAT.medk,0,.045,0,'x',12)});
  LTPL.en=B(b=>{b.col=0x2a8a2a;b.cyl(.035,.035,.13,MAT.medk,0,.065,0,'y',12);b.col=0xe8d040;b.cyl(.036,.036,.03,MAT.medk,0,.08,0,'y',12)});
  LTPL.gr=B(b=>{TPL.gren.forEach(p=>b.add(p.geo,p.mat,M4(0,.05,0,0,0,0,1.8,1.8,1.8)))});LTPL.smk=B(b=>{TPL.smk.forEach(p=>b.add(p.geo,p.mat,M4(0,.06,0,PI/2,0,0,1.6,1.6,1.6)))});
@@ -4312,10 +4344,10 @@ function lootRm(L){sc.remove(L.m);sc.remove(L.gl);const i=LOOT.indexOf(L);if(i>=
 function nearLoot(r=2.3){if(!LOOT.length||P.br||D||P.veh)return null;let b=null,bd=r;for(const L of LOOT){const d=hyp(L.x-P.x,L.z-P.z);if(d<bd&&abs(L.y-(Hf(P.x,P.z)+P.h))<2.2){bd=d;b=L}}return b}
 function lootLabel(L){return L.items.length>1?'обыскать '+(L.kind=='drop'?'сброс снабжения':'ящик')+' ('+L.items.length+')':'подобрать: '+itName(L.items[0].k,L.items[0].n)}
 function lootUse(L){if(L.items.length>1){invOpen();return}const it=L.items[0];if(take(it))lootRm(L);else if(it.n<=0)lootRm(L)}
-const LOOTW=[[0,10],[1,10],[3,8],[4,6],[2,4],[5,3],[6,3]];
+const LOOTW=[[0,10],[1,10],[3,8],[4,6],[2,4],[5,3],[6,3],[9,3]];
 function rollItems(rich){const r=rn(),out=[];const wpick=()=>{let t=0;LOOTW.forEach(w=>t+=w[1]*(w[0]>=4&&rich?2:1));let q=rn()*t;for(const w of LOOTW){q-=w[1]*(w[0]>=4&&rich?2:1);if(q<=0)return w[0]}return 0};
  if(r<.24){const g=wpick();out.push({k:'g'+g,n:W[g].mx});out.push({k:'a'+W[g].am,n:W[g].am=='762r'?20+(rn()*20|0):30+(rn()*30|0)})}
- else if(r<.48){const t=['545','545','9','762r','12','939'][rn()*6|0];out.push({k:'a'+t,n:t=='12'?16:t=='762r'?20:30})}
+ else if(r<.48){const t=['545','545','9','762r','12','939','76239'][rn()*7|0];out.push({k:'a'+t,n:t=='12'?16:t=='762r'?20:30})}
  else if(r<.58)out.push({k:'band',n:2+(rn()*3|0)});else if(r<.65)out.push({k:'med',n:1});else if(r<.7)out.push({k:'en',n:1});
  else if(r<.76)out.push({k:'gr',n:1});else if(r<.79)out.push({k:'smk',n:1});else if(r<.81)out.push({k:'dr',n:1});
  else{const lv=rn()<.55?1:rn()<.8?2:3,t=['v','h','b'][rn()*3|0];out.push({k:t+lv,n:1})}return out}
@@ -4431,7 +4463,7 @@ function bigMap(on){const e=$('bigm');if(!on){e.style.display='none';return}e.st
  x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=1.5/k;const yw=P.yaw;x.save();x.translate(P.x,P.z);x.rotate(-yw);x.beginPath();x.moveTo(0,-9/k*2);x.lineTo(-6/k*2,7/k*2);x.lineTo(6/k*2,7/k*2);x.closePath();x.fill();x.stroke();x.restore();x.restore()}
 
 // ================= 0.10: MATCH START HOOKS, FEATURES =================
-function postStart(){for(const k in AMMO)AMMO[k]=0;AMMO['545']=LOADS[CFG.lo][0];AMMO['9']=150;AMMO['762r']=60;AMMO['12']=40;AMMO['939']=60;P.band=2;P.en=1;INV.vest=2;INV.helm=0;INV.bp=3;ARMK=.55;HELMK=0;
+function postStart(){for(const k in AMMO)AMMO[k]=0;AMMO['545']=LOADS[CFG.lo][0];AMMO['9']=150;AMMO['762r']=60;AMMO['12']=40;AMMO['939']=60;AMMO['76239']=60;P.band=2;P.en=1;INV.vest=2;INV.helm=0;INV.bp=3;ARMK=.55;HELMK=0;
  if(MODE==7){
   if(NET.on){netGunStart()}                      // 0.15: в сети в руках автомат, а не нож
   else{for(const k in AMMO)AMMO[k]=0;P.med=0;P.gr=0;P.smk=0;P.dr=0;P.arm=0;P.band=0;P.en=0;INV.vest=0;INV.bp=0;INV.s=[-1,-1];CW=KNIFE_I;WP=W[CW];P.mag=0}}
@@ -4535,7 +4567,7 @@ menu3d();homeExtras();
 // Интернет: WebRTC через PeerJS; хост сам пересылает сообщения между игроками.
 // В обоих случаях: при входе приходит {t:'_hi',cid,h}, при выходе других — {t:'_bye',cid}; свои сообщения не возвращаются.
 // Хост — главный: ведёт лобби, считает время, управляет ботами.
-const NPORT=47615,NVER='0.22.34',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
+const NPORT=47615,NVER='0.22.35',NB=[[0,48],[0,-150]],TODN=['день','закат','утро','ночь'],PPRE='minifront1-';
 const NET={on:0,host:0,tr:'',ws:null,id:0,hid:0,ip:'',ips:[],code:'',name:'',team:0,peers:new Map(),bm:new Map(),
  L:{map:0,tod:0,lim:25,tl:10,mp:8,bots:2},sc:[0,0],seed:1,st:0,t0:0,
  dead:0,respT:0,prot:0,lastBy:0,lastHd:0,sT:0,bT:0,k:0,d:0,starting:0,ended:0,hwait:0,scan:null,W0:null,pkT:0,
@@ -5229,7 +5261,7 @@ function netHostPub(){
 
 // ---- 0.12: командный бой в сети. Пушки, аптечки и броня выдаются всегда,
 //      даже если режим пришёл из «Королевской битвы» (MODE==7). ----
-function netGunStart(){if(MODE!=7)return;for(const k in AMMO)AMMO[k]=0;AMMO['545']=LOADS[CFG.lo][0];AMMO['9']=150;AMMO['762r']=60;AMMO['12']=40;AMMO['939']=60;
+function netGunStart(){if(MODE!=7)return;for(const k in AMMO)AMMO[k]=0;AMMO['545']=LOADS[CFG.lo][0];AMMO['9']=150;AMMO['762r']=60;AMMO['12']=40;AMMO['939']=60;AMMO['76239']=60;
  P.med=2;P.gr=2;P.smk=2;P.dr=LOADS[CFG.lo][1]*(ECO.drx?3:1);P.band=3;P.en=1;P.arm=100;INV.vest=2;INV.helm=1;INV.bp=0;INV.s=[0,1];CW=0;WP=W[0];P.mag=WP.mx;
  GD.forEach((g,k)=>g.g.visible=k==0);body.classList.remove('brm');ARMK=.55;HELMK=0;applyLoadout();arsApply();}
 
