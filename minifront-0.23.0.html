@@ -10253,14 +10253,16 @@ const verNum=v=>String(v||'0').replace(/^v/,'').split('.').map(n=>parseInt(n,10)
 function verCmp(a,b){const x=verNum(a),y=verNum(b);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0}
 // 0.22.2: ссылки на файлы больше не «угадываются» — по умолчанию это релиз, который точно существует
 const REL_TAG='v'+APPVER;
-function updFile(name){return 'https://github.com/'+REL_SLUG+'/releases/download/'+REL_TAG+'/'+name}
+// 0.23.0: тег — выложенной (новой) версии. Раньше здесь был тег СВОЕЙ сборки: если в новом релизе не было IPA,
+// iPhone скачивал IPA своей же старой версии, ставил его — и снова видел «Доступно обновление» (бесконечный круг)
+function updFile(name){return 'https://github.com/'+REL_SLUG+'/releases/download/'+(UPD.latest?'v'+UPD.latest:REL_TAG)+'/'+name}
 function updLatest(name){return 'https://github.com/'+REL_SLUG+'/releases/latest/download/'+name}
 function updAbs(u){                       // относительный адрес из манифеста -> полный
  if(!u)return '';
  return /^https?:\/\//i.test(u)?u:'https://github.com/'+(u.charAt(0)==='/'?u.slice(1):u)}
 function updTryList(kind){                 // адреса по порядку, самые живучие — первыми
  const n=kind==='ios'?'MiniFront.ipa':'MiniFront.apk';
- const a=[updLatest(n),updFile(n)];        // сначала «последний релиз», потом точный тег
+ const a=[updFile(n),updLatest(n)];        // сначала точный тег новой версии, потом «последний релиз»
  if(kind!=='ios')a.push(updLatest('MiniFront.zip'),updFile(n)+'?filename=MiniFront.zip');
  const d=updAbs(UPD[kind==='ios'?'ipa':'apk']);
  if(d&&a.indexOf(d)<0)a.push(d);
@@ -10335,6 +10337,7 @@ function updFilesReady(d){const a=(d&&d.assets)||[];
  }
  // старый манифест мог не содержать списка файлов — тогда судим по ссылкам
  if(k==='android')return !!d.apk;
+ if(k==='ios')return !!d.ipa;
  return !!(d.apk||d.ipa)}
 function uWaitFor(d){const ver=String(d.version||'').replace(/^v/,'');
  if(!ver){UPD.busy=0;updRenderSet();return}
@@ -10376,10 +10379,12 @@ function updCheck(){
  UPD.busy=Date.now();
  // сначала манифест update.json в репозитории (не упирается в лимиты GitHub API),
  // если его нет — обычный API последнего релиза
- updTry(REL_API,9000).then(txt=>{
+ const webMan=(()=>{try{return natKind()===''&&/^https?:$/.test(location.protocol)&&/github\.io$/.test(location.hostname)?new URL('update.json',location.href).href+'?t='+Date.now():''}catch(e){return ''}})();
+ (webMan?updTry(webMan,9000).catch(()=>updTry(REL_API,9000)):updTry(REL_API,9000)).then(txt=>{
   let d={};try{d=JSON.parse(txt)}catch(e){throw new Error('bad json')}
   if(!d||!d.version)throw new Error('no manifest');
   // 0.22.6: кнопка «обновить» появляется, только когда новая версия ВЫЛОЖЕНА ЦЕЛИКОМ
+  if(natKind()&&verCmp(d.version,APPVER)>0)delete d.assets;   // 0.23.0: манифест мог перечислять файлы, которых в релизе нет
   if(!Array.isArray(d.assets)&&verCmp(d.version,APPVER)>0)
    return updTry('https://api.github.com/repos/'+REL_SLUG+'/releases/tags/v'+String(d.version).replace(/^v/,'')+'?t='+Date.now(),9000)
     .then(t=>{let a={};try{a=JSON.parse(t)}catch(e){}return updAssetsFix(d,a)}).catch(()=>updAssetsFix(d,null));
