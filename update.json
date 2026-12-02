@@ -1,7 +1,7 @@
 {
-  "version": "0.24.2",
+  "version": "0.24.3",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.24.2: настоящие модели ножей (штык-нож, боевой нож, керамбит, мачете, кукри) со скинами на клинке и нормальная анимация: покой, два чередующихся удара, доставание. SW-кэш minifront-v42.",
+  "notes": "0.24.3: своя анимация бинта (намотка на предплечье) и аптечки (подсумок, шприц-тюбик в бедро); помехи на экране дрона теперь на весь экран, без чистых полос по бокам. SW-кэш minifront-v43.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
