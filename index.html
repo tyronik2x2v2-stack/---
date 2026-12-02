@@ -848,7 +848,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.4</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.5</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5520,7 +5520,8 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.24.4';
+const APPVER='0.24.5';
+// 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
 // 0.24.3: разные анимации бинта (намотка на предплечье) и аптечки (подсумок, шприц-тюбик в бедро); помехи экрана дрона — на весь экран, включая поля safe-area.
 // 0.24.2: скачанные модели ножей (штык-нож — DJMaesen, боевой — Lucas Soler, керамбит — Diamonddogkz, мачете — Mayre, кукри — carloakuma; все CC BY 4.0) и анимация ножа, снятая с «knife Animated» (DJMaesen): покой, два удара, доставание.
@@ -9212,7 +9213,7 @@ function kAnimStep(gd,dt){const K=KA,g=gd.g,u=gd.knife.userData.b;if(!K.qb){K.qb
 // сжаты в точку), плечо стоит там же, где у АК, правая кисть держит рукоять ножа, а плечо и предплечье каждый кадр
 // доворачиваются (IK на две кости), чтобы кисть дошла до ножа. Где держать нож — снято с хвата пистолетной рукояти АК:
 // пальцы обхватывают рукоять вокруг точки KGRIP, клинок выходит вверх из кулака, лезвие — в сторону пальцев.
-const KGRIP={g:[.004,-.09,0]},KVIRT=[0,-.15,0,.55,0,-.05];
+const KGRIP={g:[.004,-.09,0]},KREV=new T.Matrix4().compose(new T.Vector3(0,.004,.086),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),Math.PI),new T.Vector3(1,1,1));
 function kArmsBuild(){const src=GLBR&&GLBR.fak,cf=FPM[0],SU=window.THREE&&window.THREE.SkeletonUtils;if(!src||!src.src||!src.anims||!SU)return null;
  const r=SU.clone(src.src),mg=new T.Group();mg.add(r);mg.scale.setScalar(cf.s);mg.rotation.y=cf.ry;mg.position.fromArray(cf.t);
  const root=new T.Group();root.add(mg);root.position.fromArray(cf.hip);
@@ -9233,14 +9234,21 @@ function kArmsStep(gd){const on=WP.melee&&!!gd.knife&&!P.br&&!P.veh;let A=gd.kar
  if(!A.root.parent&&GUN)GUN.add(A.root);A.root.visible=on&&gd.g.visible;if(gd.ra)gd.ra.visible=!A.root.visible;if(!A.root.visible)return;
  const kn=gd.knife;if(!kn.userData.b)kn.userData.b=[kn.position.x,kn.position.y,kn.position.z,kn.rotation.x,kn.rotation.y,kn.rotation.z];
  // керамбит висит на кольце (своя ось кручения), поэтому кисть ставим туда, где была бы рукоять обычного ножа в той же руке
- const B=A.B,[S,E,W,Wc,tmp,dir,bend]=A.v,u=gd.kspin?KVIRT:kn.userData.b;
+ const B=A.B,[S,E,W,Wc,tmp,dir,bend]=A.v,u=kn.userData.b;
  B.UpArm_R.quaternion.copy(A.q0u);B.Forearm_R.quaternion.copy(A.q0f);A.root.position.copy(A.rp0);A.root.updateMatrixWorld(true);gd.g.updateMatrixWorld(true);
  // куда должна встать кисть: базовое положение ножа в руке (без кручения при осмотре) × хват
- A.m.compose(tmp.set(u[0],u[1],u[2]),A.q.setFromEuler(new T.Euler(u[3],u[4],u[5])),dir.set(1,1,1));A.m.premultiply(gd.g.matrixWorld).multiply(A.Rkh);
+ // керамбит — обратный хват: кулак на рукояти под кольцом, указательный в кольце, клинок выходит из-под мизинца; кисть идёт за ножом при ударе, но не за кручением на кольце
+ if(gd.kspin){kn.updateMatrix();const k0=gd.kspin.children[0];k0.updateMatrix();A.m.multiplyMatrices(kn.matrix,k0.matrix).multiply(KREV)}
+ else A.m.compose(tmp.set(u[0],u[1],u[2]),A.q.setFromEuler(new T.Euler(u[3],u[4],u[5])),dir.set(1,1,1));
+ A.m.premultiply(gd.g.matrixWorld).multiply(A.Rkh);
  W.setFromMatrixPosition(A.m);B.UpArm_R.getWorldPosition(S);B.Forearm_R.getWorldPosition(E);
  const l1=S.distanceTo(E),l2=E.distanceTo(B.BoneTwist_01R_end.getWorldPosition(Wc)),d=S.distanceTo(W),rc=(l1+l2)*.985;
  // не дотягивается — плечо подаётся вслед за ножом
- if(d>rc){tmp.copy(W).sub(S).multiplyScalar(1-rc/d);const p=A.root.parent;p.updateMatrixWorld(true);const a=p.worldToLocal(S.clone()),b=p.worldToLocal(S.clone().add(tmp));A.root.position.add(b.sub(a));A.root.updateMatrixWorld(true);B.UpArm_R.getWorldPosition(S);B.Forearm_R.getWorldPosition(E)}
+ if(d>rc){// плечо подаётся вперёд не больше чем на 4 см (дальше виден срез рукава), остальное — нож сам остаётся в кулаке
+  const ex=d-rc,sh=min(ex,.04);tmp.copy(W).sub(S).normalize();const p=A.root.parent;p.updateMatrixWorld(true);
+  if(sh>0){const a=p.worldToLocal(S.clone()),b=p.worldToLocal(S.clone().addScaledVector(tmp,sh));A.root.position.add(b.sub(a));A.root.updateMatrixWorld(true);B.UpArm_R.getWorldPosition(S);B.Forearm_R.getWorldPosition(E)}
+  if(ex>sh){const pull=tmp.clone().multiplyScalar(-(ex-sh));W.add(pull);A.m.elements[12]+=pull.x;A.m.elements[13]+=pull.y;A.m.elements[14]+=pull.z;
+   const gp=gd.g.parent;gp.updateMatrixWorld(true);const g0=gd.g.getWorldPosition(new T.Vector3()),a=gp.worldToLocal(g0.clone()),b=gp.worldToLocal(g0.add(pull));gd.g.position.add(b.sub(a));gd.g.updateMatrixWorld(true)}}
  // кисть — на рукоять
  const ik=B.IK_Hand_Cntrl_R;A.m2.copy(ik.parent.matrixWorld).invert().multiply(A.m);A.m2.decompose(ik.position,ik.quaternion,tmp);ik.scale.copy(tmp);ik.updateMatrixWorld(true);
  // локоть: по теореме косинусов, сгиб — в ту же сторону, что в позе АК
