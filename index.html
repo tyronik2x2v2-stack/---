@@ -849,7 +849,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.6</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.7</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5521,7 +5521,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.24.6';
+const APPVER='0.24.7';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -8631,7 +8631,7 @@ function thMat(o){return new T.MeshStandardMaterial(o)}
 function thGun(i,skin){const gd=[buildAK,buildPP,buildSVD,buildSaiga,buildAK12,buildPKP,buildVSS,buildKnife,buildAS32,buildSKS][i]();
  for(const k of['ra','la','fh'])if(gd[k]&&gd[k].parent)gd[k].parent.remove(gd[k]);
  if(skin){const t=patTex(pat('w',skin)),rp=new Map();
-  for(const m0 of[MAT.poly,MAT.plum,MAT.wood]){const m=m0.clone();m.map=t.map;m.color.setRGB(1,1,1);if(skin==8||skin==12){m.metalness=1;m.roughness=.28}if(skin==7){m.emissive=C(0x2a0a5a);m.emissiveIntensity=.6}rp.set(m0,m)}
+  for(const m0 of[MAT.poly,MAT.plum,MAT.wood]){const m=m0.clone();m.map=t.map;m.color.setRGB(1,1,1);if(skin==8||skin==12||skin==18||skin==21){m.metalness=1;m.roughness=.28}if(skin==19){m.metalness=.7;m.roughness=.3}if(skin==7||skin==17||skin==20){m.emissive=C(skin==20?0x5a1a00:skin==17?0x0a3a3a:0x2a0a5a);m.emissiveIntensity=.6}rp.set(m0,m)}
   if(skin==8||skin==12){const g=MAT.gun.clone();g.color.copy(C(skin==8?0x8a7a5a:0x4a2a55));rp.set(MAT.gun,g)}
   gd.g.traverse(o=>{if(o.isMesh&&rp.has(o.material)){o.material=rp.get(o.material);o.userData.tmpMat=1}})}
  return gd.g}
