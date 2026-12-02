@@ -1,7 +1,7 @@
 {
-  "version": "0.24.5",
+  "version": "0.24.6",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.24.5: исправлена рука с керамбитом — больше не растягивается и не выворачивается, хват обратный: кулак на рукояти, палец в кольце. При ударе ножом плечо не вылезает в кадр. SW-кэш minifront-v45.",
+  "notes": "0.24.6: в меню настоящий онлайн — сколько игроков с интернетом сейчас в игре (и сколько из них в бою), обновляется каждые 20 секунд. SW-кэш minifront-v46.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }

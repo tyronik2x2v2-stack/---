@@ -848,7 +848,7 @@ h1{font-size:clamp(40px,10vw,68px);letter-spacing:.06em;margin:0;line-height:1.0
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.5</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.24.6</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5520,7 +5520,8 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.24.5';
+const APPVER='0.24.6';
+// 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
 // 0.24.3: разные анимации бинта (намотка на предплечье) и аптечки (подсумок, шприц-тюбик в бедро); помехи экрана дрона — на весь экран, включая поля safe-area.
@@ -11358,11 +11359,30 @@ function presBeat(){
 }
 function olSyncLocal(){ONL.own=ONL.own||{};ONL.own[ONL.me]=Date.now();try{localStorage.setItem('minifront4Pown',JSON.stringify(ONL.own))}catch(e){}}
 try{ONL.own=JSON.parse(localStorage.getItem('minifront4Pown')||'{}')||{}}catch(e){ONL.own={}}
+// 0.24.6: НАСТОЯЩИЙ ОНЛАЙН. Каждый запущенный клиент с интернетом раз в минуту шлёт «я в игре» (свой id) в открытый
+// канал ntfy.sh, а все читают из канала отметки за последние 3 минуты и считают РАЗНЫХ игроков, отметившихся за 150 с.
+// Закрыл игру — отметки прекращаются (плюс «ушёл» при закрытии), и через 2–3 минуты игрок пропадает из счётчика.
+// Раньше считались все файлы-отметки в репозитории, в том числе давно старые, — число было не настоящим.
+const OL_TOPIC='mfonline-qweeky-1',OL_WIN=150;
+function olBeat(bye){if(navigator.onLine===false)return;
+ const body=JSON.stringify({i:ONL.me,g:started&&!over?1:0,v:APPVER,x:bye?1:0});
+ if(bye){try{navigator.sendBeacon&&navigator.sendBeacon('https://ntfy.sh/'+OL_TOPIC,body)}catch(e){}return}
+ httpReq({url:'https://ntfy.sh/'+OL_TOPIC,method:'POST',body,ms:10000}).then(r=>{if(r.status==429)ONL.beatOff=Date.now()+600000}).catch(()=>{})}
+function olNtfy(){if(navigator.onLine===false){ONL.src='off';ONL.net=0;olPaint();return}
+ httpReq({url:'https://ntfy.sh/'+OL_TOPIC+'/json?poll=1&since=3m',ms:10000}).then(r=>{if(r.status!=200)throw new Error('http '+r.status);
+  const now=Date.now()/1000,last=new Map();
+  for(const ln of String(r.text||'').split('\n')){if(!ln)continue;try{const m=JSON.parse(ln);if(m.event!=='message')continue;const d=JSON.parse(m.message||'{}');if(!d||!d.i)continue;
+   const id=String(d.i).slice(0,24),o=last.get(id);if(!o||o.t<m.time)last.set(id,{t:+m.time||0,x:d.x|0,g:d.g|0})}catch(e){}}
+  let n=0,g=0;for(const [id,o] of last){if(o.x||now-o.t>OL_WIN)continue;n++;if(o.g)g++}
+  // себя считаем всегда (своя отметка могла ещё не дойти)
+  const me=last.get(ONL.me);if(!me||me.x||now-me.t>OL_WIN){n++;if(started&&!over)g++}
+  ONL.live=n;ONL.liveG=g;ONL.liveAt=Date.now();ONL.src='live';ONL.net=1;olPaint()
+ }).catch(()=>{ONL.liveFail=(ONL.liveFail|0)+1;if(navigator.onLine===false){ONL.src='off';ONL.net=0}else if(ONL.src!=='live'||Date.now()-(ONL.liveAt||0)>300000)ONL.src='local';olPaint()})}
 function olCount(now){now=now||Date.now();
- let mine=0;for(const k in ONL.own)if(now-ONL.own[k]<PRES_TTL)mine++;
  const net=netPlayersNow();
- // в сети = кто сейчас на связи (свои отметки) + живые игроки сетевых боёв; минимум 1 — ты сам
- return max(ONL.n|0,mine,net,1)}
+ // в сети = свежий счёт из канала (не старше 5 минут) и живые игроки сетевых боёв; минимум 1 — ты сам
+ if(ONL.liveAt&&now-ONL.liveAt<300000)return max(ONL.live|0,net,1);
+ return max(net,1)}
 // отметка «я зашёл в игру» — публичный счётчик, раз в сессию
 function olLaunch(){
  if(navigator.onLine===false)return;
@@ -11385,15 +11405,15 @@ function olLive(){
  if(ONL.busy&&Date.now()-ONL.busy<12000)return;
  ONL.busy=Date.now();
  httpReq({url:'https://api.github.com/repos/'+REL_SLUG+'/contents/'+PRES_PATH+'?t='+Date.now(),ms:9000}).then(r=>{
-  if(r.status!=200){if(r.status>0){ONL.net=1;ONL.fail=0;ONL.src='local';ONL.at=Date.now();olPaint();return}throw new Error('http '+r.status)}
+  if(r.status!=200){if(r.status>0){ONL.net=1;ONL.fail=0;if(ONL.src!=='live')ONL.src='local';ONL.at=Date.now();olPaint();return}throw new Error('http '+r.status)}
   const a=JSON.parse(r.text);if(!Array.isArray(a))throw new Error('нет данных');
   const now=Date.now();let n=0;ONL.names=[];
   for(const f of a){if(!/\.json$/.test(f.name))continue;n++;
    const id=f.name.replace(/\.json$/,'');if(ONL.own[id])ONL.own[id]=now;
    // в файле отметки лежит ник — из них и собирается таблица рейтинга
    try{const d=JSON.parse(utfb64(f.content||''));if(d&&d.n)ONL.names.push({n:String(d.n).slice(0,16),k:d.k|0,d:d.d|0,at:+d.t||now})}catch(e){}}
-  ONL.n=n;ONL.src='repo';ONL.net=1;ONL.fail=0;ONL.at=now;try{presNames(a)}catch(e){}try{olSeen()}catch(e){}olPaint()
- }).catch(()=>{ONL.fail=(ONL.fail|0)+1;ONL.src='local';ONL.net=(navigator.onLine===false?0:1);ONL.at=Date.now();olPaint()})
+  ONL.n=n;if(ONL.src!=='live')ONL.src='repo';ONL.net=1;ONL.fail=0;ONL.at=now;try{presNames(a)}catch(e){}try{olSeen()}catch(e){}olPaint()
+ }).catch(()=>{ONL.fail=(ONL.fail|0)+1;if(ONL.src!=='live')ONL.src='local';ONL.net=(navigator.onLine===false?0:1);ONL.at=Date.now();olPaint()})
 }
 // список тех, кто заходил (для рейтинга): presence + сетевые комнаты + строки с портала серверов.
 // Мёрдж по нику с максимумами — однажды увиденный игрок остаётся в таблице навсегда.
@@ -11421,13 +11441,13 @@ function olSeen(){
 function olPaint(){
  const n=olCount(),e=$('hOnN'),s=$('hOnS'),dd=$('hOnD');
  if(e)e.textContent=String(n);
- if(s)s.textContent=ONL.src=='off'?'нет интернета':ONL.src=='repo'?'обновлено '+new Date(ONL.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'по последним данным';
+ if(s)s.textContent=ONL.src=='off'?'нет интернета':ONL.src=='live'?((ONL.liveG|0)>0?'в бою: '+(ONL.liveG|0)+' · ':'')+'обновлено '+new Date(ONL.liveAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'считаю…';
  if(dd){let t=0;try{const c=JSON.parse(localStorage.getItem('minifront4Ln')||'null');if(c&&c.d==today())t=c.n|0}catch(e){}
   dd.textContent='сегодня заходили: '+(t?fmtCr(t):'—')}
  const sc=$('hShopCr');if(sc)sc.textContent=fmtCr(ECO.cr)+' кр.'
 }
-function olTick(){olSyncLocal();try{presBeat()}catch(e){}olLive()}
-function olBoot(){olSyncLocal();try{olLaunch()}catch(e){}olLive()}
+function olTick(){olSyncLocal();try{presBeat()}catch(e){}try{if(!(ONL.beatOff>Date.now()))olBeat()}catch(e){}olLive()}
+function olBoot(){olSyncLocal();try{olLaunch()}catch(e){}try{olBeat()}catch(e){}setTimeout(()=>{try{olNtfy()}catch(e){}},1500);olLive()}
 function olGame(up){
  if(up){try{localStorage.setItem('minifront4In','1')}catch(e){}}
  else{try{localStorage.removeItem('minifront4In')}catch(e){}}
@@ -11442,6 +11462,10 @@ function onlineInit(){
  setTimeout(()=>{try{olBoot()}catch(e){}},900);
  setInterval(()=>{try{if(!document.hidden){olPaint();olSeen()}}catch(e){}},10000);
  setInterval(()=>{try{if(!document.hidden)olTick()}catch(e){}},60000);
+ // 0.24.6: живой онлайн из канала — каждые 20 секунд; при возврате в игру — сразу отметка и пересчёт; при закрытии — «ушёл»
+ setInterval(()=>{try{if(!document.hidden)olNtfy()}catch(e){}},20000);
+ document.addEventListener('visibilitychange',()=>{try{if(document.hidden)olBeat(1);else{olBeat();setTimeout(olNtfy,1200)}}catch(e){}});
+ addEventListener('pagehide',()=>{try{olBeat(1)}catch(e){}});
  // 0.17: список модерации — при запуске и каждые 3 минуты в меню
  setTimeout(()=>{try{modPoll(1)}catch(e){}},2500);
  setInterval(()=>{try{if(!started&&!document.hidden)modPoll()}catch(e){}},180000);
