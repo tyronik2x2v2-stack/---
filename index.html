@@ -913,7 +913,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.27.2</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.27.3</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -924,15 +924,15 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <button id="mRate" class="ratebtn">🏆 РЕЙТИНГ<small>лучшие игроки по убийствам и K/D</small></button>
 <p id="rec"></p></div><div id="play" class="scr" style="display:none"><div class="shead"><button class="back" id="playBack">← Назад</button><h2>Играть</h2></div>
 <div class="scards">
-<button class="scard hero xl" id="playSolo"><b>ОДИНОЧНАЯ ИГРА</b><span>против ботов: «Штурм подъезда», быстрый бой, королевская битва, кампания и выживание</span></button>
-<button class="scard xl" id="playBR"><b>КОРОЛЕВСКАЯ БИТВА · РЕЙД</b><span>5 команд по 3 · боссы и эвакуация · одиночная игра или лобби на 15 игроков</span></button>
+<button class="scard hero xl" id="playSolo"><b>ОДИНОЧНАЯ ИГРА</b><span>против ботов: «Штурм подъезда», быстрый бой, кампания и выживание</span></button>
+<button class="scard xl rdcard" id="playBR"><b>РЕЙД</b><span>Онлайн: 5 отрядов по 3 · боссы, лут, эвакуация · лобби на 15 игроков</span></button>
 <button class="scard xl net" id="playNet"><b>ПО СЕТИ</b><span>Скилловый Сервер · украинцы против русских, команда на команду, возрождение на базе</span></button>
 </div></div>
 <div id="solo" class="scr" style="display:none"><div class="shead"><button class="back" id="soBack">← Назад</button><h2>Одиночная игра</h2></div>
 <div class="scards">
 <button class="scard hero" id="soStorm"><b>ШТУРМ ПОДЪЕЗДА</b><span>Город · синие в подъезде: возьмите флаг на крыше (лестница внутри), потом зачистите здание. Возрождение бессрочное (−10 очков за смерть)</span></button>
 <button class="scard" id="soPlay"><b>БЫСТРЫЙ БОЙ</b><span>Карта и режим на твой вкус: зачистка, охота на танки, пехота, захват точек</span></button>
-<button class="scard" id="soBR"><b>КОРОЛЕВСКАЯ БИТВА</b><span>Рейд: 5 отрядов по 3, боссы, сбросы, выходы, склад и торговец · одиночно или по сети</span></button>
+<button class="scard" id="soBR" style="display:none"><b>КОРОЛЕВСКАЯ БИТВА</b><span>Рейд: 5 отрядов по 3, боссы, сбросы, выходы, склад и торговец · одиночно или по сети</span></button>
 <button class="scard" id="soCamp"><b>КАМПАНИЯ</b><span>Сюжетные миссии с нарастающей сложностью</span></button>
 <button class="scard" id="soSurv"><b>ВЫЖИВАНИЕ</b><span>Волна за волной — продержись как можно дольше</span></button>
 <button class="scard" id="soTut"><b>ОБУЧЕНИЕ</b><span>Основы управления, оружия и вооружения</span></button>
@@ -1066,7 +1066,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div class="sec"><small>Время суток</small><div class="row" id="btd"><button data-i="0">День</button><button data-i="1">Закат</button><button data-i="2">Туман</button><button data-i="3">Ночь · ПНВ</button></div></div>
 <div class="sec"><small>Сложность</small><div class="row" id="bdf"><button data-i="0">Легко</button><button data-i="1">Нормально</button><button data-i="2">Сложно</button></div></div>
 <button id="brgo" class="hero">В БОЙ</button><p class="help">Прыжок и парашют — пробел или кнопка. Рюкзак — I / Tab, карта — J, осмотр оружия — Y, автобег — K, бинт — U. Подбор — F или кнопка «Взять».</p></div>
-<div id="raid" class="scr" style="display:none"><div class="rdTop"><button class="back" id="rdBack">←</button><div class="rdLogo"><b>РЕЙД</b><small>КОРОЛЕВСКАЯ БИТВА · ПОЛИГОН «РУБЕЖ»</small></div><div class="tabs2 rdNav" id="rdTabs"><button data-t="0" class="on">В БОЙ</button><button data-t="1">АРСЕНАЛ</button><button data-t="2">ТОРГОВЕЦ</button></div><div class="rdWal"><i>₽</i><b id="rdRub">0</b></div><div class="rdMe" id="rdMe"></div></div><div id="rdPane"></div></div>
+<div id="raid" class="scr" style="display:none"><div class="rdTop"><button class="back" id="rdBack">←</button><div class="rdLogo"><b>РЕЙД</b><small>ОНЛАЙН · ПОЛИГОН «РУБЕЖ» · 15 ИГРОКОВ</small></div><div class="tabs2 rdNav" id="rdTabs"><button data-t="0" class="on">В БОЙ</button><button data-t="1">АРСЕНАЛ</button><button data-t="2">ТОРГОВЕЦ</button></div><div class="rdWal"><i>₽</i><b id="rdRub">0</b></div><div class="rdMe" id="rdMe"></div></div><div id="rdPane"></div></div>
 </div>
 <div id="set" class="ovl"><h2>Настройки</h2><div class="tabs" id="stabs"></div><div class="pane" id="spane"></div><div class="foot" style="margin-top:16px"><button id="sback">ГОТОВО</button></div></div>
 <div id="rot"><svg viewBox="0 0 120 120" width="110" height="110"><rect x="40" y="18" width="40" height="70" rx="7" fill="none" stroke="currentColor" stroke-width="5"/><g class="rph"><rect x="25" y="40" width="70" height="40" rx="7" fill="none" stroke="currentColor" stroke-width="5" opacity=".45"/></g><path d="M92 30a38 38 0 0 1 4 34" fill="none" stroke="currentColor" stroke-width="4"/><path d="M98 62l-2 9-7-6z" fill="currentColor"/></svg><b>Поверни телефон горизонтально</b><span>Мини-Фронт играется только в альбомной ориентации</span></div>
@@ -5587,7 +5587,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.27.2';
+const APPVER='0.27.3';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -6689,7 +6689,7 @@ function attach(){const G=MAT.gun,PL=MAT.poly,a=GD[0],p=GD[1],s=GD[2];let b;
 // Статичные (игровые руки и игровая анимация магазина): СВД, ПКП, СКС.
 // s — масштаб, ry — поворот вокруг Y, t — сдвиг: прицельная линия модели ложится на ось y=0,x=0 игрового ствола (дуло к -Z).
 const FPM={
- 0:{k:'fak',hip:[.1,-.075,-.12],ads:[0,-.004,-.12],s:.38,ry:Math.PI-.045,t:[-.0494,-.1463,.0425],mz:[0,-.055,-.71],clips:{shot:'AK_Shot',rl:'AK_Reload',rle:'AK_Reload_full',draw:'AK_Draw'}},
+ 0:{k:'fak',hip:[.1,-.075,-.12],ads:[0,-.004,-.12],s:.38,ry:Math.PI-.045,t:[-.0494,-.1463,.0425],mz:[0,-.055,-.71],clips:{shot:'AK_Shot',rl:'AK_Reload',rle:'AK_Reload_full'}},
  1:{k:'fvit',s:1,ry:0,t:[0,0,0],hip:[0,-.012,-.03],ads:[-.085,.018,.15],mz:[.088,-.064,-.71],clips:{shot:'Fire_single',rl:'Reload_t',rle:'Reload_f',draw:'Put_in'}},
  3:{k:'fsg',hip:[.1,-.075,-.12],ads:[0,-.004,-.12],s:.38,ry:Math.PI-.066,t:[-.0675,-.1862,.0559],mz:[0,-.042,-.58],clips:{shot:'Saiga_Fire',rl:'Saiga_Reload_Fast',rle:'Saiga_Reload_Full'}}
  ,
@@ -8778,7 +8778,7 @@ const fmtCr=n=>String(n|0).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 function crBadge(){document.querySelectorAll('.crv').forEach(e=>e.textContent=fmtCr(ECO.cr));if(typeof accPassShow==='function')try{accPassShow()}catch(e){}}
 function addCr(n){ECO.cr=max(0,(ECO.cr|0)+n);ecoSave();crBadge()}
 // ---- daily quests ----
-const QPOOL=[['k','Уничтожь 25 противников',25,200],['hs','Сделай 8 убийств в голову',8,200],['w','Победи в любом матче',1,250],['br','Сыграй в «Королевскую битву»',1,150],['top','Попади в топ-5 в «Битве»',1,300],['kk','Убей противника ножом',1,250],['dk','Уничтожь 3 цели дроном',3,200],['tk','Подбей танк',1,200]];
+const QPOOL=[['k','Уничтожь 25 противников',25,200],['hs','Сделай 8 убийств в голову',8,200],['w','Победи в любом матче',1,250],['br','Сыграй в «Рейд»',1,150],['top','Попади в топ-5 в «Битве»',1,300],['kk','Убей противника ножом',1,250],['dk','Уничтожь 3 цели дроном',3,200],['tk','Подбей танк',1,200]];
 function questsFresh(){const d=today();if(ECO.q&&ECO.q.d==d)return;const pool=QPOOL.map((q,i)=>i).sort(()=>rn()-.5).slice(0,3);ECO.q={d,l:pool.map(i=>({i,p:0,done:0}))};ecoSave()}
 // 0.22.33: в одиночной игре награды начисляются опытом (1 кр = 1 XP), в сети — как раньше
 function soloXp(n){const p=prof();p.xp+=n|0;try{localStorage.setItem('minifront4P',JSON.stringify(p))}catch(e){}}
@@ -10052,7 +10052,11 @@ function raidInit(){
  for(const s of RSPAWN){if(sp.length>=5)break;if(sp.indexOf(s)<0)sp.push(s)}
  RAID.sp=sp;const cl=(x,z)=>[clamp(x,BRBND[0]+25,BRBND[1]-25),clamp(z,BRBND[2]+25,BRBND[3]-25)];
  bi.forEach((i,j)=>{const b=RBOSS[i],e=cl(b[1]+b[4],b[2]+b[5]);RAID.boss.push({nm:b[3],site:b[0],x:b[1],z:b[2],ex:j,o:null,done:0});RAID.ex.push({x:e[0],z:e[1],nm:b[0],open:0,m:null})});
- const free=RSPAWN.filter(s=>sp.indexOf(s)<0);const r1=free.length?free[rn()*free.length|0]:RSPAWN[0],r2e=cl(r1[1]+30,r1[2]-25);RAID.ex.push({x:r2e[0],z:r2e[1],nm:r1[0]+' (запасной)',open:0,m:null,at:420});
+ // 0.27.3: на 18-й минуте (за 2 минуты до конца) открываются два выхода в разных концах полигона — не рядом друг с другом и с боссами
+ {const free=RSPAWN.filter(s=>sp.indexOf(s)<0).concat(BRLOC.map(l=>[l[0],l[1],l[2]])).filter(c=>!RAID.boss.some(b=>hyp(b.x-c[1],b.z-c[2])<120));const pr=[];
+  for(let i=0;i<free.length;i++)for(let j=i+1;j<free.length;j++){const d=hyp(free[i][1]-free[j][1],free[i][2]-free[j][2]);if(d>=500)pr.push([free[i],free[j]])}
+  if(!pr.length){let bd=-1,bp=null;for(let i=0;i<free.length;i++)for(let j=i+1;j<free.length;j++){const d=hyp(free[i][1]-free[j][1],free[i][2]-free[j][2]);if(d>bd){bd=d;bp=[free[i],free[j]]}}if(bp)pr.push(bp)}
+  const pp=pr.length?pr[rn()*pr.length|0]:[RSPAWN[0],RSPAWN[3]];for(const c of pp){const e=cl(c[1]+18,c[2]-14);RAID.ex.push({x:e[0],z:e[1],nm:c[0]+' (эвакуация на 18-й минуте)',open:0,m:null,at:120})}}
  lootTpl();raidTpl();RAID.silent=1;lootSpawn();
  for(const b of RAID.boss){for(let k=0;k<5;k++){const a=rn()*TAU,r=4+rn()*14,it=rollItems(1);if(rn()<.6)it.push({k:rPickX(),n:1});lootAdd(b.x+cos(a)*r,b.z+sin(a)*r,it,it.length>1?'box':null)}}
  RAID.silent=0;RNG=R0;BR.plT=planeTpl();
@@ -10266,10 +10270,8 @@ function rdPlayHtml(){if(RMM.on)return rmmHtml()+rdHowHtml();
   [[RCALL[1],'#3a8cff'],[me,'#ffc83a'],[RCALL[4],'#36c070']].map(([n,c],i)=>'<span style="--c:'+c+'"'+(i==1?' class="me"':'')+'><i>'+(i==1?'★':i+1)+'</i>'+esc(String(n).slice(0,14))+'</span>').join('')+'</div></div>';
  h+='<div class="rdCol rdRight"><div class="rdCard rdMap"><canvas id="rdMapC" width="300" height="250"></canvas><div class="rdMapI"><b>ПОЛИГОН «РУБЕЖ»</b><small>0,9 × 1 км · без самолёта</small></div></div>';
  h+='<div class="rdTags"><span>👥 5 × 3</span><span>⏱ 20 мин</span><span>☠ 3 босса</span><span>🚁 эвакуация</span></div>';
- h+='<div class="rdSeg">'+['ОДИНОЧНО','ПО СЕТИ · 15'].map((t,i)=>'<button data-a="mode" data-v="'+i+'" class="'+(RDM==i?'on':'')+'">'+t+'</button>').join('')+'</div>';
- h+=RDM==0?'<div class="rdSeg sm">'+['Легко','Нормально','Сложно'].map((t,i)=>'<button data-a="df" data-v="'+i+'" class="'+((CFG.diff|0)==i?'on':'')+'">'+t+'</button>').join('')+'</div><small class="rdHint">Ты и 2 бота против 4 отрядов ботов и боссов</small>'
-  :'<small class="rdHint">Матч стартует, когда в лобби наберётся 15 игроков: 5 отрядов по 3</small>';
- h+='<button class="rdGo" data-a="'+(RDM?'net':'solo')+'">'+(RDM?'НАЙТИ МАТЧ':'НАЧАТЬ')+'</button>';
+ h+='<div class="rdOnl"><i class="pulse"></i>ТОЛЬКО ОНЛАЙН · ЛОББИ НА 15</div><small class="rdHint">Матч стартует, когда наберётся 15 игроков, или через минуту, если в лобби хотя бы двое — свободные места займут боты</small>';
+ h+='<button class="rdGo" data-a="net">НАЙТИ МАТЧ</button>';
  if(isOwner())h+='<button class="rdOwn" data-a="own">👑 Владелец: зайти на карту сейчас</button>';
  return h+'</div></div>'+rdHowHtml()}
 function rdHowHtml(){return '<details class="rdHow"><summary>КАК ИГРАТЬ</summary><div>5 отрядов по 3 бойца появляются в разных точках полигона. 20 секунд вокруг отряда стоит барьер — выбери снаряжение со склада, барьер опустится одновременно у всех. Дальше 20 минут рейда: лут в домах и складах, сбросы снабжения, боссы с охраной. После смерти босса открывается выход (зелёный значок с бегущим человеком): нажми F и 5 секунд не двигайся. Тяжело ранен — лежишь, пока товарищ не поднимет; погиб — потерял всё, что взял. Через 20 минут зона убивает всех.</div></details>'}
@@ -10313,11 +10315,12 @@ function rmmSub(){try{const ws=RMM.ws=new WebSocket('wss://ntfy.sh/'+RMM.TOP+'/w
   ws.onerror=()=>{try{ws.close()}catch(e){}};ws.onclose=()=>{if(RMM.ws===ws){RMM.ws=null;if(RMM.on&&!RMM.go){clearInterval(RMM.pT);RMM.pT=setInterval(rmmPoll,6000);setTimeout(()=>{if(RMM.on&&!RMM.ws&&!RMM.go)rmmSub()},15000)}}}}catch(e){RMM.pT=setInterval(rmmPoll,6000)}}
 function rmmPoll(){if(!RMM.on||RMM.ws)return;httpReq({url:'https://ntfy.sh/'+RMM.TOP+'/json?poll=1&since=40s',ms:9000}).then(r=>{for(const ln of String(r.text||'').split('\n')){try{const m=JSON.parse(ln);if(m.event=='message')rmmRx(JSON.parse(m.message))}catch(e){}}}).catch(()=>{})}
 function rmmList(){const now=Date.now(),L=[{i:RMM.id,n:rmmName(),j:RMM.j,me:1}];for(const[i,m]of RMM.mem)if(i!==RMM.id&&now-m.at<22000)L.push({i,n:m.n,j:m.j});L.sort((a,b)=>a.j-b.j||(a.i<b.i?-1:1));return L}
-function rmmTick(){if(!RMM.on||RMM.go)return;const L=rmmList();if(L.length>=15&&L[0].i===RMM.id)rmmGo(L.slice(0,15));rmmUpd()}
+const RMM_WAIT=60000;
+function rmmTick(){if(!RMM.on||RMM.go)return;const L=rmmList();if(L[0].i===RMM.id&&(L.length>=15||L.length>=2&&Date.now()-RMM.j>=RMM_WAIT))rmmGo(L.slice(0,15));rmmUpd()}
 function rmmHash(i){let h=7;for(const c of String(i))h=(h*31+c.charCodeAt(0))>>>0;return h}
 function rmmUpd(){if(!$('rmmBox'))return;const L=rmmList().slice(0,15),n=L.length,sec=max(0,(Date.now()-RMM.j)/1000|0);
  const t=$('rmmTm');if(t)t.textContent=(sec/60|0)+':'+String(sec%60).padStart(2,'0');const nn=$('rmmN');if(nn)nn.textContent=n;const br=$('rmmBar');if(br)br.style.width=(n/15*100)+'%';
- const st=$('rmmSt');if(st)st.textContent=RMM.st||(n<15?'Ждём ещё '+(15-n)+' '+(15-n==1?'игрока':(15-n)<5?'игроков':'игроков')+' · команды по 3 по порядку входа':'Лобби заполнено — запуск!');
+ const st=$('rmmSt');if(st){const ld=L[0]||{},left=Math.ceil((RMM_WAIT-(Date.now()-(ld.j||RMM.j)))/1000);st.textContent=RMM.st||(n>=15?'Лобби заполнено — запуск!':n<2?'Нужен хотя бы ещё 1 игрок — позови друзей (вкладка «Друзья» в меню)':left>0?'Старт через '+left+' с — свободные места займут боты · или когда наберётся 15':'Запускаем…')}
  const sig=L.map(m=>m.i).join(',');if(sig===RMM.sig)return;RMM.sig=sig;RMM.seen=RMM.seen||new Set();
  let h='';for(let q=0;q<5;q++){h+='<div class="rsq" style="--c:'+RTC[q]+'"><b>ОТРЯД «'+RTN[q].toUpperCase()+'»</b>';
   for(let k=0;k<3;k++){const m=L[q*3+k];if(m){const nw=!RMM.seen.has(m.i);RMM.seen.add(m.i);h+='<div class="rsl on'+(m.me?' me':'')+(nw?' nw':'')+'"><i>'+esc(String(m.n||'?').slice(0,1).toUpperCase())+'</i><span>'+esc(m.n)+(m.me?' <em>ТЫ</em>':'')+'</span></div>'}
@@ -10384,6 +10387,7 @@ button.off{opacity:.4}.rdnet{background:#2f6cf0!important;color:#fff!important}.
 #menu #raid button.rdGo:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-20deg);animation:rdShine 2.6s ease-in-out infinite}
 #menu #raid button.rdGo:hover{filter:brightness(1.08)}@keyframes rdShine{0%,60%{left:-40%}100%{left:130%}}
 #menu #raid button.rdOwn{border:0;background:#c8961e33;color:#ffd77a;font-size:12px;text-align:center;min-height:34px;padding:6px}
+.rdOnl{display:flex;align-items:center;gap:8px;font:13px "Russo One",sans-serif;letter-spacing:.1em;color:#4ade80;background:#000a;border:1px solid #4ade8044;padding:9px 10px}.rdOnl .pulse{width:8px;height:8px;border-radius:50%;background:#4ef07a;animation:hpulse 2s infinite}
 .rdHow{background:#000a;border:1px solid #ffffff14;padding:6px 12px;font-size:13px;line-height:1.5}.rdHow summary{cursor:pointer;font:12px "Russo One",sans-serif;letter-spacing:.14em;color:#ffc83a}.rdHow div{margin-top:6px;opacity:.85}
 #raid .rdgrid{background:#0009;padding:12px;border:1px solid #ffffff12}
 .rmx{background:linear-gradient(180deg,#141c12f0,#0b0f0af0);border:1px solid #ffffff1c;border-top:3px solid #2f8cff;padding:14px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px #000a}
@@ -10514,9 +10518,9 @@ function soldierLod(){if((HC.lod=(HC.lod||0)-1)>0)return;HC.lod=10;const cx=cam.
  for(let q=0;q<2;q++){const L=q?AL:EN;for(let i=0;i<L.length;i++){const o=L[i];if(o.t!='sol'||o.para)continue;const dx=o.x-cx,dz=o.z-cz;o.far=dx*dx+dz*dz>far2;o.g.visible=!o.far||!!o.mk;solHitLayer(o,!o.dead&&!o.far)}}}
 function lodSol(o,dt){if(o.far&&!o.dead){o.la=(o.la||0)+dt;if(o.la<.25)return;const t=o.la;o.la=0;upSol(o,min(t,.3));return}upSol(o,dt)}
 // ---- loading screen tips ----
-const TIPS=['В «Королевской битве» синяя стена — граница зоны. Снаружи теряешь здоровье.','Красная зона на карте — артобстрел. Уходи из круга!','Подкат: беги и нажми «Присед» (C).','Удар ножом в спину убивает сразу.','Кредиты дают за убийства, победы и задания. Трать их в «Магазине».','Шлем снижает весь входящий урон, бронежилет поглощает часть пуль.','Энергетик ускоряет и понемногу лечит.','Бинт быстро лечит до 75 HP, аптечка — полностью и останавливает кровь.','Жёлтые точки на миникарте — выстрелы противника рядом.','Красные метки у прицела — шаги врагов поблизости.','Тормозит? Настройки → Графика → «Режим производительности».','Осмотр оружия — клавиша Y или кнопка «Осмотр».','Карта — клавиша J или кнопка «Карта». Рюкзак — I или Tab.','Сброс снабжения падает с красным дымом — там лучшее снаряжение.'];
+const TIPS=['В «Рейде» выходы открываются после смерти босса и на 18-й минуте — сразу два, в разных концах карты.','Красная зона на карте — артобстрел. Уходи из круга!','Подкат: беги и нажми «Присед» (C).','Удар ножом в спину убивает сразу.','Кредиты дают за убийства, победы и задания. Трать их в «Магазине».','Шлем снижает весь входящий урон, бронежилет поглощает часть пуль.','Энергетик ускоряет и понемногу лечит.','Бинт быстро лечит до 75 HP, аптечка — полностью и останавливает кровь.','Жёлтые точки на миникарте — выстрелы противника рядом.','Красные метки у прицела — шаги врагов поблизости.','Тормозит? Настройки → Графика → «Режим производительности».','Осмотр оружия — клавиша Y или кнопка «Осмотр».','Карта — клавиша J или кнопка «Карта». Рюкзак — I или Tab.','Сброс снабжения падает с красным дымом — там лучшее снаряжение.'];
 function loadShow(){const e=$('load');$('ltip').textContent=pick(TIPS);
- try{const mi=CFG.mi|0,MN=['Зачистка','Охота на танки','Пехота','Выживание','Обучение','Кампания','Захват точек','Королевская битва','Штурм подъезда'],TN=['Пасмурный день','Закат','Туманное утро','Ночь · ПНВ'],WN=['По карте','Ясно','Дождь','Снег','Утренний туман'],DN=['Новобранец','Боец','Ветеран'];
+ try{const mi=CFG.mi|0,MN=['Зачистка','Охота на танки','Пехота','Выживание','Обучение','Кампания','Захват точек','Рейд','Штурм подъезда'],TN=['Пасмурный день','Закат','Туманное утро','Ночь · ПНВ'],WN=['По карте','Ясно','Дождь','Снег','Утренний туман'],DN=['Новобранец','Боец','Ветеран'];
   const net=!!(typeof NET!=='undefined'&&NET.on),cp=mi==5&&typeof CAMP!=='undefined'?CAMP[clamp(CFG.camp|0,0,CAMP.length-1)]:null;
   const M=mi==7&&(!net||NET.L.raid)&&typeof BRMAP!=='undefined'?BRMAP:mi==8?MAPS[4]:MAPS[cp?cp.map:mi==4?0:clamp(CFG.map|0,0,MAPS.length-1)];
   const tod=cp?cp.tod:CFG.tod|0,team=CFG.team|0;
@@ -10922,7 +10926,7 @@ function p2pHost(code,keep,tries){tries=tries|0;if(!p2pReady())return;netClose()
   c.on('data',d=>{if(typeof d!='string'){try{d=JSON.stringify(d)}catch(e){return}}if(!d||!c.mfid)return;for(const[k,o]of P2P.conns)if(k!==c.mfid&&o.open)try{o.send(d)}catch(e){}netIn(d)});
   const drop=()=>{if(!c.mfid||!P2P.conns.has(c.mfid))return;P2P.conns.delete(c.mfid);const s=JSON.stringify({t:'_bye',cid:c.mfid});for(const o of P2P.conns.values())if(o.open)try{o.send(s)}catch(e){}netIn(s)};
   c.on('close',drop);c.on('error',drop)});
- peer.on('disconnected',()=>{if(P2P.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(P2P.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
+ peer.on('disconnected',()=>{if(NET.relId)return;if(P2P.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(P2P.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
  peer.on('error',e=>{if(P2P.peer!==peer)return;const t=e&&e.type;
   if(t=='unavailable-id'&&!NET.id){if(tries<8)setTimeout(()=>{if(P2P.peer===peer)p2pHost(keep?code:null,keep,tries+1)},keep?2000:10);else{netLeave();netShowConnect('Код комнаты занят, создай комнату ещё раз')}return}
   if(!NET.id){
@@ -11138,7 +11142,7 @@ function skillBindHost(peer,code){
   c.on('data',d=>{if(typeof d!='string'){try{d=JSON.stringify(d)}catch(e){return}}if(!d||!c.mfid)return;for(const[k,o]of P2P.conns)if(k!==c.mfid&&o.open)try{o.send(d)}catch(e){}netIn(d)});
   const drop=()=>{if(!c.mfid||!P2P.conns.has(c.mfid))return;P2P.conns.delete(c.mfid);const s=JSON.stringify({t:'_bye',cid:c.mfid});for(const o of P2P.conns.values())if(o.open)try{o.send(s)}catch(e){}netIn(s)};
   c.on('close',drop);c.on('error',drop)});
- peer.on('disconnected',()=>{if(P2P.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(P2P.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)})}
+ peer.on('disconnected',()=>{if(NET.relId)return;if(P2P.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(P2P.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)})}
 function skillJoinClient(code,slot,tries){
  tries=tries|0;const peer=P2P.peer=mkPeer(undefined,peerOpts());let opened=0;
  NET.tr='p2p';NET.host=0;NET.code=code;NET.skill=1;NET.skillSlot=slot|0;
@@ -11147,13 +11151,25 @@ function skillJoinClient(code,slot,tries){
   if(tries<5){setTimeout(()=>skillJoin(slot,tries+1),220+Math.floor(rn()*350))}
   else{netLeave();netShowConnect((why||'Не удалось подключиться к «'+SKILL_NAME+'». Попробуй нажать «ВОЙТИ НА СЕРВЕР» ещё раз.')+' Если не выходит — попробуй выключить VPN или сменить сеть.')}};
  peer.on('open',()=>{if(P2P.peer!==peer)return;const c=P2P.link=peer.connect(PPRE+code,{reliable:true});
-  const to=setTimeout(()=>{if(P2P.link===c&&!opened)retry('Сервер переподключается — пробую снова…')},8500);
+  const to=setTimeout(()=>{if(P2P.link!==c||opened)return;if((slot|0)<8){skillDead(peer,slot);return}retry('Сервер переподключается — пробую снова…')},10000);
   c.on('open',()=>{opened=1;SKILL.joining=0;clearTimeout(to)});
   c.on('data',d=>{if(P2P.link===c)netIn(d)});
   c.on('close',()=>{clearTimeout(to);if(P2P.link!==c)return;P2P.link=null;
    if(opened&&started&&!over&&NET.skill){skillMigrate();return}
    retry('Соединение с сервером прервалось')})});
  peer.on('error',e=>{if(P2P.peer!==peer)return;retry('Не удалось подключиться к «'+SKILL_NAME+'». '+netWhy(e)+' Если не выходит — попробуй выключить VPN или сменить сеть.')})}
+// 0.27.3: адрес сервера держит «мёртвый» хост (свёрнутая/зависшая игра) — не ждём его, а идём на запасной адрес.
+// Цепочка HSKILL → HSKIL2 → … одинакова у всех, поэтому игроки сходятся на первом живом или свободном адресе.
+// опрос всех адресов разом: живой хост отвечает «_hi» — заходим к тому, где больше игроков
+function skillScan(cb){let p=null,done=0,op=0;const live=[];
+ const fin=()=>{if(done)return;done=1;clearTimeout(tm);try{if(p)p.destroy()}catch(e){}live.sort((a,b)=>b.h-a.h||a.s-b.s);cb(live.length?live[0].s:-1)};
+ let tm=setTimeout(()=>{if(op&&!live.length)tm=setTimeout(fin,4000);else fin()},5000);
+ try{p=mkPeer(undefined,peerOpts())}catch(e){fin();return}
+ p.on('open',()=>{for(let s=0;s<6;s++){try{const c=p.connect(PPRE+skillCodeOf(s),{reliable:true});c.on('open',()=>op++);
+  c.on('data',d=>{let m=d;if(typeof m=='string'){try{m=JSON.parse(d)}catch(e){return}}if(m&&m.t=='_hi'&&!live.some(q=>q.s===s)){live.push({s,h:((m.p&&m.p.h)|0)||1});try{c.close()}catch(e){}}})}catch(e){}}});
+ p.on('error',()=>{})}
+function skillDead(peer,slot){if(P2P.peer===peer){try{peer.destroy()}catch(e){}P2P.peer=null;P2P.link=null}SKILL.joining=0;
+ srvNote('Основной адрес сервера не отвечает — захожу на запасной №'+((slot|0)+2)+'…');netInfo('Основной адрес не отвечает — запасной сервер №'+((slot|0)+2)+'…');setTimeout(()=>skillJoin((slot|0)+1,0),150)}
 function skillJoin(slot,tries){
  slot=slot|0;tries=tries|0;
  if(!slot&&!tries&&(SKILL.joining||NET.starting||started))return false;
@@ -11162,6 +11178,8 @@ function skillJoin(slot,tries){
   const m='Нужен интернет — подключись к Wi‑Fi или мобильной сети, чтобы зайти на «'+SKILL_NAME+'».';
   netInfo(m);srvNote(m);srvRender();return false}
  if(!p2pReady())return false;
+ if(!slot&&!tries&&!SKILL.scanOk){SKILL.joining=1;netInfo('Ищу живой «'+SKILL_NAME+'»…');srvNote('Ищу живой сервер…');
+  skillScan(s0=>{if(!SKILL.joining)return;SKILL.joining=0;SKILL.scanOk=1;try{skillJoin(max(0,s0),0)}finally{SKILL.scanOk=0}});return true}
  SKILL.joining=1;
  netSaveName();
  if(typeof ACC!=='undefined'&&ACC.on&&ACC.nick){NET.name=String(ACC.nick).slice(0,14);const inp=$('nName');if(inp)inp.value=NET.name}
@@ -12294,14 +12312,14 @@ function olBeatOk(bye){try{if(typeof NET!=='undefined'&&(NET.id||NET.starting||(
  let q={};try{q=JSON.parse(localStorage.getItem('mfOlB')||'{}')||{}}catch(e){}const d=new Date().toDateString();if(q.d!==d)q={d,n:0};if(q.n>=40)return false;
  q.n++;try{localStorage.setItem('mfOlB',JSON.stringify(q))}catch(e){}return true}
 function olBeat(bye){if(navigator.onLine===false||!olBeatOk(bye))return;if(!bye)ONL.beatAt=Date.now();else ONL.beatAt=0;
- const body=JSON.stringify({i:ONL.me,g:started&&!over?1:0,v:APPVER,x:bye?1:0});
+ const body=JSON.stringify({i:ONL.me,g:started&&!over?1:0,v:APPVER,x:bye?1:0,l:(typeof ACC!='undefined'&&ACC.on?String(ACC.login||'').toLowerCase().slice(0,24):'')});
  if(bye){try{navigator.sendBeacon&&navigator.sendBeacon('https://ntfy.sh/'+OL_TOPIC,body)}catch(e){}return}
  httpReq({url:'https://ntfy.sh/'+OL_TOPIC,method:'POST',body,ms:10000}).then(r=>{if(r.status==429)ONL.beatOff=Date.now()+600000}).catch(()=>{})}
 function olNtfy(){if(navigator.onLine===false){ONL.src='off';ONL.net=0;olPaint();return}try{if(started||NET.id||SKILL.joining||P2P.peer)return}catch(e){}
  httpReq({url:'https://ntfy.sh/'+OL_TOPIC+'/json?poll=1&since=7m',ms:10000}).then(r=>{if(r.status!=200)throw new Error('http '+r.status);
   const now=Date.now()/1000,last=new Map();
   for(const ln of String(r.text||'').split('\n')){if(!ln)continue;try{const m=JSON.parse(ln);if(m.event!=='message')continue;const d=JSON.parse(m.message||'{}');if(!d||!d.i)continue;
-   const id=String(d.i).slice(0,24),o=last.get(id);if(!o||o.t<m.time)last.set(id,{t:+m.time||0,x:d.x|0,g:d.g|0})}catch(e){}}
+   const id=String(d.i).slice(0,24),o=last.get(id);if(!o||o.t<m.time)last.set(id,{t:+m.time||0,x:d.x|0,g:d.g|0});if(d.l){if(!ONL.lgs)ONL.lgs=new Map();const lk=String(d.l).toLowerCase().slice(0,24);if(d.x)ONL.lgs.delete(lk);else if((ONL.lgs.get(lk)||0)<m.time)ONL.lgs.set(lk,+m.time||0)}}catch(e){}}
   let n=0,g=0;for(const [id,o] of last){if(o.x||now-o.t>OL_WIN)continue;n++;if(o.g)g++}
   // себя считаем всегда (своя отметка могла ещё не дойти)
   const me=last.get(ONL.me);if(!me||me.x||now-me.t>OL_WIN){n++;if(started&&!over)g++}
@@ -12393,7 +12411,9 @@ function onlineInit(){
  setInterval(()=>{try{if(!document.hidden)olTick()}catch(e){}},60000);
  // 0.24.6: живой онлайн из канала — каждые 20 секунд; при возврате в игру — сразу отметка и пересчёт; при закрытии — «ушёл»
  setInterval(()=>{try{if(!document.hidden)olNtfy()}catch(e){}},60000);
- document.addEventListener('visibilitychange',()=>{try{if(document.hidden)olBeat(1);else{olBeat();setTimeout(olNtfy,1200)}}catch(e){}});
+ document.addEventListener('visibilitychange',()=>{try{if(document.hidden)olBeat(1);else{olBeat();setTimeout(olNtfy,1200)}}catch(e){}
+  // хост «Скиллового сервера» свернул игру — отпускаем адрес, чтобы новые игроки не стучались в замёрзший хост; текущие соединения живут
+  try{const pr=P2P.peer;if(NET.skill&&NET.host&&pr&&!pr.destroyed){if(document.hidden){if(!pr.disconnected){NET.relId=1;pr.disconnect()}}else if(NET.relId){NET.relId=0;if(pr.disconnected)pr.reconnect()}}}catch(e){}});
  addEventListener('pagehide',()=>{try{olBeat(1)}catch(e){}});
  // 0.17: список модерации — при запуске и каждые 3 минуты в меню
  setTimeout(()=>{try{modPoll(1)}catch(e){}},2500);
@@ -12414,8 +12434,184 @@ Object.assign(window.__MF,{MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpen
  lucky,knifeLucky,LUCKY_ODDS,olGame,presBeat,onlineInit,netGunFix,APPVER});
 Object.defineProperties(window.__MF,{GD:{get:()=>GD,configurable:true},RC:{get:()=>RC,configurable:true},CFG:{get:()=>CFG,configurable:true},Q:{get:()=>Q,set:v=>{Q=v},configurable:true},dmgV:{get:()=>dmgV,set:v=>{dmgV=v},configurable:true},alive:{get:()=>alive,configurable:true},over:{get:()=>over,configurable:true},MODE:{get:()=>MODE,configurable:true}});
 window.__saveNm=(function(prev){return function(){if(ACC.on&&typeof NET!=='undefined'&&NET.name){NET.name=ACC.nick.slice(0,14);try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}}const e=$('nName');if(e&&ACC.on)e.value=NET.name;if(prev)try{prev()}catch(e){}}}) (window.__saveNm);
-}
+// ================= 0.27.3: УВЕДОМЛЕНИЯ, ОБЩИЙ ЧАТ, ДРУЗЬЯ =================
+// ---- уведомления: Android/iOS — нативные (и отложенные напоминания), браузер — через Service Worker, пока вкладка свёрнута ----
+const NTF={ask:0};
+const ntfOn=()=>CFG.ntf!==0;
+function ntfPerm(ask){if(NAT.kind)return NAT.call('nperm',{ask:ask!==false}).then(r=>!!(r&&r.ok)).catch(()=>false);
+ if(!('Notification' in window))return Promise.resolve(false);if(Notification.permission==='granted')return Promise.resolve(true);
+ if(ask===false||Notification.permission==='denied')return Promise.resolve(false);try{return Promise.resolve(Notification.requestPermission()).then(p=>p==='granted').catch(()=>false)}catch(e){return Promise.resolve(false)}}
+function ntfNow(id,title,body,force){if(!ntfOn())return;if(!force&&!document.hidden)return;
+ if(NAT.kind){NAT.call('notify',{id,title,body}).catch(()=>{});return}
+ try{if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body,icon:'icon-192.png',tag:'mf'+id};
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.showNotification(title,o);else new Notification(title,o)}).catch(()=>{});else new Notification(title,o)}catch(e){}}
+function ntfSched(id,sec,title,body){if(!NAT.kind)return;if(!ntfOn()){NAT.call('ncancel',{id}).catch(()=>{});return}NAT.call('nsched',{id,at:Date.now()+Math.round(sec*1000),title,body}).catch(()=>{})}
+// напоминания переставляются при каждом запуске и сворачивании: пока играешь — не приходят
+function ntfPlan(){if(!NAT.kind)return;const nm=(typeof ACC!='undefined'&&ACC.on&&ACC.nick)?ACC.nick:'Боец';
+ ntfSched(101,4*3600,'Твой боец готов к бою! 🪖',nm+', отряд ждёт приказа — заходи в «Рейд», боссы уже на полигоне.');
+ const d=new Date();d.setDate(d.getDate()+1);d.setHours(12,7,0,0);ntfSched(102,(d-Date.now())/1000,'Ежедневная награда ждёт 🎁','Зайди сегодня, чтобы забрать награду и не потерять серию входов.');
+ ntfSched(103,3*86400,'Полигон «Рубеж» ждёт, боец','Новые сбросы снабжения и боссы с охраной. Возвращайся в Рейд!')}
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden)ntfPlan()}catch(e){}});
 
+// ---- фильтр мата ----
+const MAT_RE=/(^|[^а-яёa-z])(ху[йиеёю]|пизд|[её]б[аеиоуёлнш]|ёб|бля|сук[аиуе]|мудак|муди|пид[оа]р|залуп|гандон|шлюх|дроч|хер[нао]|у[её]б|вы[её]б|на[её]б|за[её]б|от[ъь]?[её]б|по[её]б|долба[её]б|мраз[ьио])/i;
+function matNorm(t){return String(t||'').toLowerCase().replace(/(^|\s)((?:[^\s](?:\s+|$)){3,})/g,(m,p,q)=>p+q.replace(/\s+/g,'')+' ').replace(/[a-z0-9@$]/g,c=>({a:'а',e:'е',o:'о',p:'р',c:'с',y:'у',x:'х',k:'к',b:'б',m:'м',h:'н',t:'т','3':'з','0':'о','@':'а','6':'б','$':'с'})[c]||c).replace(/[.\-_*'"`|]+/g,'').replace(/([а-яё])\1+/g,'$1')}
+const hasMat=t=>MAT_RE.test(matNorm(t));
+const meLg=()=>(typeof ACC!='undefined'&&ACC.on&&ACC.login)?String(ACC.login).toLowerCase().slice(0,24):'';
+const meNk=()=>(typeof ACC!='undefined'&&ACC.on&&ACC.nick)?String(ACC.nick).slice(0,16):'Боец';
+const meAv=()=>(typeof ACC!='undefined'&&ACC.on&&ACC.avatar)||'🎖';
+function lsj(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function fnv(s){let a=0x811c9dc5,b=0x1505;for(const c of String(s)){const k=c.charCodeAt(0);a=Math.imul(a^k,16777619)>>>0;b=Math.imul(b^k,33)>>>0}return a.toString(16).padStart(8,'0')+b.toString(16).padStart(8,'0')}
+// подписка на канал ntfy: WebSocket с подхватом пропущенного (since), при обрыве — переподключение
+function ntfySub(topic,since,onMsg){const S={ws:null,stop:0,last:since,t:0};
+ const go=()=>{if(S.stop)return;let ws;try{ws=S.ws=new WebSocket('wss://ntfy.sh/'+topic+'/ws?since='+(S.last||'12h'))}catch(e){S.t=setTimeout(go,15000);return}
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(!m||m.event!=='message'||!m.message)return;if(m.time)S.last=Math.max(+S.last||0,m.time);let d;try{d=JSON.parse(m.message)}catch(e){return}try{onMsg(d,m)}catch(e){console.warn('ntfy msg',e)}};
+  ws.onerror=()=>{try{ws.close()}catch(e){}};ws.onclose=()=>{if(S.ws===ws)S.ws=null;if(!S.stop)S.t=setTimeout(go,8000+Math.random()*6000)}};
+ go();S.close=()=>{S.stop=1;clearTimeout(S.t);if(S.ws)try{S.ws.close()}catch(e){}S.ws=null};return S}
+// при 429 (лимит канала) — повтор через 8/16/24/32 с
+const ntfyPub=(topic,o,tr)=>httpReq({url:'https://ntfy.sh/'+topic,method:'POST',body:JSON.stringify(o),ms:10000}).then(r=>{tr=tr|0;if(r&&r.status==429&&tr<4)return new Promise(res=>setTimeout(()=>res(ntfyPub(topic,o,tr+1)),8000*(tr+1)));return r});
+
+// ---- общий чат в главном меню: история хранится на устройстве (и подтягивается из канала за 12 ч) ----
+const GC_TOP='mfgc-qweeky-1',GC_MAX=150;
+const GC={hist:lsj('mfGC',[]),ids:new Set(),open:0,unread:0,sub:null,lastSend:0,mu:lsj('mfGCmu',{self:null,u:{}})};
+GC.hist=Array.isArray(GC.hist)?GC.hist.filter(m=>m&&m.id&&m.x):[];for(const m of GC.hist)GC.ids.add(m.id);
+const gcSave=()=>{GC.hist=GC.hist.slice(-GC_MAX);lss('mfGC',GC.hist)},gcMuSave=()=>lss('mfGCmu',GC.mu);
+function gcMuted(lg){const u=GC.mu.u[lg];if(!u)return 0;if(u.until&&u.until<Date.now()){delete GC.mu.u[lg];gcMuSave();return 0}return u}
+function gcSelfMute(){const s=GC.mu.self;if(!s)return null;if(s.until<Date.now()){GC.mu.self=null;gcMuSave();return null}return s}
+function gcMute(lg,n,ms,r){if(!lg||lg===meLg())return;GC.mu.u[lg]={until:ms?Date.now()+ms:0,r:r||'',n:n||lg};gcMuSave();gcRender()}
+function gcSys(x){GC.hist.push({id:'s'+Date.now()+Math.random(),sys:1,x,t:Date.now()});gcSave();gcRender()}
+function gcAdd(d,live){if(!d||d.k!=='m'||!d.id||GC.ids.has(d.id))return;const m={id:String(d.id).slice(0,24),lg:String(d.lg||'').toLowerCase().slice(0,24),n:String(d.n||'Боец').slice(0,16),av:String(d.av||'🎖').slice(0,4),x:String(d.x||'').slice(0,200),t:+d.t||Date.now()};
+ if(!m.x.trim())return;GC.ids.add(m.id);
+ if(hasMat(m.x)){if(m.lg&&m.lg!==meLg()&&!gcMuted(m.lg)){gcMute(m.lg,m.n,3600e3,'мат');GC.hist.push({id:'s'+m.id,sys:1,x:m.n+' получил мут на 1 час. Причина: мат',t:m.t});gcSave();gcRender()}return}
+ GC.hist.push(m);GC.hist.sort((a,b)=>a.t-b.t);gcSave();
+ if(live&&m.lg!==meLg()&&!gcMuted(m.lg)){if(!GC.open){GC.unread++;gcBadge()}if(document.hidden&&new RegExp('(^|\\s)@?'+meNk().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(m.x))ntfNow(201,'💬 '+m.n+' в общем чате',m.x)}
+ if(GC.open)gcRender()}
+function gcConnect(){if(GC.sub||navigator.onLine===false)return;const last=GC.hist.reduce((a,m)=>m.sys?a:max(a,m.t||0),0),since=last&&Date.now()-last<11*3600e3?String(Math.floor(last/1000)):'12h';
+ GC.sub=ntfySub(GC_TOP,since,d=>gcAdd(d,1))}
+function gcSend(){const inp=$('gcIn');if(!inp)return;const x=inp.value.replace(/\s+/g,' ').trim().slice(0,200);if(!x)return;
+ if(typeof ACC!='undefined'&&!ACC.on){accNeed(()=>gcOpen(1));return}
+ const sm=gcSelfMute();if(sm){gcSys('Ты в муте ещё '+Math.ceil((sm.until-Date.now())/60000)+' мин. Причина: '+sm.r);return}
+ if(Date.now()-GC.lastSend<2500){gcSys('Не так быстро — одно сообщение в 2 секунды');return}
+ if(hasMat(x)){GC.mu.self={until:Date.now()+3600e3,r:'мат'};gcMuSave();inp.value='';gcSys('🔇 Мут на 1 час. Причина: мат. Сообщение не отправлено.');return}
+ GC.lastSend=Date.now();inp.value='';const d={k:'m',id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),lg:meLg(),n:meNk(),av:meAv(),x,t:Date.now()};
+ gcAdd(d,0);gcRender();ntfyPub(GC_TOP,d).then(r=>{if(r&&r.status>=400)gcSys('Сообщение не дошло (сервер чата занят) — попробуй позже')}).catch(()=>gcSys('Нет связи с чатом — сообщение сохранено только у тебя'))}
+function gcBadge(){const b=$('gcFab');if(!b)return;const n=b.querySelector('em');if(n){n.textContent=GC.unread>99?'99+':GC.unread;n.style.display=GC.unread?'':'none'}}
+function gcRender(){const box=$('gcList');if(!box||!GC.open)return;const me=meLg();let h='';
+ for(const m of GC.hist){if(m.sys){h+='<div class="gcS">'+esc(m.x)+'</div>';continue}if(gcMuted(m.lg))continue;const mine=m.lg&&m.lg===me,fr=FR.list[m.lg];
+  h+='<div class="gcM'+(mine?' me':'')+'"><span class="gcAv">'+esc(m.av)+'</span><div><b data-lg="'+esc(m.lg)+'" data-n="'+esc(m.n)+'">'+esc(m.n)+(fr?' <i>друг</i>':'')+'</b><small>'+hhmm(m.t)+'</small><p>'+esc(m.x)+'</p></div></div>'}
+ box.innerHTML=h||'<div class="gcS">Сообщений пока нет — напиши первым!</div>';box.scrollTop=box.scrollHeight;
+ const sm=gcSelfMute(),st=$('gcMuteSt');if(st){st.style.display=sm?'':'none';if(sm)st.textContent='🔇 Мут ещё '+Math.ceil((sm.until-Date.now())/60000)+' мин. Причина: '+sm.r}}
+function gcOpen(on){GC.open=on?1:0;const p=$('gcPanel');if(!p)return;p.classList.toggle('on',!!on);if(on){GC.unread=0;gcBadge();gcConnect();gcRender();setTimeout(()=>{const i=$('gcIn');if(i&&!MOB)i.focus()},60)}else gcMenuClose()}
+function gcMenuClose(){const m=$('gcMenu');if(m)m.remove()}
+function gcMenu(lg,n,el){gcMenuClose();if(!lg||lg===meLg())return;const mu=gcMuted(lg),fr=FR.list[lg],d=document.createElement('div');d.id='gcMenu';
+ d.innerHTML='<b>'+esc(n)+'</b><small>логин: '+esc(lg)+'</small>'+(mu?'<button data-a="un">🔊 Снять мут</button>':'<button data-a="m1">🔇 Мут на 1 час</button><button data-a="m24">🔇 Мут на 24 часа</button><button data-a="mf">🔇 Мут навсегда</button>')+
+  (fr?'':'<button data-a="fr">👥 Добавить в друзья</button>')+'<button data-a="x">Закрыть</button>';
+ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a=='m1'){gcMute(lg,n,3600e3,'вручную');gcSys(n+' замучен тобой на 1 час')}else if(a=='m24'){gcMute(lg,n,86400e3,'вручную');gcSys(n+' замучен тобой на 24 часа')}else if(a=='mf'){gcMute(lg,n,0,'вручную');gcSys(n+' замучен навсегда (снять — в меню ника)')}
+  else if(a=='un'){delete GC.mu.u[lg];gcMuSave();gcRender()}else if(a=='fr')frAdd(lg,n);gcMenuClose()};
+ $('gcPanel').appendChild(d);const r=el.getBoundingClientRect(),pr=$('gcPanel').getBoundingClientRect();d.style.top=min(pr.height-200,max(50,r.bottom-pr.top+4))+'px'}
+
+// ---- друзья: заявки и приглашения идут в личный канал игрока (по логину) ----
+const FR_PRE='mffr-qweeky-';
+const FR=Object.assign({list:{},req:{},out:{},done:[]},lsj('mfFr',{}));
+const frSave=()=>{FR.done=FR.done.slice(-300);lss('mfFr',{list:FR.list,req:FR.req,out:FR.out,done:FR.done})};
+const frTop=lg=>FR_PRE+fnv(String(lg).toLowerCase());
+function frSend(lg,k,extra){const d=Object.assign({k,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),from:meLg(),n:meNk(),av:meAv(),t:Date.now()},extra||{});return ntfyPub(frTop(lg),d)}
+function frToast(html,btns,ms){const old=$('frToast');if(old)old.remove();const d=document.createElement('div');d.id='frToast';d.innerHTML='<div>'+html+'</div>'+(btns||'');document.body.appendChild(d);
+ const t=setTimeout(()=>d.remove(),ms||9000);d.onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(t);d.remove();const f=FR.tAct&&FR.tAct[b.dataset.a];if(f)f()};return d}
+function frRx(d){if(!d||!d.id||!d.from||FR.done.indexOf(d.id)>=0)return;FR.done.push(d.id);const lg=String(d.from).toLowerCase().slice(0,24),n=String(d.n||lg).slice(0,16),av=String(d.av||'🎖').slice(0,4);
+ if(lg===meLg()){frSave();return}
+ if(d.k==='req'){if(FR.list[lg]){frSend(lg,'acc')}else if(FR.out[lg]){FR.list[lg]={n,av,t:Date.now()};delete FR.out[lg];frSend(lg,'acc');frToast('👥 Вы теперь друзья с <b>'+esc(n)+'</b>')}
+  else{FR.req[lg]={n,av,t:+d.t||Date.now()};FR.tAct={ok:()=>frAccept(lg),no:()=>frDecline(lg)};frToast('👥 <b>'+esc(n)+'</b> хочет добавить тебя в друзья','<button data-a="ok">ПРИНЯТЬ</button><button data-a="no">Отклонить</button>',15000);ntfNow(301,'Заявка в друзья 👥',n+' хочет добавить тебя в друзья')}}
+ else if(d.k==='acc'){if(FR.out[lg]||FR.req[lg]||!FR.list[lg]){FR.list[lg]={n,av,t:Date.now()};delete FR.out[lg];delete FR.req[lg];frToast('👥 <b>'+esc(n)+'</b> принял заявку — теперь вы друзья');ntfNow(302,'Новый друг 👥',n+' принял твою заявку в друзья')}}
+ else if(d.k==='del'){delete FR.list[lg];delete FR.req[lg];delete FR.out[lg]}
+ else if(d.k==='inv'&&FR.list[lg]&&Date.now()-(+d.t||0)<10*60e3){FR.tAct={go:()=>frJoinRaid()};frToast('🎯 <b>'+esc(n)+'</b> зовёт тебя в <b>Рейд</b>','<button data-a="go">В РЕЙД</button><button data-a="x">Позже</button>',20000);ntfNow(303,'Тебя зовут в Рейд 🎯',n+' ждёт тебя в лобби Рейда — заходи!')}
+ frSave();frRender()}
+function frConnect(){const lg=meLg();if(!lg||navigator.onLine===false)return;if(FR.sub&&FR.subLg===lg)return;if(FR.sub)FR.sub.close();FR.subLg=lg;FR.sub=ntfySub(frTop(lg),'12h',frRx)}
+function frAdd(lg,n){lg=String(lg||'').trim().toLowerCase().slice(0,24);if(!lg)return;if(!meLg()){accNeed(()=>frOpen());return}
+ if(lg===meLg()){frNote('Это твой собственный логин');return}if(FR.list[lg]){frNote('Уже в друзьях');return}
+ if(FR.req[lg]){frAccept(lg);return}
+ FR.out[lg]={n:n||lg,t:Date.now()};frSave();frRender();frSend(lg,'req').then(()=>frNote('Заявка отправлена: '+(n||lg))).catch(()=>frNote('Нет связи — заявка не ушла, попробуй ещё раз'))}
+function frAccept(lg){const r=FR.req[lg];{const t=$('frToast');if(t)t.remove()}if(!r)return;FR.list[lg]={n:r.n,av:r.av,t:Date.now()};delete FR.req[lg];frSave();frRender();frSend(lg,'acc').catch(()=>{});frNote('Вы теперь друзья с '+r.n)}
+function frDecline(lg){delete FR.req[lg];frSave();frRender()}
+function frDel(lg){const f=FR.list[lg]||FR.out[lg];delete FR.list[lg];delete FR.out[lg];frSave();frRender();frSend(lg,'del').catch(()=>{});if(f)frNote(f.n+' удалён из друзей')}
+function frInvite(lg){const f=FR.list[lg];if(!f)return;frSend(lg,'inv').then(()=>frNote('Приглашение отправлено: '+f.n+'. Заходи в лобби Рейда — он увидит приглашение')).catch(()=>frNote('Нет связи'));}
+function frJoinRaid(){try{raidLobby(0);if(!RMM.on)rmmStart()}catch(e){}}
+function frNote(t){const e=$('frNote');if(e){e.textContent=t;e.classList.add('on');clearTimeout(FR.nt);FR.nt=setTimeout(()=>e.classList.remove('on'),4000)}}
+function frOnline(lg){const m=ONL.lgs;if(!m)return 0;const t=m.get(lg);return t&&Date.now()/1000-t<OL_WIN?1:0}
+function frRender(){const e=$('frBody');if(!e||$('fr').style.display=='none')return;const me=meLg(),L=Object.entries(FR.list).sort((a,b)=>frOnline(b[0])-frOnline(a[0])||a[1].n.localeCompare(b[1].n));
+ let h='<div class="frMe">'+(me?'Твой логин для друзей: <b>'+esc(me)+'</b> — скажи его другу':'Войди в аккаунт, чтобы добавлять друзей')+'</div>';
+ h+='<div class="frAdd"><input id="frIn" maxlength="24" placeholder="Логин друга" autocomplete="off"><button data-a="add">ДОБАВИТЬ</button></div>';
+ const rq=Object.entries(FR.req);if(rq.length){h+='<h4>ЗАЯВКИ В ДРУЗЬЯ · '+rq.length+'</h4>';for(const[lg,r]of rq)h+='<div class="frRow req"><span class="frAv">'+esc(r.av||'🎖')+'</span><div><b>'+esc(r.n)+'</b><small>'+esc(lg)+'</small></div><button data-a="ok" data-lg="'+esc(lg)+'">ПРИНЯТЬ</button><button class="sec2" data-a="no" data-lg="'+esc(lg)+'">✕</button></div>'}
+ h+='<h4>ДРУЗЬЯ · '+L.length+'</h4>';if(!L.length)h+='<p class="help">Пока никого. Добавь по логину или нажми на ник в общем чате.</p>';
+ for(const[lg,f]of L){const on=frOnline(lg);h+='<div class="frRow'+(on?' on':'')+'"><span class="frAv">'+esc(f.av||'🎖')+'<i></i></span><div><b>'+esc(f.n)+'</b><small>'+(on?'в сети':'не в сети')+' · '+esc(lg)+'</small></div><button data-a="inv" data-lg="'+esc(lg)+'">🎯 В РЕЙД</button><button class="sec2" data-a="del" data-lg="'+esc(lg)+'">Удалить</button></div>'}
+ const out=Object.entries(FR.out);if(out.length){h+='<h4>ОТПРАВЛЕННЫЕ ЗАЯВКИ</h4>';for(const[lg,o]of out)h+='<div class="frRow out"><span class="frAv">⏳</span><div><b>'+esc(o.n)+'</b><small>ждём ответа</small></div><button class="sec2" data-a="del" data-lg="'+esc(lg)+'">Отменить</button></div>'}
+ h+='<div class="frNt"><span>🔔 Уведомления</span><button data-a="ntf" class="'+(ntfOn()?'on':'')+'">'+(ntfOn()?'ВКЛ':'ВЫКЛ')+'</button></div>';
+ const v=$('frIn')&&$('frIn').value;e.innerHTML=h;if(v)$('frIn').value=v;const c=$('frCnt');if(c)c.textContent=L.filter(x=>frOnline(x[0])).length+' в сети'}
+function frOpen(){if(typeof ACC!='undefined'&&!ACC.on){accNeed(()=>frOpen());return}if(GC.open)gcOpen(0);scr(MENU_SCREENS.indexOf('fr'));frConnect();frRender();try{olNtfy()}catch(e){}}
+function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).length;b.classList.toggle('frq',n>0);b.dataset.n=n||''}
+
+// ---- разметка, стили, подключение ----
+(function(){const st=document.createElement('style');st.textContent=`
+#mShop{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.4'/%3E%3Cpath d='M2.8 19.5c.6-3.3 3.1-5.3 6.2-5.3s5.6 2 6.2 5.3'/%3E%3Ccircle cx='17' cy='9' r='2.6'/%3E%3Cpath d='M16.6 14.3c2.4.2 4.1 1.9 4.6 4.6'/%3E%3C/svg%3E")!important;position:relative}
+#mShop.frq:after{content:attr(data-n);position:absolute;right:8px;top:6px;min-width:18px;height:18px;border-radius:9px;background:#ff4a3a;color:#fff;font:700 11px/18px system-ui;text-align:center;padding:0 4px}
+#gcFab{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;display:none;align-items:center;gap:7px;padding:10px 16px;border-radius:24px;border:1px solid #ffffff2a;background:#101710e8;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px #000a}
+body.mhome #gcFab{display:flex}#gcFab em{font-style:normal;background:#ff4a3a;border-radius:10px;padding:1px 7px;font-size:11px}
+#gcPanel{position:fixed;left:0;top:0;bottom:0;width:min(380px,92vw);z-index:60;background:#0b100cf5;border-right:1px solid #ffffff22;box-shadow:10px 0 40px #000c;display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .25s;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));font:14px system-ui,sans-serif;color:#e9ead8}
+#gcPanel.on{transform:none}#gcPanel header{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #ffffff1a}#gcPanel header b{font:17px "Russo One",sans-serif;letter-spacing:.08em;flex:1}#gcPanel header small{opacity:.6;font-size:11px}
+#gcPanel header button,#gcSend{border:0;background:#ffffff14;color:#fff;border-radius:8px;padding:8px 12px;font:600 13px system-ui;cursor:pointer}
+#gcList{flex:1;overflow:auto;padding:8px 2px;display:flex;flex-direction:column;gap:6px}
+.gcM{display:flex;gap:8px;align-items:flex-start}.gcM .gcAv{width:30px;height:30px;flex:none;border-radius:50%;background:#ffffff12;display:grid;place-items:center;font-size:16px}
+.gcM div{min-width:0;background:#ffffff0c;border-radius:4px 12px 12px 12px;padding:5px 10px;max-width:85%}.gcM.me{flex-direction:row-reverse}.gcM.me div{background:#a9c35e26;border-radius:12px 4px 12px 12px}
+.gcM b{font-size:12px;color:#ffc83a;cursor:pointer}.gcM b i{font-style:normal;font-size:9px;background:#4ade8033;color:#4ade80;padding:1px 4px;border-radius:4px}.gcM small{font-size:10px;opacity:.5;margin-left:6px}.gcM p{margin:2px 0 0;word-wrap:break-word;line-height:1.35}
+.gcS{align-self:center;font-size:11px;opacity:.7;background:#ffffff0a;border-radius:10px;padding:3px 10px;text-align:center}
+#gcMuteSt{font-size:12px;color:#ff8a7a;padding:6px 2px}
+.gcFoot{display:flex;gap:6px;padding-top:8px;border-top:1px solid #ffffff1a}#gcIn{flex:1;min-width:0;background:#000a;border:1px solid #ffffff22;border-radius:8px;color:#fff;padding:9px 10px;font:14px system-ui}
+#gcSend{background:#ffc83a;color:#1a1100}.gcRule{font-size:10px;opacity:.5;padding-top:5px}
+#gcMenu{position:absolute;left:14px;right:14px;z-index:2;background:#141c14;border:1px solid #ffffff26;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px;box-shadow:0 10px 30px #000c}#gcMenu b{font-size:15px}#gcMenu small{opacity:.55;font-size:11px;margin-bottom:4px}
+#gcMenu button{border:0;background:#ffffff10;color:#fff;text-align:left;padding:9px 10px;border-radius:8px;font:600 13px system-ui;cursor:pointer}
+#frToast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:#111a12f5;border:1px solid #ffc83a66;border-radius:14px;padding:10px 14px;color:#fff;font:14px system-ui,sans-serif;box-shadow:0 12px 40px #000c;max-width:92vw;animation:frIn .3s}
+#frToast button{border:0;border-radius:8px;padding:7px 12px;font:700 12px system-ui;background:#ffc83a;color:#1a1100;cursor:pointer}#frToast button+button{background:#ffffff18;color:#fff}@keyframes frIn{from{transform:translate(-50%,-20px);opacity:0}}
+#fr .frMe{font-size:13px;opacity:.85}#fr .frMe b{color:#ffc83a;font-family:"PT Mono",monospace}
+#fr .frAdd{display:flex;gap:6px}#fr .frAdd input{flex:1;min-width:0;background:#000a;border:1px solid #ffffff22;color:#fff;padding:10px;font:14px system-ui;border-radius:8px}
+#menu #fr button{border-left:0;min-height:38px;padding:8px 12px;font-size:13px;text-align:center}#menu #fr .frAdd button,#menu #fr .frRow button:not(.sec2){background:#ffc83a;color:#1a1100}#menu #fr button.sec2{background:#ffffff12}
+#fr h4{margin:10px 0 2px;font:12px "Russo One",sans-serif;letter-spacing:.14em;color:#ffc83a}
+#fr .frRow{display:flex;align-items:center;gap:10px;background:#141c14;padding:8px 10px;border-left:3px solid #555}#fr .frRow.on{border-left-color:#4ade80}#fr .frRow.req{border-left-color:#ffc83a}
+#fr .frRow>div{flex:1;min-width:0}#fr .frRow b{display:block}#fr .frRow small{font-size:11px;opacity:.6}#fr .frRow.on small{color:#4ade80;opacity:1}
+#fr .frAv{position:relative;width:36px;height:36px;flex:none;border-radius:50%;background:#ffffff12;display:grid;place-items:center;font-size:19px}#fr .frAv i{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#666;border:2px solid #141c14}#fr .frRow.on .frAv i{background:#4ade80}
+#fr .frNt{display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:#0006;padding:8px 10px}#menu #fr .frNt button.on{background:#4ade80;color:#06200e}
+#frNote{position:sticky;bottom:6px;align-self:center;background:#1d281d;border:1px solid #a9c35e66;padding:7px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}#frNote.on{opacity:1}
+#newsPop{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;background:#000b;padding:18px;animation:frFade .3s}@keyframes frFade{from{opacity:0}}
+#newsPop .np{width:min(460px,100%);background:radial-gradient(120% 80% at 50% 0,#3a3212,#111611 60%);border:1px solid #ffc83a55;border-radius:18px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 70px #000d;color:#fff;font:14px/1.5 system-ui,sans-serif}
+#newsPop .np small{letter-spacing:.2em;color:#ffc83a;font-size:11px}#newsPop .np b{font:30px "Russo One",sans-serif;letter-spacing:.12em;color:#ffc83a;text-shadow:0 0 24px #ffc83a66}
+#newsPop button{border:0;border-radius:12px;padding:13px;font:18px "Russo One",sans-serif;letter-spacing:.12em;background:linear-gradient(180deg,#ffd84d,#f0a414);color:#1a1100;cursor:pointer}#newsPop button.sec{font:600 13px system-ui;background:#ffffff14;color:#fff;letter-spacing:0;padding:10px}
+`;document.head.appendChild(st);
+ MENU_SCREENS.push('fr');const fr=document.createElement('div');fr.id='fr';fr.className='scr';fr.style.display='none';
+ fr.innerHTML='<div class="shead"><button class="back" id="frBack">← Назад</button><h2>Друзья</h2><span class="crb2" id="frCnt"></span></div><div id="frBody" style="display:flex;flex-direction:column;gap:8px"></div><div id="frNote"></div>';
+ const host=$('raid')&&$('raid').parentNode;if(host)host.appendChild(fr);
+ $('frBack').onclick=()=>scr(0);
+ $('frBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,lg=b.dataset.lg;
+  if(a=='add'){frAdd($('frIn').value);$('frIn').value=''}else if(a=='ok')frAccept(lg);else if(a=='no')frDecline(lg);else if(a=='del')frDel(lg);else if(a=='inv'){frInvite(lg);frJoinRaid()}
+  else if(a=='ntf'){CFG.ntf=ntfOn()?0:1;saveCfg();if(ntfOn())ntfPerm(true);ntfPlan();frRender()}};
+ $('frBody').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='frIn'){frAdd(e.target.value);e.target.value=''}});
+ const ms=$('mShop');if(ms){ms.textContent='ДРУЗЬЯ';ms.onclick=()=>frOpen()}
+ // общий чат
+ const fab=document.createElement('button');fab.id='gcFab';fab.innerHTML='💬 ОБЩИЙ ЧАТ <em style="display:none">0</em>';fab.onclick=()=>gcOpen(1);document.body.appendChild(fab);
+ const pn=document.createElement('div');pn.id='gcPanel';pn.innerHTML='<header><b>ОБЩИЙ ЧАТ</b><small>все игроки</small><button id="gcX">✕</button></header><div id="gcList"></div><div id="gcMuteSt" style="display:none"></div><div class="gcFoot"><input id="gcIn" maxlength="200" placeholder="Сообщение всем…" autocomplete="off" enterkeyhint="send"><button id="gcSend">➤</button></div><div class="gcRule">Без мата и оскорблений: за мат — автоматический мут на 1 час. Нажми на ник, чтобы замутить игрока или добавить в друзья.</div>';
+ document.body.appendChild(pn);$('gcX').onclick=()=>gcOpen(0);$('gcSend').onclick=gcSend;$('gcIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter')gcSend()});
+ $('gcList').onclick=e=>{const b=e.target.closest('b[data-lg]');if(b)gcMenu(b.dataset.lg,b.dataset.n,b)};
+ // кнопка чата видна только на главном экране меню
+ setInterval(()=>{try{const h=$('home'),on=!started&&h&&h.style.display!='none'&&getComputedStyle($('menu')).display!='none';body.classList.toggle('mhome',!!on);if(started&&GC.open)gcOpen(0);
+  if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
+ // новости обновления: «переходи в Рейд!»
+ setTimeout(()=>{try{const K='mfNews0273';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(401,'Обновление 0.27.3 установлено 🔥','Новый режим «РЕЙД»: 5 отрядов по 3, боссы и эвакуация. Переходи в Рейд!',1);
+  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.27.3</small><b>РЕЙД</b><div>«Королевская битва» теперь называется <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Рейд</b>: онлайн-лобби на 15 игроков, 5 отрядов по 3, боссы с охраной, барьер на 20 секунд и эвакуация. Новое: общий чат в меню, друзья и уведомления.</div><button data-a="go">ПЕРЕЙТИ В РЕЙД</button><button class="sec" data-a="ntf">🔔 Включить уведомления</button><button class="sec" data-a="x">Позже</button></div>';
+  document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();if(a=='go'){try{raidLobby(0)}catch(er){}}}}catch(e){}},2600);
+ setTimeout(()=>{try{ntfPerm(false).then(()=>ntfPlan())}catch(e){}},4000)})();
+}
 </script><script>
 /* 0.22.14: веб-версия как приложение без сертификата.
    • service worker кладёт игру в кэш — после первого открытия работает без интернета;
