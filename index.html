@@ -913,7 +913,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.2</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.3</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5587,7 +5587,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.28.2';
+const APPVER='0.28.3';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -10703,16 +10703,14 @@ function rdTierHtml(){const v=rdLdVal();return '<div class="rdTier">'+RTIER.map(
 {const _ms=rmmStart;rmmStart=function(){if(!RMM.on){if(!rdTierOk()){RSV.tier=0;rsvSave()}RMM.TOP='mfraid-q-qweeky-1'+(RSV.tier?'-t'+RSV.tier:'')+((RSV.rmo|0)?'':'-b')}_ms()}}
 {const _ml=rmmLaunch;rmmLaunch=function(d){_ml(d);NET.L.tier=RSV.tier|0}}
 // 0.28.1: режимы поиска — базовый (от 2 игроков) и продвинутый (лобби на 15)
-const RMO=[{nm:'Базовый',c:'#4ade80',d:'Старт от 2 игроков — через 10 с после того, как нашёлся второй. Свободные места займут боты'},{nm:'Продвинутый',c:'#ff9f3a',d:'Старт только при полном лобби — 15 живых игроков, 5 отрядов по 3'}];
+const RMO=[{nm:'Базовый',c:'#4ade80',d:'Можно одному: 10 с ищем, кто ещё зайдёт, потом старт — с теми, кто нашёлся, свободные места займут боты'},{nm:'Продвинутый',c:'#ff9f3a',d:'Старт только при полном лобби — 15 живых игроков, 5 отрядов по 3'}];
 const RMO_GATH=10000;
-function rdModeHtml(){const m=RSV.rmo|0;return '<div class="rdMo">'+RMO.map((o,i)=>'<button data-a="rmo" data-v="'+i+'" class="'+(m==i?'on':'')+'" style="--c:'+o.c+'"><b>'+o.nm.toUpperCase()+'</b><small>'+(i?'от 15 игроков':'от 2 игроков')+'</small></button>').join('')+'</div><small class="rdHint">'+RMO[m].d+'</small>'}
+function rdModeHtml(){const m=RSV.rmo|0;return '<div class="rdMo">'+RMO.map((o,i)=>'<button data-a="rmo" data-v="'+i+'" class="'+(m==i?'on':'')+'" style="--c:'+o.c+'"><b>'+o.nm.toUpperCase()+'</b><small>'+(i?'от 15 игроков':'можно одному')+'</small></button>').join('')+'</div><small class="rdHint">'+RMO[m].d+'</small>'}
 {const _ms=rmmStart;rmmStart=function(){if(!RMM.on)RMM.mo=RSV.rmo|0;_ms()}}
 rmmTick=function(){if(!RMM.on||RMM.go)return;const L=rmmList(),now=Date.now();
- if(L.length>=2){if(!RMM.t2)RMM.t2=now}else RMM.t2=0;
- if(L[0].i===RMM.id&&(L.length>=15||!RMM.mo&&RMM.t2&&now-RMM.t2>=RMO_GATH))rmmGo(L.slice(0,15));rmmUpd()};
+ if(L[0].i===RMM.id){if(L.length>=15)rmmGo(L.slice(0,15));else if(!RMM.mo&&now-RMM.j>=RMO_GATH){if(L.length>=2)rmmGo(L.slice(0,15));else{rmmStop();CFG.mi=7;saveCfg();start();return}}}rmmUpd()};
 {const _mu=rmmUpd;rmmUpd=function(){_mu();const st=$('rmmSt');if(!st||RMM.st||RMM.go)return;const n=min(15,rmmList().length);
- st.textContent=(RMM.mo?'Продвинутый · ':'Базовый · ')+(n>=15?'Лобби заполнено — запуск!':RMM.mo?'Ждём полное лобби: ещё '+(15-n)+' игр. — позови друзей':n<2?'Нужен хотя бы ещё 1 игрок — позови друзей (вкладка «Друзья» в меню)':'Старт через '+max(0,Math.ceil((RMO_GATH-(Date.now()-(RMM.t2||Date.now())))/1000))+' с — свободные места займут боты')}}
-{const _rs=rmmStop;rmmStop=function(){RMM.t2=0;_rs()}}
+ st.textContent=(RMM.mo?'Продвинутый · ':'Базовый · ')+(n>=15?'Лобби заполнено — запуск!':RMM.mo?'Ждём полное лобби: ещё '+(15-n)+' игр. — позови друзей':(()=>{const L=rmmList(),t=max(0,Math.ceil((RMO_GATH-(Date.now()-(L[0].j||RMM.j)))/1000));return 'Старт через '+t+' с'+(n<2?' — если никто не зайдёт, пойдёшь один, места займут боты':' — с найденными игроками, места займут боты')})())}}
 // ---- заказы торговца ----
 const RCTP={kill:[()=>5+(Math.random()*4|0),n=>'Уничтожь противников: '+n,n=>n*1800],boss:[()=>1,()=>'Убей босса',()=>18000],srch:[()=>5+(Math.random()*5|0),n=>'Обыщи контейнеры: '+n,n=>n*1200],
  safe:[()=>1+(Math.random()*2|0),n=>'Вскрой сейф или закрытый склад: '+n,n=>n*7000],val:[()=>(3+(Math.random()*6|0))*10000,n=>'Вынеси добычи на '+fmtCr(n)+' ₽',n=>n*.25|0],ext:[()=>2,n=>'Эвакуируйся '+n+' раза',()=>9000],
