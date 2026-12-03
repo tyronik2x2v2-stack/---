@@ -913,7 +913,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.27.3</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.27.4</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5587,7 +5587,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.27.3';
+const APPVER='0.27.4';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -12485,7 +12485,7 @@ function gcSys(x){GC.hist.push({id:'s'+Date.now()+Math.random(),sys:1,x,t:Date.n
 function gcAdd(d,live){if(!d||d.k!=='m'||!d.id||GC.ids.has(d.id))return;const m={id:String(d.id).slice(0,24),lg:String(d.lg||'').toLowerCase().slice(0,24),n:String(d.n||'Боец').slice(0,16),av:String(d.av||'🎖').slice(0,4),x:String(d.x||'').slice(0,200),t:+d.t||Date.now()};
  if(!m.x.trim())return;GC.ids.add(m.id);
  if(hasMat(m.x)){if(m.lg&&m.lg!==meLg()&&!gcMuted(m.lg)){gcMute(m.lg,m.n,3600e3,'мат');GC.hist.push({id:'s'+m.id,sys:1,x:m.n+' получил мут на 1 час. Причина: мат',t:m.t});gcSave();gcRender()}return}
- GC.hist.push(m);GC.hist.sort((a,b)=>a.t-b.t);gcSave();
+ GC.hist.push(m);GC.hist.sort((a,b)=>a.t-b.t);gcSave();gcBadge();
  if(live&&m.lg!==meLg()&&!gcMuted(m.lg)){if(!GC.open){GC.unread++;gcBadge()}if(document.hidden&&new RegExp('(^|\\s)@?'+meNk().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(m.x))ntfNow(201,'💬 '+m.n+' в общем чате',m.x)}
  if(GC.open)gcRender()}
 function gcConnect(){if(GC.sub||navigator.onLine===false)return;const last=GC.hist.reduce((a,m)=>m.sys?a:max(a,m.t||0),0),since=last&&Date.now()-last<11*3600e3?String(Math.floor(last/1000)):'12h';
@@ -12497,7 +12497,7 @@ function gcSend(){const inp=$('gcIn');if(!inp)return;const x=inp.value.replace(/
  if(hasMat(x)){GC.mu.self={until:Date.now()+3600e3,r:'мат'};gcMuSave();inp.value='';gcSys('🔇 Мут на 1 час. Причина: мат. Сообщение не отправлено.');return}
  GC.lastSend=Date.now();inp.value='';const d={k:'m',id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),lg:meLg(),n:meNk(),av:meAv(),x,t:Date.now()};
  gcAdd(d,0);gcRender();ntfyPub(GC_TOP,d).then(r=>{if(r&&r.status>=400)gcSys('Сообщение не дошло (сервер чата занят) — попробуй позже')}).catch(()=>gcSys('Нет связи с чатом — сообщение сохранено только у тебя'))}
-function gcBadge(){const b=$('gcFab');if(!b)return;const n=b.querySelector('em');if(n){n.textContent=GC.unread>99?'99+':GC.unread;n.style.display=GC.unread?'':'none'}}
+function gcBadge(){const b=$('gcFab');if(!b)return;{const pv=$('gcPrev'),l=GC.hist.slice().reverse().find(m=>!m.sys&&!gcMuted(m.lg));if(pv)pv.textContent=l?l.n+': '+l.x:'нажми, чтобы написать всем'}const n=b.querySelector('em');if(n){n.textContent=GC.unread>99?'99+':GC.unread;n.style.display=GC.unread?'':'none'}}
 function gcRender(){const box=$('gcList');if(!box||!GC.open)return;const me=meLg();let h='';
  for(const m of GC.hist){if(m.sys){h+='<div class="gcS">'+esc(m.x)+'</div>';continue}if(gcMuted(m.lg))continue;const mine=m.lg&&m.lg===me,fr=FR.list[m.lg];
   h+='<div class="gcM'+(mine?' me':'')+'"><span class="gcAv">'+esc(m.av)+'</span><div><b data-lg="'+esc(m.lg)+'" data-n="'+esc(m.n)+'">'+esc(m.n)+(fr?' <i>друг</i>':'')+'</b><small>'+hhmm(m.t)+'</small><p>'+esc(m.x)+'</p></div></div>'}
@@ -12557,8 +12557,9 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
 (function(){const st=document.createElement('style');st.textContent=`
 #mShop{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.4'/%3E%3Cpath d='M2.8 19.5c.6-3.3 3.1-5.3 6.2-5.3s5.6 2 6.2 5.3'/%3E%3Ccircle cx='17' cy='9' r='2.6'/%3E%3Cpath d='M16.6 14.3c2.4.2 4.1 1.9 4.6 4.6'/%3E%3C/svg%3E")!important;position:relative}
 #mShop.frq:after{content:attr(data-n);position:absolute;right:8px;top:6px;min-width:18px;height:18px;border-radius:9px;background:#ff4a3a;color:#fff;font:700 11px/18px system-ui;text-align:center;padding:0 4px}
-#gcFab{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;display:none;align-items:center;gap:7px;padding:10px 16px;border-radius:24px;border:1px solid #ffffff2a;background:#101710e8;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px #000a}
-body.mhome #gcFab{display:flex}#gcFab em{font-style:normal;background:#ff4a3a;border-radius:10px;padding:1px 7px;font-size:11px}
+#gcFab{position:relative;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:12px;border:1px solid #ffc83a77;background:linear-gradient(180deg,#1d2614f0,#10160ef0);color:#fff;font:700 14px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px #0009,0 0 0 1px #0004 inset;text-align:left}
+#gcFab:hover{border-color:#ffc83a}#gcFab small{font:500 11px system-ui;letter-spacing:0;opacity:.7;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gcFab em{position:absolute;right:8px;top:8px;font-style:normal;background:#ff4a3a;border-radius:10px;padding:1px 7px;font-size:11px}
 #gcPanel{position:fixed;left:0;top:0;bottom:0;width:min(380px,92vw);z-index:60;background:#0b100cf5;border-right:1px solid #ffffff22;box-shadow:10px 0 40px #000c;display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .25s;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));font:14px system-ui,sans-serif;color:#e9ead8}
 #gcPanel.on{transform:none}#gcPanel header{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #ffffff1a}#gcPanel header b{font:17px "Russo One",sans-serif;letter-spacing:.08em;flex:1}#gcPanel header small{opacity:.6;font-size:11px}
 #gcPanel header button,#gcSend{border:0;background:#ffffff14;color:#fff;border-radius:8px;padding:8px 12px;font:600 13px system-ui;cursor:pointer}
@@ -12598,7 +12599,7 @@ body.mhome #gcFab{display:flex}#gcFab em{font-style:normal;background:#ff4a3a;bo
  $('frBody').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='frIn'){frAdd(e.target.value);e.target.value=''}});
  const ms=$('mShop');if(ms){ms.textContent='ДРУЗЬЯ';ms.onclick=()=>frOpen()}
  // общий чат
- const fab=document.createElement('button');fab.id='gcFab';fab.innerHTML='💬 ОБЩИЙ ЧАТ <em style="display:none">0</em>';fab.onclick=()=>gcOpen(1);document.body.appendChild(fab);
+ const fab=document.createElement('button');fab.id='gcFab';fab.innerHTML='<span>💬 ОБЩИЙ ЧАТ</span><small id="gcPrev">нажми, чтобы написать всем</small><em style="display:none">0</em>';fab.onclick=()=>gcOpen(1);setTimeout(gcBadge,50);{const hc=document.querySelector('#home .hlcol');if(hc){const ob=$('hOnBox');if(ob&&ob.parentNode===hc)hc.insertBefore(fab,ob);else hc.appendChild(fab)}else document.body.appendChild(fab)}
  const pn=document.createElement('div');pn.id='gcPanel';pn.innerHTML='<header><b>ОБЩИЙ ЧАТ</b><small>все игроки</small><button id="gcX">✕</button></header><div id="gcList"></div><div id="gcMuteSt" style="display:none"></div><div class="gcFoot"><input id="gcIn" maxlength="200" placeholder="Сообщение всем…" autocomplete="off" enterkeyhint="send"><button id="gcSend">➤</button></div><div class="gcRule">Без мата и оскорблений: за мат — автоматический мут на 1 час. Нажми на ник, чтобы замутить игрока или добавить в друзья.</div>';
  document.body.appendChild(pn);$('gcX').onclick=()=>gcOpen(0);$('gcSend').onclick=gcSend;$('gcIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter')gcSend()});
  $('gcList').onclick=e=>{const b=e.target.closest('b[data-lg]');if(b)gcMenu(b.dataset.lg,b.dataset.n,b)};
@@ -12610,7 +12611,7 @@ body.mhome #gcFab{display:flex}#gcFab em{font-style:normal;background:#ff4a3a;bo
   ntfNow(401,'Обновление 0.27.3 установлено 🔥','Новый режим «РЕЙД»: 5 отрядов по 3, боссы и эвакуация. Переходи в Рейд!',1);
   const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.27.3</small><b>РЕЙД</b><div>«Королевская битва» теперь называется <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Рейд</b>: онлайн-лобби на 15 игроков, 5 отрядов по 3, боссы с охраной, барьер на 20 секунд и эвакуация. Новое: общий чат в меню, друзья и уведомления.</div><button data-a="go">ПЕРЕЙТИ В РЕЙД</button><button class="sec" data-a="ntf">🔔 Включить уведомления</button><button class="sec" data-a="x">Позже</button></div>';
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();if(a=='go'){try{raidLobby(0)}catch(er){}}}}catch(e){}},2600);
- setTimeout(()=>{try{ntfPerm(false).then(()=>ntfPlan())}catch(e){}},4000)})();
+ setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000)})();
 }
 </script><script>
 /* 0.22.14: веб-версия как приложение без сертификата.
