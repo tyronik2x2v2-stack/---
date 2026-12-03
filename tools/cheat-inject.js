@@ -406,7 +406,7 @@
     panel = el('div'); panel.id = 'cheatPanel';
     const head = el('div', '', '');
     head.id = 'cheatHead';
-    head.innerHTML = '<div><b>МЕНЮ ЧИТОВ</b><br><small>MiniFront · тест-сборка · v0.28.3</small></div>';
+    head.innerHTML = '<div><b>МЕНЮ ЧИТОВ</b><br><small>MiniFront · тест-сборка · v' + (typeof APPVER !== 'undefined' ? APPVER : '?') + '</small></div>';
     const x = el('button', '', '✕'); x.className = 'x';
     x.onclick = () => open(false);
     head.appendChild(x);

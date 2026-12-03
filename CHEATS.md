@@ -7,7 +7,7 @@
 
 | Файл | Что это |
 |---|---|
-| `cheat-0.28.3.html` | Готовая игра с читами. Открывается в Safari/Chrome как обычный сайт, работает офлайн |
+| `cheat-0.28.4.html` | Готовая игра с читами. Открывается в Safari/Chrome как обычный сайт, работает офлайн |
 | `tools/cheat-inject.js` | Сам код меню читов (вставляется в игру) |
 | `tools/build-cheat.js` | Сборка: `node tools/build-cheat.js` → `cheat-<версия>.html` из `index.html` |
 | `tools/test-cheat.js` | Автотест меню (28 проверок, jsdom): `node tools/test-cheat.js` |
@@ -60,17 +60,17 @@ node tools/build-cheat.js && node tools/test-cheat.js
 1. Запушить тег `cheat-<версия>` (ветку `cheat-build` держим в актуальном состоянии):
    ```bash
    git push origin HEAD:cheat-build
-   git tag cheat-0.28.3 && git push origin cheat-0.28.3
+   git tag cheat-0.28.4 && git push origin cheat-0.28.4
    ```
 2. Workflow `build-ipa.yml` соберёт IPA из `cheat-*.html` и положит `MiniFront.ipa`
    в релиз с тегом `cheat-v<версия>`:
-   `https://github.com/tyronik2x2v2-stack/---/releases/tag/cheat-v0.28.3`
+   `https://github.com/tyronik2x2v2-stack/---/releases/tag/cheat-v0.28.4`
 3. IPA **неподписанный** — установить можно только с компьютера:
    **Sideloadly** или **AltStore** (+ Apple ID; бесплатно — подпись на 7 дней),
    либо платный аккаунт разработчика Apple.
 4. Прямая установка «из чата» на iPhone невозможна в принципе — iOS так не умеет.
 
-Проще всего без установки: открыть `cheat-0.28.3.html` на iPhone в Safari
+Проще всего без установки: открыть `cheat-0.28.4.html` на iPhone в Safari
 (или «Поделиться → На экран Домой») — это та же игра с теми же читами.
 
 ## Важно

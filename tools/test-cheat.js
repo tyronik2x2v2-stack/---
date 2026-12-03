@@ -7,7 +7,8 @@ const { JSDOM, VirtualConsole } = require(process.env.JSDOM_PATH || '/tmp/t/node
 const root = path.resolve(__dirname, '..');
 let file = process.argv[2];
 if (!file) {
-  const cands = fs.readdirSync(root).filter(f => /^cheat-.*\.html$/.test(f)).sort();
+  const cands = fs.readdirSync(root).filter(f => /^cheat-.*\.html$/.test(f))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   file = path.join(root, cands[cands.length - 1]);
 }
 const html = fs.readFileSync(file, 'utf8');
