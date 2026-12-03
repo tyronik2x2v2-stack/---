@@ -17,13 +17,14 @@ import android.os.Build;
  * (неточный будильник — особого разрешения не нужно), срабатывают, даже если игра закрыта.
  */
 public class Notifier extends BroadcastReceiver {
-    static final String CH = "mf_main";
+    static final String CH = "mf_alerts"; // высокая важность: всплывает сверху, со звуком — как СМС
 
     static void channel(Context c) {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null || nm.getNotificationChannel(CH) != null) return;
-        NotificationChannel ch = new NotificationChannel(CH, "Мини-Фронт", NotificationManager.IMPORTANCE_DEFAULT);
+        NotificationChannel ch = new NotificationChannel(CH, "Мини-Фронт", NotificationManager.IMPORTANCE_HIGH);
+        ch.enableVibration(true);
         ch.setDescription("Бой, друзья, награды и обновления");
         nm.createNotificationChannel(ch);
     }
@@ -49,6 +50,8 @@ public class Notifier extends BroadcastReceiver {
                 .setContentText(x)
                 .setStyle(new Notification.BigTextStyle().bigText(x))
                 .setAutoCancel(true)
+                .setDefaults(Notification.DEFAULT_SOUND | Notification.DEFAULT_LIGHTS)
+                .setPriority(Notification.PRIORITY_HIGH)
                 .setContentIntent(pi);
         nm.notify(id, b.build());
     }
