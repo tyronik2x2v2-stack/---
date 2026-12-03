@@ -3,9 +3,10 @@ import WebKit
 import AVFoundation
 import Network
 import Darwin
+import UserNotifications
 
 @main
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     var window: UIWindow?
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
@@ -14,7 +15,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         window?.rootViewController = GameViewController()
         window?.makeKeyAndVisible()
         UIApplication.shared.isIdleTimerDisabled = true
+        UNUserNotificationCenter.current().delegate = self
         return true
+    }
+    // 0.27.3: уведомление видно и когда игра открыта (баннер сверху)
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        if #available(iOS 14.0, *) { completionHandler([.banner, .sound]) } else { completionHandler([.alert, .sound]) }
     }
     func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask { return .landscape }
 }
@@ -113,6 +119,34 @@ class GameViewController: UIViewController, WKScriptMessageHandlerWithReply, WKU
             // 0.22.2: адресов может быть несколько (прямая ссылка, то же с .zip) — пробуем по очереди
             let list = (b["url"] as? String ?? "").split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { $0.count > 8 }
             Updater.shared.saveAny(list, b["ver"] as? String ?? "new") { r in replyHandler(r, nil) }
+        case "nperm":
+            // 0.27.3: разрешение на уведомления
+            let ask = (b["ask"] as? Bool) ?? true
+            let c = UNUserNotificationCenter.current()
+            if ask {
+                c.requestAuthorization(options: [.alert, .sound, .badge]) { ok, _ in DispatchQueue.main.async { replyHandler(["ok": ok], nil) } }
+            } else {
+                c.getNotificationSettings { st in DispatchQueue.main.async { replyHandler(["ok": st.authorizationStatus == .authorized], nil) } }
+            }
+        case "notify", "nsched":
+            let id = (b["id"] as? NSNumber)?.intValue ?? 1
+            let ct = UNMutableNotificationContent()
+            ct.title = b["title"] as? String ?? ""
+            ct.body = b["body"] as? String ?? ""
+            ct.sound = .default
+            var trig: UNNotificationTrigger? = nil
+            if cmd == "nsched" {
+                let at = (b["at"] as? NSNumber)?.doubleValue ?? 0
+                let dt = max(1.0, at / 1000.0 - Date().timeIntervalSince1970)
+                trig = UNTimeIntervalNotificationTrigger(timeInterval: dt, repeats: false)
+            }
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "mf\(id)", content: ct, trigger: trig), withCompletionHandler: nil)
+            replyHandler(["ok": true], nil)
+        case "ncancel":
+            let id = (b["id"] as? NSNumber)?.intValue ?? 1
+            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["mf\(id)"])
+            UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["mf\(id)"])
+            replyHandler(["ok": true], nil)
         default:
             replyHandler(nil, "unknown command")
         }

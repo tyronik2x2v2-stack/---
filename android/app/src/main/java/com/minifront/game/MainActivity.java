@@ -178,6 +178,34 @@ public class MainActivity extends Activity {
                         r.put("async", true);
                         break;
                     }
+                    case "nperm": {
+                        // 0.27.3: разрешение на уведомления (Android 13+ спрашивает систему)
+                        boolean ok = true;
+                        if (Build.VERSION.SDK_INT >= 33) {
+                            ok = checkSelfPermission("android.permission.POST_NOTIFICATIONS") == android.content.pm.PackageManager.PERMISSION_GRANTED;
+                            if (!ok && a.optBoolean("ask", true)) {
+                                ui.post(new Runnable() {
+                                    public void run() {
+                                        try { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77); } catch (Exception ignored) { }
+                                    }
+                                });
+                            }
+                        }
+                        r.put("ok", ok);
+                        break;
+                    }
+                    case "notify":
+                        Notifier.show(MainActivity.this, a.optInt("id", 1), a.optString("title", ""), a.optString("body", ""));
+                        r.put("ok", true);
+                        break;
+                    case "nsched":
+                        Notifier.schedule(MainActivity.this, a.optInt("id", 1), a.optLong("at", 0L), a.optString("title", ""), a.optString("body", ""));
+                        r.put("ok", true);
+                        break;
+                    case "ncancel":
+                        Notifier.cancel(MainActivity.this, a.optInt("id", 1));
+                        r.put("ok", true);
+                        break;
                     default:
                         r.put("ok", false);
                         r.put("err", "unknown command");
