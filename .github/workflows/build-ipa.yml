@@ -112,6 +112,8 @@ jobs:
       - name: Attach IPA to release
         uses: softprops/action-gh-release@v2
         with:
+          # чит-сборки — pre-release: не становятся «latest» и не всплывают в основном репозитории
+          prerelease: ${{ contains(env.REL_TAG, 'cheat-') }}
           tag_name: ${{ env.REL_TAG }}
           files: MiniFront.ipa
           fail_on_unmatched_files: true
