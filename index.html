@@ -913,7 +913,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.1</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5587,7 +5587,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.28.0';
+const APPVER='0.28.1';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -10272,7 +10272,7 @@ function rdPlayHtml(){if(RMM.on)return rmmHtml()+rdHowHtml();
   [[RCALL[1],'#3a8cff'],[me,'#ffc83a'],[RCALL[4],'#36c070']].map(([n,c],i)=>'<span style="--c:'+c+'"'+(i==1?' class="me"':'')+'><i>'+(i==1?'★':i+1)+'</i>'+esc(String(n).slice(0,14))+'</span>').join('')+'</div></div>';
  h+='<div class="rdCol rdRight"><div class="rdCard rdMap"><canvas id="rdMapC" width="300" height="250"></canvas><div class="rdMapI"><b>ПОЛИГОН «РУБЕЖ»</b><small>0,9 × 1 км · без самолёта</small></div></div>';
  h+='<div class="rdTags"><span>👥 5 × 3</span><span>⏱ 20 мин</span><span>☠ 3 босса</span><span>🚁 эвакуация</span></div>';
- h+='<div class="rdOnl"><i class="pulse"></i>ТОЛЬКО ОНЛАЙН · ЛОББИ НА 15</div><small class="rdHint">Матч стартует, когда наберётся 15 игроков, или через минуту, если в лобби хотя бы двое — свободные места займут боты</small>';
+ h+='<div class="rdOnl"><i class="pulse"></i>ТОЛЬКО ОНЛАЙН · ЛОББИ НА 15</div>'+rdModeHtml();
  h+=rdTierHtml()+'<button class="rdGo" data-a="net"'+(rdTierOk()?'':' disabled')+'>НАЙТИ МАТЧ · '+RTIER[RSV.tier|0].nm.toUpperCase()+'</button>';
  if(isOwner())h+='<button class="rdOwn" data-a="own">👑 Владелец: зайти на карту сейчас</button>';
  return h+'</div></div>'+rdHowHtml()}
@@ -10699,8 +10699,19 @@ function rdLdVal(){const ld=RSV.ld;let v=0;for(const g of ld.s)if(g>=0&&rsvN('g'
  for(const t of['v','h','b'])if(ld[t]&&rsvN(t+ld[t])>0)v+=rPrice(t+ld[t]);for(const k of['med','band','en','gr','smk'])v+=rPrice(k,min(rsvN(k),rLdCap(k)));return v}
 const rdTierOk=t=>rdLdVal()>=RTIER[t==null?RSV.tier|0:t].min;
 function rdTierHtml(){const v=rdLdVal();return '<div class="rdTier">'+RTIER.map((t,i)=>{const ok=v>=t.min;return '<button data-a="tier" data-v="'+i+'" class="'+((RSV.tier|0)==i?'on ':'')+(ok?'':'lk')+'" style="--c:'+t.c+'"><b>'+(ok?'':'🔒 ')+t.nm.toUpperCase()+'</b><small>'+t.d+'</small></button>'}).join('')+'</div><small class="rdHint">Твоё снаряжение: <b>'+fmtCr(v)+' ₽</b></small>'}
-{const _ms=rmmStart;rmmStart=function(){if(!RMM.on){if(!rdTierOk()){RSV.tier=0;rsvSave()}RMM.TOP='mfraid-q-qweeky-1'+(RSV.tier?'-t'+RSV.tier:'')}_ms()}}
+{const _ms=rmmStart;rmmStart=function(){if(!RMM.on){if(!rdTierOk()){RSV.tier=0;rsvSave()}RMM.TOP='mfraid-q-qweeky-1'+(RSV.tier?'-t'+RSV.tier:'')+((RSV.rmo|0)?'':'-b')}_ms()}}
 {const _ml=rmmLaunch;rmmLaunch=function(d){_ml(d);NET.L.tier=RSV.tier|0}}
+// 0.28.1: режимы поиска — базовый (от 2 игроков) и продвинутый (лобби на 15)
+const RMO=[{nm:'Базовый',c:'#4ade80',d:'Старт от 2 игроков — через 10 с после того, как нашёлся второй. Свободные места займут боты'},{nm:'Продвинутый',c:'#ff9f3a',d:'Старт только при полном лобби — 15 живых игроков, 5 отрядов по 3'}];
+const RMO_GATH=10000;
+function rdModeHtml(){const m=RSV.rmo|0;return '<div class="rdMo">'+RMO.map((o,i)=>'<button data-a="rmo" data-v="'+i+'" class="'+(m==i?'on':'')+'" style="--c:'+o.c+'"><b>'+o.nm.toUpperCase()+'</b><small>'+(i?'от 15 игроков':'от 2 игроков')+'</small></button>').join('')+'</div><small class="rdHint">'+RMO[m].d+'</small>'}
+{const _ms=rmmStart;rmmStart=function(){if(!RMM.on)RMM.mo=RSV.rmo|0;_ms()}}
+rmmTick=function(){if(!RMM.on||RMM.go)return;const L=rmmList(),now=Date.now();
+ if(L.length>=2){if(!RMM.t2)RMM.t2=now}else RMM.t2=0;
+ if(L[0].i===RMM.id&&(L.length>=15||!RMM.mo&&RMM.t2&&now-RMM.t2>=RMO_GATH))rmmGo(L.slice(0,15));rmmUpd()};
+{const _mu=rmmUpd;rmmUpd=function(){_mu();const st=$('rmmSt');if(!st||RMM.st||RMM.go)return;const n=min(15,rmmList().length);
+ st.textContent=(RMM.mo?'Продвинутый · ':'Базовый · ')+(n>=15?'Лобби заполнено — запуск!':RMM.mo?'Ждём полное лобби: ещё '+(15-n)+' игр. — позови друзей':n<2?'Нужен хотя бы ещё 1 игрок — позови друзей (вкладка «Друзья» в меню)':'Старт через '+max(0,Math.ceil((RMO_GATH-(Date.now()-(RMM.t2||Date.now())))/1000))+' с — свободные места займут боты')}}
+{const _rs=rmmStop;rmmStop=function(){RMM.t2=0;_rs()}}
 // ---- заказы торговца ----
 const RCTP={kill:[()=>5+(Math.random()*4|0),n=>'Уничтожь противников: '+n,n=>n*1800],boss:[()=>1,()=>'Убей босса',()=>18000],srch:[()=>5+(Math.random()*5|0),n=>'Обыщи контейнеры: '+n,n=>n*1200],
  safe:[()=>1+(Math.random()*2|0),n=>'Вскрой сейф или закрытый склад: '+n,n=>n*7000],val:[()=>(3+(Math.random()*6|0))*10000,n=>'Вынеси добычи на '+fmtCr(n)+' ₽',n=>n*.25|0],ext:[()=>2,n=>'Эвакуируйся '+n+' раза',()=>9000],
@@ -10731,6 +10742,7 @@ function rdPresetHtml(){let h='<div class="rdPre"><h3>БЫСТРЫЕ НАБОР�
  return h+'<button data-a="presave" class="sec2"><b>💾 Сохранить текущий</b><small>как «Мой набор»</small></button></div></div>'}
 {const _rc=rdClick;rdClick=function(e,prep){const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v||'';
  if(a=='keys'){RSV.ld.keys=RSV.ld.keys===0?1:0;rsvSave();if(prep)rdPrepRender();else rdRender();return}
+ if(a=='rmo'){if(!RMM.on){RSV.rmo=+v?1:0;rsvSave()}rdRender();return}
  if(a=='tier'){const t=+v;if(!rdTierOk(t)){msg2('Нужно снаряжение от '+fmtCr(RTIER[t].min)+' ₽ — сейчас '+fmtCr(rdLdVal())+' ₽');return}RSV.tier=t;rsvSave();rdRender();return}
  if(a=='pch'){const up=[15000,40000,90000][RSV.pl|0];if(up&&RSV.rub>=up){RSV.rub-=up;RSV.pl=(RSV.pl|0)+1;rsvSave();try{SND.pick()}catch(er){}}rdRender();return}
  if(a=='sellj'){for(const k of rdItemsOwned('j')){RSV.rub+=rSell(k,rsvN(k));rsvAdd(k,-rsvN(k))}rsvSave();try{SND.pick()}catch(er){}rdRender();return}
@@ -10764,7 +10776,8 @@ rdHowHtml=function(){return '<details class="rdHow"><summary>КАК ИГРАТЬ
 .rrBest{border:1px solid var(--rc);background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 22%,transparent),#0006);padding:10px 12px;margin:6px 0 10px;display:flex;flex-direction:column;gap:2px;box-shadow:0 0 22px color-mix(in srgb,var(--rc) 30%,transparent)}
 .rrBest small{font-size:10px;letter-spacing:.18em;opacity:.8}.rrBest b{font-size:18px}.rrBest span{font:13px "PT Mono",monospace;opacity:.8}
 .rrL li{border-left:3px solid var(--rc);padding-left:8px;margin:3px 0;list-style:none}.rrCt{background:#4ade8018;border-left:3px solid #4ade80;padding:8px 10px;margin:8px 0;font-size:13px}
-.rdTier{display:flex;flex-direction:column;gap:6px}#menu #raid .rdTier button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#0008;border:1px solid #ffffff1a;border-left:4px solid var(--c);padding:7px 10px;min-height:0;font:12px system-ui;color:#fff;opacity:.75}
+.rdTier{display:flex;flex-direction:column;gap:6px}.rdMo{display:flex;gap:6px;margin-top:6px}#menu #raid .rdMo button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:#0008;border:1px solid #ffffff22;border-radius:8px;padding:8px 6px;opacity:.6;cursor:pointer;color:inherit}#menu #raid .rdMo button b{font:14px "Russo One",sans-serif;letter-spacing:.08em;color:var(--c)}#menu #raid .rdMo button small{font-size:10.5px;opacity:.8}#menu #raid .rdMo button.on{opacity:1;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,transparent),#000a);box-shadow:0 0 0 1px var(--c)}
+#menu #raid .rdTier button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#0008;border:1px solid #ffffff1a;border-left:4px solid var(--c);padding:7px 10px;min-height:0;font:12px system-ui;color:#fff;opacity:.75}
 #menu #raid .rdTier button b{font:14px "Russo One",sans-serif;letter-spacing:.08em;color:var(--c)}#menu #raid .rdTier button small{font-size:10.5px;opacity:.75;line-height:1.3}
 #menu #raid .rdTier button.on{opacity:1;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent),#000a);box-shadow:0 0 0 1px var(--c)}#menu #raid .rdTier button.lk{opacity:.4}
 .rdPre{grid-column:1/-1}.rdPreR{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
