@@ -913,7 +913,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.26.1</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.26.2</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5585,7 +5585,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.26.1';
+const APPVER='0.26.2';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -6133,7 +6133,6 @@ function sgAdd(o){const r=o.r,x0=floor((o.x-r)/SGC),x1=floor((o.x+r)/SGC),z0=flo
 function addSO(x,z,r,h){const o={x,z,r,h:h||3};SO.push(o);sgAdd(o);return o}
 function sgNear(x,z,pad){const x0=floor((x-pad)/SGC),x1=floor((x+pad)/SGC),z0=floor((z-pad)/SGC),z1=floor((z+pad)/SGC);
  for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const a=SGR.get(i*1000+j);if(!a)continue;for(let q=0;q<a.length;q++){const s=a[q],dx=x-s.x,dz=z-s.z,m=s.r+pad;if(dx*dx+dz*dz<m*m)return true}}return false}
-function heroWellBlock(o){for(const h of HS){if(!h.hero)continue;const[lx,lz]=hLoc(h,o.x,o.z);if(!(abs(lz)<4.6&&lx>-4.4&&lx<.64))return;const nl=.64;o.x=h.x+nl*h.c+lz*h.s;o.z=h.z-nl*h.s+lz*h.c}}
 function collide(o,pad,skip){const a=SGR.get(floor(o.x/SGC)*1000+floor(o.z/SGC));hCollide(o,pad);if(o.t=='sol')heroWellBlock(o);if(a)for(const s of a){if(s.hs)continue;const dx=o.x-s.x,dz=o.z-s.z,d=hyp(dx,dz)||.01,m=s.r+pad;if(d<m){o.x=s.x+dx/d*m;o.z=s.z+dz/d*m}}
  for(const t of EN)if(t.t=='tank'){const dx=o.x-t.x,dz=o.z-t.z,d=hyp(dx,dz)||.01,m=4.2+pad;if(d<m&&t!==o){o.x=t.x+dx/d*m;o.z=t.z+dz/d*m}}
  for(const v of VEH)if(v!==skip&&v!==o&&!v.dead){const dx=o.x-v.x,dz=o.z-v.z,d=hyp(dx,dz)||.01,m=2.1+pad;if(d<m){o.x=v.x+dx/d*m;o.z=v.z+dz/d*m}}}
@@ -6157,59 +6156,119 @@ function house(x,z,ry,ru,bo){const b=bo||(ru?SB(z):new Bld()),y0=Hf0(x,z)-.3;b.b
  if(!ru){b.col=0x8a8880;b.box(1.5,fy*.5,.85,MAT.conc,0,fy*.25,Dp/2+.62);b.col=null}b.base=null;
  if(!ru){const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});const so=addSO(x,z,5.1,5.6);so.hs=1;houseReg({x,z,ry,y0,fy,hh:h,L,Dp,th,walls,ms,so,hits:0})}else if(!bo)addSO(x,z,5.1,3)}
 // ---- 0.22.25: Город — панельные многоэтажки; «hero» — здание с подъездом для штурма ----
-function flatHero(x,z,ry){const y0=Hf0(x,z)-.3,L=8.6,D=9.6,th=.3,thI=.15,Fh=3.02,S=[4.7,7.72,10.74],ROOF=13.76,TOPY=14.35;
- const tint=0xb8ad9a,cExt=MS({c:tint,r:.8,surf:'conc'}),cPart=MS({c:0xf0eee6,r:.92,surf:'conc'}),cSlab=MS({c:0x9aa0a8,r:.85,surf:'conc'}),cWin=MS({c:0xffe9a8,r:.5,em:0xffd970,ei:1.5,surf:'glass'}),cDark=MS({c:0x141414,r:.95}),cDoor=MS({c:0x6e4a26,r:.8,surf:'wood'}),cFurn=MS({c:0x5a4a38,r:.85,surf:'wood'}),cMet=MS({c:0x707a86,r:.6,m:.4});
- const b=SB(z);b.base=M4(x,y0,z,0,ry,0);b.col=null;
- const add=(geo,mat,lx,ly,lz,rx,ry2,rz)=>b.add(geo,mat,M4(lx,ly,lz,rx||0,ry2||0,rz||0));
- // плита пола лобби на отметке грунта (ly=.3)
- add(new T.BoxGeometry(L-.2,.6,D-.2),cSlab,0,0,0);
- // наружные стены (геометрия цельная, проёмы — только в логике hOpen)
- add(new T.BoxGeometry(L,TOPY,th),cExt,0,TOPY/2, D/2-th/2);
- add(new T.BoxGeometry(L,TOPY,th),cExt,0,TOPY/2,-D/2+th/2);
- add(new T.BoxGeometry(th,TOPY,D),cExt,-L/2+th/2,TOPY/2,0);
- add(new T.BoxGeometry(th,TOPY,D),cExt, L/2-th/2,TOPY/2,0);
- // крыша и парапет
- add(new T.BoxGeometry(L-.1,.26,D-.1),cSlab,0,ROOF-.13,0);
- add(new T.BoxGeometry(L+.3,.8,D+.3),cExt,0,TOPY+.4-.55,0);
- // плиты этажей — только восточная половина (запад = открытая шахта)
- for(const s of S){add(new T.BoxGeometry(3.48,.26,D-.2),cSlab,2.41,s-.13,0)}
- // окна — светящиеся плоскости на фасадах
- const win=(lx,lz,ry2,y)=>b.add(new T.PlaneGeometry(1.5,1.7),cWin,M4(lx,y,lz,0,ry2,0));
- for(const s of [.3,...S]){win(-1.6,-D/2-.02,PI,s+1.7);win(2.6,-D/2-.02,PI,s+1.7)}
- win(-L/2-.02,-1.6,-PI/2,S[0]+1.7);win(-L/2-.02,1.6,-PI/2,S[1]+1.7);win(-L/2-.02,-1.6,-PI/2,S[2]+1.7);
- win(L/2+.02,-1.6,PI/2,S[0]+1.7);win(L/2+.02,1.6,PI/2,S[1]+1.7);win(L/2+.02,-1.6,PI/2,S[2]+1.7);
- // вход (местный +z): тёмный проём
- b.add(new T.PlaneGeometry(1.3,2.3),cDark,M4(0,1.15,D/2+.02,0,0,0));
- // перегородка шахты по lx=+.52, двери на каждый этаж (lz=-2.2)
- add(new T.BoxGeometry(thI,ROOF,D-.4),cPart,.52,ROOF/2,0);
- // перегородка комнат по z=0 (восток): от .67 до L/2-.2
- const rx0=.67,rx1=L/2-.2,rcx=(rx0+rx1)/2,rlen=rx1-rx0;
- add(new T.BoxGeometry(rlen,ROOF,thI),cPart,rcx,ROOF/2,0);
- // двери на площадках — приоткрытые полотна
- for(const s of S){add(new T.BoxGeometry(.08,2.0,.9),cDoor,.62,s+1.1,-1.4,0,.85,0)}
- // лестничные марши: 4 пролёта по z (нити lx=-2.35 / lx=-.72)
- const flight=(yA,yB,lx,neg)=>{const N=13,z0=neg?4.35:-4.35,dz=neg?-8.7:8.7;for(let i=0;i<=N;i++){const t=i/N,ly=lerp(yA,yB,t);add(new T.BoxGeometry(1.55,.09,.5),cSlab,lx,ly-.05,z0+t*dz)}};
- flight(.3,S[0],-2.35,true);flight(S[0],S[1],-.72,false);flight(S[1],S[2],-2.35,true);flight(S[2],ROOF,-.72,false);
- // светильники в шахте
- const lm=MS({c:0xd8d8c0,em:0xfff2c8,ei:2.4});for(const wy of [2.5,S[0]+2.4,S[1]+2.4,S[2]+2.4]){add(new T.BoxGeometry(.5,.08,.5),lm,-1.55,wy,-1.4)}
- // мебель-кубы (укрытия)
- for(const s of S){add(new T.BoxGeometry(.9,.9,.9),cFurn,2.2,s+.45,-2.6);add(new T.BoxGeometry(.9,.9,.9),cFurn,3.1,s+.45,2.6);add(new T.BoxGeometry(.9,.9,.9),cFurn,1.5,s+.45,2.4)}
- const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});
- houseReg({x,z,ry,L,Dp:D,th:.28,L2:0,fy:0,hh:ROOF,y0,walls:[
-   [0, D/2-th/2, L, [{c:0,w:1.3,y0:0,y1:2.3,door:1}]],
-   [0,-D/2+th/2, L, []],
-   [1,-L/2+th/2, D, []],
-   [1, L/2-th/2, D, []],
-   [1, .52, D-.4, [
-     {c:-2.2,w:1.0,y0:S[0]+.02,y1:S[0]+2.06},
-     {c:-2.2,w:1.0,y0:S[1]+.02,y1:S[1]+2.06},
-     {c:-2.2,w:1.0,y0:S[2]+.02,y1:S[2]+2.06}],0],
-   [0, 0, rlen, [
-     {c:0,w:.95,y0:S[0]+.02,y1:S[0]+2.06},
-     {c:0,w:.95,y0:S[1]+.02,y1:S[1]+2.06},
-     {c:0,w:.95,y0:S[2]+.02,y1:S[2]+2.06}], rcx]
-  ],LV:[.3,S[0],S[1],S[2],ROOF],well:1,hero:1});
+// ---- 0.26.2: «Подъезд» — секция панельной пятиэтажки (как соседние): тамбур, марши с межэтажными площадками,
+// квартиры на каждом этаже, выход на крышу. Стены и перекрытия «знают» высоту: двери пропускают только на своём этаже,
+// окна — только для стрельбы. Пол под игроком — ближайшая поверхность не выше шага (0,6 м) над ним.
+function heroSignTex(){const c=mkC(256,128),x=c.getContext('2d');x.fillStyle='#1d3f7a';x.fillRect(0,0,256,128);x.strokeStyle='#e8e8e8';x.lineWidth=6;x.strokeRect(5,5,246,118);x.fillStyle='#f2f2f2';x.textAlign='center';x.font='bold 40px sans-serif';x.fillText('ПОДЪЕЗД 2',128,58);x.font='bold 30px sans-serif';x.fillText('кв. 21 – 40',128,104);const t=new T.CanvasTexture(c);t.anisotropy=4;return t}
+function flatHero(x,z,ry){const y0=Hf0(x,z)-.3,G=.3,F=[1.35,4.66,7.68,10.7,13.72],ROOF=16.74,PAR=.75,SH=2.6,IX=5.7,IZ=4.7,WX=1.6,ZB=-2.2,ZF=1.6;
+ const M=F.map((f,k)=>(f+(k<4?F[k+1]:ROOF))/2),TOP=k=>k<4?F[k+1]:ROOF;
+ const tint=0x8d939f,W=[],SU=[],SL=[];
+ const wall=(ax,off,a0,a1,yb,yt,th,ops,mat,col)=>W.push({ax,off,a0,a1,yb,yt,th,ops:ops||[],mat,col});
+ const surf=(x0,x1,z0,z1,ya,yb)=>SU.push({x0,x1,z0,z1,zl:min(z0,z1),zh:max(z0,z1),ya,yb:yb==null?ya:yb});
+ const slab=(x0,x1,z0,z1,y,t)=>SL.push({x0,x1,z0,z1,y,t:t||.22});
+ // ---- наружные стены: окна квартир по рядам соседних домов, окна лестницы — на межэтажных площадках ----
+ const AW=[-4.65,-2.75,2.75,4.65],front=[{c:0,w:1.3,y0:0,y1:2.5,door:1}],back=[];
+ for(let k=0;k<5;k++){for(const c of AW){front.push({c,w:1.1,y0:F[k]+.85,y1:F[k]+2.25});back.push({c,w:1.1,y0:F[k]+.85,y1:F[k]+2.25})}if(k<4)front.push({c:0,w:1.3,y0:M[k]+.9,y1:M[k]+2.1})}
+ wall(0, IZ+.15,-IX-.3,IX+.3,0,ROOF+PAR,.3,front,MAT.panel,tint);
+ wall(0,-IZ-.15,-IX-.3,IX+.3,0,ROOF+PAR,.3,back,MAT.panel,tint);
+ wall(1,-IX-.15,-IZ,IZ,0,ROOF+PAR,.3,[],MAT.panel,tint);wall(1,IX+.15,-IZ,IZ,0,ROOF+PAR,.3,[],MAT.panel,tint);
+ // ---- стены лестничной клетки: двери квартир на задних (этажных) площадках ----
+ for(const sx of[-1,1]){const dr=F.map(f=>({c:-3.45,w:.95,y0:f,y1:f+2.1,door:1}));wall(1,sx*(WX+.075),-IZ,IZ,0,ROOF,.15,dr,MAT.plaster,0xe9e4d6);
+  // перегородка «прихожая/кухня — комната» в каждой квартире
+  wall(0,.2,sx<0?-IX:WX+.15,sx<0?-WX-.15:IX,F[0],ROOF,.12,F.map(f=>({c:sx*2.6,w:.9,y0:f,y1:f+2.1,door:1})),MAT.plaster,0xc8b48e)}
+ // кладовка под маршем (боты и игрок не пролезают под лестницу)
+ wall(0,-.3,0,WX,0,1.4,.1,[],MAT.plank,0x6a5038);wall(1,0,-IZ,-.3,0,1.1,.08,[],MAT.plank,0x6a5038);
+ // будка выхода на крышу
+ wall(1,-WX-.075,ZB-.15,IZ,ROOF,ROOF+SH,.15,[],MAT.panel,tint);wall(1,WX+.075,ZB-.15,IZ,ROOF,ROOF+SH,.15,[],MAT.panel,tint);
+ wall(0,ZB-.075,-WX-.15,WX+.15,ROOF,ROOF+SH,.15,[{c:-.8,w:1.3,y0:ROOF-.1,y1:ROOF+2.2,door:1}],MAT.panel,tint);
+ wall(0,IZ+.15,-WX-.15,WX+.15,ROOF+PAR,ROOF+SH,.3,[{c:0,w:1,y0:ROOF+1.1,y1:ROOF+2}],MAT.panel,tint);
+ // ---- поверхности для ходьбы ----
+ surf(-WX,WX,ZF,IZ,G);surf(0,WX,-.3,ZF,G);                 // тамбур и закуток под маршем
+ surf(-1.6,1.6,IZ,IZ+1.7,G+.15);                             // крыльцо
+ surf(-WX,0,ZF,ZB,G,F[0]);                                   // первый марш: тамбур → 1-й этаж
+ for(let k=0;k<5;k++){surf(-WX,WX,-IZ,ZB,F[k]);surf(-WX,WX,ZF,IZ,M[k]);
+  surf(0,WX,ZB,ZF,F[k],M[k]);surf(-WX,0,ZF,ZB,M[k],TOP(k));
+  surf(-IX,-WX,-IZ,IZ,F[k]);surf(WX,IX,-IZ,IZ,F[k]);
+  slab(-WX,WX,-IZ,ZB,F[k]);slab(-WX,WX,ZF,IZ,M[k]);slab(-IX,-WX,-IZ,IZ,F[k],.25);slab(WX,IX,-IZ,IZ,F[k],.25)}
+ surf(-IX,-WX,-IZ,IZ,ROOF);surf(WX,IX,-IZ,IZ,ROOF);surf(-WX,WX,-IZ,ZB,ROOF);
+ slab(-IX,-WX,-IZ,IZ,ROOF,.3);slab(WX,IX,-IZ,IZ,ROOF,.3);slab(-WX,WX,-IZ,ZB,ROOF,.3);slab(-WX-.15,WX+.15,ZB-.15,IZ+.3,ROOF+SH,.2);
+ // ---- геометрия ----
+ const b=new Bld();b.base=M4(x,y0,z,0,ry,0);const box=(w,h,l,mat,px,py,pz,col,rx)=>{b.col=col==null?null:col;b.box(w,h,l,mat,px,py,pz,rx||0)};
+ for(const w of W){const add=(ca,cy,sa,sy)=>w.ax?box(w.th,sy,sa,w.mat,w.off,cy,ca,w.col):box(sa,sy,w.th,w.mat,ca,cy,w.off,w.col);
+  const cols=new Map();for(const o of w.ops){const k=o.c+'|'+o.w;if(!cols.has(k))cols.set(k,{c:o.c,w:o.w,r:[]});cols.get(k).r.push([max(w.yb,o.y0),min(w.yt,o.y1)])}
+  const seg=(a0,a1,q0,q1)=>{if(a1-a0>.01&&q1-q0>.01)add((a0+a1)/2,(q0+q1)/2,a1-a0,q1-q0)};let a=w.a0;
+  for(const c of [...cols.values()].sort((p,q)=>p.c-q.c)){const l=c.c-c.w/2,r=c.c+c.w/2;seg(a,l,w.yb,w.yt);c.r.sort((p,q)=>p[0]-q[0]);let yy=w.yb;for(const[q0,q1]of c.r){seg(l,r,yy,q0);yy=max(yy,q1)}seg(l,r,yy,w.yt);a=r}
+  seg(a,w.a1,w.yb,w.yt)}
+ // рамы и отливы окон, швы панелей
+ for(const w of W)if(w.mat===MAT.panel&&!w.ax&&abs(w.off)>4)for(const o of w.ops){if(o.door)continue;const fz=w.off+Math.sign(w.off)*.16,cy=(o.y0+o.y1)/2,hh=o.y1-o.y0;
+  box(o.w+.1,.07,.08,MAT.plain,o.c,o.y1-.03,fz,0xe8e6df);box(o.w+.1,.07,.08,MAT.plain,o.c,o.y0+.03,fz,0xe8e6df);box(.07,hh,.08,MAT.plain,o.c-o.w/2,cy,fz,0xe8e6df);box(.07,hh,.08,MAT.plain,o.c+o.w/2,cy,fz,0xe8e6df);box(.05,hh,.06,MAT.plain,o.c,cy,fz,0xe8e6df);
+  box(o.w+.2,.05,.22,MAT.metal,o.c,o.y0-.02,w.off+Math.sign(w.off)*.24,0x9aa0a6)}
+ for(const sz of[-1,1]){const fz=sz*(IZ+.31);for(const f of[...F,ROOF]){if(sz<0)box(IX*2+.6,.05,.03,MAT.metal,0,f-.12,fz,0x2a2c30);else for(const s2 of[-1,1])box(IX+.3-.72,.05,.03,MAT.metal,s2*(IX+.3+.72)/2,f-.12,fz,0x2a2c30)}
+  for(const sx of[-3.7,-1.75,1.75,3.7])box(.05,ROOF+PAR-.1,.03,MAT.metal,sx,(ROOF+PAR)/2,fz,0x2a2c30)}
+ // цоколь
+ box(IX*2+.7,1.25,.12,MAT.conc,0,.62,-IZ-.36,0x6c6a64);box(IX-.6,1.25,.12,MAT.conc,-(IX+.35+.65)/2-.02,.62,IZ+.36,0x6c6a64);box(IX-.6,1.25,.12,MAT.conc,(IX+.35+.65)/2+.02,.62,IZ+.36,0x6c6a64);
+ // крыльцо, козырёк, дверь, домофон, лампа, табличка
+ box(3.2,.3,1.7,MAT.conc,0,.3,IZ+1.15,0x8a8780);box(3.2,.15,.35,MAT.conc,0,.08,IZ+2.15,0x7d7a73);
+ box(3.4,.16,1.75,MAT.conc,0,2.83,IZ+1.15,0x9a978f);for(const s of[-1,1]){box(.06,.06,1.6,MAT.metal,s*1.5,2.68,IZ+1.1,0x3a3c40,.38)}
+ box(1.24,2.2,.06,MAT.paint,1.38,1.42,IZ+.36,0x4a2a20);box(.06,.06,.1,MAT.metal,1.0,1.4,IZ+.42,0xb8b8b0);
+ box(.2,.32,.06,MAT.metal,-.95,1.5,IZ+.33,0x2c2e30);box(.1,.08,.02,MAT.lit,-.95,1.6,IZ+.37,null);
+ box(.34,.12,.18,MAT.lit,0,2.65,IZ+.4,null);
+ b.col=null;b.add(new T.PlaneGeometry(1.1,.55),MS({map:heroSignTex(),r:.7}),M4(0,3.35,IZ+.32,0,0,0));
+ // лавочка и урна у подъезда
+ box(1.8,.06,.4,MAT.plank,-3.3,.75,IZ+1.4,0x7a5a3a);box(1.8,.3,.05,MAT.plank,-3.3,1.0,IZ+1.2,0x7a5a3a);for(const s of[-1,1])box(.06,.45,.4,MAT.metal,-3.3+s*.8,.52,IZ+1.4,0x2a2c30);
+ b.col=0x3a4038;b.cyl(.2,.17,.6,MAT.metal,2.6,.6,IZ+1.0,'y',10);
+ // балконы на заднем фасаде (2–5 этажи)
+ for(let k=1;k<5;k++)for(const c of[-4.65,4.65]){const by=F[k];box(2.3,.14,1.1,MAT.conc,c,by-.07,-IZ-.85,0x8c8a84);box(2.3,1.0,.05,MAT.paint,c,by+.5,-IZ-1.38,k%2?0xb9b4a6:0x7c8a7a);for(const s of[-1,1])box(.05,1.0,1.1,MAT.paint,c+s*1.15,by+.5,-IZ-.85,k%2?0xb9b4a6:0x7c8a7a)}
+ // подвал/фундамент под квартирами 1-го этажа
+ for(const sx of[-1,1])box(IX-WX-.15,F[0]-.27,IZ*2,MAT.conc,sx*(IX+WX+.15)/2,(F[0]-.25)/2,0,0x55534e);
+ // перекрытия и площадки
+ for(const s of SL)box(s.x1-s.x0,s.t,s.z1-s.z0,MAT.conc,(s.x0+s.x1)/2,s.y-s.t/2,(s.z0+s.z1)/2,0xa4a49c);
+ box(WX*2,.3,IZ-ZF+.3,MAT.conc,0,G-.15,(ZF+IZ)/2,0x77726a);box(WX,.3,ZF+.3,MAT.conc,WX/2,G-.15,(ZF-.3)/2,0x77726a);
+ // марши: ступени + косоур + перила
+ const flight=(x0,x1,za,zb,ya,yb)=>{const N=max(5,Math.round((yb-ya)/.17)),dz=(zb-za)/N,dy=(yb-ya)/N,w=x1-x0,cx=(x0+x1)/2;
+  for(let i=0;i<N;i++)box(w,dy+.02,abs(dz)+.01,MAT.conc,cx,ya+dy*(i+1)-dy/2,za+dz*(i+.5),0x9c9a92);
+  const L=hyp(zb-za,yb-ya),ang=-atan2(yb-ya,zb-za);box(w,.16,L,MAT.conc,cx,(ya+yb)/2-.2,(za+zb)/2,0x8e8c85,ang);
+  const rx=abs(x0)<abs(x1)?x0+.06*Math.sign(x1-x0):x1-.06*Math.sign(x1-x0),ry2=(ya+yb)/2+.9;box(.05,.05,L,MAT.plank,rx,ry2,(za+zb)/2,0x5a3a22,ang);
+  for(let i=0;i<=4;i++){const t=i/4;box(.025,.9,.025,MAT.metal,rx,lerp(ya,yb,t)+.45,lerp(za,zb,t),0x2c3a30)}
+  // окраска стен лестницы (низ — краска, верх — побелка) вдоль марша
+  const wx=abs(x0)>abs(x1)?x0:x1,sg=Math.sign(wx);box(.02,1.45,L,MAT.plaster,wx-sg*.012,(ya+yb)/2+.72,(za+zb)/2,0x4d6e62,ang)};
+ flight(-WX,0,ZF,ZB,G,F[0]);for(let k=0;k<5;k++){flight(0,WX,ZB,ZF,F[k],M[k]);flight(-WX,0,ZF,ZB,M[k],TOP(k))}
+ // покраска стен на площадках, почтовые ящики, батарея, лампы
+ const band=(x0,x1,z0,z1,y)=>{for(const sx of[-1,1])box(.02,1.45,z1-z0,MAT.plaster,sx*(WX-.012),y+.72,(z0+z1)/2,0x4d6e62)};
+ band(-WX,WX,ZF,IZ,G);for(let k=0;k<5;k++){for(const sx of[-1,1]){box(.02,1.45,.75,MAT.plaster,sx*(WX-.012),F[k]+.72,-IZ+.375,0x4d6e62);box(.02,1.45,.75,MAT.plaster,sx*(WX-.012),F[k]+.72,ZB-.375,0x4d6e62)}band(-WX,WX,ZF,IZ,M[k]);box(WX*2,1.45,.02,MAT.plaster,0,F[k]+.72,-IZ+.012,0x4d6e62)}
+ for(let i=0;i<4;i++)for(let j=0;j<3;j++)box(.06,.22,.34,MAT.paint,-WX+.04,1.25+j*.24,2.3+i*.37,[0x5f6f5a,0x7a6a4a,0x4f5f70][(i+j)%3]);
+ box(.12,.55,.9,MAT.metal,WX-.08,.75,3.6,0xc8c4b8);
+ const lm=MS({c:0xd8d8c0,em:0xfff2c8,ei:2.2});b.col=null;b.box(.32,.1,.32,lm,0,M[0]-.28,3.2);for(let k=0;k<5;k++){b.box(.28,.28,.1,lm,0,F[k]+2.2,-IZ+.06);b.box(.28,.28,.1,lm,.9,M[k]+2.2,IZ-.06)}
+ // двери квартир (обитые дерматином, приоткрыты внутрь) и номера
+ for(let k=0;k<5;k++)for(const sx of[-1,1]){box(.9,2.05,.06,MAT.plank,sx*(WX+.62),F[k]+1.03,-3.45-.5,0x5a2e24);box(.02,.14,.2,MAT.plain,sx*(WX-.01),F[k]+2.3,-3.45,0xd8d0b8)}
+ // квартиры: линолеум, обои, мебель-укрытия
+ for(let k=0;k<5;k++)for(const sx of[-1,1]){const f=F[k],cx=sx*(IX+WX)/2;box(IX-WX-.2,.02,IZ*2-.1,MAT.plank,cx,f+.012,0,[0x7a5a3a,0x6a6a5a,0x8a6a4a][k%3]);
+  box(.9,.85,.6,MAT.plain,sx*4.9,f+.43,-4.2,0xe8e8e2);box(.6,1.7,.6,MAT.plain,sx*5.25,f+.85,-1.4,0xf0f0ea);box(1.2,.75,.8,MAT.plank,sx*3.3,f+.38,-2.0,0x8a6a48);
+  box(2.0,.45,.85,MAT.plaster,sx*4.4,f+.25,3.9,[0x5a3a3a,0x3a4a5a,0x4a5a3a][(k+(sx>0))%3]);box(2.0,.45,.2,MAT.plaster,sx*4.4,f+.65,4.25,[0x5a3a3a,0x3a4a5a,0x4a5a3a][(k+(sx>0))%3]);
+  box(.6,2.0,1.6,MAT.plank,sx*5.35,f+1.0,1.5,0x6a4a30);box(.9,.5,.45,MAT.plank,sx*2.4,f+.25,2.9,0x3a2a20)}
+ const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});
+ if(Q>0){const pl=new T.PointLight(C(0xffc07a),1.1,9,2);pl.position.set(x+sin(ry)*3.6,y0+2.3,z+cos(ry)*3.6);sc.add(pl)}
+ const h={x,z,ry,y0,L:IX*2+.6,Dp:IZ*2+.6,th:.3,fy:G,hh:ROOF,walls:[],W,SU,SL,v2:1,hero:1,roofY:ROOF,F,M,c:cos(ry),s:sin(ry),dead:0,segs:[]};HS.push(h);
+ const x0=floor((x-10)/SGC),x1=floor((x+10)/SGC),z0=floor((z-10)/SGC),z1=floor((z+10)/SGC);for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const k=i*1000+j;let a=HGR.get(k);if(!a)HGR.set(k,a=[]);a.push(h)}
  return b}
+// пол под точкой: самая высокая поверхность не выше шага над «ногами»
+function heroFloor(h,x,z,y){const[lx,lz]=hLoc(h,x,z);if(abs(lx)>6.4||lz<-5.4||lz>6.6)return null;const ry=(hHint&&hHint.y!=null?hHint.y:y)-h.y0;let best=null;
+ for(const s of h.SU){if(lx<s.x0-.02||lx>s.x1+.02||lz<s.zl-.02||lz>s.zh+.02)continue;const t=s.z1==s.z0?0:clamp((lz-s.z0)/(s.z1-s.z0),0,1),hy=s.ya+(s.yb-s.ya)*t;if(hy<=ry+.6&&(best==null||hy>best))best=hy}
+ return best==null?null:max(y,h.y0+best)}
+function heroPass(w,al,uy){let segs=[[w.a0,w.a1]];for(const q of w.ops){if(!(q.y0<=uy+.45&&q.y1>=uy+1.55))continue;const l=q.c-q.w/2,r=q.c+q.w/2,n=[];for(const[s0,s1]of segs){if(r<=s0||l>=s1){n.push([s0,s1]);continue}if(l>s0)n.push([s0,l]);if(r<s1)n.push([r,s1])}segs=n}return segs}
+function heroCollide(h,o,pad){let[lx,lz]=hLoc(h,o.x,o.z);const ex=h.L/2+.2,ez=h.Dp/2+.2;
+ if(pad>1){if(abs(lx)<ex+pad&&abs(lz)<ez+pad){const px=ex+pad-abs(lx),pz=ez+pad-abs(lz);if(px<pz)lx=Math.sign(lx||1)*(ex+pad);else lz=Math.sign(lz||1)*(ez+pad)}else return}
+ else{if(abs(lx)>ex+1||abs(lz)>ez+1)return;const uy=(o===P?P.py:Hf(o.x,o.z))-h.y0,p=min(pad,.28);
+  for(const w of h.W){if(uy+1.6<w.yb||uy+.35>w.yt)continue;const R0=w.th/2+p,al=w.ax?lz:lx,pe=(w.ax?lx:lz)-w.off;if(abs(pe)>R0+.05||al<w.a0-R0||al>w.a1+R0)continue;
+   for(const[s0,s1]of heroPass(w,al,uy)){if(s1-s0<=.01)continue;const a2=w.ax?lz:lx,p2=(w.ax?lx:lz)-w.off,ca=clamp(a2,s0,s1),dd=hyp(a2-ca,p2);if(dd<R0){const nx=dd>1e-4?(a2-ca)/dd:0,ny=dd>1e-4?p2/dd:(p2>=0?1:-1),k=R0-dd,na=a2+nx*k,np=w.off+p2+ny*k;if(w.ax){lz=na;lx=np}else{lx=na;lz=np}}}}}
+ o.x=h.x+lx*h.c+lz*h.s;o.z=h.z-lx*h.s+lz*h.c}
+function heroHit(h,lx,ly,lz){for(const w of h.W){const al=w.ax?lz:lx,pe=(w.ax?lx:lz)-w.off;if(abs(pe)<w.th/2+.1&&al>=w.a0-.05&&al<=w.a1+.05&&ly>=w.yb&&ly<=w.yt&&!hOpen(h,w.ops,al,ly))return true}
+ for(const s of h.SL)if(lx>=s.x0&&lx<=s.x1&&lz>=s.z0&&lz<=s.z1&&ly<=s.y+.02&&ly>=s.y-s.t)return true;return false}
+function heroBlock(h,la,lza,lb,lzb,ay,by){for(const w of h.W){const pa=w.ax?la:lza,pb=w.ax?lb:lzb;if((pa-w.off)*(pb-w.off)>0||pa==pb)continue;const t=(w.off-pa)/(pb-pa),al=(w.ax?lza:la)+t*((w.ax?lzb:lb)-(w.ax?lza:la));if(al<w.a0-.05||al>w.a1+.05)continue;const ly=ay+t*(by-ay)-h.y0;if(ly>=w.yb&&ly<=w.yt&&!hOpen(h,w.ops,al,ly))return true}
+ if(abs(by-ay)>1e-4)for(const s of h.SL){const sy=h.y0+s.y-s.t/2;if((ay-sy)*(by-sy)>=0)continue;const t=(sy-ay)/(by-ay),px=la+(lb-la)*t,pz=lza+(lzb-lza)*t;if(px>=s.x0&&px<=s.x1&&pz>=s.z0&&pz<=s.z1)return true}return false}
+// боты не лезут на лестницу: внизу им доступны только тамбур и закуток под маршем
+function heroWellBlock(o){for(const h of HS){if(!h.v2)continue;let[lx,lz]=hLoc(h,o.x,o.z);if(abs(lx)>1.7||lz<-4.8||lz>1.6)continue;if(lx>=.2&&lz>=-.2)continue;if(lz>=-.2)lx=.2;else lz=1.62;o.x=h.x+lx*h.c+lz*h.s;o.z=h.z-lx*h.s+lz*h.c}}
+function heroL2W(lx,lz){const h=HS.find(h=>h.hero);if(!h)return[16-lz,-56+lx];return[h.x+lx*h.c+lz*h.s,h.z-lx*h.s+lz*h.c]}
 function flat(x,z,ry,len,dep,fl,hero){const y0=Hf0(x,z)-.3,L=len,D=dep,th=.3,Fh=3.02,GF=3.6,b=SB(z),H=1.1+GF+fl*Fh;
  const tint=[0xa9a49a,0x9298a6,0xb3aa90,0x8d939f][abs(floor(x*.7+z*.31))%4];
  b.base=M4(x,y0,z,0,ry,0);
@@ -7632,7 +7691,7 @@ const MAPS=[
   tr:[zig(-32,-8,-44.6,.6),zig(8,32,-44.6,.6),zig(-32,-8,-104.6,.6),zig(8,32,-104.6,.6),zig(-32,-8,16.6,.6),zig(8,32,16.6,.6)],dug:[[-20,-48,0],[22,-108,.2],[18,8,PI]],veh:[[8,46,0,0],[-12,42,.3,1],[15,40,-.2,2]],mines:[[-46,-92,-14,-76,20],[14,-92,46,-76,20],[-42,-160,-14,-142,14]],teeth:0,barrels:12}},
  {n:'Зимняя деревня',d:'Снег, метель и мороз. Следы видно, противника — не всегда',col:'#d3dadf',snow:1,grass:.5,lay:{houses:[[-22,-6,.1],[24,-28,-.2],[-26,-48,0,1],[26,-74,.1],[-24,-104,-.2],[30,-128,0,1],[-20,-142,.3],[28,32,0],[-28,22,.1],[42,-58,.4],[-42,-22,-.3]],
   bags:VILLAGE.bags,crates:VILLAGE.crates,cars:[[-4,-45,.3],[4,-95,-.4]],trucks:[[-9,18,.1,1],[9,-20,-.1,0],[10,-85,0,1],[-10,-115,.1,0]],hedge:VILLAGE.hedge,tr:[zig(-34,-12,11,.9),zig(12,34,10,.9),zig(-16,-8,-20,.7)],tower:[[-38,2]],veh:[[8,46,0,0],[-14,34,.4,1],[16,36,-.25,2]],mines:[[-52,-92,-32,-72,12]]}},
- {n:'Город',d:'Панельки и дворы. На «Штурме подъезда»: синие в подъезде — флаг на крыше, лестница внутри',col:'#43464d',city:1,trees:.55,lay:{heroFlat:[16,-56,-PI/2],flats:[[17,46,-PI/2,18,10,5],[-16,46,PI/2,18,10,5],[-22,12,PI/2,24,10,9],[22,4,-PI/2,20,10,5],[-21,-46,PI/2,26,11,9],[-19,-100,PI/2,20,10,9],[23,-112,-PI/2,22,11,9],[-17,-148,PI/2,16,9,5]],
+ {n:'Город',d:'Панельки и дворы. На «Штурме подъезда»: синие в подъезде — флаг на крыше, лестница внутри',col:'#43464d',city:1,trees:.55,lay:{heroFlat:[16,-56,-PI/2],flats:[[16,-71,-PI/2,18,10,4],[16,-44,-PI/2,12,10,4],[17,46,-PI/2,18,10,5],[-16,46,PI/2,18,10,5],[-22,12,PI/2,24,10,9],[22,4,-PI/2,20,10,5],[-21,-46,PI/2,26,11,9],[-19,-100,PI/2,20,10,9],[23,-112,-PI/2,22,11,9],[-17,-148,PI/2,16,9,5]],
   houses:[[-24,-76,.35,1]],bags:[[-3,-36,.2],[4,-42,.3],[-5,-49,.2],[6,-66,.1],[-6,-66,0],[7,-35,.4],[-2.8,-73,.2],[-7,-52,.5],[5.2,-48.5,.5],[-4.6,-58,.3]],crates:[[-4,-40],[5,-70]],
   cars:[[-4,-14,.3],[4.6,-30,1.7],[-4.6,-44,-.4],[4.4,-38,.8],[4.2,-78,2.2],[-4.5,-120,.6],[-4.4,20,2.8],[4.6,-52,1.9],[-5,-62,.4]],
   trucks:[[-7,-140,.1,1],[8,-96,.2,0]],hedge:[[-2.6,-88],[3,-88.6]],
@@ -7776,7 +7835,7 @@ function drawMap(cx,m,W,H){const B=m.mb||{x0:-520,z0:-670,w:1040,h:1140},X=x=>(x
  for(const sd of[-1,1])for(let z=80;z>-180;z-=5)tree(sd*(47+hsh(z|0,sd,5)*4),z);(m.belts||[]).forEach(([bz,x0,x1])=>{for(let x=x0;x<x1;x+=5)if(abs(x)>11)tree(x,bz+hsh(x|0,bz|0,6)*3)});
  (l.mines||[]).forEach(([x0,z0,x1,z1])=>{cx.fillStyle='rgba(200,30,20,.3)';cx.fillRect(X(x0),Z(z0),(x1-x0)*S,(z1-z0)*S);cx.strokeStyle='#d03020';cx.lineWidth=max(1,S);cx.strokeRect(X(x0),Z(z0),(x1-x0)*S,(z1-z0)*S)});
  const rect=(x,z,ry,w,d,c)=>{cx.save();cx.translate(X(x),Z(z));cx.rotate(-ry);cx.fillStyle=c;cx.fillRect(-w*S/2,-d*S/2,w*S,d*S);cx.restore()};
- (l.roads||[]).forEach(a=>rect(a[0],a[1],a[2],a[3],a[4],'#33343a'));(l.flats||[]).forEach(a=>rect(a[0],a[1],a[2],a[3],a[4],a[6]?'#39404e':'#404653'));(l.pod?(()=>{const[px,pz]=l.pod;cx.fillStyle='#ffd24a';cx.beginPath();cx.arc(X(px),Z(pz),max(4,5.5*S),0,TAU);cx.fill();cx.fillStyle='#111';cx.font='bold '+max(9,11*S)+'px sans-serif';cx.textAlign='center';cx.fillText('П',X(px),Z(pz)+max(3.5,4*S))})():0);l.houses.forEach(a=>rect(a[0],a[1],a[2],8,6,a[3]?'#5e5348':m.snow?'#f4f4f0':'#a8998a'));(l.wh||[]).forEach(a=>rect(a[0],a[1],a[2],a[3],a[4],a[6]?'#6a6a66':'#9aa0a8'));(l.cont||[]).forEach(a=>rect(a[0],a[1],a[2],2.4,6,['#2f5a8a','#8a3a2a','#3a6a3a','#b08a3a'][a[3]]));
+ (l.roads||[]).forEach(a=>rect(a[0],a[1],a[2],a[3],a[4],'#33343a'));(l.flats||[]).forEach(a=>rect(a[0],a[1],a[2],a[3],a[4],a[6]?'#39404e':'#404653'));if(l.heroFlat)rect(l.heroFlat[0],l.heroFlat[1],l.heroFlat[2],12.6,10.6,'#404653');(l.pod?(()=>{const[px,pz]=l.pod;cx.fillStyle='#ffd24a';cx.beginPath();cx.arc(X(px),Z(pz),max(4,5.5*S),0,TAU);cx.fill();cx.fillStyle='#111';cx.font='bold '+max(9,11*S)+'px sans-serif';cx.textAlign='center';cx.fillText('П',X(px),Z(pz)+max(3.5,4*S))})():0);l.houses.forEach(a=>rect(a[0],a[1],a[2],8,6,a[3]?'#5e5348':m.snow?'#f4f4f0':'#a8998a'));(l.wh||[]).forEach(a=>rect(a[0],a[1],a[2],a[3],a[4],a[6]?'#6a6a66':'#9aa0a8'));(l.cont||[]).forEach(a=>rect(a[0],a[1],a[2],2.4,6,['#2f5a8a','#8a3a2a','#3a6a3a','#b08a3a'][a[3]]));
  (l.silo||[]).concat(l.tower||[]).forEach(a=>{cx.fillStyle='#c8c4ba';cx.beginPath();cx.arc(X(a[0]),Z(a[1]),3*S,0,TAU);cx.fill()});(l.fence||[]).forEach(a=>{cx.strokeStyle='#b8b4aa';cx.lineWidth=max(1,S*.8);cx.beginPath();cx.moveTo(X(a[0]),Z(a[1]));cx.lineTo(X(a[2]),Z(a[3]));cx.stroke()});
  (l.tr||[]).forEach(pl=>{cx.strokeStyle=m.snow?'#6a5a48':'#3a2a18';cx.lineWidth=max(1.5,S*2.2);cx.beginPath();pl.forEach((q,i)=>i?cx.lineTo(X(q[0]),Z(q[1])):cx.moveTo(X(q[0]),Z(q[1])));cx.stroke()});l.bags.forEach(a=>rect(a[0],a[1],a[2],5,1.2,'#c8b48a'));(l.dug||[]).forEach(a=>rect(a[0],a[1],a[2],4,4,'#5a4630'));l.trucks.forEach(a=>rect(a[0],a[1],a[2],2.4,7.6,'#3a3f2c'));l.cars.forEach(a=>rect(a[0],a[1],a[2],1.8,4.2,'#4a3a30'));
  cx.fillStyle='#e8d040';cx.fillRect(X(SUPP[0])-2,Z(SUPP[1])-2,4,4);(l.veh||[]).forEach(a=>rect(a[0],a[1],a[2],1.8,3.9,'#9fc46a'));
@@ -8264,7 +8323,7 @@ function hOpen(h,ops,al,ly){for(const o of ops)if(abs(al-o.c)<o.w/2&&ly>o.y0&&ly
 var hHint=null,HERO_H=null;
 function inWell(h,lx,lz){return h.well&&lx<.55&&abs(lz)<4.55}
 function flightFor(h,ry){for(let i=0;i<h.LV.length-1;i++){if(ry<=h.LV[i+1]+.3)return i}return h.LV.length-2}
-function hfloor(x,z,y){const a=hCell(x,z);if(!a)return y;for(const h of a){const[lx,lz]=hLoc(h,x,z);if(abs(lx)<h.L/2+.2&&abs(lz)<h.Dp/2+.2){
+function hfloor(x,z,y){const a=hCell(x,z);if(!a)return y;for(const h of a){if(h.v2){const r=heroFloor(h,x,z,y);if(r!=null)return r;continue}const[lx,lz]=hLoc(h,x,z);if(abs(lx)<h.L/2+.2&&abs(lz)<h.Dp/2+.2){
   if(h.LV){const ry=(hHint&&hHint.y!=null?hHint.y:y)-h.y0;
    if(inWell(h,lx,lz)){const n=h.LV.length-1,ramp=k=>{const z0=k%2?-4.3:4.3,z1=k%2?4.3:-4.3;const t=clamp((lz-z0)/(z1-z0),0,1);return lerp(h.LV[k],h.LV[k+1],t)};
     let k=null;if(hHint&&hHint.k!=null&&hHint.k<n){if(abs(ry-ramp(hHint.k))<1.6)k=hHint.k}
@@ -8276,21 +8335,21 @@ function hfloor(x,z,y){const a=hCell(x,z);if(!a)return y;for(const h of a){const
  if(!h.dead&&abs(lx)<.75&&lz>=h.Dp/2+.2&&lz<h.Dp/2+1.05)return max(y,h.y0+h.fy*.5)}return y}
 function inHouse(x,z){const a=hCell(x,z);if(a)for(const h of a){if(h.dead)continue;const[lx,lz]=hLoc(h,x,z);if(abs(lx)<h.L/2&&abs(lz)<h.Dp/2)return h}return null}
 // push a unit out of walls (door gaps stay walkable); big pads (vehicles) treat the house as a solid box
-function hCollide(o,pad){const a=hCell(o.x,o.z);if(!a)return;for(const h of a){if(h.dead)continue;let[lx,lz]=hLoc(h,o.x,o.z);const ex=h.L/2+.2,ez=h.Dp/2+.2;
+function hCollide(o,pad){const a=hCell(o.x,o.z);if(!a)return;for(const h of a){if(h.dead)continue;if(h.v2){heroCollide(h,o,pad);continue}let[lx,lz]=hLoc(h,o.x,o.z);const ex=h.L/2+.2,ez=h.Dp/2+.2;
   if(pad>1){if(abs(lx)<ex+pad&&abs(lz)<ez+pad){const px=ex+pad-abs(lx),pz=ez+pad-abs(lz);if(px<pz)lx=Math.sign(lx||1)*(ex+pad);else lz=Math.sign(lz||1)*(ez+pad)}else continue}
   else{if(abs(lx)>ex+pad+.3||abs(lz)>ez+pad+.3)continue;const p=min(pad,.28),R0=h.th/2+p;h.walls.forEach(([ax,off,,,ctr0],wi)=>{const ct=ctr0||0;for(const[s0,s1]of h.segs[wi]){if(s1-s0<=.01)continue;const al=(ax?lz:lx)-ct,pe=(ax?lx:lz)-off,ca=clamp(al,s0,s1),dd=hyp(al-ca,pe);if(dd<R0){const nx=dd>1e-4?(al-ca)/dd:0,ny=dd>1e-4?pe/dd:(pe>=0?1:-1),k=R0-dd,na=al+nx*k,np=off+pe+ny*k;if(ax){lz=na+ct;lx=np}else{lx=na+ct;lz=np}}}})}
   o.x=h.x+lx*h.c+lz*h.s;o.z=h.z-lx*h.s+lz*h.c}}
 // point inside solid house parts (walls outside openings, roof)
-function hHit(x,y,z){const a=hCell(x,z);if(!a)return false;for(const h of a){if(h.dead)continue;const[lx,lz]=hLoc(h,x,z);if(abs(lx)>h.L/2+.4||abs(lz)>h.Dp/2+.4)continue;const ly=y-h.y0,top=h.LV?h.LV[h.LV.length-1]:h.fy+h.hh;
+function hHit(x,y,z){const a=hCell(x,z);if(!a)return false;for(const h of a){if(h.dead)continue;const[lx,lz]=hLoc(h,x,z);if(h.v2){if(abs(lx)<6.6&&lz>-5.6&&lz<6.8&&heroHit(h,lx,y-h.y0,lz))return true;continue}if(abs(lx)>h.L/2+.4||abs(lz)>h.Dp/2+.4)continue;const ly=y-h.y0,top=h.LV?h.LV[h.LV.length-1]:h.fy+h.hh;
   if(ly>=top){if(abs(lx)<h.L/2+.35&&ly<top+1.9*max(0,1-abs(lz)/(h.Dp/2+.3))+.05)return true;continue}if(ly<h.fy)return true;
   if(h.LV)for(let i=1;i<h.LV.length-1;i++){const s=h.LV[i];if(ly>s-.26&&ly<=s+.02){if(inWell(h,lx,lz))continue;return true}}
   for(const[ax,off,len,ops,ctr0]of h.walls){const ct=ctr0||0;const al=(ax?lz:lx)-ct,pe=(ax?lx:lz)-off;if(abs(pe)<h.th/2+.14&&abs(al)<=len/2+.12&&!hOpen(h,ops,al,ly))return true}}return false}
 // does the straight line A→B cross a solid wall? (exact plane test — samples would skip thin walls)
-function hBlock(ax_,ay,az,bx,by,bz){for(const h of HS){if(h.dead)continue;const mx=(ax_+bx)/2,mz=(az+bz)/2,hl=hyp(bx-ax_,bz-az)/2;if(hyp(mx-h.x,mz-h.z)>hl+6)continue;const[la,lza]=hLoc(h,ax_,az),[lb,lzb]=hLoc(h,bx,bz);
+function hBlock(ax_,ay,az,bx,by,bz){for(const h of HS){if(h.dead)continue;const mx=(ax_+bx)/2,mz=(az+bz)/2,hl=hyp(bx-ax_,bz-az)/2;if(hyp(mx-h.x,mz-h.z)>hl+(h.v2?9:6))continue;const[la,lza]=hLoc(h,ax_,az),[lb,lzb]=hLoc(h,bx,bz);if(h.v2){if(heroBlock(h,la,lza,lb,lzb,ay,by))return true;continue}
   for(const[wx,off,len,ops,ctr0]of h.walls){const ct=ctr0||0;const pa=wx?la:lza,pb=wx?lb:lzb;if((pa-off)*(pb-off)>0||pa==pb)continue;const t=(off-pa)/(pb-pa),alA=(wx?lza:la)-ct,alB=(wx?lzb:lb)-ct,al=alA+t*(alB-alA);if(abs(al)>len/2+.12)continue;const ly=ay+t*(by-ay)-h.y0;if(ly>h.fy&&ly<(h.LV?h.LV[h.LV.length-1]:h.fy+h.hh)&&!hOpen(h,ops,al,ly))return true}
   if(h.LV&&abs(by-ay)>1e-4){for(let i=1;i<h.LV.length-1;i++){const sy=h.y0+h.LV[i]-.13;if((ay-sy)*(by-sy)>=0)continue;const t=(sy-ay)/(by-ay),px=ax_+(bx-ax_)*t,pz=az+(bz-az)*t,ll=hLoc(h,px,pz);if(abs(ll[0])<h.L/2&&abs(ll[1])<h.Dp/2&&!inWell(h,ll[0],ll[1]))return true}}}return false}
 // explosions damage houses: two drone/shell hits bring one down
-function houseBlast(q,r){if(!HS.length)return;const w=r>=5.5?1:r>=3?.34:.2;for(const h of HS){if(h.dead)continue;if(hyp(q.x-h.x,q.z-h.z)>8)continue;const[lx,lz]=hLoc(h,q.x,q.z);if(abs(lx)>h.L/2+1.6||abs(lz)>h.Dp/2+1.6||q.y>h.y0+h.fy+h.hh+3)continue;
+function houseBlast(q,r){if(!HS.length)return;const w=r>=5.5?1:r>=3?.34:.2;for(const h of HS){if(h.dead||h.v2)continue;if(hyp(q.x-h.x,q.z-h.z)>8)continue;const[lx,lz]=hLoc(h,q.x,q.z);if(abs(lx)>h.L/2+1.6||abs(lz)>h.Dp/2+1.6||q.y>h.y0+h.fy+h.hh+3)continue;
   h.hits+=w;if(h.hits>=2){collapse(h);continue}if(w>=1){for(let i=0;i<10;i++)fxS(TX.smoke,new T.Color(.45,.42,.38),V(h.x+R()*4,h.y0+h.fy+rn()*3,h.z+R()*3),V(R()*2,.8+rn(),R()*2),3+rn()*2,2.5,6,.6,0,.08,.3);if(hyp(P.x-h.x,P.z-h.z)<25)msg('Дом повреждён — ещё одно попадание, и он рухнет',2.2)}}}
 function collapse(h){h.dead=1;for(const m of h.ms){sc.remove(m);let i=BL.indexOf(m);if(i>=0)BL.splice(i,1);i=STATIC.indexOf(m);if(i>=0)STATIC.splice(i,1)}const ci=COV.indexOf(h.so);if(ci>=0)COV.splice(ci,1);
  const b=new Bld();house(h.x,h.z,h.ry,1,b);b.to(sc,Q>0,true).forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});const so=addSO(h.x,h.z,4.2,1.8);COV.push(so);
@@ -8400,17 +8459,17 @@ function capStep(dt){if(MODE!=6||over)return;for(const p of CPT.pts){let a=0,e=0
   for(let i=al;i<5&&i<al+2;i++){const a=mkSol(R()*10,55+rn()*5,1);a.off=[R()*8,3+rn()*3];a.op=rn()<.25;AL.push(a)}cleanup()}}
 function capGoal(o){let b=null,bd=1e9;const s=o.ally?1:-1;for(const p of CPT.pts){if(p.own==s&&abs(p.prog)>=1)continue;const d=hyp(p.x-o.x,p.z-o.z);if(d<bd){bd=d;b=p}}return b}
 function capHud(){const n=p=>p.L+(p.own>0?'▲':p.own<0?'▼':'·')+(p.own==0||abs(p.prog)<1?' '+(p.prog*100|0)+'%':'');return'СВОИ '+CPT.sc[0]+'  ·  '+CPT.pts.map(n).join('  ')+'  ·  '+CPT.sc[1]+' ВРАГ'}
-function respawn(){if(D)endDrone();if(P.veh)exitVeh();const st8=MODE==8,def8=st8&&(CFG.team|0)===1;P.x=st8?(def8?13.4+(R()-.5)*2:(R()-.5)*9):R()*6;P.z=st8?(def8?-56+(R()-.5)*3:46+R()*3):50;P.py=Hf(P.x,P.z);P.hi={y:P.py,k:null};P.hp=100;P.arm=100;P.bleed=0;P.leg=0;P.arm2=0;P.sta=100;P.yaw=st8?(def8?PI:0):0;fwv=1;dmgV=0;if(st8){AST.yc++;P.score=max(0,(P.score|0)-10);msg('Ты погиб. Возрождение на исходной (−10 очков)',3)}else{CPT.sc[1]+=15;msg('Ты погиб. Возрождение на базе (−15 очков)',3)}}
+function respawn(){if(D)endDrone();if(P.veh)exitVeh();const st8=MODE==8,def8=st8&&(CFG.team|0)===1;P.x=R()*6;P.z=50;if(st8)astSpawnP();P.py=Hf(P.x,P.z);P.hi={y:P.py,k:null};P.hp=100;P.arm=100;P.bleed=0;P.leg=0;P.arm2=0;P.sta=100;if(!st8)P.yaw=0;fwv=1;dmgV=0;if(st8){AST.yc++;P.score=max(0,(P.score|0)-10);msg('Ты погиб. Возрождение на исходной (−10 очков)',3)}else{CPT.sc[1]+=15;msg('Ты погиб. Возрождение на базе (−15 очков)',3)}}
 // ---- 0.22.25: «ШТУРМ ПОДЪЕЗДА» (MODE==8) — Город: синие обороняют подъезд, жёлтые штурмуют ----
 // Фаза 1 «Захват»: жёлтые держатся внутри кольца у двери (мобы и союзники считаются). Пополнение синих — пока не захвачено.
 // Фаза 2 «Зачистка»: после захвата пополнение прекращается — добейте всех синих. Время на штурм — 7 минут, обе стороны возрождаются.
 const AST={pt:null,phase:0,tT:420,rT:9,pool:6,poolA:6,yc:0,tc:null,ec:null,nA:0};
 function astInit(){const TM=CFG.team|0,foe=1-TM;const tc=C(TEAMC[TM]),ec=C(TEAMC[foe]);AST.tc=tc;AST.ec=ec;AST.TM=TM;const own0=TM===0?-1:1;AST.phase=0;AST.tT=420;AST.rT=9;AST.pool=6;AST.poolA=6;AST.yc=0;try{P.sq=2}catch(e){}   // сторона штурма/обороны — по выбору игрока (0 — жёлтые штурмуют, 1 — синие держат подъезд)
- const hero=HS.find(h=>h.hero),x=hero?hero.x:16,z=hero?hero.z:-56,y=(hero?hero.y0:Hf(x,z))+13.76,g=new T.Group(),b=new Bld();b.col=0x777777;b.cyl(.05,.06,7,MAT.metal,0,3.5,0,'y',8);b.to(g,Q>0);
+ const hero=HS.find(h=>h.hero),[x,z]=heroL2W(3.7,0),y=(hero?hero.y0+(hero.roofY||13.76):Hf(x,z)+13.76),g=new T.Group(),b=new Bld();b.col=0x777777;b.cyl(.05,.06,7,MAT.metal,0,3.5,0,'y',8);b.to(g,Q>0);
  const fm=new T.MeshLambertMaterial({color:own0>0?tc:ec,side:T.DoubleSide}),fl=new T.Mesh(new T.PlaneGeometry(1.6,1),fm);fl.position.set(.82,6.4,0);g.add(fl);
  const rm=new T.Mesh(new T.RingGeometry(5.9,6.35,48),new T.MeshBasicMaterial({color:own0>0?tc:ec,transparent:true,opacity:.52,depthWrite:false}));rm.rotation.x=-PI/2;rm.position.y=.15;g.add(rm);g.position.set(x,y,z);sc.add(g);
  AST.pt={x,z,y,own:own0,prog:own0,fl,fm,rm};OBJ.mx=x;OBJ.mz=z;
- const defs=[[15,-53.4],[15.4,-56.6],[15,-59.2],[13.4,-54.6],[17,-54],[17.3,-58.4],[12.3,-55.2],[11.7,-58.1]];
+ const defs=[[.8,3.6],[-.8,3.9],[1,2.2],[.9,.6],[-1,2.6],[-3.4,6.6],[3.6,7.2],[0,9.5]].map(([a,c])=>heroL2W(a,c));
  const nA=clamp(CFG.na??4,0,16);AST.nA=nA;
  if(TM===0){ // жёлтые штурмуют, синие (EN) в подъезде, жёлтые (AL) у исходной
   defs.forEach(([dx,dz],i)=>{const o=mkSol(dx,dz,0);o.hp*=DIF.hp;o.op=i%3==1;o.ig=[R()*4-2,R()*4-2];EN.push(o)});
@@ -8419,7 +8478,9 @@ function astInit(){const TM=CFG.team|0,foe=1-TM;const tc=C(TEAMC[TM]),ec=C(TEAMC
   for(let i=0;i<max(6,nA+2);i++){const c=i%4,r=floor(i/4),a=mkSol((c-1.5)*2.6+(R()-.5),48+r*2.4,0);a.hp*=DIF.hp;a.op=i%3==1;a.ig=[R()*5-2.5,R()*5-2.5];EN.push(a)}
   const nd=min(6,max(2,nA));for(let i=0;i<nd;i++){const d=defs[i%defs.length],a=mkSol(d[0],d[1],1);a.hp*=DIF.hp;a.op=i%3==1;a.off=[(R()-.5)*4,(R()-.5)*4];a.ig=[R()*4-2,R()*4-2];AL.push(a)}
  }
- alive=EN.length}
+ astSpawnP();alive=EN.length}
+// 0.26.2: стартовая/возрождение игрока по выбранной стороне: синие (team 1) — внутри подъезда, жёлтые (team 0) — на юге у своих
+function astSpawnP(){if((CFG.team|0)===1){const[wx,wz]=heroL2W((R()-.5)*1.6,3.2+R()*.8);P.x=wx;P.z=wz;const h=HS.find(h=>h.hero);P.yaw=h?h.ry+PI:PI/2}else{P.x=(R()-.5)*9;P.z=46+R()*3;P.yaw=0}P.py=Hf(P.x,P.z);P.hi={y:P.py,k:null};P.vy=0;P.vx=P.vz=0}
 // 0.22.33: флаг вынесен НА КРЫШУ героя. Боты штурмуют здание и добирают синих,
 // но лестницу они «не знают» (блокируются heroWellBlock) — крышу берёт игрок.
 // Кольцо захвата на крыше радиусом 6.1: игрок поднимается по лестнице и удерживает площадь.
@@ -8452,8 +8513,8 @@ function astStep(dt){if(MODE!=8||over||!AST.pt)return;const p=AST.pt;
     if(p.own>0){AST.phase=2;const foeN=(AST.TM|0)===0?'синих':'жёлтых';say('Флаг на крыше наш! Добейте врага в здании!',1);msg('ФЛАГ НА КРЫШЕ ВАШ — добейте '+foeN+'!',3.2);SND.radio()}
     else if(p.own<0){say('Крышу потеряли!',1);msg('Крыша снова у обороны!',2)}
     else {say('Подъезд оспаривается',0);msg('Подъезд оспаривается…',1.6)}}}
-  if((AST.rT-=dt)<=0){AST.rT=9;const TM=AST.TM|0;const en=EN.filter(o=>!o.dead&&o.t=='sol').length;if(AST.pool>0&&en<6){const k=min(2,6-en,AST.pool);for(let i=0;i<k;i++){const o=(TM===0)?mkSol(11.6+rn()*1.4,-53.5-rn()*4.5,0):mkSol((floor(R()*4)-1.5)*2.6+(R()-.5),48+floor(R()*2)*2.4,0);o.hp*=DIF.hp;o.op=rn()<.3;o.ig=[R()*4-2,R()*4-2];EN.push(o);alive++;AST.pool--}}
-   const al=AL.filter(o=>!o.dead).length;if(AST.poolA>0&&al<AST.nA&&al<4){const k=min(2,4-al,AST.poolA);for(let i=0;i<k;i++){if(TM===0){const c=floor(R()*4),r=floor(R()*2),a=mkSol((c-1.5)*2.6+(R()-.5),48+r*2.4,1);a.op=rn()<.3;a.off=[(c-1.5)*3,2+(i%2)*3+r*3.5];a.ig=[R()*5-2.5,R()*5-2.5];AL.push(a)}else{const a=mkSol(13.4+(R()-.5)*3,-56+(R()-.5)*4,1);a.op=rn()<.3;a.off=[(R()-.5)*4,(R()-.5)*4];a.ig=[R()*4-2,R()*4-2];AL.push(a)}AST.poolA--}}cleanup()}
+  if((AST.rT-=dt)<=0){AST.rT=9;const TM=AST.TM|0;const en=EN.filter(o=>!o.dead&&o.t=='sol').length;if(AST.pool>0&&en<6){const k=min(2,6-en,AST.pool);for(let i=0;i<k;i++){const o=(TM===0)?mkSol(...heroL2W((rn()-.5)*2.4,2.2+rn()*2.2),0):mkSol((floor(R()*4)-1.5)*2.6+(R()-.5),48+floor(R()*2)*2.4,0);o.hp*=DIF.hp;o.op=rn()<.3;o.ig=[R()*4-2,R()*4-2];EN.push(o);alive++;AST.pool--}}
+   const al=AL.filter(o=>!o.dead).length;if(AST.poolA>0&&al<AST.nA&&al<4){const k=min(2,4-al,AST.poolA);for(let i=0;i<k;i++){if(TM===0){const c=floor(R()*4),r=floor(R()*2),a=mkSol((c-1.5)*2.6+(R()-.5),48+r*2.4,1);a.op=rn()<.3;a.off=[(c-1.5)*3,2+(i%2)*3+r*3.5];a.ig=[R()*5-2.5,R()*5-2.5];AL.push(a)}else{const a=mkSol(...heroL2W((R()-.5)*2.4,2.2+R()*2.2),1);a.op=rn()<.3;a.off=[(R()-.5)*4,(R()-.5)*4];a.ig=[R()*4-2,R()*4-2];AL.push(a)}AST.poolA--}}cleanup()}
  }else{
   if(alive<=0){say('Подъезд взят! Отличная работа, бойцы!',1);end(1);return}
  }
