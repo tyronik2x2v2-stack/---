@@ -11,7 +11,7 @@
 | `tools/cheat-inject.js` | Сам код меню читов (вставляется в игру) |
 | `tools/build-cheat.js` | Сборка: `node tools/build-cheat.js` → `cheat-<версия>.html` из `index.html` |
 | `tools/test-cheat.js` | Автотест меню (28 проверок, jsdom): `node tools/test-cheat.js` |
-| `.github/workflows/cheat-ipa.yml` | Сборка **неподписанного IPA** с читами → релиз `cheat-v<версия>` |
+| `.github/workflows/build-ipa.yml` | Сборка IPA: пуш тега `cheat-*` → неподписанный IPA с читами в релиз `cheat-v<версия>` |
 
 Пересобрать после обновления игры:
 
@@ -57,9 +57,13 @@ node tools/build-cheat.js && node tools/test-cheat.js
 
 В чате файл доставить на телефон нельзя. Схема такая:
 
-1. Запустить workflow **«Cheat IPA (тестовая сборка с читами)»** в GitHub Actions
-   (вкладка Actions → Cheat IPA → Run workflow).
-2. Он соберёт `MiniFront-Cheats.ipa` и положит в релиз с тегом `cheat-v<версия>`:
+1. Запушить тег `cheat-<версия>` (ветку `cheat-build` держим в актуальном состоянии):
+   ```bash
+   git push origin HEAD:cheat-build
+   git tag cheat-0.28.3 && git push origin cheat-0.28.3
+   ```
+2. Workflow `build-ipa.yml` соберёт IPA из `cheat-*.html` и положит `MiniFront.ipa`
+   в релиз с тегом `cheat-v<версия>`:
    `https://github.com/tyronik2x2v2-stack/---/releases/tag/cheat-v0.28.3`
 3. IPA **неподписанный** — установить можно только с компьютера:
    **Sideloadly** или **AltStore** (+ Apple ID; бесплатно — подпись на 7 дней),
