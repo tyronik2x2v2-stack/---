@@ -913,7 +913,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.26.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.26.1</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -1054,7 +1054,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="rate" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Рейтинг игроков</h2><span class="crb2"><span class="crv">0</span> кр.</span></div>
 <div class="tabs2" id="rateTabs"><button data-s="k" class="on">Убийства</button><button data-s="m">Матчи</button><button data-s="kd">K/D</button><button data-s="hs">В голову</button></div>
 <div id="rateTop" class="ratetop"><p class="sbe">Загружаю таблицу…</p></div>
-<p class="help" id="rateAt">не загружено</p>
+<p class="help" id="rateAt">не загружено</p><p class="help" id="rateCnt"></p>
 <button id="rateSync" class="btn" style="display:none">ОТПРАВИТЬ МОЮ СТАТИСТИКУ В ТАБЛИЦУ</button>
 <p class="help">Таблица общая: у кого больше убийств, матчей и K/D. Свои цифры видны сразу, остальные подтягиваются из интернета.</p></div>
 <div id="prof" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Профиль</h2><span class="crb2"><span class="crv">0</span> кр.</span></div><div id="pstat" style="font:14px/1.6 system-ui,sans-serif"></div><div id="pq"></div></div>
@@ -5585,7 +5585,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.26.0';
+const APPVER='0.26.1';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -8723,7 +8723,7 @@ function questAdd(key,n){if(!ECO.q||!n)return'';let out='';for(const q of ECO.q.
 function dailyCheck(){const d=today();if(ECO.day==d)return 0;const y=new Date(Date.now()-864e5),ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();ECO.streak=ECO.day==ys?min(7,ECO.streak+1):1;ECO.day=d;const r=100+ECO.streak*50;ECO.cr+=r;ecoSave();return r}
 // ---- end of match payout ----
 function econEnd(win){const won=win==1||win==4,br=MODE==7,place=br?(won?1:alive+1):0,hs=P.hs||0,kk=P.kk||0,SOLO=!NET.on;let cr=SOLO?0:P.kills*15+hs*5+kk*20+(P.tkl||0)*40+(won?100:0);if(!SOLO&&br){cr+=max(0,(BR.n+2-place))*6+(place==1?500:place<=5?120:place<=10?40:0)}if(!SOLO&&MODE==3)cr+=P.wave*10;cr=SOLO?0:max(10,Math.round(cr*(typeof donMul==='function'?donMul():1)));
- const s=ECO.st;s.m++;s.k+=P.kills;s.d+=won?0:1;s.w+=won?1:0;s.hs+=hs;s.sh+=P.shots;s.hi+=P.hits;s.kk+=kk;if(br){s.br++;if(place==1)s.top++;s.best=s.best?min(s.best,place):place}
+ setTimeout(()=>{try{brPub()}catch(e){}},1500);const s=ECO.st;s.m++;s.k+=P.kills;s.d+=won?0:1;s.w+=won?1:0;s.hs+=hs;s.sh+=P.shots;s.hi+=P.hits;s.kk+=kk;if(br){s.br++;if(place==1)s.top++;s.best=s.best?min(s.best,place):place}
  if(!SOLO)ECO.cr+=cr;let q='';questsFresh();q+=questAdd('k',P.kills)+questAdd('hs',hs)+questAdd('w',won?1:0)+questAdd('br',br?1:0)+questAdd('top',br&&place<=5?1:0)+questAdd('kk',kk)+questAdd('dk',P.dk||0)+questAdd('tk',P.tkl||0);ecoSave();
  return SOLO?('<br><b class="crg">Одиночная игра: только опыт</b> · кредиты выдаются за сетевую игру'+q):('<br><b class="crg">+'+cr+' кр.</b> · на счету '+fmtCr(ECO.cr)+q)}
 // ---- shop ----
@@ -9283,7 +9283,7 @@ function brLoad(){
   return RT.rows
  })
 }
-function brMeRow(){const s=ECO.st||{},m=max(1,s.m|0);const nm=ACC.on?ACC.nick:(NET.name||'Боец');
+function brMeRow(){const s=ECO.st||{},m=max(1,s.m|0);const nm=brName();
  return {n:String(nm).slice(0,16),k:s.k|0,m:s.m|0,d:s.d|0,kd:+(s.k/max(1,s.d)).toFixed(2),hs:s.hs|0,w:s.w|0,sh:s.sh|0,hi:s.hi|0,at:Date.now()}}
 // кого игра реально видит: ты, сетевые игроки/боты, найденные серверы, топ по заходам (presence)
 function brKnown(){
@@ -9296,21 +9296,51 @@ function brKnown(){
  try{const c=JSON.parse(localStorage.getItem('minifront4Lb')||'[]');for(const r of c)add(r)}catch(e){}
  try{for(const k in (HUB&&HUB.lb||{}))add(HUB.lb[k])}catch(e){}
  return out}
-function brRows(){
- const own=brMeRow(),map=new Map();
- // 0.22.11: в таблице не только я — все, кого видно (сеть, боты, найденные заходы) + общий файл
- for(const r of brKnown())if(!map.has(brKey(r.n)))map.set(brKey(r.n),r);
- for(const r of RT.rows)if(r&&r.n)map.set(brKey(r.n),r);
- const k=brKey(own.n);
- // своя строка главнее локальной копии в таблице — берём лучшие значения
- const prev=map.get(k)||{};
- const mine={n:own.n,k:max(own.k|0,prev.k|0),m:max(own.m|0,prev.m|0),hs:max(own.hs,+prev.hs||0),w:max(own.w,+prev.w||0),
-  d:max(own.d|0,+prev.d||0),sh:max(own.sh|0,+prev.sh||0),hi:max(own.hi|0,+prev.hi||0),me:1,at:Math.max(own.at,+prev.at||0)};
- mine.kd=+(mine.k/max(1,mine.d)).toFixed(2);
- map.set(k,mine);
- return [...map.values()]
-}
-function brSubmit(){ // отправка своей строки в общий файл (только владелец, у него ключ)
+// 0.26.1: ОБЩИЙ РЕЙТИНГ ДЛЯ ВСЕХ. Раньше общий board.json мог писать только владелец (ключ), поэтому в таблице был
+// только он. Теперь каждый клиент при запуске и после каждого боя шлёт свою строку в открытый канал ntfy.sh (RT_TOPIC);
+// таблица читает канал (ntfy хранит сообщения 12 ч) + board.json + всё, что устройство уже видело (localStorage).
+// Клиент владельца сам дописывает всех из канала в board.json (не чаще раза в 15 мин) — так игроки остаются навсегда.
+// Ключ строки — id устройства: игроки без ника («Боец-XXXX») больше не склеиваются в одну строку.
+const RT_TOPIC='mfrate-qweeky-1';
+function brName(){try{if(ACC.on&&ACC.nick)return String(ACC.nick).slice(0,16)}catch(e){}let n='';try{n=NET.name||''}catch(e){}
+ return String(n&&n!=='Боец'?n:'Боец-'+String(ONL.me||'0000').slice(0,4).toUpperCase()).slice(0,16)}
+function brRowKey(r){return r.i?'i:'+r.i:'n:'+brKey(r.n)}
+function brClean(r,t){if(!r||!r.n)return null;const n=String(r.n).replace(/[<>&"]/g,'').trim().slice(0,16);if(!n)return null;const c=v=>Math.max(0,Math.min(1e6,v|0));
+ const o={n,k:c(r.k),d:c(r.d),m:c(r.m),hs:c(r.hs),w:c(r.w),sh:c(r.sh),hi:c(r.hi),at:+t||+r.at||Date.now()};if(o.hi>o.sh)o.hi=o.sh;
+ if(r.i){const id=String(r.i).replace(/[^a-z0-9]/gi,'').slice(0,24);if(id.length>=6)o.i=id}if(r.bot)o.bot=1;o.kd=+(o.k/Math.max(1,o.d)).toFixed(2);return o}
+function brBest(a,b){if(!a)return b;if(!b)return a;const w=(b.m>a.m)||(b.m==a.m&&b.k>a.k)||(b.m==a.m&&b.k==a.k&&b.at>a.at)?b:a;return w}
+function brCached(){try{return JSON.parse(localStorage.getItem('minifront4Rt')||'[]')||[]}catch(e){return[]}}
+function brCache(rows){try{const map=new Map();for(const r of brCached().concat(rows||[])){const c=brClean(r,r.at);if(!c||c.bot)continue;const k=brRowKey(c);map.set(k,brBest(map.get(k),c))}
+ const out=[...map.values()].sort((a,b)=>(b.k|0)-(a.k|0)).slice(0,400);localStorage.setItem('minifront4Rt',JSON.stringify(out));return out}catch(e){return[]}}
+function brPubOk(){try{if(NET.id||NET.starting||(typeof SKILL!=='undefined'&&SKILL.joining)||(typeof P2P!=='undefined'&&P2P.peer))return false}catch(e){}
+ const now=Date.now();if(RT.pubAt&&now-RT.pubAt<40000)return false;let q={};try{q=JSON.parse(localStorage.getItem('mfRtB')||'{}')||{}}catch(e){}
+ const d=new Date().toDateString();if(q.d!==d)q={d,n:0};if(q.n>=30)return false;q.n++;try{localStorage.setItem('mfRtB',JSON.stringify(q))}catch(e){}return true}
+function brPub(){try{if(navigator.onLine===false){RT.pend=1;return}if(!brPubOk()){RT.pend=1;return}RT.pubAt=Date.now();RT.pend=0;
+ const r=brMeRow();r.i=ONL.me;r.v=APPVER;brCache([r]);
+ httpReq({url:'https://ntfy.sh/'+RT_TOPIC,method:'POST',body:JSON.stringify(r),ms:10000}).then(x=>{if(x.status!=200)RT.pend=1}).catch(()=>{RT.pend=1})}catch(e){RT.pend=1}}
+function brPull(){if(navigator.onLine===false)return Promise.resolve(RT.live||[]);if(RT.pullAt&&Date.now()-RT.pullAt<15000)return Promise.resolve(RT.live||[]);RT.pullAt=Date.now();
+ return httpReq({url:'https://ntfy.sh/'+RT_TOPIC+'/json?poll=1&since=12h',ms:10000}).then(x=>{if(x.status!=200)throw new Error('http '+x.status);const out=new Map();
+  for(const ln of String(x.text||'').split('\n')){if(!ln)continue;try{const m=JSON.parse(ln);if(m.event!=='message')continue;const c=brClean(JSON.parse(m.message||'{}'),(+m.time||0)*1000);if(!c||c.bot)continue;const k=brRowKey(c);out.set(k,brBest(out.get(k),c))}catch(e){}}
+  RT.live=[...out.values()];brCache(RT.live);return RT.live}).catch(()=>RT.live||[])}
+function brRows(){const map=new Map(),put=r=>{const c=brClean(r,r.at);if(!c)return;const k=brRowKey(c);map.set(k,brBest(map.get(k),c))};
+ for(const r of RT.rows||[])put(r);for(const r of brCached())put(r);for(const r of RT.live||[])put(r);for(const r of brKnown())put(r);
+ const me=brMeRow();me.i=ONL.me;const mk=brRowKey(me);const pm=map.get(mk);put(me);
+ // строки без id (старый формат) с тем же ником, что у строки с id, — склеиваем, берём лучшие цифры
+ const byName=new Map();for(const r of map.values())if(r.i){const nk=brKey(r.n);byName.set(nk,brBest(byName.get(nk),r))}
+ for(const [k,r] of [...map])if(!r.i){const o=byName.get(brKey(r.n));if(o){if(brBest(o,r)===r)Object.assign(o,{k:r.k,d:r.d,m:r.m,hs:r.hs,w:r.w,sh:r.sh,hi:r.hi,kd:r.kd});map.delete(k)}}
+ const mine=map.get(mk);if(mine){mine.me=1;mine.n=me.n}return [...map.values()]}
+function brSync(force){ // клиент владельца переносит всех из канала в постоянный board.json
+ if(typeof isOwner!=='function'||!isOwner())return Promise.reject(new Error('нужен ключ владельца'));const tok=ownTok();if(!tok)return Promise.reject(new Error('нет ключа'));
+ let last=0;try{last=+localStorage.getItem('mfRtSync')||0}catch(e){}if(!force&&Date.now()-last<900000)return Promise.resolve(false);
+ return Promise.all([brLoad().catch(()=>[]),brPull()]).then(()=>{
+  const rows=brRows().filter(r=>!r.bot).map(r=>{const o=Object.assign({},r);delete o.me;delete o.net;return o}).sort((a,b)=>(b.k|0)-(a.k|0)).slice(0,300);
+  const sig=a=>a.map(r=>brRowKey(r)+':'+r.k+':'+r.m+':'+r.n).sort().join('|');if(!force&&sig(rows)===sig((RT.rows||[]).map(r=>brClean(r,r.at)).filter(Boolean))){try{localStorage.setItem('mfRtSync',String(Date.now()))}catch(e){}return false}
+  return httpReq({url:'https://api.github.com/repos/'+REL_SLUG+'/contents/'+BRD_PATH,method:'PUT',headers:{Authorization:'Bearer '+tok.tok,'X-GitHub-Api-Version':'2022-11-28'},
+   body:JSON.stringify({message:'rating: '+rows.length+' игроков',content:b64utf(JSON.stringify({v:2,at:Date.now(),rows})),sha:RT.sha||undefined}),ms:15000})
+  .then(r=>{if(r.status!=200&&r.status!=201)throw new Error('http '+r.status);try{localStorage.setItem('mfRtSync',String(Date.now()))}catch(e){}RT.rows=rows;RT.at=Date.now();try{RT.sha=JSON.parse(r.text).content.sha}catch(e){}return true})})}
+function brBoot(){setTimeout(()=>{try{brPub()}catch(e){}brPull().then(()=>{try{if(typeof isOwner==='function'&&isOwner())brSync().catch(()=>{})}catch(e){}})},4000)}
+function brSubmit(){return brSync(1)}
+function brSubmitOld(){ // (до 0.26.1) отправка только своей строки
  if(typeof isOwner!=='function'||!isOwner())return Promise.reject(new Error('нужен ключ владельца'));
  const tok=ownTok();if(!tok)return Promise.reject(new Error('нет ключа'));
  return brLoad().then(()=>{
@@ -9324,18 +9354,19 @@ function brSubmit(){ // отправка своей строки в общий �
 }
 let brSort='k';
 function rateRender(){
- brLoad().catch(e=>{RT.err=e.message||'нет связи'}).then(()=>{
-  const rows=brRows().slice().sort((a,b)=>brSort=='kd'?(+b.kd||0)-(+a.kd||0):brSort=='m'?(b.m|0)-(a.m|0):brSort=='hs'?(b.hs|0)-(a.hs|0):(b.k|0)-(a.k|0));
+ Promise.all([brLoad().catch(e=>{RT.err=e.message||'нет связи'}),brPull()]).then(()=>{try{if(typeof isOwner==='function'&&isOwner())brSync().catch(()=>{})}catch(e){}
+  const rows=brRows().filter(r=>!r.bot).slice().sort((a,b)=>brSort=='kd'?(+b.kd||0)-(+a.kd||0):brSort=='m'?(b.m|0)-(a.m|0):brSort=='hs'?(b.hs|0)-(a.hs|0):(b.k|0)-(a.k|0));
   const me=brKey(ACC.on?ACC.nick:(NET.name||'Боец'));
   const med=r=>{const sh=r.sh|0,hi=r.hi|0;return sh?Math.round(hi/sh*100)+'%':'—'};
-  $('rateTop').innerHTML=rows.length?rows.map((r,i)=>'<div class="rrow'+(brKey(r.n)===me?' me':'')+'">'+
+  $('rateTop').innerHTML=rows.length?rows.map((r,i)=>'<div class="rrow'+(r.me?' me':'')+'">'+
    '<span class="rn">'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</span><span class="rnm">'+esc(String(r.n).slice(0,16))+(r.me?' (ты)':'')+'</span>'+
    '<span class="rk"><b>'+(r.k|0)+'</b><small>убийств</small></span><span class="rm"><b>'+(r.m|0)+'</b><small>матчей</small></span>'+
    '<span class="rkd"><b>'+(r.kd==null?'—':r.kd)+'</b><small>K/D</small></span><span class="rhs"><b>'+(r.hs|0)+'</b><small>в голову</small></span>'+
    '<span class="ra"><b>'+med(r)+'</b><small>точность</small></span></div>').join(''):
    '<p class="sbe">Пока никого нет — сыграй бой, и твоя строка появится здесь.</p>';
+  {const c=$('rateCnt');if(c)c.textContent='игроков в таблице: '+rows.length}
   const t=$('rateAt');if(t)t.textContent=RT.at?('обновлено '+new Date(RT.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'не загружено';
-  const b=$('rateSync');if(b)b.style.display=(typeof isOwner==='function'&&isOwner())?'':'none';
+  const b=$('rateSync');if(b){b.style.display=(typeof isOwner==='function'&&isOwner())?'':'none';b.textContent='СОХРАНИТЬ ВСЕХ ИГРОКОВ В ПОСТОЯННУЮ ТАБЛИЦУ';b.disabled=0}
  })
 }
 function rateOpen(){
@@ -10736,7 +10767,7 @@ function lbClean(r){if(!r||!r.n)return null;const n=String(r.n).replace(/[<>&"]/
  const k=Math.max(0,Math.min(1000000,r.k|0)),d=Math.max(0,Math.min(1000000,r.d|0)),m=Math.max(0,Math.min(1000000,r.m|0)),hs=Math.max(0,Math.min(1000000,r.hs|0));
  return{n,k,d,m,hs,kd:+(k/Math.max(1,d)).toFixed(2),at:+r.at||Date.now()}}
 function lbBetter(a,b){if(!a)return b;if(b.k>a.k)return b;if(b.k==a.k&&b.d<a.d)return b;return a}
-function lbMyRow(){try{const st=ECO.st||{};const nm=(typeof ACC!=='undefined'&&ACC.on&&ACC.nick)?ACC.nick:(NET.name||'Боец');
+function lbMyRow(){try{const st=ECO.st||{};const nm=typeof brName==='function'?brName():((typeof ACC!=='undefined'&&ACC.on&&ACC.nick)?ACC.nick:(NET.name||'Боец'));
  return{n:String(nm).slice(0,16),k:st.k|0,d:st.d|0,m:st.m|0,hs:st.hs|0,at:Date.now()}}catch(e){return null}}
 function lbHubAdd(r){const row=lbClean(r);if(!row)return;const key=row.n.toLowerCase();HUB.lb[key]=lbBetter(HUB.lb[key],row);
  const keys=Object.keys(HUB.lb);if(keys.length>120){keys.sort((a,b)=>(HUB.lb[a].k|0)-(HUB.lb[b].k|0));for(let i=0;i<keys.length-120;i++)delete HUB.lb[keys[i]]}}
@@ -11792,8 +11823,8 @@ function olPaint(){
   dd.textContent='сегодня заходили: '+(t?fmtCr(t):'—')}
  const sc=$('hShopCr');if(sc)sc.textContent=fmtCr(ECO.cr)+' кр.'
 }
-function olTick(){olSyncLocal();try{presBeat()}catch(e){}try{if(!(ONL.beatOff>Date.now()))olBeat()}catch(e){}olLive()}
-function olBoot(){olSyncLocal();try{olLaunch()}catch(e){}try{olBeat()}catch(e){}setTimeout(()=>{try{olNtfy()}catch(e){}},1500);olLive()}
+function olTick(){olSyncLocal();try{if(RT.pend&&!started)brPub()}catch(e){}try{presBeat()}catch(e){}try{if(!(ONL.beatOff>Date.now()))olBeat()}catch(e){}olLive()}
+function olBoot(){try{brBoot()}catch(e){}olSyncLocal();try{olLaunch()}catch(e){}try{olBeat()}catch(e){}setTimeout(()=>{try{olNtfy()}catch(e){}},1500);olLive()}
 function olGame(up){
  if(up){try{localStorage.setItem('minifront4In','1')}catch(e){}}
  else{try{localStorage.removeItem('minifront4In')}catch(e){}}
