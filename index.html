@@ -632,12 +632,17 @@ body.lensd.mob #ui #bwp{display:grid!important}
 .okey{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #ffffff12;padding-top:10px}
 .okey small{font:11px system-ui,sans-serif;opacity:.65}
 #menu .okey button{background:#ffffff14;color:#fff}
-#modBan{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:#000d;padding:16px}
+#modBan{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:#000d;padding:16px}
 #modBan.on{display:flex}
 #modBan .mb{width:min(440px,94vw);background:linear-gradient(165deg,#2a0f0c,#120806);border:1px solid #ff5a4a66;border-radius:16px;padding:22px;text-align:center;box-shadow:0 20px 60px #000c;animation:aIn .3s ease both}
 #modBan h2{margin:0 0 8px;color:#ff7a6a;letter-spacing:.08em}
 #modBan p{font:14px/1.5 system-ui,sans-serif;opacity:.9;margin:6px 0}
 #modBan button{margin-top:12px;font:15px "Russo One",sans-serif;letter-spacing:.08em;padding:12px 22px;border:0;border-radius:11px;background:#ffffff18;color:#fff;min-height:46px}
+#accBanBox{display:none;flex-direction:column;gap:10px;text-align:center;background:linear-gradient(165deg,#33100d,#180907);border:1.5px solid #ff5a4a88;border-radius:14px;padding:18px 16px;box-shadow:0 12px 34px #0009}
+#accBanBox .abico{font-size:40px;line-height:1}
+#accBanBox b{font:19px "Russo One",sans-serif;letter-spacing:.08em;color:#ff7a6a}
+#accBanBox p{margin:0;font:13px/1.5 system-ui,sans-serif;color:#ffd8d2}
+#accBanBox small{font:11.5px/1.4 system-ui,sans-serif;opacity:.75;color:#ffb4a8}
 #modToast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:90;display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,#3a2a08f5,#1d2a12f5);border:1px solid #f0b84077;border-radius:14px;padding:12px 16px;font:14px/1.35 system-ui,sans-serif;color:#fff;box-shadow:0 12px 40px #000b;transition:transform .45s cubic-bezier(.3,1.4,.5,1);max-width:92vw;pointer-events:none}
 #modToast.on{transform:translate(-50%,0)}
 #modToast b{font:15px "Russo One",sans-serif;color:var(--wr)}
@@ -913,7 +918,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.3</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.4</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -979,6 +984,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="accIn" class="acard">
  <div class="ahero"><div class="aemb"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M24 3 42 9v13c0 11-7.6 19.6-18 23C13.6 41.6 6 33 6 22V9z" fill="#f0b84022" stroke="#f0b840" stroke-width="2.5"/><path d="m24 13 3.1 6.4 7 .9-5.1 4.9 1.3 7-6.3-3.4-6.3 3.4 1.3-7-5.1-4.9 7-.9z" fill="#f0b840"/></svg></div>
   <div class="ahtx"><b>МИНИ-ФРОНТ · ID</b><small>Один аккаунт — твой ник, кредиты, покупки и доступ к игре по сети</small></div></div>
+ <div id="accBanBox"><div class="abico">⛔</div><b>УСТРОЙСТВО ЗАБАНЕНО</b><p id="accBanTxt"></p><small>Регистрация новых аккаунтов, вход и восстановление с этого устройства заблокированы владельцем игры.</small></div>
  <div class="aseg" id="accSeg"><i class="aind"></i><button id="accTabIn" class="on" type="button">ВХОД</button><button id="accTabUp" type="button">РЕГИСТРАЦИЯ</button></div>
  <form id="accFormIn" class="aform" onsubmit="return false" autocomplete="on">
   <label class="afld"><span class="aic">👤</span><input id="accLogin" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder=" "><em>Логин</em></label>
@@ -996,8 +1002,8 @@ body.lensd.mob #ui #bwp{display:grid!important}
   <button id="accDoReg" class="abtn" type="submit"><span>СОЗДАТЬ АККАУНТ</span></button>
  </form>
  <div id="accErr"></div><div id="accOk"></div>
- <details class="arest"><summary>Уже играл на другом устройстве? Восстановить по коду</summary><div class="arbody"><input id="accCode" placeholder="Вставь код аккаунта MF1.…" autocomplete="off" spellcheck="false"><button id="accRestoreGo" type="button">ВОССТАНОВИТЬ</button></div></details>
- <p class="help">Аккаунт хранится на этом устройстве: логин, пароль (только в виде хеша) и весь прогресс. Чтобы перенести прогресс на другое устройство, скопируй код аккаунта и вставь его там.</p>
+ <details id="accRestIn" class="arest"><summary>Уже играл на другом устройстве? Восстановить по коду</summary><div class="arbody"><input id="accCode" placeholder="Вставь код аккаунта MF1.…" autocomplete="off" spellcheck="false"><button id="accRestoreGo" type="button">ВОССТАНОВИТЬ</button></div></details>
+ <p id="accHelpIn" class="help">Аккаунт хранится на этом устройстве: логин, пароль (только в виде хеша) и весь прогресс. Чтобы перенести прогресс на другое устройство, скопируй код аккаунта и вставь его там.</p>
 </div>
 <div id="accOut" class="acard" style="display:none">
  <div class="aprof"><div class="aava" id="accAva">🎖</div><div class="awho" id="accWho"></div></div>
@@ -1012,12 +1018,12 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="ownPanel" class="acard own" style="display:none">
  <div class="ohead"><b>👑 ПАНЕЛЬ ВЛАДЕЛЬЦА</b><button id="ownSync" type="button">ОБНОВИТЬ</button></div>
  <small class="osub">Действия сохраняются в список модерации на GitHub и доходят до игроков при следующей проверке (вход в игру, «По сети», каждые 3 минуты в меню).</small>
- <label class="afld"><span class="aic">🎯</span><input id="ownWho" maxlength="16" autocapitalize="off" spellcheck="false" placeholder=" "><em>Ник или логин игрока</em></label>
+ <label class="afld"><span class="aic">🎯</span><input id="ownWho" maxlength="36" autocapitalize="off" spellcheck="false" placeholder=" "><em>Ник, логин или ID устройства</em></label>
  <label class="afld"><span class="aic">📝</span><input id="ownWhy" maxlength="80" placeholder=" "><em>Причина / комментарий (необязательно)</em></label>
  <div class="ogrp"><b>Кредиты</b><div class="orow"><input id="ownAmt" type="number" inputmode="numeric" value="500" step="100"><button id="ownGive" type="button" class="og">ВЫДАТЬ</button><button id="ownTake" type="button" class="ow">СПИСАТЬ</button></div></div>
  <div class="ogrp odon"><b>💎 Выдать покупку из доната</b><small>Впиши ник игрока в поле выше и нажми то, что он купил. Нажатие — выбор, второе нажатие — выдача.</small><div class="odg" id="ownDon"></div><div class="orow oqty"><span>Сколько раз</span><button type="button" id="ownQm">−</button><b id="ownQ">1</b><button type="button" id="ownQp">+</button></div></div>
  <div class="ogrp"><b>Заморозка аккаунта</b><small>нельзя играть по сети и покупать в магазине</small><div class="orow"><select id="ownFrzT"><option value="1">1 час</option><option value="24" selected>1 день</option><option value="168">7 дней</option><option value="720">30 дней</option><option value="0">навсегда</option></select><button id="ownFrz" type="button" class="ob">ЗАМОРОЗИТЬ</button><button id="ownUnfrz" type="button">СНЯТЬ</button></div></div>
- <div class="ogrp"><b>Бан</b><small>аккаунт отключается, вход и игра по сети закрыты</small><div class="orow"><button id="ownBan" type="button" class="or">ЗАБАНИТЬ</button><button id="ownUnban" type="button">РАЗБАНИТЬ</button></div></div>
+ <div class="ogrp"><b>Бан аккаунта и устройства</b><small>банит устройство: регистрация, вход и игра закрыты до разбана</small><div class="orow"><button id="ownBan" type="button" class="or">ЗАБАНИТЬ</button><button id="ownUnban" type="button">РАЗБАНИТЬ</button></div></div>
  <div id="ownMsg" class="omsg"></div>
  <div id="ownList" class="olist"></div>
  <div class="okey" id="ownKeyRow"><small id="ownKeyInfo">Статус владельца активен</small><button id="ownForget" type="button">ЗАБЫТЬ КЛЮЧ</button></div><div id="ownGhBox" class="arbody" style="display:none;margin-top:6px"><input id="ownGhIn" type="password" placeholder="github_pat_… (ключ GitHub для выдачи другим игрокам)" autocomplete="off"><button id="ownGhSave" type="button">ПОДКЛЮЧИТЬ</button></div>
@@ -5587,7 +5593,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.28.3';
+const APPVER='0.28.4';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -8745,7 +8751,8 @@ const scr=n=>{
  homeReset();mn.setAttribute('data-s',String(n));
  // WebView восстанавливает прокрутку позже рендера — сбиваем её ещё пару раз
  requestAnimationFrame(homeReset);setTimeout(homeReset,120);setTimeout(homeReset,450)}
- try{if(n==0&&typeof updCheck==='function'&&navigator.onLine&&(!UPD.checked||Date.now()-UPD.checked>60000))setTimeout(()=>{try{updCheck()}catch(e){}},1200)}catch(e){}};document.querySelectorAll('.mback').forEach(b=>b.onclick=()=>scr(0));
+ try{if(n==0&&typeof updCheck==='function'&&navigator.onLine&&(!UPD.checked||Date.now()-UPD.checked>60000))setTimeout(()=>{try{updCheck()}catch(e){}},1200)}catch(e){}
+ try{if(MENU_SCREENS[n]==='acc'&&typeof modPoll==='function')modPoll(1)}catch(e){}};document.querySelectorAll('.mback').forEach(b=>b.onclick=()=>scr(0));
 $('mArs').onclick=()=>{arsRender();scr(3)};$('cgo').onclick=()=>{CFG.mi=5;saveCfg();start()};
 $('mBack').onclick=()=>scr(0);menuBg();
 // 0.22.25: «ИГРАТЬ» → «Одиночная» / «По сети»; все режимы — за одной кнопкой
@@ -9347,6 +9354,7 @@ function brLoad(){
   const j=JSON.parse(r.text);let d={};try{d=JSON.parse(utfb64(j.content))}catch(e){}
   RT.rows=Array.isArray(d.rows)?d.rows:[];RT.at=Date.now();RT.sha=j.sha||'';
   if(d.at)RT.at=d.at;
+  try{if(typeof devTrack==='function')for(const row of RT.rows)if(row)devTrack([row.n,row.lg],[row.i,row.di])}catch(e){}
   return RT.rows
  })
 }
@@ -9374,7 +9382,10 @@ function brName(){try{if(ACC.on&&ACC.nick)return String(ACC.nick).slice(0,16)}ca
 function brRowKey(r){return r.i?'i:'+r.i:'n:'+brKey(r.n)}
 function brClean(r,t){if(!r||!r.n)return null;const n=String(r.n).replace(/[<>&"]/g,'').trim().slice(0,16);if(!n)return null;const c=v=>Math.max(0,Math.min(1e6,v|0));
  const o={n,k:c(r.k),d:c(r.d),m:c(r.m),hs:c(r.hs),w:c(r.w),sh:c(r.sh),hi:c(r.hi),at:+t||+r.at||Date.now()};if(o.hi>o.sh)o.hi=o.sh;
- if(r.i){const id=String(r.i).replace(/[^a-z0-9]/gi,'').slice(0,24);if(id.length>=6)o.i=id}if(r.bot)o.bot=1;o.kd=+(o.k/Math.max(1,o.d)).toFixed(2);return o}
+ if(r.i){const id=String(r.i).replace(/[^a-z0-9]/gi,'').slice(0,24);if(id.length>=6)o.i=id}
+ if(r.di){const di=String(r.di).replace(/[^a-z0-9_-]/gi,'').slice(0,36);if(di.length>=6)o.di=di}
+ if(r.lg){const lg=String(r.lg).trim().toLowerCase().slice(0,24);if(lg)o.lg=lg}
+ if(r.bot)o.bot=1;o.kd=+(o.k/Math.max(1,o.d)).toFixed(2);return o}
 function brBest(a,b){if(!a)return b;if(!b)return a;const w=(b.m>a.m)||(b.m==a.m&&b.k>a.k)||(b.m==a.m&&b.k==a.k&&b.at>a.at)?b:a;return w}
 function brCached(){try{return JSON.parse(localStorage.getItem('minifront4Rt')||'[]')||[]}catch(e){return[]}}
 function brCache(rows){try{const map=new Map();for(const r of brCached().concat(rows||[])){const c=brClean(r,r.at);if(!c||c.bot)continue;const k=brRowKey(c);map.set(k,brBest(map.get(k),c))}
@@ -9383,11 +9394,11 @@ function brPubOk(){try{if(NET.id||NET.starting||(typeof SKILL!=='undefined'&&SKI
  const now=Date.now();if(RT.pubAt&&now-RT.pubAt<40000)return false;let q={};try{q=JSON.parse(localStorage.getItem('mfRtB')||'{}')||{}}catch(e){}
  const d=new Date().toDateString();if(q.d!==d)q={d,n:0};if(q.n>=30)return false;q.n++;try{localStorage.setItem('mfRtB',JSON.stringify(q))}catch(e){}return true}
 function brPub(){try{if(navigator.onLine===false){RT.pend=1;return}if(!brPubOk()){RT.pend=1;return}RT.pubAt=Date.now();RT.pend=0;
- const r=brMeRow();r.i=ONL.me;r.v=APPVER;brCache([r]);
+ const r=brMeRow();r.i=ONL.me;if(typeof DEV!=='undefined'&&DEV.id)r.di=DEV.id;if(typeof ACC!=='undefined'&&ACC.on&&ACC.login)r.lg=lcK(ACC.login);r.v=APPVER;brCache([r]);
  httpReq({url:'https://ntfy.sh/'+RT_TOPIC,method:'POST',body:JSON.stringify(r),ms:10000}).then(x=>{if(x.status!=200)RT.pend=1}).catch(()=>{RT.pend=1})}catch(e){RT.pend=1}}
 function brPull(){if(navigator.onLine===false)return Promise.resolve(RT.live||[]);if(RT.pullAt&&Date.now()-RT.pullAt<15000)return Promise.resolve(RT.live||[]);RT.pullAt=Date.now();
  return httpReq({url:'https://ntfy.sh/'+RT_TOPIC+'/json?poll=1&since=12h',ms:10000}).then(x=>{if(x.status!=200)throw new Error('http '+x.status);const out=new Map();
-  for(const ln of String(x.text||'').split('\n')){if(!ln)continue;try{const m=JSON.parse(ln);if(m.event!=='message')continue;const c=brClean(JSON.parse(m.message||'{}'),(+m.time||0)*1000);if(!c||c.bot)continue;const k=brRowKey(c);out.set(k,brBest(out.get(k),c))}catch(e){}}
+  for(const ln of String(x.text||'').split('\n')){if(!ln)continue;try{const m=JSON.parse(ln);if(m.event!=='message')continue;const c=brClean(JSON.parse(m.message||'{}'),(+m.time||0)*1000);if(!c||c.bot)continue;try{if(typeof devTrack==='function')devTrack([c.n,c.lg],[c.i,c.di])}catch(er){}const k=brRowKey(c);out.set(k,brBest(out.get(k),c))}catch(e){}}
   RT.live=[...out.values()];brCache(RT.live);return RT.live}).catch(()=>RT.live||[])}
 function brRows(){const map=new Map(),put=r=>{const c=brClean(r,r.at);if(!c)return;const k=brRowKey(c);map.set(k,brBest(map.get(k),c))};
  for(const r of RT.rows||[])put(r);for(const r of brCached())put(r);for(const r of RT.live||[])put(r);for(const r of brKnown())put(r);
@@ -10307,11 +10318,13 @@ function rdClick(e,prep){const b=e.target.closest('button');if(!b||b.disabled)re
 const RMM={on:0,id:'',j:0,mem:new Map(),ws:null,bT:0,uT:0,pT:0,go:0,TOP:'mfraid-q-qweeky-1',st:''};
 function rmmPub(o){o.i=RMM.id;return httpReq({url:'https://ntfy.sh/'+RMM.TOP,method:'POST',body:JSON.stringify(o),ms:10000}).catch(()=>{})}
 function rmmName(){if(!NET.name){try{NET.name=localStorage.getItem('minifront4Nm')||''}catch(e){}if(!NET.name)NET.name='Боец-'+(100+(Math.random()*900|0))}return NET.name}
-function rmmStart(){if(RMM.on)return;if(navigator.onLine===false){RMM.st='Нет интернета';rdRender();return}Object.assign(RMM,{on:1,id:Math.random().toString(36).slice(2,10),j:Date.now(),go:0,st:''});RMM.mem.clear();rmmName();
+function rmmStart(){if(RMM.on)return;if(typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){modBanShow(devBan(),'на этом устройстве');return}if(navigator.onLine===false){RMM.st='Нет интернета';rdRender();return}Object.assign(RMM,{on:1,id:Math.random().toString(36).slice(2,10),j:Date.now(),go:0,st:''});RMM.mem.clear();rmmName();
  rmmBeat();RMM.bT=setInterval(rmmBeat,8000);rmmSub();RMM.uT=setInterval(rmmTick,1000);rdRender()}
 function rmmStop(){if(!RMM.on)return;RMM.on=0;clearInterval(RMM.bT);clearInterval(RMM.uT);clearInterval(RMM.pT);clearInterval(RMM.wT);const ws=RMM.ws;RMM.ws=null;if(ws)try{ws.close()}catch(e){}if(!RMM.go)rmmPub({k:'bye'});try{if($('raid').style.display!='none')rdRender()}catch(e){}}
-function rmmBeat(){rmmPub({k:'hi',n:rmmName(),j:RMM.j,ow:isOwner()?1:0,v:APPVER})}
-function rmmRx(d){if(!RMM.on||!d||!d.i||d.i===RMM.id&&d.k!='go')return;if(d.k=='hi')RMM.mem.set(d.i,{n:String(d.n||'Боец').replace(/[<>&]/g,'').slice(0,16),j:+d.j||0,at:Date.now(),ow:d.ow?1:0});else if(d.k=='bye')RMM.mem.delete(d.i);
+function rmmBeat(){rmmPub({k:'hi',n:rmmName(),j:RMM.j,ow:isOwner()?1:0,v:APPVER,lg:typeof ACC!=='undefined'&&ACC.on?lcK(ACC.login):'',di:typeof DEV!=='undefined'?DEV.id:'',pi:typeof ONL!=='undefined'?ONL.me:''})}
+function rmmRx(d){if(!RMM.on||!d||!d.i||d.i===RMM.id&&d.k!='go')return;
+ try{if(typeof devTrack==='function'&&(d.lg||d.n))devTrack([d.lg,d.n],[d.di,d.pi])}catch(e){}
+ if(d.k=='hi'){try{if((typeof modBanOf==='function'&&(modBanOf(d.lg)||modBanOf(d.n)))||(typeof modDevBanOf==='function'&&(modDevBanOf(d.di)||modDevBanOf(d.pi))))return}catch(e){}RMM.mem.set(d.i,{n:String(d.n||'Боец').replace(/[<>&]/g,'').slice(0,16),j:+d.j||0,at:Date.now(),ow:d.ow?1:0})}else if(d.k=='bye')RMM.mem.delete(d.i);
  else if(d.k=='go'&&!RMM.go&&Array.isArray(d.ids)&&d.ids.indexOf(RMM.id)>=0&&d.h!==RMM.id){RMM.go=1;rmmLaunch(d)}}
 function rmmSub(){try{const ws=RMM.ws=new WebSocket('wss://ntfy.sh/'+RMM.TOP+'/ws?since=40s');
   ws.onmessage=ev=>{let m=null;try{m=JSON.parse(ev.data)}catch(e){return}if(!m||m.event!=='message'||!m.message)return;let d=null;try{d=JSON.parse(m.message)}catch(e){return}rmmRx(d)};
@@ -10462,7 +10475,15 @@ function raidChatBots(m){const tx=m.x.toLowerCase();
   setTimeout(()=>{if(!o.dead&&RAID.on&&!RAID.fin)raidChatSay(o,x)},700+rn()*1300)}
  else if(rn()<.45){const en=EN.filter(o=>!o.dead&&o.tm!=null&&o.tm<5&&o.nm);if(!en.length)return;const o=en[rn()*en.length|0];setTimeout(()=>{try{chatAdd({ch:'a',tm:o.tm,n:o.nm,x:pick(['Ну давай, приходи','Удачи, она тебе понадобится','Встретимся у выхода 😉','Кто тут такой смелый?','gg'])})}catch(e){}},1200+rn()*2000)}}
 let ACC_NEXT=null;
-function accNeed(next){if(typeof ACC==='undefined'||ACC.on)return true;ACC_NEXT=next||null;try{if(started)return false}catch(e){}scr(MENU_SCREENS.indexOf('acc'));try{accPaint()}catch(e){}
+function accNeed(next){
+ const db=typeof devBan==='function'?devBan():null;
+ if(db&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
+  try{if(ACC.on)accLogout(1)}catch(e){}
+  try{if(started)return false}catch(e){}
+  scr(MENU_SCREENS.indexOf('acc'));try{accPaint()}catch(e){}
+  try{modBanShow(db,'на этом устройстве')}catch(e){}
+  return false}
+ if(typeof ACC==='undefined'||ACC.on)return true;ACC_NEXT=next||null;try{if(started)return false}catch(e){}scr(MENU_SCREENS.indexOf('acc'));try{accPaint()}catch(e){}
  const g=$('accGate');if(g){g.innerHTML='<b>🔒 Чтобы играть — войди в аккаунт</b><span>Зарегистрируйся или войди — это займёт полминуты. После входа сразу откроется то, что ты выбрал.</span>';g.style.display=''}return false}
 (function(){const st=document.createElement('style');st.textContent=`
 body.raidm #chatLog:not(.cust){left:calc(max(14px,env(safe-area-inset-left)) + 162px);width:min(340px,36vw)}
@@ -10477,7 +10498,7 @@ body.raidm #chatLog:not(.cust){left:calc(max(14px,env(safe-area-inset-left)) + 1
 #rtags div.dn{animation:rtB .8s infinite alternate}@keyframes rtB{to{opacity:.45}}
 `;document.head.appendChild(st);for(const id of['rmates','rtags']){const d=document.createElement('div');d.id=id;document.body.appendChild(d)}
  const G=['mPlay','mShop','mArs','mProf','mRate','hShopSig','playSolo','playNet','playBR','soBR'];
- document.addEventListener('click',e=>{if(typeof ACC==='undefined'||ACC.on)return;const el=e.target&&e.target.closest?e.target.closest('[id]'):null;if(!el||G.indexOf(el.id)<0)return;e.preventDefault();e.stopImmediatePropagation();accNeed(()=>{try{el.click()}catch(er){}})},true)})();
+ document.addEventListener('click',e=>{const db=typeof devBan==='function'&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())?devBan():null;if(typeof ACC==='undefined'||(ACC.on&&!db))return;const el=e.target&&e.target.closest?e.target.closest('[id]'):null;if(!el||G.indexOf(el.id)<0)return;e.preventDefault();e.stopImmediatePropagation();accNeed(()=>{try{el.click()}catch(er){}})},true)})();
 // ================= 0.28.0: РЕЙД — РИСК И ДОБЫЧА =================
 // подсумок, редкость лута, контейнеры с обыском, ключи, уровни карты, броня 1–6 и пробитие, типы выходов,
 // склад, заказы торговца, метки отряда, вес, элитные отряды с тревогой, готовые наборы, новый экран итогов
@@ -10993,7 +11014,7 @@ function chatInit(){
   if(c=='Enter'||c=='NumpadEnter'){e.preventDefault();e.stopImmediatePropagation();chatOpen()}},true);
  setInterval(()=>{body.classList.toggle('netc',!!(started&&(NET.on||RAID.on)&&!over))},500)}
 function netNm(){return(typeof isOwner==='function'&&isOwner()?'👑':typeof isVip==='function'&&isVip()?'⭐':'')+NET.name}
-function netJ(){return{t:'j',n:NET.name,tm:NET.team,autoTm:(NET.skill&&SKILL.pickTm<0)?1:0,ow:typeof isOwner==='function'&&isOwner()?1:0,vp:typeof isVip==='function'&&isVip()?1:0,lg:(typeof ACC!=='undefined'&&ACC.on)?ACC.login:''}}
+function netJ(){return{t:'j',n:NET.name,tm:NET.team,autoTm:(NET.skill&&SKILL.pickTm<0)?1:0,ow:typeof isOwner==='function'&&isOwner()?1:0,vp:typeof isVip==='function'&&isVip()?1:0,lg:(typeof ACC!=='undefined'&&ACC.on)?ACC.login:'',di:typeof DEV!=='undefined'?DEV.id:'',pi:typeof ONL!=='undefined'?ONL.me:''}}
 function netPeer(id){let p=NET.peers.get(id);if(!p){p={id,n:'Боец '+id,tm:0,host:0,bot:0,ok:0,buf:[],k:0,d:0,o:null,dm:null,tag:null,al:null,seen:-99,fc:0,dmKill:0};NET.peers.set(id,p)}return p}
 const pinfo=id=>id===NET.id?{tm:NET.team,n:NET.name}:NET.bm.get(id)||NET.peers.get(id)||{tm:0,n:'Боец'};
 const pteam=id=>pinfo(id).tm|0,pname=id=>pinfo(id).n;
@@ -11285,14 +11306,14 @@ function netMsg(m){if(m.f&&m.f===NET.id)return;const p=m.bf?netPeer(m.bf):m.f?ne
   if(m.cid===NET.hid&&!NET.host){if(NET.skill&&started&&!over){skillMigrate();return}if(started&&!over){netLost();return}clearTimeout(NET.hwait);netInfo('Переподключение к серверу…');NET.hwait=setTimeout(()=>netLost('Связь с сервером потеряна'),10000)}
   else if(NET.host)netLB();netUI();break}
  case 'who':if(!NET.host&&!started){NET.hid=m.f;netSend(netJ())}break;
- case 'j':p.n=String(m.n||p.n).replace(/👑|⭐/g,'').slice(0,15);if(m.ow)p.n='👑'+p.n;else if(m.vp)p.n='⭐'+p.n;p.lg=String(m.lg||'').slice(0,16);if(NET.L.raid){if(NET.host&&!p.ok)p.tm=raidTeamFor()}else p.tm=m.tm?1:0;
-  if(NET.host&&typeof modBanOf==='function'&&(modBanOf(p.lg)||modBanOf(m.n)||modFrzOf(p.lg)||modFrzOf(m.n))){netSend({t:'kick',to:p.id});NET.peers.delete(p.id);netLB();netUI();break}
+ case 'j':p.n=String(m.n||p.n).replace(/👑|⭐/g,'').slice(0,15);if(m.ow)p.n='👑'+p.n;else if(m.vp)p.n='⭐'+p.n;p.lg=String(m.lg||'').slice(0,16);p.di=String(m.di||'').slice(0,36);p.pi=String(m.pi||'').slice(0,24);try{if(typeof devTrack==='function')devTrack([p.lg,m.n],[p.di,p.pi])}catch(er){}if(NET.L.raid){if(NET.host&&!p.ok)p.tm=raidTeamFor()}else p.tm=m.tm?1:0;
+  if(NET.host&&typeof modBanOf==='function'&&(modBanOf(p.lg)||modBanOf(m.n)||modFrzOf(p.lg)||modFrzOf(m.n)||(typeof modDevBanOf==='function'&&(modDevBanOf(p.di)||modDevBanOf(p.pi))))){const db=typeof modDevBanOf==='function'&&(modDevBanOf(p.di)||modDevBanOf(p.pi));netSend({t:'kick',to:p.id,dev:!!(db||modBanOf(p.lg)||modBanOf(m.n))});NET.peers.delete(p.id);netLB();netUI();break}
   if(NET.host&&!p.ok){if(humans()>(NET.L.mp|0||99)){netSend({t:'full',to:p.id});NET.peers.delete(p.id);break}
    if(NET.skill){let c0=NET.team===0?1:0,c1=NET.team===1?1:0;for(const q of NET.peers.values())if(!q.bot&&q.ok&&q.id!==p.id){if(q.tm)c1++;else c0++}
     if(m.autoTm||Math.abs((p.tm?c1+1-c0:c0+1-c1))>1)p.tm=c0<=c1?0:1}
    p.ok=1;if(started&&!over)kfeed(p.n+' зашёл на «'+SKILL_NAME+'»')}
   if(NET.host)netLB();netUI();break;
- case 'kick':if(m.to===NET.id){netLeave();netShowConnect('Владелец игры закрыл тебе доступ к игре по сети')}break;
+ case 'kick':if(m.to===NET.id){if(m.dev&&typeof devBanSave==='function'&&!(typeof hasOwnerCred==='function'&&hasOwnerCred()))devBanSave({k:(typeof ACC!=='undefined'&&ACC.login)||NET.name||'',at:Date.now(),r:'',d:typeof DEV!=='undefined'?DEV.id:''});netLeave();netShowConnect('Владелец игры закрыл тебе доступ к игре по сети');if(m.dev&&typeof modApply==='function')modApply()}break;
  case 'chat':chatRx(m,p);break;
  case 'full':if(m.to===NET.id){if(NET.skill&&(NET.skillSlot|0)<8){const ns=(NET.skillSlot|0)+1;skillJoin(ns,0);break}const tr=NET.tr;netLeave();netShowConnect('Сервер заполнен — попробуй через минуту');void tr}break;
  case 'tm':p.tm=NET.L.raid?m.tm|0:m.tm?1:0;if(NET.host)netLB();netUI();break;
@@ -12182,6 +12203,10 @@ function accLoad(){
  const cur=accNow();
  if(cur&&cur.login){ACC.on=1;ACC.login=cur.login;ACC.nick=cur.nick||cur.login;ACC.avatar=cur.avatar||'🎖';ACC.c=(accMeta(cur.login)||{}).c||0}
  else{ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.c=0}
+ if(typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
+  ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.c=0;
+  try{localStorage.removeItem(ACC_KEY)}catch(e){}
+ }
  accPaint();
 }
 // ---- паспорт аккаунта: переносит весь прогресс на другое устройство ----
@@ -12222,24 +12247,43 @@ function accLive(){
  const pc=$('accPass2Chk');if(pc)pc.className='achk'+(p2?(p1===p2?' ok':' no'):'');
  const ow=$('accOwnRow');if(ow)ow.style.display=isOwnerLogin(l)?'block':'none'}
 function accRegister(){
+ const db0=typeof devBan==='function'?devBan():null;
+ if(db0&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
+  accPaint();try{modBanShow(db0,'на этом устройстве')}catch(e){}
+  return accErr('Это устройство забанено владельцем игры — регистрация невозможна'+modWhy(db0))}
  const l=String(($('accLoginR')||{}).value||'').trim(),p1=String(($('accPassR')||{}).value||''),p2=String(($('accPass2')||{}).value||'');
  const nick=(String(($('accNick')||{}).value||'').trim()||l).replace(/👑/g,'');
  const avEl=$('accAv');const avSel=avEl&&avEl.querySelector('button.on');
  const av=(avSel&&avSel.dataset.i)||ACC.avatar||'🎖';
  if(!accValidLogin(l)){accBad('accLoginR');return accErr('Логин: 3–16 символов — латиница, цифры, точка, дефис, подчёркивание')}
  if(accMeta(l)){accBad('accLoginR');return accErr('Такой логин уже есть на этом устройстве — войди в него')}
- if(modBanOf(l)||modBanOf(nick)){accBad('accLoginR');return accErr('Этот логин или ник заблокирован владельцем игры')}
+ const lb0=modBanOf(l)||modBanOf(nick);
+ if(lb0&&!isOwnerLogin(l)){
+  if(typeof devBanSave==='function')devBanSave({k:modBanOf(l)?lcK(l):lcK(nick),at:lb0.at||Date.now(),r:lb0.r||'',d:typeof DEV!=='undefined'?DEV.id:''});
+  accPaint();try{modBanShow(lb0,l)}catch(e){}
+  accBad('accLoginR');return accErr('Этот логин или ник заблокирован владельцем игры'+modWhy(lb0))}
  if(!isOwnerLogin(l)&&(isOwnerLogin(nick)||/владел/i.test(nick))){accBad('accNick');return accErr('Это имя занято владельцем игры — выбери другое')}
  if(!accValidPass(p1)){accBad('accPassR');return accErr('Пароль: минимум 6 символов')}
  if(p1!==p2){accBad('accPass2');return accErr('Пароли не совпадают')}
  const salt=hex8(crypto.getRandomValues?crypto.getRandomValues(new Uint8Array(8)):[Math.random()*1e9|0]);
  accErr('');accBusy('accDoReg',1);
  const own=isOwnerLogin(l)?String(($('accOwnKey')||{}).value||'').trim():'';
- const chk=isOwnerLogin(l)?sha256(OWN_SALT+':'+p1).then(oh=>{
+ const pre=isOwnerLogin(l)?Promise.resolve():(typeof devEnsureReady==='function'?devEnsureReady():Promise.resolve()).then(()=>{
+  const db=typeof devBan==='function'?devBan():null;
+  if(db&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
+   accPaint();try{modBanShow(db,'на этом устройстве')}catch(e){}
+   throw new Error('Это устройство забанено владельцем игры — регистрация невозможна'+modWhy(db))}
+  const lb=modBanOf(l)||modBanOf(nick);
+  if(lb){
+   if(typeof devBanSave==='function')devBanSave({k:modBanOf(l)?lcK(l):lcK(nick),at:lb.at||Date.now(),r:lb.r||'',d:typeof DEV!=='undefined'?DEV.id:''});
+   accPaint();try{modBanShow(lb,l)}catch(e){}
+   throw new Error('Этот логин или ник заблокирован владельцем игры'+modWhy(lb))}
+ });
+ const chk=pre.then(()=>isOwnerLogin(l)?sha256(OWN_SALT+':'+p1).then(oh=>{
   if(oh===OWN_HASH){try{localStorage.setItem(OWN_PASS_KEY,OWN_HASH)}catch(e){}return true}
   if(own)return ownVerify(own);
   throw new Error('Логин владельца защищён: введи пароль владельца или ключ владельца')
- }):Promise.resolve();
+ }):Promise.resolve());
  chk.then(()=>sha256(salt+':'+p1)).then(h=>{
   accBusy('accDoReg',0);
   const list=accList();list.push({l,n:nick.slice(0,16),av,h,salt,c:Date.now()});accListSave(list);
@@ -12277,10 +12321,29 @@ function accLoginGo(){
    accAfterIn();
   }).catch(e=>{accBusy('accDoLogin',0);accErr('Ошибка: '+e.message)});
   return}
- if(!m){accBad('accLogin');return accErr('На этом устройстве нет такого аккаунта — зарегистрируйся или восстанови его по коду')}
- if(modBanOf(m.l)||modBanOf(m.n)){accBad('accLogin');return accErr('Аккаунт заблокирован владельцем игры'+modWhy(modBanOf(m.l)||modBanOf(m.n)))}
+ const db0=typeof devBan==='function'?devBan():null;
+ if(db0&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
+  accPaint();try{modBanShow(db0,'на этом устройстве')}catch(e){}
+  return accErr('Это устройство забанено владельцем игры — вход невозможен'+modWhy(db0))}
+ const b0=modBanOf(l)||(m&&(modBanOf(m.l)||modBanOf(m.n)));
+ if(b0){
+  if(typeof devBanSave==='function')devBanSave({k:modBanOf(l)?lcK(l):(m&&modBanOf(m.l)?lcK(m.l):lcK(m.n)),at:b0.at||Date.now(),r:b0.r||'',d:typeof DEV!=='undefined'?DEV.id:''});
+  accPaint();try{modBanShow(b0,(m&&m.n)||l)}catch(e){}
+  accBad('accLogin');return accErr('Аккаунт и устройство заблокированы владельцем игры'+modWhy(b0))}
  accErr('');accBusy('accDoLogin',1);
- sha256((m.salt||'')+':'+p).then(h=>{
+ (typeof devEnsureReady==='function'?devEnsureReady():Promise.resolve()).then(()=>{
+  const db=typeof devBan==='function'?devBan():null;
+  if(db&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
+   accPaint();try{modBanShow(db,'на этом устройстве')}catch(e){}
+   throw new Error('Это устройство забанено владельцем игры — вход невозможен'+modWhy(db))}
+  const b=modBanOf(l)||(m&&(modBanOf(m.l)||modBanOf(m.n)));
+  if(b){
+   if(typeof devBanSave==='function')devBanSave({k:modBanOf(l)?lcK(l):(m&&modBanOf(m.l)?lcK(m.l):lcK(m.n)),at:b.at||Date.now(),r:b.r||'',d:typeof DEV!=='undefined'?DEV.id:''});
+   accPaint();try{modBanShow(b,(m&&m.n)||l)}catch(e){}
+   throw new Error('Аккаунт и устройство заблокированы владельцем игры'+modWhy(b))}
+  if(!m){accBad('accLogin');throw new Error('На этом устройстве нет такого аккаунта — зарегистрируйся или восстанови его по коду')}
+  return sha256((m.salt||'')+':'+p)
+ }).then(h=>{
   accBusy('accDoLogin',0);
   if(!m.h){accBad('accPassIn');return accErr('У этого аккаунта нет пароля на устройстве — восстанови его по коду аккаунта')}
   if(h!==m.h){accBad('accPassIn');return accErr('Неверный пароль')}
@@ -12288,7 +12351,7 @@ function accLoginGo(){
   accSaveNow();accPaint();accSyncNet();accOk('С возвращением, '+ACC.nick+'!');
   const pi=$('accPassIn');if(pi)pi.value='';
   accAfterIn();
- }).catch(e=>{accBusy('accDoLogin',0);accErr('Ошибка: '+e.message)})
+ }).catch(e=>{accBusy('accDoLogin',0);accErr(e.message||String(e))})
 }
 // после входа: проверка модерации и, если игрок шёл в «По сети», — сразу туда
 function accAfterIn(){
@@ -12306,12 +12369,28 @@ function accLogout(silent){
 }
 // ---- восстановление по коду аккаунта ----
 function accRestore(){
+ const db0=typeof devBan==='function'?devBan():null;
+ if(db0&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
+  accPaint();try{modBanShow(db0,'на этом устройстве')}catch(e){}
+  return accErr('Это устройство забанено владельцем игры — восстановление невозможно'+modWhy(db0))}
  const c=String(($('accCode')||{}).value||'');
- try{const p=accFromPassport(c);
-  if(modBanOf(p.l)||modBanOf(p.n))throw new Error('Аккаунт заблокирован владельцем игры');
+ let p;
+ try{p=accFromPassport(c)}catch(e){return accErr(e.message)}
+ accErr('');accBusy('accRestoreGo',1);
+ (typeof devEnsureReady==='function'?devEnsureReady():Promise.resolve()).then(()=>{
+  accBusy('accRestoreGo',0);
+  const db=typeof devBan==='function'?devBan():null;
+  if(db&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
+   accPaint();try{modBanShow(db,'на этом устройстве')}catch(e){}
+   throw new Error('Это устройство забанено владельцем игры — восстановление невозможно'+modWhy(db))}
+  const pb=modBanOf(p.l)||modBanOf(p.n);
+  if(pb&&!isOwnerLogin(p.l)){
+   if(typeof devBanSave==='function')devBanSave({k:modBanOf(p.l)?lcK(p.l):lcK(p.n),at:pb.at||Date.now(),r:pb.r||'',d:typeof DEV!=='undefined'?DEV.id:''});
+   accPaint();try{modBanShow(pb,p.n||p.l)}catch(e){}
+   throw new Error('Аккаунт и устройство заблокированы владельцем игры'+modWhy(pb))}
   accApplyPassport(p);accOk('Аккаунт «'+ACC.nick+'» восстановлен: кредиты и покупки на месте.');
   accPassShow();updMini();accAfterIn();
- }catch(e){accErr(e.message)}
+ }).catch(e=>{accBusy('accRestoreGo',0);accErr(e.message||String(e))})
 }
 function accCopyCode(){
  const t=accPassport();
@@ -12329,9 +12408,21 @@ const OWN_BADGE='<span class="obadge">👑 ВЛАДЕЛЕЦ</span>';
 // ---- отрисовка экрана «Аккаунт» ----
 function accPaint(){
  const own=isOwner(),frz=modFrz();
+ const db=(!ACC.on&&typeof devBan==='function'&&!(typeof hasOwnerCred==='function'&&hasOwnerCred()))?devBan():null;
  const inb=$('accIn'),out=$('accOut');
  if(inb)inb.style.display=ACC.on?'none':'flex';
  if(out)out.style.display=ACC.on?'flex':'none';
+ if(!ACC.on){
+  const bb=$('accBanBox'),bt=$('accBanTxt'),sg=$('accSeg'),fi=$('accFormIn'),fu=$('accFormUp'),ri=$('accRestIn'),hi=$('accHelpIn');
+  if(bb)bb.style.display=db?'flex':'none';
+  if(bt&&db){bt.innerHTML='Доступ к игре с этого устройства закрыт владельцем'+(db.r?' (причина: <b>'+esc(String(db.r).slice(0,80))+'</b>)':'')+'.'}
+  if(sg)sg.style.display=db?'none':'';
+  if(fi)fi.style.display=db?'none':(sg&&sg.classList.contains('up')?'none':'flex');
+  if(fu)fu.style.display=db?'none':(sg&&sg.classList.contains('up')?'flex':'none');
+  if(ri)ri.style.display=db?'none':'';
+  if(hi)hi.style.display=db?'none':'';
+  for(const id of['accDoLogin','accDoReg','accRestoreGo']){const el=$(id);if(el)el.disabled=!!db}
+ }
  if(ACC.on){
   const av=$('accAva');if(av){av.textContent=ACC.avatar;av.classList.toggle('own',own)}
   const p=$('accWho');
@@ -12344,7 +12435,7 @@ function accPaint(){
  const op=$('ownPanel');if(op){op.style.display=own?'flex':'none';if(own){ownList();const hasGh=!!ownTok(),ki=$('ownKeyInfo'),fg=$('ownForget'),gb=$('ownGhBox');
   if(ki)ki.textContent=hasGh?'👑 Владелец · ключ GitHub подключён':'👑 Владелец · вход по паролю (для выдач другим игрокам подключи ключ GitHub ниже)';
   if(fg)fg.style.display=hasGh?'':'none';if(gb)gb.style.display=hasGh?'none':'flex'}}
- const lb=$('accLbl');if(lb)lb.textContent=ACC.on?(ACC.avatar+' '+ACC.nick+(own?' · 👑 Владелец':isVip()?' · ⭐ VIP':'')):'войти или регистрация';
+ const lb=$('accLbl');if(lb)lb.textContent=ACC.on?(ACC.avatar+' '+ACC.nick+(own?' · 👑 Владелец':isVip()?' · ⭐ VIP':'')):(db?'⛔ устройство забанено':'войти или регистрация');
  const ab=$('accBtn');if(ab)ab.classList.toggle('own',own);
  const ic=$('crbWho');if(ic)ic.textContent=ACC.on?ACC.nick:'';
 }
@@ -12359,8 +12450,9 @@ function accTab(t){
  const a=$('accTabIn'),b=$('accTabUp'),sg=$('accSeg');
  if(a)a.classList.toggle('on',t==0);if(b)b.classList.toggle('on',t==1);if(sg)sg.classList.toggle('up',t==1);
  const i=$('accFormIn'),u=$('accFormUp');if(i)i.style.display=t==0?'flex':'none';if(u)u.style.display=t==1?'flex':'none';
- accErr('');accOk('');accLive()}
+ accErr('');accOk('');accLive();accPaint()}
 function accInit(){
+ devInit();
  accLoad();accSyncNet();
  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn};
  bind('accDoReg',accRegister);bind('accDoLogin',accLoginGo);bind('accLogoutBtn',()=>accLogout());
@@ -12389,8 +12481,8 @@ function accInit(){
 // ================= 0.17: ВЛАДЕЛЕЦ И МОДЕРАЦИЯ =================
 // Своего сервера у игры нет, поэтому список модерации — файл moderation.json в репозитории игры на GitHub.
 // Читают его все (без ключа), а записывает только владелец — своим GitHub-токеном с правом записи.
-// Внутри: ban{ник/логин:{at,r}}, frz{ник/логин:{until,at,r}}, gift[{id,to,n,at,r}] — кредиты выдаются один раз.
-const OWNER_LOGIN='Qweeky',OWNER_LOGINS=['qweeky','qweeky_create'],MOD_PATH='moderation.json',MOD_CACHE='minifront4Mod',OWN_KEY='minifront4Own',DEVBAN_KEY='minifront4DevBan';
+// Внутри: ban{ник/логин:{at,r,d?}}, dban{devId:{at,r,u}}, frz{ник/логин:{until,at,r}}, gift[{id,to,n,at,r}] — кредиты выдаются один раз.
+const OWNER_LOGIN='Qweeky',OWNER_LOGINS=['qweeky','qweeky_create'],MOD_PATH='moderation.json',MOD_CACHE='minifront4Mod',OWN_KEY='minifront4Own',DEVBAN_KEY='minifront4DevBan',DEVID_KEY='minifront4DevId',DEVMAP_KEY='minifront4DevMap';
 const OWN_SALT='a7f39c4e1b820d56e4912c7a8b3f601d',OWN_HASH='79e7ae411f0a04487cfe4fd40b35d18b3f8396e6444bed2fde8b5cb6e797ba51',OWN_PASS_KEY='minifront4OwnPass';
 const lcK=s=>String(s||'').trim().toLowerCase();
 const isOwnerLogin=l=>OWNER_LOGINS.includes(lcK(l));
@@ -12398,6 +12490,104 @@ const isOwnerAcct=()=>!!(ACC.on&&(isOwnerLogin(ACC.login)||isOwnerLogin(ACC.nick
 function ownTok(){try{const o=JSON.parse(localStorage.getItem(OWN_KEY)||'null');return o&&o.tok?o:null}catch(e){return null}}
 function ownPassOk(){try{return localStorage.getItem(OWN_PASS_KEY)===OWN_HASH}catch(e){return false}}
 function isOwner(){return !!(isOwnerAcct()&&(ownTok()||ownPassOk()))}
+function hasOwnerCred(){return !!(isOwner()||ownTok()||ownPassOk())}
+
+// ---- 0.28.4: идентификатор и бан устройства (localStorage + IndexedDB + cookie + Android/iOS) ----
+const DEV={id:'',ban:null,ready:0,map:{},shown:'',_p:null};
+function devRand(n){const a='abcdefghijklmnopqrstuvwxyz0123456789';let s='';for(let i=0;i<(n||16);i++)s+=a[(Math.random()*a.length)|0];return s}
+function devCkGet(name){try{const m=document.cookie.match(new RegExp('(?:^|;\\s*)'+name+'=([^;]+)'));return m?decodeURIComponent(m[1]):''}catch(e){return''}}
+function devCkSet(name,val){try{if(!/^https?:/.test(location.protocol))return;document.cookie=name+'='+(val?encodeURIComponent(val)+'; max-age=315360000':'; max-age=0')+'; path=/; SameSite=Lax'}catch(e){}}
+function devIdb(mode,fn){return new Promise(res=>{try{if(typeof indexedDB==='undefined')return res(null);const rq=indexedDB.open('minifront_sec',1);
+ rq.onupgradeneeded=()=>{try{if(!rq.result.objectStoreNames.contains('kv'))rq.result.createObjectStore('kv')}catch(e){}};
+ rq.onerror=()=>res(null);
+ rq.onsuccess=()=>{try{const db=rq.result,tx=db.transaction('kv',mode),st=tx.objectStore('kv');fn(st,v=>{try{db.close()}catch(e){}res(v)})}catch(e){res(null)}}}catch(e){res(null)}})}
+const devIdbGet=k=>devIdb('readonly',(st,done)=>{const r=st.get(k);r.onsuccess=()=>done(r.result||null);r.onerror=()=>done(null)});
+const devIdbSet=(k,v)=>devIdb('readwrite',(st,done)=>{const r=v==null?st.delete(k):st.put(v,k);r.onsuccess=()=>done(1);r.onerror=()=>done(0)});
+function devBanParse(raw){
+ if(!raw)return null;
+ if(typeof raw==='object'){return{k:lcK(raw.k||''),at:+raw.at||0,r:String(raw.r||'').slice(0,80),d:String(raw.d||'')}}
+ const s=String(raw).trim();if(!s)return null;
+ try{const o=JSON.parse(s);if(o&&typeof o==='object')return{k:lcK(o.k||''),at:+o.at||0,r:String(o.r||'').slice(0,80),d:String(o.d||'')}}catch(e){}
+ return{k:lcK(s),at:0,r:'',d:''}}
+function devBanSave(info){
+ if(hasOwnerCred())return null;
+ const p=devBanParse(info)||{k:'',at:Date.now(),r:'',d:DEV.id};
+ const obj={k:lcK(p.k||''),at:+p.at||Date.now(),r:String(p.r||'').slice(0,80),d:String(p.d||DEV.id||'')};
+ DEV.ban=obj;
+ const js=JSON.stringify(obj);
+ try{localStorage.setItem(DEVBAN_KEY,js)}catch(e){}
+ devCkSet('mf_db',js);
+ devIdbSet('devban',obj).catch(()=>{});
+ try{if(typeof NAT!=='undefined'&&NAT.kind)NAT.call('devban',{v:js}).catch(()=>{})}catch(e){}
+ return obj}
+function devBanClear(){
+ DEV.ban=null;DEV.shown='';
+ try{localStorage.removeItem(DEVBAN_KEY)}catch(e){}
+ devCkSet('mf_db','');
+ devIdbSet('devban',null).catch(()=>{});
+ try{if(typeof NAT!=='undefined'&&NAT.kind)NAT.call('devban',{clear:true}).catch(()=>{})}catch(e){}}
+(function devSyncBoot(){
+ try{DEV.id=localStorage.getItem(DEVID_KEY)||''}catch(e){}
+ if(!DEV.id)DEV.id=devCkGet('mf_did')||'';
+ if(!DEV.id){DEV.id='web-'+devRand(16);try{localStorage.setItem(DEVID_KEY,DEV.id)}catch(e){}}
+ devCkSet('mf_did',DEV.id);
+ try{DEV.ban=devBanParse(localStorage.getItem(DEVBAN_KEY))||devBanParse(devCkGet('mf_db'))}catch(e){}
+ try{DEV.map=JSON.parse(localStorage.getItem(DEVMAP_KEY)||'{}')||{}}catch(e){DEV.map={}}
+})();
+function devInit(){
+ if(DEV._p)return DEV._p;
+ DEV._p=(async()=>{
+  try{
+   const [idbId,idbBan]=await Promise.all([devIdbGet('devid'),devIdbGet('devban')]);
+   if(typeof NAT!=='undefined'&&NAT.kind){
+    try{
+     const r=await NAT.call('devinfo',{});
+     if(r&&r.id){DEV.id=String(r.id);try{localStorage.setItem(DEVID_KEY,DEV.id)}catch(e){}devIdbSet('devid',DEV.id).catch(()=>{})}
+     if(r&&r.ban){const nb=devBanParse(r.ban);if(nb&&!hasOwnerCred()){DEV.ban=nb;devBanSave(nb)}}
+    }catch(e){}
+   } else {
+    if(!localStorage.getItem(DEVID_KEY)&&idbId&&typeof idbId==='string'){DEV.id=idbId;try{localStorage.setItem(DEVID_KEY,DEV.id)}catch(e){}}
+    else devIdbSet('devid',DEV.id).catch(()=>{});
+   }
+   if(idbBan){const pb=devBanParse(idbBan);if(pb&&!DEV.ban&&!hasOwnerCred()){DEV.ban=pb;devBanSave(pb)}}
+  }catch(e){}
+  DEV.ready=1;
+  try{modApply()}catch(e){}
+  return DEV;
+ })();
+ return DEV._p}
+function devTrack(names,ids){
+ try{
+  const myIds=[DEV.id,typeof ONL!=='undefined'?ONL.me:''].filter(Boolean);
+  const cleanIds=(Array.isArray(ids)?ids:[ids]).map(x=>String(x||'').replace(/[^a-z0-9_-]/gi,'').slice(0,36)).filter(x=>x.length>=6&&!myIds.includes(x));
+  if(!cleanIds.length)return;
+  const cleanNames=(Array.isArray(names)?names:[names]).map(x=>lcK(x).replace(/👑|⭐/g,'')).filter(x=>x&&x.length>=2&&!/^боец(-\d+)?$/.test(x)&&!isOwnerLogin(x));
+  if(!cleanNames.length)return;
+  let ch=0;
+  for(const nm of cleanNames){
+   let arr=Array.isArray(DEV.map[nm])?DEV.map[nm]:[];
+   for(const id of cleanIds){if(!arr.includes(id)){arr.push(id);ch=1}}
+   if(arr.length>6)arr=arr.slice(-6);
+   DEV.map[nm]=arr;
+  }
+  if(ch&&isOwner()){
+   const ks=Object.keys(DEV.map);if(ks.length>300)for(const k of ks.slice(0,ks.length-300))delete DEV.map[k];
+   try{localStorage.setItem(DEVMAP_KEY,JSON.stringify(DEV.map))}catch(e){}
+  }
+ }catch(e){}
+}
+function ownDevsOf(w){
+ const k=lcK(w).replace(/👑|⭐/g,'');if(!k||isOwnerLogin(k))return[];
+ const myIds=[DEV.id,typeof ONL!=='undefined'?ONL.me:''].filter(Boolean);
+ const set=new Set();
+ const add=id=>{id=String(id||'').replace(/[^a-z0-9_-]/gi,'').slice(0,36);if(id.length>=6&&!myIds.includes(id))set.add(id)};
+ for(const id of (DEV.map[k]||[]))add(id);
+ try{const lists=[typeof RT!=='undefined'&&RT.rows,typeof RT!=='undefined'&&RT.live,typeof brCached==='function'&&brCached()];
+  for(const L of lists)if(Array.isArray(L))for(const r of L)if(r&&(lcK(r.n)===k||lcK(r.lg)===k)){add(r.i);add(r.di)}}catch(e){}
+ try{if(typeof GC!=='undefined'&&Array.isArray(GC.hist))for(const m of GC.hist)if(m&&(lcK(m.lg)===k||lcK(m.n)===k)){add(m.di);add(m.pi)}}catch(e){}
+ try{if(typeof NET!=='undefined'&&NET.peers)for(const p of NET.peers.values())if(p&&(lcK(p.lg)===k||lcK(p.n)===k)){add(p.di);add(p.pi)}}catch(e){}
+ return [...set]}
+
 // ---- HTTP через нативный слой (Android/iOS) или обычный fetch (браузер) ----
 const HTW={};let htSeq=0;
 window.__httpDone=function(id,st,tx,er){const f=HTW[id];if(!f)return;delete HTW[id];f(st|0,String(tx||''),String(er||''))};
@@ -12415,15 +12605,31 @@ function httpReq(o){return new Promise((res,rej)=>{
 const b64utf=s=>btoa(unescape(encodeURIComponent(s)));
 const utfb64=s=>decodeURIComponent(escape(atob(String(s||'').replace(/\s+/g,''))));
 // ---- список модерации ----
-const MOD={d:{v:1,ban:{},frz:{},gift:[]},sha:'',at:0,ok:0,busy:0};
+const MOD={d:{v:1,ban:{},dban:{},frz:{},gift:[]},sha:'',at:0,ok:0,busy:0};
 function modNorm(d){d=d&&typeof d=='object'?d:{};const o=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{};
- return{v:1,ban:o(d.ban),frz:o(d.frz),gift:Array.isArray(d.gift)?d.gift.filter(g=>g&&g.id&&g.to):[]}}
+ return{v:1,ban:o(d.ban),dban:o(d.dban),frz:o(d.frz),gift:Array.isArray(d.gift)?d.gift.filter(g=>g&&g.id&&g.to):[]}}
 try{const c=JSON.parse(localStorage.getItem(MOD_CACHE)||'null');if(c&&c.d){MOD.d=modNorm(c.d);MOD.at=c.at||0}}catch(e){}
 function modBanOf(name){const k=lcK(name);return k?MOD.d.ban[k]||null:null}
+function modDevBanOf(id){id=String(id||'').trim();return id&&MOD.d.dban?MOD.d.dban[id]||null:null}
 function modFrzOf(name){const k=lcK(name);if(!k)return null;const f=MOD.d.frz[k];if(!f)return null;if(f.until&&f.until<Date.now())return null;return f}
 const modWhy=e=>e&&e.r?' — «'+esc(String(e.r).slice(0,80))+'»':'';
 function modBan(){if(!ACC.on||isOwner())return null;return modBanOf(ACC.login)||modBanOf(ACC.nick)}
 function modFrz(){if(!ACC.on||isOwner())return null;return modFrzOf(ACC.login)||modFrzOf(ACC.nick)}
+function modBanAny(){
+ if(hasOwnerCred())return null;
+ if(ACC.on){
+  const b1=modBanOf(ACC.login);if(b1)return{key:lcK(ACC.login),who:ACC.nick||ACC.login,entry:b1};
+  const b2=modBanOf(ACC.nick);if(b2)return{key:lcK(ACC.nick),who:ACC.nick||ACC.login,entry:b2};
+ }
+ for(const a of accList()){
+  if(!a||isOwnerLogin(a.l))continue;
+  const b1=modBanOf(a.l);if(b1)return{key:lcK(a.l),who:a.n||a.l,entry:b1};
+  const b2=modBanOf(a.n);if(b2)return{key:lcK(a.n),who:a.n||a.l,entry:b2};
+ }
+ if(typeof NET!=='undefined'&&NET.name&&!isOwnerLogin(NET.name)){
+  const bn=modBanOf(NET.name);if(bn)return{key:lcK(NET.name),who:NET.name,entry:bn};
+ }
+ return null}
 const API_MOD=()=>'https://api.github.com/repos/'+REL_SLUG+'/contents/'+MOD_PATH;
 function modRead(tok){
  const h=tok?{Authorization:'Bearer '+tok}:{};
@@ -12441,23 +12647,66 @@ function modPoll(force){
  if(typeof navigator!=='undefined'&&navigator.onLine===false)return Promise.resolve(MOD);
  MOD.busy=1;const own=isOwner()&&ownTok();
  return (own?modRead(own.tok).catch(()=>modReadAny()):modReadAny()).then(x=>{MOD.busy=0;modSet(x);modApply();return MOD}).catch(()=>{MOD.busy=0;modApply();return MOD})}
+function devEnsureReady(){
+ const p=devInit(),waitDev=Promise.race([p,new Promise(r=>setTimeout(r,2000))]);
+ const m=(MOD.ok&&Date.now()-MOD.at<30000)||(typeof navigator!=='undefined'&&navigator.onLine===false)?Promise.resolve(MOD):modPoll(1);
+ return Promise.all([waitDev,m])}
 let modToastT=0;
 function modToast(h,s){let t=$('modToast');if(!t){t=document.createElement('div');t.id='modToast';document.body.appendChild(t)}
  t.innerHTML='<span style="font-size:26px">👑</span><div><b>'+h+'</b><br>'+s+'</div>';
  requestAnimationFrame(()=>t.classList.add('on'));clearTimeout(modToastT);modToastT=setTimeout(()=>t.classList.remove('on'),5200);
  try{os({f0:520,f1:1180,d:.28,v:.2});os({f0:780,f1:1600,d:.32,v:.16,dl:.12})}catch(e){}}
 function modBanShow(e,who){let m=$('modBan');if(!m){m=document.createElement('div');m.id='modBan';document.body.appendChild(m)}
- m.innerHTML='<div class="mb"><div style="font-size:44px">⛔</div><h2>АККАУНТ ЗАБЛОКИРОВАН</h2><p>Аккаунт <b>'+esc(who)+'</b> заблокирован владельцем игры'+modWhy(e)+'.</p><p style="opacity:.7;font-size:12px">Игра по сети с этого устройства закрыта. Одиночные режимы доступны без аккаунта.</p><button type="button">ПОНЯТНО</button></div>';
+ const w=(who&&who!=='на этом устройстве')?('Аккаунт <b>'+esc(who)+'</b> и это устройство заблокированы'):'Это устройство заблокировано';
+ m.innerHTML='<div class="mb"><div style="font-size:44px">⛔</div><h2>УСТРОЙСТВО ЗАБАНЕНО</h2><p>'+w+' владельцем игры'+modWhy(e)+'.</p><p style="opacity:.75;font-size:12px">Регистрация новых аккаунтов, вход в аккаунт и игра с этого устройства закрыты до разбана.</p><button type="button">ПОНЯТНО</button></div>';
  m.querySelector('button').onclick=()=>m.classList.remove('on');m.classList.add('on')}
-function devBan(){let v='';try{v=localStorage.getItem(DEVBAN_KEY)||''}catch(e){}return v&&MOD.d.ban[v]?MOD.d.ban[v]:null}
+function devBan(){
+ if(hasOwnerCred())return null;
+ const ids=[DEV.id,typeof ONL!=='undefined'?ONL.me:''].filter(Boolean);
+ for(const id of ids){const e=modDevBanOf(id);if(e)return e}
+ let b=DEV.ban;
+ if(!b){try{b=devBanParse(localStorage.getItem(DEVBAN_KEY))||devBanParse(devCkGet('mf_db'))}catch(e){}}
+ if(!b)return null;
+ if(MOD.ok){
+  const kOk=b.k&&MOD.d.ban[b.k];
+  const dOk=(b.d&&modDevBanOf(b.d))||ids.some(id=>modDevBanOf(id));
+  if(!kOk&&!dOk)return null;
+  return kOk||dOk;
+ }
+ return b}
 function modApply(){
- // устройство разблокировано, если владелец снял бан
- try{const v=localStorage.getItem(DEVBAN_KEY);if(v&&!MOD.d.ban[v]&&MOD.ok)localStorage.removeItem(DEVBAN_KEY)}catch(e){}
+ const ids=[DEV.id,typeof ONL!=='undefined'?ONL.me:''].filter(Boolean);
+ const dbanHit=ids.map(id=>modDevBanOf(id)).find(Boolean)||null;
+ const acctHit=modBanAny();
+ const hit=dbanHit||(acctHit&&acctHit.entry)||null;
+ if(hit&&!hasOwnerCred()){
+  const who=(acctHit&&acctHit.who)||(ACC.on&&(ACC.nick||ACC.login))||'на этом устройстве';
+  const key=(acctHit&&acctHit.key)||lcK(dbanHit&&dbanHit.u)||lcK(who);
+  const saved=devBanSave({k:key,at:hit.at||Date.now(),r:hit.r||'',d:DEV.id});
+  if(typeof RMM!=='undefined'&&RMM.on)try{rmmStop()}catch(e){}
+  if(typeof NET!=='undefined'&&NET.id)try{netLeave()}catch(e){}
+  if(typeof GC!=='undefined'&&GC.open)try{gcOpen(0)}catch(e){}
+  if(typeof started!=='undefined'&&started&&!over)try{end(9)}catch(e){}
+  if(ACC.on)accLogout(1);else accPaint();
+  const sig=key+':'+(hit.at||0)+':'+(hit.r||'');
+  if(DEV.shown!==sig){DEV.shown=sig;modBanShow(saved||hit,who)}
+  return}
+ if(MOD.ok){
+  const cur=DEV.ban||devBanParse(localStorage.getItem(DEVBAN_KEY))||devBanParse(devCkGet('mf_db'));
+  if(cur){
+   const kOk=cur.k&&MOD.d.ban[cur.k];
+   const dOk=(cur.d&&modDevBanOf(cur.d))||ids.some(id=>modDevBanOf(id));
+   if(!kOk&&!dOk)devBanClear();
+  }
+ } else {
+  const cur=devBan();
+  if(cur&&!hasOwnerCred()){
+   if(ACC.on)accLogout(1);else accPaint();
+   const sig=(cur.k||'')+':'+(cur.at||0)+':'+(cur.r||'');
+   if(DEV.shown!==sig){DEV.shown=sig;modBanShow(cur,'на этом устройстве')}
+   return}
+ }
  if(!ACC.on){accPaint();return}
- const b=modBan();
- if(b){const who=ACC.nick||ACC.login;try{localStorage.setItem(DEVBAN_KEY,MOD.d.ban[lcK(ACC.login)]?lcK(ACC.login):lcK(ACC.nick))}catch(e){}
-  if(typeof NET!=='undefined'&&NET.id&&!started)try{netLeave()}catch(e){}
-  accLogout(1);modBanShow(b,who);return}
  // подарки (и списания) кредитов от владельца — каждый один раз
  const me=[lcK(ACC.login),lcK(ACC.nick)];ECO.gifts=Array.isArray(ECO.gifts)?ECO.gifts:[];let sum=0,got=0;
  const items=[];for(const g of MOD.d.gift){if(!me.includes(lcK(g.to))||ECO.gifts.includes(g.id))continue;if(ACC.c&&g.at&&g.at<ACC.c-60000)continue;
@@ -12471,7 +12720,7 @@ function modShopBlock(){const f=modFrz();if(!f)return false;try{shopMsg('❄ А�
 // 0.22.21: вход в «По сети» на «Скилловый Сервер» открыт ВСЕМ без бана и заморозки
 function netGate(quiet){
  const db=devBan();
- if(db&&!isOwner()){if(!quiet)modBanShow(db,'на этом устройстве');return false}
+ if(db&&!hasOwnerCred()){if(!quiet){modBanShow(db,'на этом устройстве');scr(MENU_SCREENS.indexOf('acc'));accPaint()}return false}
  if(ACC.on){
   const b=modBan();if(b){modApply();return false}
   const f=modFrz();if(f){if(!quiet){scr(8);accPaint();accErr('❄ Аккаунт заморожен — игра по сети недоступна'+(f.until?' до '+new Date(f.until).toLocaleString('ru-RU'):''))}return false}
@@ -12511,20 +12760,32 @@ function modWrite(mut,label){
    let j={};try{j=JSON.parse(r.text)}catch(e){}
    modSet({d,sha:(j.content&&j.content.sha)||''});modApply();return d})});
  return go(0)}
-function ownTarget(allowSelf){const w=String(($('ownWho')||{}).value||'').trim().replace(/👑/g,'');if(!w){accBad('ownWho');ownMsg('Впиши ник или логин игрока','err');return ''}
+function ownTarget(allowSelf){const w=String(($('ownWho')||{}).value||'').trim().replace(/👑/g,'');if(!w){accBad('ownWho');ownMsg('Впиши ник, логин или ID устройства','err');return ''}
  if(!allowSelf&&isOwnerLogin(w)){ownMsg('Себя наказывать не нужно 🙂','err');return ''}return w}
 function ownRun(btn,mut,label,okText){
  const b=$(btn);if(b&&b.classList.contains('busy'))return;if(b)b.classList.add('busy');ownMsg('Сохраняю на GitHub…','wait');
  modWrite(mut,label).then(()=>{if(b)b.classList.remove('busy');ownMsg(okText,'ok');ownList()}).catch(e=>{if(b)b.classList.remove('busy');ownMsg(e.message||String(e),'err')})}
 function ownWhyTxt(){return String(($('ownWhy')||{}).value||'').trim().slice(0,80)}
+function ownUnbanMut(d,w){
+ const k=lcK(w),old=d.ban[k];
+ if(old&&Array.isArray(old.d))for(const dv of old.d)delete d.dban[dv];
+ delete d.ban[k];delete d.dban[w];delete d.dban[k];
+ for(const dv in d.dban)if(d.dban[dv]&&lcK(d.dban[dv].u)===k)delete d.dban[dv];
+}
 function ownList(){const el=$('ownList');if(!el)return;const d=MOD.d,now=Date.now();let h='';
- const bans=Object.keys(d.ban),frz=Object.keys(d.frz).filter(k=>!d.frz[k].until||d.frz[k].until>now),gifts=d.gift.slice(-5).reverse();
- if(bans.length){h+='<div class="oh">ЗАБАНЕНЫ · '+bans.length+'</div>'+bans.map(k=>'<div class="oi"><span>⛔ '+esc(k)+(d.ban[k].r?' <small>'+esc(d.ban[k].r)+'</small>':'')+'</span><button type="button" data-a="unban" data-k="'+esc(k)+'">РАЗБАНИТЬ</button></div>').join('')}
+ const bans=Object.keys(d.ban),dbans=Object.keys(d.dban||{}).filter(dv=>!d.dban[dv]||!d.dban[dv].u||!d.ban[lcK(d.dban[dv].u)]),frz=Object.keys(d.frz).filter(k=>!d.frz[k].until||d.frz[k].until>now),gifts=d.gift.slice(-5).reverse();
+ if(bans.length||dbans.length){
+  h+='<div class="oh">ЗАБАНЕНЫ · '+(bans.length+dbans.length)+'</div>';
+  h+=bans.map(k=>{const nD=(d.ban[k]&&Array.isArray(d.ban[k].d)?d.ban[k].d.length:0)||Object.values(d.dban||{}).filter(x=>x&&lcK(x.u)===k).length;
+   return '<div class="oi"><span>⛔ '+esc(k)+(nD?' <small>📱'+nD+'</small>':'')+(d.ban[k].r?' <small>'+esc(d.ban[k].r)+'</small>':'')+'</span><button type="button" data-a="unban" data-k="'+esc(k)+'">РАЗБАНИТЬ</button></div>'}).join('');
+  h+=dbans.map(dv=>'<div class="oi"><span>📱 '+esc(dv)+(d.dban[dv]&&d.dban[dv].r?' <small>'+esc(d.dban[dv].r)+'</small>':'')+'</span><button type="button" data-a="undban" data-k="'+esc(dv)+'">РАЗБАНИТЬ</button></div>').join('');
+ }
  if(frz.length){h+='<div class="oh">ЗАМОРОЖЕНЫ · '+frz.length+'</div>'+frz.map(k=>'<div class="oi"><span>❄ '+esc(k)+' <small>'+(d.frz[k].until?'до '+new Date(d.frz[k].until).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'навсегда')+'</small></span><button type="button" data-a="unfrz" data-k="'+esc(k)+'">СНЯТЬ</button></div>').join('')}
  if(gifts.length){h+='<div class="oh">ПОСЛЕДНИЕ ВЫДАЧИ</div>'+gifts.map(g=>'<div class="oi"><span>'+(g.it?'🛒 '+esc(OWN_IT[g.it]||g.it)+(g.q>1?' ×'+g.q:''):((g.n|0)>=0?'🎁 +':'➖ ')+fmtCr(Math.abs(g.n|0)))+' → '+esc(g.to)+' <small>'+new Date(g.at||0).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</small></span></div>').join('')}
  el.innerHTML=h;
  el.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
-  if(b.dataset.a=='unban')ownRun(null,d=>{delete d.ban[k]},'unban '+k,'Игрок '+k+' разбанен');
+  if(b.dataset.a=='unban')ownRun(null,d=>ownUnbanMut(d,k),'unban '+k,'Игрок '+k+' и его устройство разбанены');
+  else if(b.dataset.a=='undban')ownRun(null,d=>{delete d.dban[k]},'unban-dev '+k,'Устройство '+k+' разбанено');
   else ownRun(null,d=>{delete d.frz[k]},'unfreeze '+k,'Заморозка с '+k+' снята')})}
 const OWN_IT={inv:'Невидимость 5 мин',drx:'Дрон-отсек ×3',x2:'×2 кредиты на сутки',vip:'VIP 30 дней',pack:'Набор «Штурмовик»',cs5:'5 элитных кейсов'};
 function ownInit(){
@@ -12550,8 +12811,10 @@ function ownInit(){
    setTimeout(()=>b.classList.remove('busy'),1500);if(dq!==1){dq=1;qv()}}}
  bind('ownItGo',()=>{const w=ownTarget(1);if(!w)return;const it=($('ownIt')||{}).value||'inv',q=clamp(Math.round(+(($('ownItN')||{}).value)||1),1,99);
   ownRun('ownItGo',d=>d.gift.push({id:'g'+Date.now().toString(36)+floor(rn()*1e6).toString(36),to:lcK(w),it,q,n:0,at:Date.now(),r:ownWhyTxt()}),'item '+it+' '+w,'Игроку '+w+' выдано: '+OWN_IT[it]+(q>1?' ×'+q:''))});
- bind('ownBan',()=>{const w=ownTarget();if(!w)return;ownRun('ownBan',d=>{d.ban[lcK(w)]={at:Date.now(),r:ownWhyTxt()};delete d.frz[lcK(w)]},'ban '+w,'Игрок '+w+' забанен')});
- bind('ownUnban',()=>{const w=ownTarget();if(!w)return;if(!MOD.d.ban[lcK(w)])return ownMsg('Игрок '+w+' не в бане','err');ownRun('ownUnban',d=>{delete d.ban[lcK(w)]},'unban '+w,'Игрок '+w+' разбанен')});
+ bind('ownBan',()=>{const w=ownTarget();if(!w)return;const devs=ownDevsOf(w),isDev=/^(and|ios|web)-[a-z0-9]{6,}$/i.test(w);
+  if(typeof NET!=='undefined'&&NET.host&&NET.peers)for(const p of NET.peers.values())if(lcK(p.lg)===lcK(w)||lcK(p.n)===lcK(w)||devs.includes(p.di)||devs.includes(p.pi))try{netSend({t:'kick',to:p.id,dev:1});NET.peers.delete(p.id);netLB();netUI()}catch(e){}
+  ownRun('ownBan',d=>{const r=ownWhyTxt(),at=Date.now();if(isDev){d.dban[w]={at,r,u:''}}else{const rec={at,r};if(devs.length)rec.d=devs;d.ban[lcK(w)]=rec;for(const dv of devs)d.dban[dv]={at,r,u:lcK(w)};delete d.frz[lcK(w)]}},'ban '+w,isDev?('Устройство '+w+' забанено'):('Игрок '+w+' забанен'+(devs.length?' (и устройств: '+devs.length+')':' — устройство забанится автоматически')))});
+ bind('ownUnban',()=>{const w=ownTarget();if(!w)return;const k=lcK(w),has=!!(MOD.d.ban[k]||MOD.d.dban[w]||MOD.d.dban[k]||Object.values(MOD.d.dban||{}).some(x=>x&&lcK(x.u)===k));if(!has)return ownMsg('Игрок '+w+' не в бане','err');ownRun('ownUnban',d=>ownUnbanMut(d,w),'unban '+w,'Игрок '+w+' и его устройство разбанены')});
  bind('ownFrz',()=>{const w=ownTarget();if(!w)return;const hrs=+(($('ownFrzT')||{}).value)||0;ownRun('ownFrz',d=>{d.frz[lcK(w)]={at:Date.now(),until:hrs?Date.now()+hrs*3600e3:0,r:ownWhyTxt()}},'freeze '+w,'Аккаунт '+w+' заморожен '+(hrs?'на '+(hrs>=24?(hrs/24)+' дн.':hrs+' ч'):'навсегда'))});
  bind('ownUnfrz',()=>{const w=ownTarget();if(!w)return;if(!MOD.d.frz[lcK(w)])return ownMsg('Аккаунт '+w+' не заморожен','err');ownRun('ownUnfrz',d=>{delete d.frz[lcK(w)]},'unfreeze '+w,'Заморозка с '+w+' снята')});
  bind('ownSync',()=>{ownMsg('Обновляю список…','wait');modPoll(1).then(()=>{ownMsg(MOD.ok?'Список модерации обновлён':'Нет связи с GitHub',MOD.ok?'ok':'err');ownList()})});
@@ -12635,15 +12898,17 @@ function olBeatOk(bye){try{if(typeof NET!=='undefined'&&(NET.id||NET.starting||(
  const now=Date.now();if(bye)return ONL.beatAt&&now-ONL.beatAt<OL_WIN*1000;if(ONL.beatAt&&now-ONL.beatAt<290000)return false;
  let q={};try{q=JSON.parse(localStorage.getItem('mfOlB')||'{}')||{}}catch(e){}const d=new Date().toDateString();if(q.d!==d)q={d,n:0};if(q.n>=40)return false;
  q.n++;try{localStorage.setItem('mfOlB',JSON.stringify(q))}catch(e){}return true}
-function olBeat(bye){if(navigator.onLine===false||!olBeatOk(bye))return;if(!bye)ONL.beatAt=Date.now();else ONL.beatAt=0;
- const body=JSON.stringify({i:ONL.me,g:started&&!over?1:0,v:APPVER,x:bye?1:0,l:(typeof ACC!='undefined'&&ACC.on?String(ACC.login||'').toLowerCase().slice(0,24):'')});
+function olBeat(bye){if(navigator.onLine===false||!olBeatOk(bye))return;
+ if(typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred()))return;
+ if(!bye)ONL.beatAt=Date.now();else ONL.beatAt=0;
+ const body=JSON.stringify({i:ONL.me,di:(typeof DEV!=='undefined'?DEV.id:''),g:started&&!over?1:0,v:APPVER,x:bye?1:0,l:(typeof ACC!='undefined'&&ACC.on?String(ACC.login||'').toLowerCase().slice(0,24):'')});
  if(bye){try{navigator.sendBeacon&&navigator.sendBeacon('https://ntfy.sh/'+OL_TOPIC,body)}catch(e){}return}
  httpReq({url:'https://ntfy.sh/'+OL_TOPIC,method:'POST',body,ms:10000}).then(r=>{if(r.status==429)ONL.beatOff=Date.now()+600000}).catch(()=>{})}
 function olNtfy(){if(navigator.onLine===false){ONL.src='off';ONL.net=0;olPaint();return}try{if(started||NET.id||SKILL.joining||P2P.peer)return}catch(e){}
  httpReq({url:'https://ntfy.sh/'+OL_TOPIC+'/json?poll=1&since=7m',ms:10000}).then(r=>{if(r.status!=200)throw new Error('http '+r.status);
   const now=Date.now()/1000,last=new Map();
   for(const ln of String(r.text||'').split('\n')){if(!ln)continue;try{const m=JSON.parse(ln);if(m.event!=='message')continue;const d=JSON.parse(m.message||'{}');if(!d||!d.i)continue;
-   const id=String(d.i).slice(0,24),o=last.get(id);if(!o||o.t<m.time)last.set(id,{t:+m.time||0,x:d.x|0,g:d.g|0});if(d.l){if(!ONL.lgs)ONL.lgs=new Map();const lk=String(d.l).toLowerCase().slice(0,24);if(d.x)ONL.lgs.delete(lk);else if((ONL.lgs.get(lk)||0)<m.time)ONL.lgs.set(lk,+m.time||0)}}catch(e){}}
+   const id=String(d.i).slice(0,24),o=last.get(id);if(!o||o.t<m.time)last.set(id,{t:+m.time||0,x:d.x|0,g:d.g|0});if(d.l){if(!ONL.lgs)ONL.lgs=new Map();const lk=String(d.l).toLowerCase().slice(0,24);if(typeof devTrack==='function')devTrack(lk,[d.i,d.di]);if(d.x)ONL.lgs.delete(lk);else if((ONL.lgs.get(lk)||0)<m.time)ONL.lgs.set(lk,+m.time||0)}}catch(e){}}
   let n=0,g=0;for(const [id,o] of last){if(o.x||now-o.t>OL_WIN)continue;n++;if(o.g)g++}
   // себя считаем всегда (своя отметка могла ещё не дойти)
   const me=last.get(ONL.me);if(!me||me.x||now-me.t>OL_WIN){n++;if(started&&!over)g++}
@@ -12735,13 +13000,14 @@ function onlineInit(){
  setInterval(()=>{try{if(!document.hidden)olTick()}catch(e){}},60000);
  // 0.24.6: живой онлайн из канала — каждые 20 секунд; при возврате в игру — сразу отметка и пересчёт; при закрытии — «ушёл»
  setInterval(()=>{try{if(!document.hidden)olNtfy()}catch(e){}},60000);
- document.addEventListener('visibilitychange',()=>{try{if(document.hidden)olBeat(1);else{olBeat();setTimeout(olNtfy,1200)}}catch(e){}
+ document.addEventListener('visibilitychange',()=>{try{if(document.hidden)olBeat(1);else{olBeat();setTimeout(olNtfy,1200);if(!started)modPoll()}}catch(e){}
   // хост «Скиллового сервера» свернул игру — отпускаем адрес, чтобы новые игроки не стучались в замёрзший хост; текущие соединения живут
   try{const pr=P2P.peer;if(NET.skill&&NET.host&&pr&&!pr.destroyed){if(document.hidden){if(!pr.disconnected){NET.relId=1;pr.disconnect()}}else if(NET.relId){NET.relId=0;if(pr.disconnected)pr.reconnect()}}}catch(e){}});
  addEventListener('pagehide',()=>{try{olBeat(1)}catch(e){}});
- // 0.17: список модерации — при запуске и каждые 3 минуты в меню
- setTimeout(()=>{try{modPoll(1)}catch(e){}},2500);
- setInterval(()=>{try{if(!started&&!document.hidden)modPoll()}catch(e){}},180000);
+ // 0.17: список модерации — при запуске и каждые 1.5 минуты в меню
+ setTimeout(()=>{try{devInit()}catch(e){}},50);
+ setTimeout(()=>{try{modPoll(1)}catch(e){}},300);
+ setInterval(()=>{try{if(!started&&!document.hidden)modPoll(1)}catch(e){}},90000);
  setInterval(()=>{try{if(started&&NET.on&&!document.hidden)olGame(1)}catch(e){}},5000);
 }
 window.addEventListener('pagehide',()=>{try{if(started&&NET.on)olGame(0)}catch(e){}});
@@ -12753,7 +13019,7 @@ let _bcOn=-1;
 setInterval(()=>{try{if(document.hidden)return;const on=!!(CFG.bc&&started&&!over)?1:0;if(_bcOn!==on){_bcOn=on;body.classList.toggle('bcam',!!on)}if(!on)return;const d=new Date(),z=n=>String(n).padStart(2,'0'),t=$('bcT');if(t)t.textContent=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());
  const u=$('bcU');if(u&&!u.dataset.s){let h=0;for(const ch of String((ACC&&ACC.nick)||NET.name||'X'))h=(h*31+ch.charCodeAt(0))%997;u.textContent=String(h%90+10);u.dataset.s=1}}catch(e){}},500);
 try{onlineInit()}catch(e){console.warn(e)}
-Object.assign(window.__MF,{MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
+Object.assign(window.__MF,{MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,modBanOf,modDevBanOf,modBanAny,modBanShow,DEV,devBan,devBanSave,devBanClear,devInit,devEnsureReady,devTrack,ownDevsOf,ownUnbanMut,hasOwnerCred,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
  TH,thSetup,thDispose,solHitLayer,sgNear,addSO,SGR,FX,FX_SP,fxStep,soldierLod,netAv,mkPost,updPost,openExt,HC,BL,AH,AS,gunAim,updAimHud,fireCenter,fireAt,updSyncVer,ECO,ecoSave,shopRender,shopClick,invAll,invOwned,invItems,invEquip,applyLook,casePool,openCase,CASE1,CASE2,GY,gyroEv,gyroSet,gyroSync,gyroRecenter,gyroNeedPerm,gyroBadge,gyroWhy,ONL,olTick,olBoot,olLive,olPaint,olCount,olLaunch,netPlayersNow,olSeen,olLbMerge,lbMyRow,HUB,presNames,brKnown:brKnown,brLoad,brRows,brSubmit,brMeRow,rateOpen,rateRender,rateSort,updGate,updGateProg,updFilesReady,uWaitFor,updCheck,ICE_SERVERS,peerOpts,netWhy,isHubCode,genHub,
  lucky,knifeLucky,LUCKY_ODDS,olGame,presBeat,onlineInit,netGunFix,APPVER});
 Object.defineProperties(window.__MF,{GD:{get:()=>GD,configurable:true},RC:{get:()=>RC,configurable:true},CFG:{get:()=>CFG,configurable:true},Q:{get:()=>Q,set:v=>{Q=v},configurable:true},dmgV:{get:()=>dmgV,set:v=>{dmgV=v},configurable:true},alive:{get:()=>alive,configurable:true},over:{get:()=>over,configurable:true},MODE:{get:()=>MODE,configurable:true}});
@@ -12806,20 +13072,24 @@ function gcMuted(lg){const u=GC.mu.u[lg];if(!u)return 0;if(u.until&&u.until<Date
 function gcSelfMute(){const s=GC.mu.self;if(!s)return null;if(s.until<Date.now()){GC.mu.self=null;gcMuSave();return null}return s}
 function gcMute(lg,n,ms,r){if(!lg||lg===meLg())return;GC.mu.u[lg]={until:ms?Date.now()+ms:0,r:r||'',n:n||lg};gcMuSave();gcRender()}
 function gcSys(x){GC.hist.push({id:'s'+Date.now()+Math.random(),sys:1,x,t:Date.now()});gcSave();gcRender()}
-function gcAdd(d,live){if(!d||d.k!=='m'||!d.id||GC.ids.has(d.id))return;const m={id:String(d.id).slice(0,24),lg:String(d.lg||'').toLowerCase().slice(0,24),n:String(d.n||'Боец').slice(0,16),av:String(d.av||'🎖').slice(0,4),x:String(d.x||'').slice(0,200),t:+d.t||Date.now()};
+function gcAdd(d,live){if(!d||d.k!=='m'||!d.id||GC.ids.has(d.id))return;const m={id:String(d.id).slice(0,24),lg:String(d.lg||'').toLowerCase().slice(0,24),n:String(d.n||'Боец').slice(0,16),av:String(d.av||'🎖').slice(0,4),di:String(d.di||'').slice(0,36),pi:String(d.pi||'').slice(0,36),x:String(d.x||'').slice(0,200),t:+d.t||Date.now()};
  if(!m.x.trim())return;GC.ids.add(m.id);
+ if(typeof devTrack==='function')devTrack([m.lg,m.n],[m.di,m.pi]);
+ if((typeof modBanOf==='function'&&(modBanOf(m.lg)||modBanOf(m.n)))||(typeof modDevBanOf==='function'&&(modDevBanOf(m.di)||modDevBanOf(m.pi))))return;
  if(hasMat(m.x)){if(m.lg&&m.lg!==meLg()&&!gcMuted(m.lg)){gcMute(m.lg,m.n,3600e3,'мат');GC.hist.push({id:'s'+m.id,sys:1,x:m.n+' получил мут на 1 час. Причина: мат',t:m.t});gcSave();gcRender()}return}
  GC.hist.push(m);GC.hist.sort((a,b)=>a.t-b.t);gcSave();gcBadge();
  if(live&&m.lg!==meLg()&&!gcMuted(m.lg)){if(!GC.open){GC.unread++;gcBadge()}if(document.hidden&&new RegExp('(^|\\s)@?'+meNk().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(m.x))ntfNow(201,'💬 '+m.n+' в общем чате',m.x)}
  if(GC.open)gcRender()}
 function gcConnect(){if(GC.sub||navigator.onLine===false)return;const last=GC.hist.reduce((a,m)=>m.sys?a:max(a,m.t||0),0),since=last&&Date.now()-last<11*3600e3?String(Math.floor(last/1000)):'12h';
  GC.sub=ntfySub(GC_TOP,since,d=>gcAdd(d,1))}
-function gcSend(){const inp=$('gcIn');if(!inp)return;const x=inp.value.replace(/\s+/g,' ').trim().slice(0,200);if(!x)return;
+function gcSend(){const inp=$('gcIn');if(!inp)return;
+ if(typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){accNeed(()=>gcOpen(1));return}
+ const x=inp.value.replace(/\s+/g,' ').trim().slice(0,200);if(!x)return;
  if(typeof ACC!='undefined'&&!ACC.on){accNeed(()=>gcOpen(1));return}
  const sm=gcSelfMute();if(sm){gcSys('Ты в муте ещё '+Math.ceil((sm.until-Date.now())/60000)+' мин. Причина: '+sm.r);return}
  if(Date.now()-GC.lastSend<2500){gcSys('Не так быстро — одно сообщение в 2 секунды');return}
  if(hasMat(x)){GC.mu.self={until:Date.now()+3600e3,r:'мат'};gcMuSave();inp.value='';gcSys('🔇 Мут на 1 час. Причина: мат. Сообщение не отправлено.');return}
- GC.lastSend=Date.now();inp.value='';const d={k:'m',id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),lg:meLg(),n:meNk(),av:meAv(),x,t:Date.now()};
+ GC.lastSend=Date.now();inp.value='';const d={k:'m',id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),lg:meLg(),n:meNk(),av:meAv(),di:(typeof DEV!=='undefined'?DEV.id:''),pi:(typeof ONL!=='undefined'?ONL.me:''),x,t:Date.now()};
  gcAdd(d,0);gcRender();ntfyPub(GC_TOP,d).then(r=>{if(r&&r.status>=400)gcSys('Сообщение не дошло (сервер чата занят) — попробуй позже')}).catch(()=>gcSys('Нет связи с чатом — сообщение сохранено только у тебя'))}
 function gcBadge(){const b=$('gcFab');if(!b)return;{const pv=$('gcPrev'),l=GC.hist.slice().reverse().find(m=>!m.sys&&!gcMuted(m.lg));if(pv)pv.textContent=l?l.n+': '+l.x:'нажми, чтобы написать всем'}const n=b.querySelector('em');if(n){n.textContent=GC.unread>99?'99+':GC.unread;n.style.display=GC.unread?'':'none'}}
 function gcRender(){const box=$('gcList');if(!box||!GC.open)return;const me=meLg();let h='';
@@ -12827,7 +13097,7 @@ function gcRender(){const box=$('gcList');if(!box||!GC.open)return;const me=meLg
   h+='<div class="gcM'+(mine?' me':'')+'"><span class="gcAv">'+esc(m.av)+'</span><div><b data-lg="'+esc(m.lg)+'" data-n="'+esc(m.n)+'">'+esc(m.n)+(fr?' <i>друг</i>':'')+'</b><small>'+hhmm(m.t)+'</small><p>'+esc(m.x)+'</p></div></div>'}
  box.innerHTML=h||'<div class="gcS">Сообщений пока нет — напиши первым!</div>';box.scrollTop=box.scrollHeight;
  const sm=gcSelfMute(),st=$('gcMuteSt');if(st){st.style.display=sm?'':'none';if(sm)st.textContent='🔇 Мут ещё '+Math.ceil((sm.until-Date.now())/60000)+' мин. Причина: '+sm.r}}
-function gcOpen(on){GC.open=on?1:0;const p=$('gcPanel');if(!p)return;p.classList.toggle('on',!!on);if(on){GC.unread=0;gcBadge();gcConnect();gcRender();setTimeout(()=>{const i=$('gcIn');if(i&&!MOB)i.focus()},60)}else gcMenuClose()}
+function gcOpen(on){if(on&&typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){accNeed(()=>gcOpen(1));return}GC.open=on?1:0;const p=$('gcPanel');if(!p)return;p.classList.toggle('on',!!on);if(on){GC.unread=0;gcBadge();gcConnect();gcRender();setTimeout(()=>{const i=$('gcIn');if(i&&!MOB)i.focus()},60)}else gcMenuClose()}
 function gcMenuClose(){const m=$('gcMenu');if(m)m.remove()}
 function gcMenu(lg,n,el){gcMenuClose();if(!lg||lg===meLg())return;const mu=gcMuted(lg),fr=FR.list[lg],d=document.createElement('div');d.id='gcMenu';
  d.innerHTML='<b>'+esc(n)+'</b><small>логин: '+esc(lg)+'</small>'+(mu?'<button data-a="un">🔊 Снять мут</button>':'<button data-a="m1">🔇 Мут на 1 час</button><button data-a="m24">🔇 Мут на 24 часа</button><button data-a="mf">🔇 Мут навсегда</button>')+
@@ -12854,7 +13124,7 @@ function frRx(d){if(!d||!d.id||!d.from||FR.done.indexOf(d.id)>=0)return;FR.done.
  else if(d.k==='inv'&&FR.list[lg]&&Date.now()-(+d.t||0)<10*60e3){FR.tAct={go:()=>frJoinRaid()};frToast('🎯 <b>'+esc(n)+'</b> зовёт тебя в <b>Рейд</b>','<button data-a="go">В РЕЙД</button><button data-a="x">Позже</button>',20000);ntfNow(303,'Тебя зовут в Рейд 🎯',n+' ждёт тебя в лобби Рейда — заходи!')}
  frSave();frRender()}
 function frConnect(){const lg=meLg();if(!lg||navigator.onLine===false)return;if(FR.sub&&FR.subLg===lg)return;if(FR.sub)FR.sub.close();FR.subLg=lg;FR.sub=ntfySub(frTop(lg),'12h',frRx)}
-function frAdd(lg,n){lg=String(lg||'').trim().toLowerCase().slice(0,24);if(!lg)return;if(!meLg()){accNeed(()=>frOpen());return}
+function frAdd(lg,n){if(typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){accNeed(()=>frOpen());return}lg=String(lg||'').trim().toLowerCase().slice(0,24);if(!lg)return;if(!meLg()){accNeed(()=>frOpen());return}
  if(lg===meLg()){frNote('Это твой собственный логин');return}if(FR.list[lg]){frNote('Уже в друзьях');return}
  if(FR.req[lg]){frAccept(lg);return}
  FR.out[lg]={n:n||lg,t:Date.now()};frSave();frRender();frSend(lg,'req').then(()=>frNote('Заявка отправлена: '+(n||lg))).catch(()=>frNote('Нет связи — заявка не ушла, попробуй ещё раз'))}
@@ -12874,7 +13144,7 @@ function frRender(){const e=$('frBody');if(!e||$('fr').style.display=='none')ret
  const out=Object.entries(FR.out);if(out.length){h+='<h4>ОТПРАВЛЕННЫЕ ЗАЯВКИ</h4>';for(const[lg,o]of out)h+='<div class="frRow out"><span class="frAv">⏳</span><div><b>'+esc(o.n)+'</b><small>ждём ответа</small></div><button class="sec2" data-a="del" data-lg="'+esc(lg)+'">Отменить</button></div>'}
  h+='<div class="frNt"><span>🔔 Уведомления</span><button data-a="ntf" class="'+(ntfOn()?'on':'')+'">'+(ntfOn()?'ВКЛ':'ВЫКЛ')+'</button></div>';
  const v=$('frIn')&&$('frIn').value;e.innerHTML=h;if(v)$('frIn').value=v;const c=$('frCnt');if(c)c.textContent=L.filter(x=>frOnline(x[0])).length+' в сети'}
-function frOpen(){if(typeof ACC!='undefined'&&!ACC.on){accNeed(()=>frOpen());return}if(GC.open)gcOpen(0);scr(MENU_SCREENS.indexOf('fr'));frConnect();frRender();try{olNtfy()}catch(e){}}
+function frOpen(){if(typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){accNeed(()=>frOpen());return}if(typeof ACC!='undefined'&&!ACC.on){accNeed(()=>frOpen());return}if(GC.open)gcOpen(0);scr(MENU_SCREENS.indexOf('fr'));frConnect();frRender();try{olNtfy()}catch(e){}}
 function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).length;b.classList.toggle('frq',n>0);b.dataset.n=n||''}
 
 // ---- разметка, стили, подключение ----

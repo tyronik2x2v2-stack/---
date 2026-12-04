@@ -4,6 +4,7 @@ import AVFoundation
 import Network
 import Darwin
 import UserNotifications
+import Security
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
@@ -81,7 +82,13 @@ class GameViewController: UIViewController, WKScriptMessageHandlerWithReply, WKU
         switch cmd {
         case "info":
             let s = Relay.shared.status()
-            replyHandler(["ips": NetUtil.ips(), "running": s.running, "port": Int(s.port)], nil)
+            replyHandler(["ips": NetUtil.ips(), "running": s.running, "port": Int(s.port), "devId": DevUtil.deviceId(), "devBan": DevUtil.getBan()], nil)
+        case "devinfo":
+            replyHandler(["ok": true, "id": DevUtil.deviceId(), "ban": DevUtil.getBan()], nil)
+        case "devban":
+            let clr = (b["clear"] as? Bool) ?? false
+            DevUtil.setBan(b["v"] as? String, clear: clr)
+            replyHandler(["ok": true, "id": DevUtil.deviceId(), "ban": DevUtil.getBan()], nil)
         case "start":
             let port = UInt16(truncatingIfNeeded: (b["port"] as? NSNumber)?.intValue ?? 47615)
             let hello = b["hello"] as? String ?? "{}"
@@ -149,6 +156,62 @@ class GameViewController: UIViewController, WKScriptMessageHandlerWithReply, WKU
             replyHandler(["ok": true], nil)
         default:
             replyHandler(nil, "unknown command")
+        }
+    }
+}
+
+enum DevUtil {
+    private static let svc = "com.minifront.game.dev"
+    private static func kcRead(_ key: String) -> String? {
+        let q: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: svc,
+            kSecAttrAccount as String: key,
+            kSecReturnData as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne
+        ]
+        var item: CFTypeRef?
+        let st = SecItemCopyMatching(q as CFDictionary, &item)
+        guard st == errSecSuccess, let d = item as? Data, let s = String(data: d, encoding: .utf8), !s.isEmpty else { return nil }
+        return s
+    }
+    private static func kcWrite(_ key: String, _ val: String?) {
+        let q: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: svc,
+            kSecAttrAccount as String: key
+        ]
+        SecItemDelete(q as CFDictionary)
+        guard let v = val, !v.isEmpty, let d = v.data(using: .utf8) else { return }
+        var a = q
+        a[kSecValueData as String] = d
+        a[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
+        SecItemAdd(a as CFDictionary, nil)
+    }
+    static func deviceId() -> String {
+        if let s = kcRead("dev_id") { return s }
+        if let s = UserDefaults.standard.string(forKey: "mf_dev_id"), !s.isEmpty {
+            kcWrite("dev_id", s)
+            return s
+        }
+        let raw = (UIDevice.current.identifierForVendor?.uuidString ?? UUID().uuidString)
+            .replacingOccurrences(of: "-", with: "").lowercased()
+        let id = "ios-" + String(raw.prefix(20))
+        kcWrite("dev_id", id)
+        UserDefaults.standard.set(id, forKey: "mf_dev_id")
+        return id
+    }
+    static func getBan() -> String {
+        if let s = kcRead("dev_ban"), !s.isEmpty { return s }
+        return UserDefaults.standard.string(forKey: "mf_dev_ban") ?? ""
+    }
+    static func setBan(_ val: String?, clear: Bool) {
+        if clear || val == nil || val!.isEmpty {
+            kcWrite("dev_ban", nil)
+            UserDefaults.standard.removeObject(forKey: "mf_dev_ban")
+        } else {
+            kcWrite("dev_ban", val)
+            UserDefaults.standard.set(val, forKey: "mf_dev_ban")
         }
     }
 }
