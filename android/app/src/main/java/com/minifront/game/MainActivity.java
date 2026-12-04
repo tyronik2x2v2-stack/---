@@ -90,13 +90,39 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
-        if (web != null) web.onPause();
+        if (web != null) {
+            try { web.evaluateJavascript("try{if(typeof ntfPlan==='function')ntfPlan()}catch(e){}", null); } catch (Exception ignored) { }
+            web.onPause();
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (web != null) web.onResume();
+        if (web != null) {
+            web.onResume();
+            try { web.evaluateJavascript("try{if(typeof ntfClearForeground==='function')ntfClearForeground()}catch(e){}", null); } catch (Exception ignored) { }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == 77) {
+            boolean ok = Notifier.allowed(this);
+            if (!ok && grantResults != null && grantResults.length > 0) {
+                ok = grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            }
+            if (ok) Notifier.channel(this);
+            final boolean granted = ok;
+            ui.post(new Runnable() {
+                public void run() {
+                    if (web != null) {
+                        web.evaluateJavascript("try{if(window.__mfNtfPermResult)window.__mfNtfPermResult(" + (granted ? "true" : "false") + ")}catch(e){}", null);
+                    }
+                }
+            });
+        }
     }
 
     @Override
@@ -207,19 +233,20 @@ public class MainActivity extends Activity {
                         break;
                     }
                     case "nperm": {
-                        // 0.27.3: разрешение на уведомления (Android 13+ спрашивает систему)
-                        boolean ok = true;
-                        if (Build.VERSION.SDK_INT >= 33) {
-                            ok = checkSelfPermission("android.permission.POST_NOTIFICATIONS") == android.content.pm.PackageManager.PERMISSION_GRANTED;
-                            if (!ok && a.optBoolean("ask", true)) {
-                                ui.post(new Runnable() {
-                                    public void run() {
-                                        try { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77); } catch (Exception ignored) { }
-                                    }
-                                });
-                            }
+                        // 0.27.3 / 0.28.9: разрешение на уведомления (Android 13+ спрашивает систему, также проверяет системный тумблер)
+                        boolean ok = Notifier.allowed(MainActivity.this);
+                        boolean pending = false;
+                        if (ok) Notifier.channel(MainActivity.this);
+                        if (!ok && Build.VERSION.SDK_INT >= 33 && a.optBoolean("ask", true)) {
+                            pending = true;
+                            ui.post(new Runnable() {
+                                public void run() {
+                                    try { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 77); } catch (Exception ignored) { }
+                                }
+                            });
                         }
                         r.put("ok", ok);
+                        r.put("pending", pending);
                         break;
                     }
                     case "notify":

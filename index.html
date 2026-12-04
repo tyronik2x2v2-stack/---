@@ -919,7 +919,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.8</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.9</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">👑 ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -931,7 +931,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <p id="rec"></p></div><div id="play" class="scr" style="display:none"><div class="shead"><button class="back" id="playBack">← Назад</button><h2>Играть</h2></div>
 <div class="scards">
 <button class="scard hero xl" id="playSolo"><b>ОДИНОЧНАЯ ИГРА</b><span>против ботов: «Штурм подъезда», быстрый бой, кампания и выживание</span></button>
-<button class="scard xl rdcard" id="playBR"><b>РЕЙД</b><span>Онлайн: 5 отрядов по 3 · боссы, лут, эвакуация · лобби на 15 игроков</span></button>
+<button class="scard xl rdcard" id="playBR"><b>РЕЙД · МЕТРО РОЯЛЬ</b><span>Чёрный рынок, Сейф-ячейка, Контакты и Таланты · 5 отрядов по 3 · эвакуация</span></button>
 <button class="scard xl net" id="playNet"><b>ПО СЕТИ</b><span>Скилловый Сервер · украинцы против русских, команда на команду, возрождение на базе</span></button>
 </div></div>
 <div id="solo" class="scr" style="display:none"><div class="shead"><button class="back" id="soBack">← Назад</button><h2>Одиночная игра</h2></div>
@@ -5599,7 +5599,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.28.8';
+const APPVER='0.28.9';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -5838,7 +5838,7 @@ let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
 const MOB=matchMedia('(pointer:coarse)').matches;
-const TEAMC=[0xf2c01a,0x2f6cf0],TEAMN=['жёлтой','синей'];const CFG={voice:1,camp:0,akS:0,akM:0,akU:0,ppM:0,ppU:0,svM:0,gsk:0,tps:0,team:0,q:MOB?((navigator.deviceMemory||4)<=3||(navigator.hardwareConcurrency||8)<=4?0:1):2,tod:0,sens:50,asens:100,fps:0,mi:0,lo:0,vol:80,map:0,diff:1,blood:1,inv:0,aimT:0,fov:75,rs:100,dyn:0,shd:1,post:1,grass:1,bs:100,bo:100,amb:80,wx:0,nvc:0,vd:MOB?1:2,fcap:0,xc:0,vib:1,gyro:0,gys:100,gyd:0,aloot:1,brn:1,nb:0,na:4,bc:1};
+const TEAMC=[0xf2c01a,0x2f6cf0],TEAMN=['жёлтой','синей'];const CFG={voice:1,camp:0,akS:0,akM:0,akU:0,ppM:0,ppU:0,svM:0,gsk:0,tps:0,team:0,q:MOB?((navigator.deviceMemory||4)<=3||(navigator.hardwareConcurrency||8)<=4?0:1):2,tod:0,sens:50,asens:100,fps:0,mi:0,lo:0,vol:80,map:0,diff:1,blood:1,inv:0,aimT:0,fov:75,rs:100,dyn:0,shd:1,post:1,grass:1,bs:100,bo:100,amb:80,wx:0,nvc:0,vd:MOB?1:2,fcap:0,xc:0,vib:1,gyro:0,gys:100,gyd:0,aloot:1,brn:1,nb:0,na:4,bc:1,ntf:1};
 try{const s=JSON.parse(localStorage.getItem('minifront4')||'{}');for(const k in CFG)if(typeof s[k]=='number')CFG[k]=s[k]}catch(e){}
 // 0.22.34: «бодикам» (грудь, как в Arma) возвращаем всем: широкий объектив, инерция поворота, тряска при стрельбе
 try{if(localStorage.getItem('minifront4bcRes')!=='1'){CFG.bc=1;try{localStorage.setItem('minifront4',JSON.stringify(CFG))}catch(e){}localStorage.setItem('minifront4bcRes','1')}}catch(e){}
@@ -8940,19 +8940,20 @@ $('edrs').onclick=()=>{LAYO={};document.querySelectorAll('#ui .cust').forEach(e=
 const SETS=[['Графика',[['q','Качество графики',['Низкое','Среднее','Высокое'],1],['shd','Тени',['Выкл','Вкл'],1],['grass','Трава',['Мало','Средне','Много'],1],['rs','Масштаб рендера',[50,100,5,'%']],['dyn','Чёткость картинки',['Авто (плавнее)','Всегда максимум']],['post','Плёночные эффекты (зерно, виньетка)',['Выкл','Вкл']],['bc','Камера «бодикам»: нагрудная камера, без прицела, ствол с инерцией',['Выкл','Вкл']],['fps','Показывать FPS',['Нет','Да']],['vd','Дальность прорисовки',['Близко','Средне','Далеко'],1],['fcap','Ограничение FPS (экономит батарею)',['Нет','30','60']],['@perf','Режим производительности']]],
  ['Управление',[['sens','Чувствительность',[10,100,1,'']],['asens','Чувствительность в прицеле',[30,200,5,'%']],['inv','Инверсия по вертикали',['Нет','Да']],['aimT','Прицел мышью (ПКМ)',['Удерживать','Переключать']],['bs','Размер кнопок',[70,140,5,'%']],['bo','Непрозрачность кнопок',[30,100,5,'%']],['xc','Цвет прицела',['Белый','Зелёный','Красный','Жёлтый','Голубой']],['aimLag','Точка прицела на стволе',['Мягко','Жёстко']],['gyro','Гироскоп (наклонять телефон)',['Выкл','Вкл']],['gys','Гироскоп: чувствительность',[20,200,5,'%']],['gyd','Гироскоп: сглаживание',[20,180,5,'%']],['vib','Вибрация при попаданиях (Android)',['Выкл','Вкл']],['@edit','Расположение кнопок']]],
  ['Звук',[['vol','Общая громкость',[0,100,1,'%']],['amb','Фон боя и ветер',[0,100,1,'%']],['voice','Голосовая рация союзников',['Выкл','Вкл']],['@file','Свой звук дрона (mp3, wav, ogg)']]],
- ['Игра',[['diff','Сложность',['Легко','Нормально','Сложно']],['blood','Кровь',['Выкл','Обычная','Много']],['fov','Поле зрения',[60,100,1,'°']],['wx','Погода',['По карте','Ясно','Дождь','Снег','Утренний туман'],1],['nvc','Свечение ПНВ',['Зелёное','Белое']],['aloot','Автоподбор патронов и аптечек в «Битве»',['Выкл','Вкл']]]]];
+ ['Игра',[['diff','Сложность',['Легко','Нормально','Сложно']],['blood','Кровь',['Выкл','Обычная','Много']],['fov','Поле зрения',[60,100,1,'°']],['wx','Погода',['По карте','Ясно','Дождь','Снег','Утренний туман'],1],['nvc','Свечение ПНВ',['Зелёное','Белое']],['aloot','Автоподбор патронов и аптечек в «Битве»',['Выкл','Вкл']],['ntf','Уведомления (СМС от бойца и события)',['Выкл','Вкл']],['@ntftest','Проверить СМС-уведомления']]]];
 let setTab=0,setFrom=0;
-function setLive(k){if(k=='vol'&&A.out)A.out.gain.value=CFG.vol/100;if(k=='bs'||k=='bo')applyLayout();if(k=='diff')DIF=DIFFS[CFG.diff];if(k=='xc')applyXc();if(k=='gyro')gyroSync();gyroBadge();if(k=='gys'||k=='gyd')gyroRecenter();if((k=='rs'||k=='dyn')&&rd){PRmax=maxDpr()*CFG.rs/100;PR=PRmax;resize()}}
+function setLive(k){if(k=='vol'&&A.out)A.out.gain.value=CFG.vol/100;if(k=='bs'||k=='bo')applyLayout();if(k=='diff')DIF=DIFFS[CFG.diff];if(k=='xc')applyXc();if(k=='gyro')gyroSync();gyroBadge();if(k=='gys'||k=='gyd')gyroRecenter();if((k=='rs'||k=='dyn')&&rd){PRmax=maxDpr()*CFG.rs/100;PR=PRmax;resize()}if(k=='ntf'){if(CFG.ntf){ntfPerm(true).then(ok=>{ntfPlan();const st=$('ntfSt');if(st)st.textContent=ok?'Уведомления включены!':'Разреши уведомления в настройках телефона'})}else ntfPlan()}}
 function renderSet(){$('stabs').innerHTML=SETS.map((t,i)=>'<button data-t="'+i+'" class="'+(i==setTab?'on':'')+'">'+t[0]+'</button>').join('');let h='';
  for(const[k,lab,opt,rs]of SETS[setTab][1]){h+='<div class="srow"><span>'+lab+(rs&&started?' <small>— применится при следующем запуске</small>':'')+'</span>';
   if(k=='@perf')h+='<div class="row"><button data-a="perf">Включить</button></div><small>Низкая графика, без теней и эффектов, 30 FPS, ближняя дальность — для слабых телефонов</small>';else if(k=='@edit')h+='<div class="row"><button data-a="edit">Изменить раскладку</button></div><small>Перетаскивай кнопки, стик и миникарту пальцем. Размер и прозрачность — ползунками выше.</small>';
+  else if(k=='@ntftest')h+='<div class="row"><button data-a="ntftest">📩 Тест (через 3 сек)</button></div><small id="ntfSt">Отправит СМС «Твой боец тебя дождался! 🪖» через 3 секунды — можно свернуть игру и проверить.</small>';
   else if(k=='@file')h+='<input id="dsf" type="file" accept="audio/*"><small id="dsn">'+(A.droneBuf?'Загружен свой звук':'Сейчас: синтез FPV (гармоники винтов, биения моторов, Доплер). Лучше брать ровную запись полёта без начала и конца.')+'</small>';
-  else if(typeof opt[0]=='string')h+='<div class="row">'+opt.map((o,i)=>'<button data-k="'+k+'" data-v="'+i+'" class="'+(CFG[k]==i?'on':'')+'">'+o+'</button>').join('')+'</div>';
+  else if(typeof opt[0]=='string')h+='<div class="row">'+opt.map((o,i)=>'<button data-k="'+k+'" data-v="'+i+'" class="'+((CFG[k]===undefined?1:CFG[k])==i?'on':'')+'">'+o+'</button>').join('')+'</div>';
   else h+='<input type="range" data-k="'+k+'" min="'+opt[0]+'" max="'+opt[1]+'" step="'+opt[2]+'" value="'+CFG[k]+'"><small id="sv_'+k+'">'+CFG[k]+opt[3]+'</small>';h+='</div>'}
  $('spane').innerHTML=h;$('spane').querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{const k=r.dataset.k;CFG[k]=+r.value;const o=SETS[setTab][1].find(x=>x[0]==k);$('sv_'+k).textContent=r.value+o[2][3];saveCfg();setLive(k)});
  const f=$('dsf');if(f)f.onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;aInit();if(!A.c){$('dsn').textContent='Звук недоступен в этом браузере';return}const fr=new FileReader();fr.onload=()=>{try{const pr=A.c.decodeAudioData(fr.result,b=>{A.droneBuf=b;$('dsn').textContent='Загружен свой звук: '+fl.name},()=>{$('dsn').textContent='Не удалось прочитать этот файл'});if(pr&&pr.catch)pr.catch(()=>{})}catch(er){$('dsn').textContent='Ошибка: '+er.message}};fr.readAsArrayBuffer(fl)}}
 $('stabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;setTab=+b.dataset.t;renderSet()};
-$('spane').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a=='perf'){perfPreset();return}if(b.dataset.a=='edit'){editLayout();return}const k=b.dataset.k;if(!k)return;CFG[k]=+b.dataset.v;saveCfg();setLive(k);renderSet()};
+$('spane').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a=='perf'){perfPreset();return}if(b.dataset.a=='edit'){editLayout();return}if(b.dataset.a=='ntftest'){if(typeof ntfTest==='function')ntfTest($('ntfSt'));return}const k=b.dataset.k;if(!k)return;CFG[k]=+b.dataset.v;saveCfg();setLive(k);renderSet()};
 function openSet(from){setFrom=from;renderSet();$('set').style.display='flex';$('pause').style.display='none';try{gyroBadge()}catch(e){}}
 $('sback').onclick=()=>{$('set').style.display='none';if(setFrom&&paused)$('pause').style.display='flex'};
 $('st').onclick=()=>openSet(0);$('pset').onclick=()=>openSet(1);$('pres').onclick=()=>pause(0);$('pexit').onclick=()=>location.reload();$('tsk').onclick=()=>{if(TUT.on)tutNext()};
@@ -10765,7 +10766,7 @@ function rArmK(c,pen){return pen>=c?1-.05*c:max(.2,.62-(c-pen)*.14)}
 const RWG={med:.5,band:.05,en:.3,gr:.6,smk:.5,x1:.1,x2:.2,x3:.05,x4:1,x5:2.5,x6:.3,x7:.7,x8:.4,x9:.02,k1:.05,k2:.05,k3:.02};
 function rWeight(){let w=0;for(const g of INV.s)if(g>=0)w+=W[g].am=='9'?2.2:g==5?7.5:3.6;w+=[0,3,5,7,9,11,13][INV.vest|0]||0;w+=[0,.8,1.2,1.6,2,2.4,2.8][INV.helm|0]||0;w+=INV.bp?1+INV.bp*.4:0;
  for(const t in AMMO)w+=(AMMO[t]|0)*(t=='12'?.04:.012);for(const k of['med','band','en','gr','smk'])w+=(P[k]|0)*RWG[k];for(const k in RAID.bag)w+=(RAID.bag[k]|0)*(RWG[k]||.5);for(const k in RAID.pch||{})w+=(RAID.pch[k]|0)*(RWG[k]||.3);return w}
-const rWLim=()=>22+(INV.bp|0)*6;
+var rWLim=()=>22+(INV.bp|0)*6;
 // ---- подсумок: то, что в нём, не теряется при смерти ----
 const pchCap=()=>[2,3,4,5][RSV.pl|0]||2,pchN=()=>{let n=0;for(const k in RAID.pch||{})n+=RAID.pch[k]|0;return n};
 const pchOk=k=>/^[xk]\d$/.test(k)||k=='med'||k=='band'||k=='en';
@@ -10852,14 +10853,14 @@ function raidSearchStep(dt){const s=RAID.srch;if(!s)return;if(RAID.fin||P.down||
   lootAdd(c.x,c.z,s.it,'pile',c.y+d[4]+.02);invOpen()}}
 // ---- особые выходы, обыск, подсказки ----
 raidPrompt=function(){if(!RAID.on||RAID.fin||P.down||!RAID.prepDone)return null;const e=raidNearExit();
- if(e){if(RAID.exitT>0)return['ЭВАКУАЦИЯ… не двигайся',''];if(e.ty=='pay')return['F — ПЛАТНАЯ ЭВАКУАЦИЯ · '+fmtCr(e.pay)+' ₽ со склада','Выход'];if(e.ty=='nobp'&&INV.bp)return['Здесь выходят только БЕЗ РЮКЗАКА — сними его в инвентаре (I)',''];return['F — ЭВАКУИРОВАТЬСЯ (5 с без движения)','Выход']}
+ if(e){if(RAID.exitT>0)return['ЭВАКУАЦИЯ… не двигайся',''];if(e.ty=='pay')return['F — ПЛАТНАЯ ЭВАКУАЦИЯ · '+fmtCr(e.pay)+' ₽ со склада','Выход'];if(e.ty=='nobp'&&INV.bp)return['Здесь выходят только БЕЗ РЮКЗАКА — сними его в инвентаре (I)',''];const es=typeof mrExitSec==='function'?mrExitSec().toFixed(1).replace(/\.0$/,''):'5';return['F — ЭВАКУИРОВАТЬСЯ ('+es+' с без движения)','Выход']}
  if(raidNearDown())return RAID.revO?['Поднимаю товарища… '+max(0,5-RAID.revT).toFixed(1)+' с','']:['F — ПОДНЯТЬ ТОВАРИЩА (5 с)','Поднять'];
  if(RAID.srch)return['Обыск… не двигайся',''];
  const c=raidNearCt();if(c){const d=RCT[c.ty];if(d[3]&&itCount(d[3])<1)return['🔒 '+d[0]+' — нужен «'+IT[d[3]]+'»',''];return['F — ОБЫСКАТЬ: '+d[0]+(d[3]?' (ключ «'+IT[d[3]]+'»)':''),'Обыск']}
  return null};
 raidUse=function(){if(!RAID.on||RAID.fin||P.down||!RAID.prepDone)return 0;const e=raidNearExit();
  if(e){if(RAID.exitT<=0){if(e.ty=='pay'&&RSV.rub<e.pay){msg('Платная эвакуация: нужно '+fmtCr(e.pay)+' ₽ на складе (у тебя '+fmtCr(RSV.rub)+')',2.5);return 1}
-   if(e.ty=='nobp'&&INV.bp){msg('Выход только без рюкзака — сними его в инвентаре (I)',2.5);return 1}RAID.exitT=5;RAID.exitP=[P.x,P.z];RAID.exE=e;msg('Эвакуация: 5 секунд не двигайся!',2);SND.radio()}return 1}
+   if(e.ty=='nobp'&&INV.bp){msg('Выход только без рюкзака — сними его в инвентаре (I)',2.5);return 1}const es=typeof mrExitSec==='function'?mrExitSec():5;RAID.exitT=es;RAID.exitP=[P.x,P.z];RAID.exE=e;msg('Эвакуация: '+es.toFixed(1).replace(/\.0$/,'')+' с не двигайся!',2);SND.radio()}return 1}
  const m=raidNearDown();if(m){if(!RAID.revO){RAID.revO=m;RAID.revT=0;SND.cloth()}return 1}
  if(RAID.srch)return 1;const c=raidNearCt();if(c){raidSearch(c);return 1}return 0};
 {const _rb=raidBig;raidBig=function(){_rb();const s=RAID.srch,e=$('rbig');if(!s||!e||P.down||RAID.exitT>0||RAID.revO)return;const d=RCT[s.c.ty];
@@ -11053,6 +11054,443 @@ rdHowHtml=function(){return '<details class="rdHow"><summary>КАК ИГРАТЬ
  const ba=$('bar');if(ba&&!$('bping')){const b=document.createElement('button');b.id='bping';b.className='b';b.innerHTML='Мет-<br>ка';ba.insertAdjacentElement('afterend',b);try{bt('bping',raidPing)}catch(e){b.onclick=raidPing}}
  addEventListener('keydown',e=>{if(RAID.on&&started&&!over&&!paused&&!invOn&&e.code=='KeyZ'&&!e.repeat){e.stopImmediatePropagation();e.preventDefault();raidPing()}},true);
  addEventListener('mousedown',e=>{if(e.button===1&&RAID.on&&started&&!over&&!paused){e.preventDefault();raidPing()}})})();
+
+// ================= 0.28.9: МЕТРО РОЯЛЬ — ЛОББИ, ЧЁРНЫЙ РЫНОК, СОРТА ОРУЖИЯ, СЕЙФ, КОНТАКТЫ И ТАЛАНТЫ =================
+RSV.wg=RSV.wg&&typeof RSV.wg=='object'?RSV.wg:{};
+RSV.pch=RSV.pch&&typeof RSV.pch=='object'?RSV.pch:{};
+RSV.tal=Object.assign({str:0,trd:0,med:0,ex:0},RSV.tal||{});
+RSV.con=Object.assign({viktor:0,anna:0,colonel:0,tech:0},RSV.con||{});
+RSV.conC=Object.assign({viktor:0,anna:0,colonel:0,tech:0},RSV.conC||{});
+RSV.fame=RSV.fame|0;RSV.fameC=RSV.fameC|0;RSV.solo=RSV.solo?1:0;
+
+const MR_GR=[
+ {nm:'Обычное',sh:'',c:'#c9cdc4',dmg:1,pen:0,rl:1,val:1,up:0,d:'Стандартная сборка'},
+ {nm:'Улучшенное',sh:'УЛЧ',c:'#4ade80',dmg:1.08,pen:0,rl:.94,val:1.25,up:3500,d:'+8% урон · -6% перезарядка'},
+ {nm:'Стальной фронт',sh:'СТАЛЬ',c:'#4aa8ff',dmg:1.15,pen:1,rl:.89,val:1.6,up:12000,d:'+15% урон · +1 пробитие · -11% перез.'},
+ {nm:'Кобра',sh:'КОБРА',c:'#ff5a4a',dmg:1.24,pen:1,rl:.82,val:2.1,up:26000,d:'+24% урон · +1 пробитие · -18% перез.'}
+];
+const mrGunGr=g=>clamp((RSV.wg&&RSV.wg['g'+g])|0,0,3);
+const mrGunBadge=g=>{const lv=mrGunGr(g),gr=MR_GR[lv];return lv?'<em class="mrGr" style="--gc:'+gr.c+'">'+gr.sh+'</em>':''};
+
+// Главы Метро (прямое соответствие RTIER 0/1/2)
+const MR_CHAP=[
+ {ch:'ГЛАВА I',nm:'Линия фронта',sub:'Обычный уровень',map:'Тоннели «Рубежа»',c:'#4ade80',min:0,loot:'×1.0',d:'Вход свободный · при гибели снаряжение сохраняется (кроме компонентов) · 1 элитный отряд'},
+ {ch:'ГЛАВА II',nm:'Старая блокада',sub:'Элитный уровень',map:'Заброшенное депо',c:'#b86bff',min:30000,loot:'×1.5',d:'Снаряжение от 30 000 ₽ · броня врагов 2–5 кл. · 2 элитных отряда · снаряжение теряется при смерти'},
+ {ch:'ГЛАВА III',nm:'Туннель радиации',sub:'Запретный уровень',map:'Реакторный бункер',c:'#ff4a4a',min:75000,loot:'×2.2',d:'Снаряжение от 75 000 ₽ · броня до 6 кл. · 3 элитных отряда · мифический лут · высокий риск'}
+];
+for(let i=0;i<3;i++){RTIER[i].nm=MR_CHAP[i].nm;RTIER[i].d=MR_CHAP[i].d}
+
+// Слава / Известность Метро
+const MR_FAME=[
+ {lv:1,xp:0,nm:'Новобранец Метро',rw:0},
+ {lv:2,xp:50,nm:'Разведчик туннелей',rw:2500},
+ {lv:3,xp:140,nm:'Боец передовой',rw:5000},
+ {lv:4,xp:280,nm:'Штурмовик блокады',rw:9000},
+ {lv:5,xp:480,nm:'Офицер «Стали»',rw:15000},
+ {lv:6,xp:760,nm:'Элита «Кобры»',rw:25000},
+ {lv:7,xp:1120,nm:'Командир бункера',rw:40000},
+ {lv:8,xp:1600,nm:'Легенда Метро Рояль',rw:65000}
+];
+function mrFameInfo(){
+ const xp=RSV.fame|0;let cur=MR_FAME[0],nxt=MR_FAME[1];
+ for(let i=0;i<MR_FAME.length;i++)if(xp>=MR_FAME[i].xp){cur=MR_FAME[i];nxt=MR_FAME[i+1]||null}
+ const p=nxt?clamp((xp-cur.xp)/(nxt.xp-cur.xp),0,1):1,claim=cur.lv>(RSV.fameC|0)?MR_FAME.find(r=>r.lv===(RSV.fameC|0)+1):null;
+ return{xp,cur,nxt,p,claim};
+}
+
+// Боевая мощь (Gear Score) и Сейф-ячейка в лобби
+function mrGearScore(){
+ const ld=RSV.ld;let s=0;
+ for(const g of ld.s)if(g>=0&&rsvN('g'+g)>0)s+=180+mrGunGr(g)*110+(W[g].am=='762r'||W[g].am=='939'?80:W[g].am=='545'||W[g].am=='76239'?45:20);
+ if(ld.v&&rsvN('v'+ld.v)>0)s+=ld.v*115;
+ if(ld.h&&rsvN('h'+ld.h)>0)s+=ld.h*85;
+ if(ld.b&&rsvN('b'+ld.b)>0)s+=ld.b*45;
+ for(const k in RSV.tal)s+=(RSV.tal[k]|0)*20;
+ return s;
+}
+function mrLobbyPchList(){return Object.entries(RSV.pch||{}).filter(e=>e[1]>0)}
+function mrLobbyPchN(){let n=0;for(const k in RSV.pch||{})n+=RSV.pch[k]|0;return n}
+function mrLobbyPchVal(){let v=0;for(const k in RSV.pch||{})v+=rPrice(k,RSV.pch[k]|0);return v}
+function mrLobbyPchIn(k){
+ if(!pchOk(k)||rsvN(k)<1)return;
+ if(mrLobbyPchN()>=pchCap()){msg2('Сейф-ячейка заполнена ('+pchCap()+' мест) — улучши её!');return}
+ rsvAdd(k,-1);RSV.pch[k]=(RSV.pch[k]|0)+1;rsvSave();try{SND.cloth()}catch(e){}
+}
+function mrLobbyPchOut(k){
+ if(!((RSV.pch&&RSV.pch[k])>0))return;
+ RSV.pch[k]--;if(!RSV.pch[k])delete RSV.pch[k];rsvAdd(k,1);rsvSave();try{SND.pick()}catch(e){}
+}
+
+// Таланты Метро Рояль (влияют на рейд!)
+const MR_TAL=[
+ {k:'str',ic:'💪',nm:'Силач',max:5,cost:[3000,7000,14000,24000,38000],d:l=>'+'+(l*3)+' кг к лимиту веса в рейде'},
+ {k:'trd',ic:'💰',nm:'Барыга рынка',max:5,cost:[3500,8000,16000,26000,42000],d:l=>'+'+(l*5)+'% к цене продажи добычи'},
+ {k:'med',ic:'🏥',nm:'Полевой медик',max:5,cost:[3000,6500,13000,22000,35000],d:l=>'-'+(l*8)+'% время лечения · бинт до '+(75+l*5)+' HP'},
+ {k:'ex',ic:'🚁',nm:'Проводник',max:5,cost:[4000,9000,18000,28000,45000],d:l=>'Эвакуация быстрее: '+(5-l*.5).toFixed(1)+' с вместо 5 с'}
+];
+function mrExitSec(){return max(2.5,5-((RSV.tal&&RSV.tal.ex)|0)*.5)}
+{const _wl=rWLim;rWLim=function(){return _wl()+((RSV.tal&&RSV.tal.str)|0)*3}}
+{const _rs0=rSell;rSell=function(k,n){const b=_rs0(k,n),lv=(RSV.tal&&RSV.tal.trd)|0;if(!lv)return b;const bon=Math.round(b*(1+lv*.05));return isXJ(k)?bon:min(Math.round(rPrice(k,n)*.92),bon)}}
+
+// Контакты Штаба (NPC союзники)
+const MR_CON=[
+ {id:'viktor',av:'🛡',nm:'Виктор «Молот»',role:'Поставщик Стального фронта',c:'#4aa8ff',rw:'Патроны + случайная броня 2–4 ур. + ₽'},
+ {id:'anna',av:'🩺',nm:'Анна «Скальпель»',role:'Начальник медотдела',c:'#4ade80',rw:'Аптечки, энергетики, бинты + ₽'},
+ {id:'colonel',av:'🎖',nm:'Полковник Громов',role:'Командир сектора',c:'#ffc83a',rw:'Ключи от сейфов/складов + крупный кэш ₽'},
+ {id:'tech',av:'🔧',nm:'Техник «Крот»',role:'Брокер Чёрного рынка',c:'#b86bff',rw:'Редкая электроника + ₽ на улучшения'}
+];
+function mrConLv(xp){return min(10,1+floor(Math.sqrt((xp|0)/70)))}
+function mrConNextXp(lv){return lv>=10?99999:(lv*lv*70)}
+
+// Чёрный рынок: категории и горячие лоты дня
+const MR_UI={cat:'all',giftCon:'viktor',giftItem:''};
+function mrBmSlot(){
+ const slot=floor(Date.now()/(6*3600e3))+(RSV.bmR|0);
+ if(!RSV.bm||RSV.bm.slot!==slot){
+  let s=(slot*2654435761)>>>0;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+  const pool=[
+   ['v4',1,30],['v5',1,25],['h4',1,30],['h5',1,25],['b3',1,30],
+   ['k1',1,25],['k2',1,25],['k3',1,20],
+   ['g5',1,25],['g6',1,25],['g2',1,30],['g8',1,25],
+   ['a762r',80,30],['a939',80,30],['med',3,30]
+  ];
+  const picks=[];
+  while(picks.length<3&&pool.length){
+   const idx=floor(rnd()*pool.length),it=pool.splice(idx,1)[0];
+   picks.push({k:it[0],n:it[1],off:it[2],left:it[0][0]=='g'||it[0][0]=='v'||it[0][0]=='h'||it[0][0]=='k'?1:2});
+  }
+  RSV.bm={slot,lots:picks};rsvSave();
+ }
+ return RSV.bm;
+}
+
+// Интеграция в бой: сорта оружия (урон, пробитие, перезарядка), Сейф-ячейка, талант Медика, Слава
+{const _rpo=rPenOf;rPenOf=function(src){const b=_rpo(src);if(RAID.on&&(src===P||src==='pl')&&WP&&!WP.melee)return b+MR_GR[mrGunGr(CW)].pen;return b}}
+{const _dmgM=dmg;dmg=function(o,h,src){if(RAID.on&&src===P&&h>0&&h<500&&WP&&!WP.melee){h*=MR_GR[mrGunGr(CW)].dmg}return _dmgM(o,h,src)}}
+{const _relM=reload;reload=function(){_relM();if(RAID.on&&P.rl>0&&WP&&!WP.melee){const k=MR_GR[mrGunGr(CW)].rl;P.rl*=k;P.rlT*=k}}}
+{const _um=useMed;useMed=function(){const t0=P.healT;_um();if(RAID.on&&t0<=0&&P.healT>0){const ml=(RSV.tal&&RSV.tal.med)|0;if(ml)P.healT=max(1.2,P.healT*(1-ml*.08))}}}
+{const _ub=useBand;useBand=function(){const t0=P.healT;_ub();if(RAID.on&&t0<=0&&P.healT>0){const ml=(RSV.tal&&RSV.tal.med)|0;if(ml)P.healT=max(1.2,P.healT*(1-ml*.08))}}}
+{const _hs=healStep;healStep=function(dt){const b4=P.healT>0&&P.healK=='band';_hs(dt);if(b4&&P.healT<=0&&RAID.on){const ml=(RSV.tal&&RSV.tal.med)|0;if(ml&&P.hp<75+ml*5)P.hp=min(75+ml*5,P.hp+ml*4)}}}
+{const _rl=raidLoadout;raidLoadout=function(){_rl();if(RSV.pch){for(const k in RSV.pch)if(RSV.pch[k]>0)RAID.pch[k]=(RAID.pch[k]|0)+RSV.pch[k];RSV.pch={};rsvSave()}}}
+{const _rf=raidFinish;raidFinish=function(kind){const f0=RAID.fin;_rf(kind);if(!f0&&RAID.fin){const add=(kind=='exit'?35:8)+(P.kills|0)*10+(RAID.bk|0)*45+(RAID.tier|0)*12;RSV.fame=(RSV.fame|0)+add;rsvSave()}}}
+{const _riS=raidInit;raidInit=function(){_riS();if(!NET.on&&RSV.solo&&AL.length){for(let i=AL.length-1;i>=0;i--){const o=AL[i];if(o&&!o.net){try{sc.remove(o.g)}catch(e){}AL.splice(i,1)}}RAID.rost=[]}}}
+
+// Подгрузка значения сорта в ценность снаряжения для допуска на элитный/запретный уровни
+{const _lv=rdLdVal;rdLdVal=function(){let v=_lv();for(const g of RSV.ld.s)if(g>=0&&rsvN('g'+g)>0){const mul=MR_GR[mrGunGr(g)].val;if(mul>1)v+=Math.round(rPrice('g'+g)*(mul-1))}return v}}
+
+// Рендеры лобби Метро Рояль
+function mrHeaderUpd(){
+ const e=$('rdRub');if(e)e.textContent=fmtCr(RSV.rub);
+ const gs=$('rdGs');if(gs)gs.textContent=fmtCr(mrGearScore());
+ const me=$('rdMe');if(me)me.innerHTML=rdMeHtml();
+ const tb=$('rdTabs');if(tb)[...tb.children].forEach(b=>b.classList.toggle('on',+b.dataset.t===RDT));
+}
+
+function mrMiniContracts(){
+ rCtFill();
+ return '<div class="rdCard mrCtMini"><div class="mrCardH"><h4>КОНТРАКТЫ ШТАБА</h4><button class="rdLink" data-a="tab" data-v="4">Все ›</button></div>'+
+  RSV.ct.map(c=>{const ok=c.have>=c.need,p=min(1,c.have/c.need);
+   return '<div class="mrMiniC'+(ok?' ok':'')+'"><div><b>'+esc(rCtName(c))+'</b><small>'+(ok?'Готово · '+fmtCr(c.rw)+' ₽':(c.ty=='val'?fmtCr(c.have)+'/'+fmtCr(c.need):c.have+'/'+c.need)+' · '+fmtCr(c.rw)+' ₽')+'</small></div><i style="--p:'+(p*100).toFixed(0)+'%"></i></div>'}).join('')+'</div>';
+}
+
+rdGearHtml=function(){
+ const ld=RSV.ld,pN=mrLobbyPchN(),pC=pchCap();
+ let h='<div class="rdGear">';
+ for(let i=0;i<2;i++){
+  const g=ld.s[i],ok=g>=0&&rsvN('g'+g)>0,gr=ok?MR_GR[mrGunGr(g)]:null;
+  h+='<div class="rdGun'+(ok?'':' empty')+'"'+(ok&&mrGunGr(g)?' style="border-left-color:'+gr.c+'"':'')+'><small>'+RSL[i]+(ok&&gr.sh?' · <b style="color:'+gr.c+'">'+gr.nm+'</b>':'')+'</small>'+
+   (ok?'<img data-th="g'+g+'" alt=""><b>'+RGN(g)+'</b><span>'+AMN[W[g].am]+' · '+rsvN('a'+W[g].am)+' шт.</span>':'<b>— пусто —</b>')+'</div>';
+ }
+ h+='<div class="rdChips">'+[['v','Броня'],['h','Шлем'],['b','Рюкзак']].map(([t,l])=>{const lv=ld[t]&&rsvN(t+ld[t])?ld[t]:0;return '<span class="'+(lv?'on':'')+'">'+l+(lv?' <b>'+lv+'</b>':' —')+'</span>'}).join('')+
+  '<span class="'+(pN?'on':'')+'" title="Сейф-ячейка">🔒 Сейф <b>'+pN+'/'+pC+'</b></span></div>';
+ h+='<div class="mrGearFoot"><span>⚡ Мощь: <b>'+fmtCr(mrGearScore())+'</b></span><span>💰 Ценность: <b>'+fmtCr(rdLdVal())+' ₽</b></span></div>';
+ return h+'<div class="mrGearBtns"><button class="rdLink" data-a="tab" data-v="1">Снаряжение и верстак ›</button><button class="rdLink" data-a="tab" data-v="3">Склад и сейф ›</button></div></div>';
+};
+
+rdPlayHtml=function(){
+ if(RMM.on)return rmmHtml()+rdHowHtml();
+ const me=(typeof ACC!='undefined'&&ACC.on&&ACC.nick)?ACC.nick:rmmName();
+ const fm=mrFameInfo(),ch=MR_CHAP[RSV.tier|0]||MR_CHAP[0];
+ const mates=RSV.solo?[[me,'#ffc83a']]:[[RCALL[1],'#3a8cff'],[me,'#ffc83a'],[RCALL[4],'#36c070']];
+ let h='<div class="rdL"><div class="rdCol rdLeft">';
+ h+='<div class="rdCard rdPl mrPl"><div class="rdAv">'+esc((typeof ACC!='undefined'&&ACC.on&&ACC.avatar)||'🎖')+'</div><div class="mrPlI"><b>'+esc(String(me).slice(0,16))+'</b><small class="mrRank">🏅 Ур.'+fm.cur.lv+' · '+fm.cur.nm+'</small><div class="mrXp"><i style="width:'+(fm.p*100).toFixed(0)+'%"></i></div></div></div>';
+ h+='<div class="rdCard rdStats"><div><b>'+(RSV.runs|0)+'</b><small>рейдов</small></div><div><b>'+(RSV.ex|0)+'</b><small>выходов</small></div><div><b class="ok">'+fmtCr(RSV.earn|0)+'</b><small>заработано ₽</small></div><div><b class="bad">'+fmtCr(RSV.lost|0)+'</b><small>потеряно ₽</small></div></div>';
+ h+='<div class="rdCard"><div class="mrCardH"><h4>СНАРЯЖЕНИЕ В РЕЙД</h4><span class="mrSafeTag">'+(RSV.tier?'⚠ Снаряга теряется':'🛡 Защита новичка')+'</span></div>'+rdGearHtml()+'</div>';
+ h+=mrMiniContracts();
+ if(!RGUNS.some(g=>rsvN('g'+g)>0)&&RSV.rub<3000)h+='<button class="rdKit" data-a="kit">🎁 БЕСПЛАТНЫЙ НАБОР МЕТРО: СКС + патроны + бинты</button>';
+ h+='</div><div class="rdStage mrStage"><div class="mrStageHud"><span class="mrChBadge" style="--c:'+ch.c+'">'+ch.ch+' · '+ch.nm.toUpperCase()+'</span><small>'+ch.map+' · Лут '+ch.loot+'</small></div><div class="rdSpot"></div><img class="rdSq" data-th="rsq'+(CFG.team|0)+'" alt=""><div class="rdNames">'+
+  mates.map(([n,c],i)=>{const isMe=RSV.solo||i==1;return '<span style="--c:'+c+'"'+(isMe?' class="me"':'')+'><i>'+(isMe?'★':i+1)+'</i>'+esc(String(n).slice(0,14))+'</span>'}).join('')+'</div>'+
+  '<div class="mrSqBar"><button class="mrSqTog'+(RSV.solo?'':' on')+'" data-a="mrsolo">'+(RSV.solo?'👤 СОЛО-РЕЙД (без напарников)':'👥 АВТОПОДБОР ОТРЯДА (3/3)')+'</button></div></div>';
+ h+='<div class="rdCol rdRight"><div class="rdCard rdMap"><canvas id="rdMapC" width="300" height="250"></canvas><div class="rdMapI"><small style="color:'+ch.c+'">'+ch.ch+' · '+ch.sub.toUpperCase()+'</small><b>'+ch.map.toUpperCase()+'</b><small>0,9 × 1 км · 5 отрядов · без самолёта</small></div></div>';
+ h+='<div class="rdTags"><span>👥 '+(RSV.solo?'Соло vs 4 отряда':'5 × 3')+'</span><span>⏱ 20 мин</span><span>☠ 3 босса</span><span>🔒 Сейф '+mrLobbyPchN()+'/'+pchCap()+'</span></div>';
+ h+='<div class="rdOnl"><i class="pulse"></i>МЕТРО РОЯЛЬ · ОНЛАЙН-ЛОББИ</div>'+rdModeHtml();
+ h+=rdTierHtml()+'<button class="rdGo" data-a="net"'+(rdTierOk()?'':' disabled')+'>НАЧАТЬ РЕЙД · '+ch.nm.toUpperCase()+'</button>';
+ if(isOwner())h+='<button class="rdOwn" data-a="own">👑 Владелец: зайти на карту сейчас</button>';
+ return h+'</div></div>'+rdHowHtml();
+};
+
+// Вкладка 1: Снаряжение + Верстак модификации сортов
+function mrLoadoutTab(){
+ const ld=RSV.ld;let h='<div class="rdcol"><h3>Оружие и Верстак сортов</h3>';
+ for(let i=0;i<2;i++){
+  const g=ld.s[i],ok=g>=0&&rsvN('g'+g)>0,gr=ok?MR_GR[mrGunGr(g)]:null;
+  h+='<div class="islot'+(ok?' cur':'')+'"'+(ok&&mrGunGr(g)?' style="border-left-color:'+gr.c+'"':'')+'><small>'+RSL[i]+(ok&&gr.sh?' · <b style="color:'+gr.c+'">'+gr.nm+'</b>':'')+'</small><b>'+(ok?RGN(g):'— пусто —')+'</b>'+(ok?'<span>патронов '+AMN[W[g].am]+' на складе: '+rsvN('a'+W[g].am)+' · '+gr.d+'</span><div class="row"><button data-a="un" data-v="'+i+'">Снять</button></div>':'')+'</div>';
+ }
+ const gs=RGUNS.filter(g=>rsvN('g'+g)>0);
+ h+='<h3>Оружие на складе</h3>';if(!gs.length)h+='<p class="help">Нет оружия — купи на Чёрном рынке</p>';
+ for(const g of gs){
+  const eq=ld.s.indexOf(g),lv=mrGunGr(g),gr=MR_GR[lv],nx=MR_GR[lv+1];
+  h+='<div class="irow mrGunRow"><span>'+RGN(g)+' '+mrGunBadge(g)+' <b>×'+rsvN('g'+g)+'</b><small class="mrSubD">'+gr.nm+': '+gr.d+'</small></span><span class="mrActs">'+
+   (eq>=0?'<small>'+RSL[eq]+'</small> <button data-a="un" data-v="'+eq+'">Снять</button>':'<button data-a="eq" data-v="'+g+':0">Слот 1</button><button data-a="eq" data-v="'+g+':1">Слот 2</button>')+
+   (nx?'<button class="mrUpBtn" data-a="upgun" data-v="'+g+'"'+(RSV.rub<nx.up?' disabled':'')+'>🔧 '+nx.nm+' · '+fmtCr(nx.up)+' ₽</button>':'<small class="mrMax">★ МАКС. СОРТ</small>')+'</span></div>';
+  h+=rdAttHtml(g);
+ }
+ h+='</div><div class="rdcol"><h3>Броня, рюкзак и внешний вид</h3>';
+ for(const[t,lab]of[['v','Бронежилет'],['h','Шлем'],['b','Рюкзак']]){
+  h+='<div class="srow"><span>'+lab+'</span><div class="row"><button data-a="ar" data-v="'+t+':0" class="'+(!ld[t]?'on':'')+'">Нет</button>';
+  for(let lv=1;lv<=(t=='b'?3:6);lv++){const n=rsvN(t+lv);if(lv>3&&!n&&ld[t]!=lv)continue;h+='<button data-a="ar" data-v="'+t+':'+lv+'" class="'+(ld[t]==lv?'on':'')+(n?'':' off')+'"'+(n?'':' disabled')+'>'+lv+' ур. · '+n+'</button>'}
+  h+='</div></div>';
+ }
+ const cap=k=>(k[0]=='a'?60+ld.b*80:{med:2+ld.b,band:5+ld.b*3,en:2+ld.b,gr:2+ld.b,smk:1+ld.b}[k]);
+ h+='<h3>Боекомплект в рейд</h3><p class="help">'+['med','band','en','gr','smk'].map(k=>IT[k]+': '+min(rsvN(k),cap(k))).join(' · ')+'<br>Патроны — для выбранного оружия (до '+cap('a')+' шт./тип)</p>'+rdKeysHtml();
+ h+='<h3>Сейф-ячейка в лобби: '+mrLobbyPchN()+'/'+pchCap()+'</h3><p class="help">Предметы из Сейф-ячейки сохраняются даже при гибели на Элитном и Запретном уровнях. Управлять можно во вкладке «Склад и сейф».</p>';
+ h+='<h3>Экипировка бойца</h3>'+rdOpts(ARS[3][1])+'</div>';
+ return '<div class="rdgrid">'+rdPresetHtml()+h+'</div>';
+}
+
+// Вкладка 2: Чёрный рынок (Горячие лоты + категории + продажа с бонусом таланта)
+function mrBlackMarketHtml(){
+ const bm=mrBmSlot(),cat=MR_UI.cat||'all',trd=(RSV.tal&&RSV.tal.trd)|0;
+ const CATS=[['all','Всё'],['gun','Оружие'],['arm','Броня и рюкзаки'],['sup','Патроны и меды'],['key','Ключи']];
+ const B=[['a545',60],['a9',60],['a762r',40],['a12',24],['a939',40],['a76239',40],['band',1],['med',1],['en',1],['gr',1],['smk',1],['v1',1],['v2',1],['v3',1],['v4',1],['v5',1],['v6',1],['h1',1],['h2',1],['h3',1],['h4',1],['h5',1],['h6',1],['b1',1],['b2',1],['b3',1],['k1',1],['k2',1],['k3',1],...RGUNS.map(g=>['g'+g,1])];
+ const fit=(k)=>{if(cat=='all')return 1;if(cat=='gun')return k[0]=='g';if(cat=='arm')return /^[vhb]\d$/.test(k);if(cat=='key')return k[0]=='k';return k[0]=='a'||['band','med','en','gr','smk'].includes(k)};
+
+ let h='<div class="mrBmWrap"><div class="mrBmHot"><div class="mrHotH"><div><b>🔥 ГОРЯЧИЕ ЛОТЫ ЧЁРНОГО РЫНКА</b><small>Скидки до 30% · обновляются каждые 6 часов</small></div><button class="sec2" data-a="bmref"'+(RSV.rub<1500?' disabled':'')+'>🔄 Обновить · 1 500 ₽</button></div><div class="mrHotG">';
+ bm.lots.forEach((L,i)=>{
+  const p0=rPrice(L.k,L.n),p=Math.round(p0*(1-L.off/100));
+  h+='<div class="mrLot'+(L.left<=0?' sold':'')+'"><span class="mrOff">−'+L.off+'%</span><b>'+rItN(L.k,L.k[0]=='g'?0:L.n,1)+'</b><small>Осталось: '+L.left+' · <s>'+fmtCr(p0)+' ₽</s></small><button data-a="bmbuy" data-v="'+i+'"'+(L.left<=0||RSV.rub<p?' disabled':'')+'>'+(L.left<=0?'РАСПРОДАНО':'Купить · '+fmtCr(p)+' ₽')+'</button></div>';
+ });
+ h+='</div></div>';
+
+ h+='<div class="rdgrid"><div class="rdcol"><h3>Каталог Чёрного рынка</h3><div class="mrCats">'+
+  CATS.map(([id,lb])=>'<button data-a="bmcat" data-v="'+id+'" class="'+(cat==id?'on':'')+'">'+lb+'</button>').join('')+'</div>';
+ for(const[k,n]of B.filter(([k])=>fit(k))){
+  const p=rPrice(k,n);
+  h+='<div class="irow"><span>'+rItN(k,k[0]=='g'?0:n,1)+'</span><span><small>'+fmtCr(p)+' ₽</small> <button data-a="buy" data-v="'+k+':'+n+'"'+(RSV.rub<p?' disabled class="off"':'')+'>Купить</button></span></div>';
+ }
+ h+='</div><div class="rdcol"><div class="mrSellH"><h3>Продать со склада</h3>'+(trd?'<span class="mrBon">Талант «Барыга»: +'+(trd*5)+'%</span>':'')+'</div>';
+ const jv=rdItemsOwned('j').reduce((s,k)=>s+rSell(k,rsvN(k)),0);
+ if(jv)h+='<button class="rdKit" data-a="sellj">🧹 Продать весь хлам сразу · +'+fmtCr(jv)+' ₽</button>';
+ const own=rdItemsOwned().sort((a,b)=>rSell(b,1)-rSell(a,1));
+ if(!own.length)h+='<p class="help">Склад пуст</p>';
+ for(const k of own){
+  const n=rsvN(k),one=k[0]=='a'?min(n,30):1;
+  h+='<div class="irow"><span>'+rItN(k,0)+' <b>×'+n+'</b></span><span><small>'+fmtCr(rSell(k,one))+' ₽</small> <button data-a="sell" data-v="'+k+':'+one+'">Продать'+(one>1?' '+one:'')+'</button>'+(n>one?'<button data-a="sell" data-v="'+k+':'+n+'">Все · '+fmtCr(rSell(k,n))+'</button>':'')+'</span></div>';
+ }
+ h+='</div></div></div>';
+ return h;
+}
+
+// Вкладка 3: Склад и Сейф-ячейка
+function mrStashTab(){
+ const own=rdItemsOwned().sort((a,b)=>rRar(b)-rRar(a)||rPrice(b,rsvN(b))-rPrice(a,rsvN(a)));
+ let tot=0;for(const k of own)tot+=rPrice(k,rsvN(k));
+ const pl=RSV.pl|0,up=[15000,40000,90000][pl],pL=mrLobbyPchList(),pN=mrLobbyPchN(),pC=pchCap(),pV=mrLobbyPchVal();
+ let h='<div class="rdSt"><div class="rdStH"><div><b>СКЛАД МЕТРО</b><small>'+own.length+' видов предметов · стоимость <em>'+fmtCr(tot)+' ₽</em></small></div>';
+ h+='<div class="rdPch"><b>🔒 СЕЙФ-ЯЧЕЙКА · '+pN+' / '+pC+' мест'+(pV?' · '+fmtCr(pV)+' ₽':'')+'</b><small>Всё в ячейке уходит с тобой в рейд и НЕ теряется при смерти</small>'+(up?'<button data-a="pch"'+(RSV.rub<up?' disabled':'')+'>Улучшить до '+(pC+1)+' мест · '+fmtCr(up)+' ₽</button>':'<small class="ok">Максимальный размер (5 мест)</small>')+'</div>';
+ const jv=own.filter(k=>k[0]=='j').reduce((s,k)=>s+rSell(k,rsvN(k)),0);
+ if(jv)h+='<button class="sec2" data-a="sellj">Продать весь хлам · '+fmtCr(jv)+' ₽</button>';
+ h+='</div>';
+
+ h+='<div class="mrLockBox"><h4>🔒 СОДЕРЖИМОЕ СЕЙФ-ЯЧЕЙКИ</h4>';
+ h+=pL.length?'<div class="mrLockG">'+pL.map(([k,n])=>'<div class="mrLockI"><span>'+rItN(k)+' <b>×'+n+'</b></span><button data-a="lpout" data-v="'+k+'">На склад</button></div>').join('')+'</div>':'<p class="help">Пусто — положи сюда ключи, дорогие находки или аптечки кнопкой «🔒 В сейф» ниже</p>';
+ h+='</div>';
+
+ h+='<div class="rdStL">'+RRC.map((c,i)=>'<span style="--c:'+c+'">'+RRAR[i]+'</span>').join('')+'</div><div class="rdStG">';
+ for(const k of own){
+  const r=rRar(k),n=rsvN(k),canSafe=pchOk(k);
+  h+='<div class="rsT rb'+r+'"><b class="rr'+r+'">'+itName(k,0)+'</b><small>×'+n+(RWG[k]?' · '+RWG[k]+' кг':'')+'</small><em>'+fmtCr(rPrice(k,n))+' ₽</em>'+
+   (canSafe?'<button class="mrSafeBtn" data-a="lpin" data-v="'+k+'"'+(pN>=pC?' disabled':'')+'>🔒 В сейф</button>':'')+'</div>';
+ }
+ return h+(own.length?'':'<p class="help">Склад пуст — купи снаряжение на Чёрном рынке</p>')+'</div></div>';
+}
+
+// Вкладка 4: Штаб (Известность, Контакты, Таланты, Заказы)
+function mrCommandTab(){
+ const fm=mrFameInfo(),gifts=rdItemsOwned('x');
+ if(gifts.length&&!gifts.includes(MR_UI.giftItem))MR_UI.giftItem=gifts[0];
+ if(!gifts.length)MR_UI.giftItem='';
+
+ let h='<div class="mrCmd">';
+ // 1. Известность (Fame)
+ h+='<div class="mrFame"><div class="mrFameH"><div><small>ИЗВЕСТНОСТЬ В МЕТРО</small><b>🏅 Уровень '+fm.cur.lv+' — '+fm.cur.nm+'</b></div><div class="mrFameXp">'+(fm.nxt?fm.xp+' / '+fm.nxt.xp+' славы':'МАКС. РАНГ ('+fm.xp+')')+'</div></div>'+
+  '<div class="mrXp big"><i style="width:'+(fm.p*100).toFixed(0)+'%"></i></div>'+
+  (fm.claim?'<div class="mrFameCl"><span>Доступна награда за Уровень '+fm.claim.lv+': <b>+'+fmtCr(fm.claim.rw)+' ₽</b></span><button data-a="fameclaim">ЗАБРАТЬ НАГРАДУ</button></div>':'<small class="help">Слава начисляется за выходы, убийства, боссов и подарки Контактам.</small>')+'</div>';
+
+ // 2. Контакты Штаба
+ h+='<h3>КОНТАКТЫ ШТАБА</h3><p class="help">Повышай уровень симпатии подарками из рейда (ценности) или деньгами и забирай ящики снабжения.</p>';
+ if(gifts.length)h+='<div class="mrCats">'+gifts.map(k=>'<button data-a="gpick" data-v="'+k+'" class="'+(MR_UI.giftItem==k?'on':'')+'">🎁 '+esc(itName(k,0))+' ×'+rsvN(k)+' (+'+max(25,Math.round(rPrice(k,1)/180))+' симп.)</button>').join('')+'</div>';
+ h+='<div class="mrConG">';
+ for(const c of MR_CON){
+  const xp=RSV.con[c.id]|0,lv=mrConLv(xp),cl=RSV.conC[c.id]|0,nx=mrConNextXp(lv),prev=mrConNextXp(lv-1),p=lv>=10?1:clamp((xp-(lv>1?prev:0))/(nx-(lv>1?prev:0)),0,1);
+  const ready=max(0,(lv-1)-cl),gk=MR_UI.giftItem||gifts[0];
+  h+='<div class="mrCon" style="--cc:'+c.c+'"><div class="mrConT"><i>'+c.av+'</i><div><b>'+c.nm+'</b><small>'+c.role+'</small></div><span class="mrConLv">Ур. '+lv+'/10</span></div>'+
+   '<div class="mrXp"><i style="width:'+(p*100).toFixed(0)+'%"></i></div><small class="mrConRw">🎁 '+c.rw+'</small>'+
+   '<div class="mrConB">'+
+   (gk?'<button data-a="congift" data-v="'+c.id+':'+gk+'">🎁 Подарить '+esc(itName(gk,0))+'</button>':'')+
+   '<button data-a="conrub" data-v="'+c.id+'"'+(RSV.rub<1000?' disabled':'')+'>💵 Подарить 1 000 ₽</button>'+
+   (ready>0?'<button class="mrCrate" data-a="conclaim" data-v="'+c.id+'">📦 Забрать кейс ('+ready+')</button>':'')+'</div></div>';
+ }
+ h+='</div>';
+
+ // 3. Боевые таланты
+ h+='<h3>БОЕВЫЕ ТАЛАНТЫ</h3><div class="mrTalG">';
+ for(const t of MR_TAL){
+  const lv=(RSV.tal&&RSV.tal[t.k])|0,cst=lv<t.max?t.cost[lv]:0;
+  h+='<div class="mrTal"><div class="mrTalH"><i>'+t.ic+'</i><div><b>'+t.nm+'</b><small>Уровень '+lv+' / '+t.max+'</small></div></div><p>'+t.d(lv||1)+'</p>'+
+   (cst?'<button data-a="talup" data-v="'+t.k+'"'+(RSV.rub<cst?' disabled':'')+'>Улучшить · '+fmtCr(cst)+' ₽</button>':'<span class="mrMax">★ МАКСИМУМ</span>')+'</div>';
+ }
+ h+='</div>';
+
+ // 4. Контракты
+ h+=rdCtHtml()+'</div>';
+ return h;
+}
+
+// Переопределение рендеров вкладок и обработчика кликов
+rdRender=function(){
+ mrHeaderUpd();
+ const P0=$('rdPane');if(!P0)return;
+ P0.className=RDT===0?'rdp0':'';
+ if(RDT===0){P0.innerHTML=rdPlayHtml();rdMapDraw();try{thFill(P0)}catch(e){}RMM.sig='';if(RMM.on)rmmUpd()}
+ else if(RDT===1){P0.innerHTML=mrLoadoutTab()}
+ else if(RDT===2){P0.innerHTML=mrBlackMarketHtml()}
+ else if(RDT===3){P0.innerHTML=mrStashTab()}
+ else{P0.innerHTML=mrCommandTab()}
+};
+rdPrepRender=function(){const b=$('rpBody');if(b)b.innerHTML=mrLoadoutTab()};
+
+{const _rcM=rdClick;rdClick=function(e,prep){
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const a=b.dataset.a,v=b.dataset.v||'';
+ if(a=='tab'){RDT=+v;rdRender();return}
+ if(a=='gpick'){MR_UI.giftItem=v;rdRender();return}
+ if(a=='mrsolo'){RSV.solo=RSV.solo?0:1;rsvSave();rdRender();return}
+ if(a=='upgun'){
+  const g=+v,lv=mrGunGr(g),nx=MR_GR[lv+1];
+  if(!nx||RSV.rub<nx.up){msg2('Недостаточно Метро-кэша');return}
+  RSV.rub-=nx.up;RSV.wg['g'+g]=lv+1;rsvSave();try{SND.radio()}catch(er){}
+  msg2(RGN(g)+' улучшен до сорта «'+nx.nm+'»!');if(prep)rdPrepRender();else rdRender();return;
+ }
+ if(a=='bmcat'){MR_UI.cat=v;rdRender();return}
+ if(a=='bmref'){if(RSV.rub>=1500){RSV.rub-=1500;RSV.bmR=(RSV.bmR|0)+1;rsvSave();try{SND.pick()}catch(er){}rdRender()}return}
+ if(a=='bmbuy'){
+  const bm=mrBmSlot(),L=bm.lots[+v];if(!L||L.left<=0)return;
+  const p=Math.round(rPrice(L.k,L.n)*(1-L.off/100));
+  if(RSV.rub<p){msg2('Недостаточно ₽');return}
+  RSV.rub-=p;L.left--;rsvAdd(L.k,L.n);rsvSave();try{SND.pick()}catch(er){}
+  msg2('Куплено по акции: '+itName(L.k,L.k[0]=='g'?0:L.n));rdRender();return;
+ }
+ if(a=='lpin'){mrLobbyPchIn(v);rdRender();return}
+ if(a=='lpout'){mrLobbyPchOut(v);rdRender();return}
+ if(a=='fameclaim'){
+  const fm=mrFameInfo();if(!fm.claim)return;
+  RSV.fameC=fm.claim.lv;RSV.rub+=fm.claim.rw;rsvSave();try{SND.radio()}catch(er){}
+  msg2('Получена награда ранга: +'+fmtCr(fm.claim.rw)+' ₽');rdRender();return;
+ }
+ if(a=='congift'){
+  const[cid,k]=v.split(':');if(!k||rsvN(k)<1)return;
+  const xpGain=max(25,Math.round(rPrice(k,1)/180));
+  rsvAdd(k,-1);RSV.con[cid]=(RSV.con[cid]|0)+xpGain;RSV.fame=(RSV.fame|0)+Math.round(xpGain/3);rsvSave();try{SND.pick()}catch(er){}
+  msg2('Подарено: +'+xpGain+' симпатии контакту');rdRender();return;
+ }
+ if(a=='conrub'){
+  if(RSV.rub<1000)return;
+  RSV.rub-=1000;RSV.con[v]=(RSV.con[v]|0)+20;RSV.fame=(RSV.fame|0)+5;rsvSave();try{SND.pick()}catch(er){}
+  msg2('+20 симпатии контакту');rdRender();return;
+ }
+ if(a=='conclaim'){
+  const lv=mrConLv(RSV.con[v]|0),cl=RSV.conC[v]|0;if(lv-1<=cl)return;
+  RSV.conC[v]=cl+1;const rlv=cl+2,rub=1500+rlv*900;RSV.rub+=rub;let bonus='';
+  if(v=='viktor'){const a='a'+['545','76239','762r','939'][rlv%4];rsvAdd(a,60);const av='v'+min(5,2+(rlv%3));rsvAdd(av,1);bonus=' + 60 патр. + '+IT[av]}
+  else if(v=='anna'){rsvAdd('med',2);rsvAdd('en',2);rsvAdd('band',4);bonus=' + 2 аптечки + 2 энерг. + 4 бинта'}
+  else if(v=='colonel'){const kk=rlv>=5?'k2':'k1';rsvAdd(kk,1);bonus=' + '+IT[kk]}
+  else{const xx=rlv>=4?'x5':'x3';rsvAdd(xx,1);bonus=' + '+IT[xx]}
+  rsvSave();try{SND.radio()}catch(er){}
+  msg2('Кейс контакта: +'+fmtCr(rub)+' ₽'+bonus);rdRender();return;
+ }
+ if(a=='talup'){
+  const t=MR_TAL.find(x=>x.k==v);if(!t)return;
+  const lv=RSV.tal[v]|0;if(lv>=t.max)return;const cst=t.cost[lv];
+  if(RSV.rub<cst){msg2('Недостаточно ₽');return}
+  RSV.rub-=cst;RSV.tal[v]=lv+1;rsvSave();try{SND.radio()}catch(er){}
+  msg2('Талант «'+t.nm+'» повышен до ур. '+(lv+1));rdRender();return;
+ }
+ _rcM(e,prep);
+}};
+
+// Стили Metro Royale
+(function(){const st=document.createElement('style');st.textContent=`
+#menu #raid{background:radial-gradient(65% 58% at 50% 56%,#2a3529 0,#101614 55%,#060809 100%)}
+.rdGs{display:flex;align-items:center;gap:6px;background:#000a;border:1px solid #4aa8ff55;padding:5px 12px 5px 5px;border-radius:20px;font:15px "PT Mono",monospace;color:#7fd4ff}
+.rdGs i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#1e3a5f;color:#7fd4ff;display:grid;place-items:center;font-size:13px}
+.mrGr{font-style:normal;font:bold 9.5px system-ui;padding:1px 5px;border-radius:3px;border:1px solid var(--gc);color:var(--gc);background:#0009;vertical-align:1px}
+.mrCardH{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mrSafeTag{font-size:10.5px;padding:2px 6px;border-radius:4px;background:#ffffff12;color:#d6e2d0}
+.mrPl .mrPlI{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.mrRank{color:#ffc83a!important;opacity:1!important;font-weight:600}
+.mrXp{height:5px;background:#ffffff18;overflow:hidden;border-radius:3px;margin-top:2px}.mrXp i{display:block;height:100%;background:linear-gradient(90deg,#f0a414,#ffd84d)}.mrXp.big{height:8px}
+.mrGearFoot{display:flex;justify-content:space-between;font-size:11.5px;background:#0007;padding:5px 8px;border-radius:4px}.mrGearFoot b{color:#ffc83a}
+.mrGearBtns{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mrCtMini{gap:5px}.mrMiniC{display:flex;flex-direction:column;gap:3px;background:#0007;padding:5px 8px;border-left:2px solid #ffffff30}.mrMiniC.ok{border-left-color:#4ade80}
+.mrMiniC>div{display:flex;justify-content:space-between;gap:6px;font-size:11px}.mrMiniC b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrMiniC small{opacity:.75;flex:none}
+.mrMiniC i{display:block;height:3px;background:#ffffff14;position:relative}.mrMiniC i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:#4ade80}
+.mrStageHud{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:auto;padding-top:4px;text-align:center}
+.mrChBadge{font:13px "Russo One",sans-serif;letter-spacing:.12em;padding:4px 12px;background:#000b;border:1px solid var(--c);color:var(--c);border-radius:4px}
+.mrStageHud small{font-size:11px;opacity:.72}
+.mrSqBar{position:relative;z-index:2;margin-top:10px}
+#menu #raid button.mrSqTog{background:#000b;border:1px solid #ffffff28;color:#d6dcd4;font:600 11.5px system-ui;padding:6px 12px;min-height:0;border-radius:16px}
+#menu #raid button.mrSqTog.on{border-color:#4ade8088;color:#9ef5b9;background:#0e2416cc}
+.mrGunRow{align-items:flex-start;gap:8px}.mrSubD{display:block;font-size:11px;opacity:.65}.mrActs{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+#menu #raid button.mrUpBtn,#rprep button.mrUpBtn{background:#182a3d;border:1px solid #4aa8ff66;color:#9cd1ff;font-size:11.5px}
+.mrMax{font:bold 11px system-ui;color:#ffc83a;padding:4px 6px}
+.mrBmWrap{display:flex;flex-direction:column;gap:12px}
+.mrBmHot{background:linear-gradient(135deg,#2a1812ee,#12171aee);border:1px solid #ff9f3a55;border-top:3px solid #ff9f3a;padding:12px;display:flex;flex-direction:column;gap:10px}
+.mrHotH{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.mrHotH b{display:block;font:16px "Russo One",sans-serif;color:#ffb84d}.mrHotH small{opacity:.75;font-size:12px}
+.mrHotG{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.mrLot{position:relative;background:#0008;border:1px solid #ffffff1a;padding:10px;display:flex;flex-direction:column;gap:4px}.mrLot.sold{opacity:.45}
+.mrOff{position:absolute;right:8px;top:8px;background:#ff4a3a;color:#fff;font:bold 11px system-ui;padding:2px 6px;border-radius:4px}
+.mrLot b{font-size:13.5px;padding-right:42px}.mrLot small{font-size:11.5px;opacity:.75}
+#menu #raid .mrLot button{margin-top:4px;background:#ffc83a;color:#1a1100;font-weight:700;min-height:0;padding:7px 10px;font-size:12.5px}
+.mrCats{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+#menu #raid .mrCats button{min-height:0;padding:5px 10px;font-size:12px;background:#ffffff12;color:#d6dcd4;border:1px solid #ffffff1a}
+#menu #raid .mrCats button.on{background:#ffc83a;color:#1a1100;border-color:#ffc83a;font-weight:700}
+.mrSellH{display:flex;align-items:center;justify-content:space-between;gap:8px}.mrBon{font-size:11.5px;color:#4ade80;background:#4ade801a;padding:3px 8px;border-radius:10px}
+.mrLockBox{background:#0b1114d9;border:1px solid #ffc83a44;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.mrLockBox h4{margin:0;font:13px "Russo One",sans-serif;letter-spacing:.12em;color:#ffc83a}
+.mrLockG{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.mrLockI{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0008;padding:6px 8px;border-left:3px solid #ffc83a}
+#menu #raid .mrLockI button,#menu #raid .mrSafeBtn{min-height:0;padding:4px 8px;font-size:11px;margin-top:4px}
+#menu #raid .mrSafeBtn{background:#1b2a34;border:1px solid #4aa8ff55;color:#bfe4ff;width:100%;text-align:center}
+.mrCmd{display:flex;flex-direction:column;gap:12px;background:#0009;padding:14px;border:1px solid #ffffff16}
+.mrCmd h3{margin:6px 0 0;font:16px "Russo One",sans-serif;letter-spacing:.1em;color:#ffc83a}
+.mrFame{background:linear-gradient(90deg,#1d261aee,#0d120fee);border:1px solid #ffc83a44;padding:12px;display:flex;flex-direction:column;gap:6px}
+.mrFameH{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.mrFameH small{display:block;font-size:10.5px;letter-spacing:.15em;opacity:.7}.mrFameH b{font:18px "Russo One",sans-serif;color:#ffc83a}
+.mrFameXp{font:13px "PT Mono",monospace;color:#7fd4ff}.mrFameCl{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#4ade801a;padding:8px 10px;border-left:3px solid #4ade80}
+#menu #raid .mrFameCl button{background:#4ade80;color:#06200e;min-height:0;padding:6px 12px;font-size:12px}
+.mrConG{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.mrCon{background:#0e1412e6;border:1px solid #ffffff1a;border-top:3px solid var(--cc);padding:10px;display:flex;flex-direction:column;gap:7px}
+.mrConT{display:flex;align-items:center;gap:8px}.mrConT i{font-style:normal;width:34px;height:34px;border-radius:8px;background:#ffffff12;display:grid;place-items:center;font-size:19px}
+.mrConT>div{flex:1;min-width:0}.mrConT b{display:block;font-size:13.5px}.mrConT small{font-size:11px;opacity:.7}.mrConLv{font:12px "Russo One",sans-serif;color:var(--cc)}
+.mrConRw{font-size:11.5px;opacity:.85}.mrConB{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+#menu #raid .mrConB button{min-height:0;padding:6px 8px;font-size:11.5px;flex:1 1 auto}
+#menu #raid .mrConB button.mrCrate{background:#ffc83a;color:#1a1100;font-weight:700}
+.mrTalG{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.mrTal{background:#0d1310e6;border:1px solid #ffffff1a;padding:10px;display:flex;flex-direction:column;gap:6px}
+.mrTalH{display:flex;align-items:center;gap:8px}.mrTalH i{font-style:normal;font-size:22px}.mrTalH b{display:block;font-size:14px;color:#ffc83a}.mrTalH small{font-size:11px;opacity:.75}
+.mrTal p{margin:0;font-size:12px;opacity:.85;flex:1}
+#menu #raid .mrTal button{min-height:0;padding:7px 10px;font-size:12px;background:#213626;color:#b8f5c7;border:1px solid #4ade8044}
+@media (max-width:720px){.rdGs{display:none}.mrHotG,.mrConG,.mrTalG{grid-template-columns:1fr}}
+`;document.head.appendChild(st)})();
 
 // ================= 0.10: MATCH START HOOKS, FEATURES =================
 function postStart(){for(const k in AMMO)AMMO[k]=0;AMMO['545']=LOADS[CFG.lo][0];AMMO['9']=150;AMMO['762r']=60;AMMO['12']=40;AMMO['939']=60;AMMO['76239']=60;P.band=2;P.en=1;INV.vest=2;INV.helm=0;INV.bp=3;ARMK=.55;HELMK=0;
@@ -13280,24 +13718,103 @@ Object.assign(window.__MF,{MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpen
  lucky,knifeLucky,LUCKY_ODDS,olGame,presBeat,onlineInit,netGunFix,APPVER});
 Object.defineProperties(window.__MF,{GD:{get:()=>GD,configurable:true},RC:{get:()=>RC,configurable:true},CFG:{get:()=>CFG,configurable:true},Q:{get:()=>Q,set:v=>{Q=v},configurable:true},dmgV:{get:()=>dmgV,set:v=>{dmgV=v},configurable:true},alive:{get:()=>alive,configurable:true},over:{get:()=>over,configurable:true},MODE:{get:()=>MODE,configurable:true}});
 window.__saveNm=(function(prev){return function(){if(ACC.on&&typeof NET!=='undefined'&&NET.name){NET.name=ACC.nick.slice(0,14);try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}}const e=$('nName');if(e&&ACC.on)e.value=NET.name;if(prev)try{prev()}catch(e){}}}) (window.__saveNm);
-// ================= 0.27.3: УВЕДОМЛЕНИЯ, ОБЩИЙ ЧАТ, ДРУЗЬЯ =================
-// ---- уведомления: Android/iOS — нативные (и отложенные напоминания), браузер — через Service Worker, пока вкладка свёрнута ----
-const NTF={ask:0};
+// ================= 0.27.3 / 0.28.9: УВЕДОМЛЕНИЯ, ОБЩИЙ ЧАТ, ДРУЗЬЯ =================
+// ---- уведомления «как в других приложениях»: Android (AlarmManager + Doze + Boot), iOS (UNUserNotificationCenter), браузер/PWA (Service Worker + таймеры) ----
+const NTF={ask:0,timers:{},permCb:[],testT:0};
 const ntfOn=()=>CFG.ntf!==0;
-function ntfPerm(ask){if(NAT.kind)return NAT.call('nperm',{ask:ask!==false}).then(r=>!!(r&&r.ok)).catch(()=>false);
- if(!('Notification' in window))return Promise.resolve(false);if(Notification.permission==='granted')return Promise.resolve(true);
- if(ask===false||Notification.permission==='denied')return Promise.resolve(false);try{return Promise.resolve(Notification.requestPermission()).then(p=>p==='granted').catch(()=>false)}catch(e){return Promise.resolve(false)}}
-function ntfNow(id,title,body,force){if(!ntfOn())return;if(!force&&!document.hidden)return;
+window.__mfNtfPermResult=ok=>{ok=!!ok;while(NTF.permCb.length){try{NTF.permCb.shift()(ok)}catch(e){}}try{if(ok)ntfPlan()}catch(e){}};
+function ntfPerm(ask){
+ if(NAT.kind){
+  return NAT.call('nperm',{ask:ask!==false}).then(r=>{
+   if(r&&r.ok)return true;
+   if(r&&r.pending){
+    return new Promise(res=>{
+     let done=0;const fin=v=>{if(done)return;done=1;res(!!v)};
+     NTF.permCb.push(fin);
+     setTimeout(()=>NAT.call('nperm',{ask:false}).then(x=>fin(x&&x.ok)).catch(()=>fin(false)),15000);
+    });
+   }
+   return false;
+  }).catch(()=>false);
+ }
+ if(!('Notification' in window))return Promise.resolve(false);
+ if(Notification.permission==='granted')return Promise.resolve(true);
+ if(ask===false||Notification.permission==='denied')return Promise.resolve(false);
+ try{return Promise.resolve(Notification.requestPermission()).then(p=>{const ok=p==='granted';if(ok)try{ntfPlan()}catch(e){}return ok}).catch(()=>false)}catch(e){return Promise.resolve(false)}
+}
+function ntfNow(id,title,body,force){
+ if(!ntfOn())return;
+ if(!force&&!document.hidden)return;
  if(NAT.kind){NAT.call('notify',{id,title,body}).catch(()=>{});return}
- try{if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body,icon:'icon-192.png',tag:'mf'+id};
-  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r)r.showNotification(title,o);else new Notification(title,o)}).catch(()=>{});else new Notification(title,o)}catch(e){}}
-function ntfSched(id,sec,title,body){if(!NAT.kind)return;if(!ntfOn()){NAT.call('ncancel',{id}).catch(()=>{});return}NAT.call('nsched',{id,at:Date.now()+Math.round(sec*1000),title,body}).catch(()=>{})}
-// напоминания переставляются при каждом запуске и сворачивании: пока играешь — не приходят
-function ntfPlan(){if(!NAT.kind)return;const nm=(typeof ACC!='undefined'&&ACC.on&&ACC.nick)?ACC.nick:'Боец';
- ntfSched(101,4*3600,'Твой боец готов к бою! 🪖',nm+', отряд ждёт приказа — заходи в «Рейд», боссы уже на полигоне.');
- const d=new Date();d.setDate(d.getDate()+1);d.setHours(12,7,0,0);ntfSched(102,(d-Date.now())/1000,'Ежедневная награда ждёт 🎁','Зайди сегодня, чтобы забрать награду и не потерять серию входов.');
- ntfSched(103,3*86400,'Полигон «Рубеж» ждёт, боец','Новые сбросы снабжения и боссы с охраной. Возвращайся в Рейд!')}
-document.addEventListener('visibilitychange',()=>{try{if(document.hidden)ntfPlan()}catch(e){}});
+ try{
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const o={body,icon:'icon-192.png',badge:'icon-192.png',tag:'mf'+id,renotify:true};
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+   navigator.serviceWorker.getRegistration().then(r=>{
+    if(r&&r.active){try{r.active.postMessage({type:'MF_NOTIFY',id,title,body,tag:'mf'+id});return}catch(e){}}
+    if(r&&r.showNotification)return r.showNotification(title,o);
+    new Notification(title,o);
+   }).catch(()=>{try{new Notification(title,o)}catch(e){}});
+  }else new Notification(title,o);
+ }catch(e){}
+}
+function ntfCancel(id){
+ if(NTF.timers[id]){clearTimeout(NTF.timers[id]);delete NTF.timers[id]}
+ if(NAT.kind)NAT.call('ncancel',{id}).catch(()=>{});
+}
+function ntfSched(id,sec,title,body){
+ if(!ntfOn()){ntfCancel(id);return}
+ sec=Math.max(1,+sec||1);
+ if(NAT.kind){NAT.call('nsched',{id,at:Date.now()+Math.round(sec*1000),title,body}).catch(()=>{});return}
+ if(NTF.timers[id]){clearTimeout(NTF.timers[id]);delete NTF.timers[id]}
+ if(sec<=86400){NTF.timers[id]=setTimeout(()=>{delete NTF.timers[id];ntfNow(id,title,body,0)},Math.round(sec*1000))}
+}
+function ntfClearForeground(){
+ for(const id in NTF.timers){clearTimeout(NTF.timers[id]);delete NTF.timers[id]}
+}
+// напоминания переставляются при каждом запуске, сворачивании и выходе: пока играешь — не приходят
+function ntfPlan(){
+ const nm=(typeof ACC!='undefined'&&ACC.on&&ACC.nick)?ACC.nick:'Боец';
+ const d=new Date();d.setDate(d.getDate()+1);d.setHours(12,7,0,0);
+ const noonSec=Math.max(12*3600,(d-Date.now())/1000);
+ const list=[
+  [101,2*3600,'Твой боец тебя дождался! 🪖',nm+', отряд на базе, снаряжение проверено. Пора в «Метро Рояль»!'],
+  [104,6*3600,'🔥 Чёрный рынок обновился!','Завезли горячие лоты со скидкой и свежие контракты Штаба — загляни перед рейдом.'],
+  [102,noonSec,'🎁 Ежедневная награда ждёт',nm+', забери кредиты и не потеряй серию входов в «Мини-Фронт».'],
+  [105,28*3600,'Твой боец тебя дождался, командир! 🎖','На полигоне «Рубеж» вышли боссы с редким лутом. Выдвигаемся в Рейд!'],
+  [106,48*3600,'🚁 Сброс снабжения на карте!','Сейфы, ключи и броня 6 класса ждут тебя в «Метро Рояль».'],
+  [103,72*3600,'Твой боец тебя дождался! ⚠','Отряд скучает в бункере — возвращайся в строй и забери свою добычу!']
+ ];
+ for(const[id,sec,t,b]of list)ntfSched(id,sec,t,b);
+ try{localStorage.setItem('mfNtfPlanAt',String(Date.now()))}catch(e){}
+}
+function ntfTest(st){
+ CFG.ntf=1;saveCfg();
+ if(st)st.textContent='Запрашиваю разрешение на уведомления…';
+ ntfPerm(true).then(ok=>{
+  if(!ok){
+   const msg='Уведомления заблокированы — разреши их в настройках телефона/браузера для «Мини-Фронт».';
+   if(st)st.textContent=msg;
+   try{frNote(msg)}catch(e){}
+   return;
+  }
+  const nm=meNk();
+  const title='Твой боец тебя дождался! 🪖';
+  const body=nm+', отряд на базе и ждёт приказа. Заходи в «Метро Рояль»!';
+  if(st)st.textContent='СМС придёт через 3 секунды — можешь свернуть игру!';
+  try{frNote('СМС придёт через 3 сек — можешь свернуть игру!')}catch(e){}
+  clearTimeout(NTF.testT);
+  if(NAT.kind){
+   NAT.call('nsched',{id:199,at:Date.now()+3000,title,body}).catch(()=>{});
+  }else{
+   NTF.testT=setTimeout(()=>ntfNow(199,title,body,1),3000);
+  }
+  ntfPlan();
+ });
+}
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden)ntfPlan();else ntfClearForeground()}catch(e){}});
+window.addEventListener('pagehide',()=>{try{ntfPlan()}catch(e){}});
+window.addEventListener('pageshow',()=>{try{ntfClearForeground()}catch(e){}});
 
 // ---- фильтр мата и рекламы ----
 const MAT_RE=/(^|[^а-яёa-z])(ху[йиеёю]|пизд|[её]б[аеиоуёлнш]|ёб|бля|сук[аиуе]|мудак|муди|пид[оа]р|залуп|гандон|шлюх|дроч|хер[нао]|у[её]б|вы[её]б|на[её]б|за[её]б|от[ъь]?[её]б|по[её]б|долба[её]б|мраз[ьио])/i;
@@ -13412,7 +13929,7 @@ function frRender(){const e=$('frBody');if(!e||$('fr').style.display=='none')ret
  h+='<h4>ДРУЗЬЯ · '+L.length+'</h4>';if(!L.length)h+='<p class="help">Пока никого. Добавь по логину или нажми на ник в общем чате.</p>';
  for(const[lg,f]of L){const on=frOnline(lg);h+='<div class="frRow'+(on?' on':'')+'"><span class="frAv">'+esc(f.av||'🎖')+'<i></i></span><div><b>'+esc(f.n)+'</b><small>'+(on?'в сети':'не в сети')+' · '+esc(lg)+'</small></div><button data-a="inv" data-lg="'+esc(lg)+'">🎯 В РЕЙД</button><button class="sec2" data-a="del" data-lg="'+esc(lg)+'">Удалить</button></div>'}
  const out=Object.entries(FR.out);if(out.length){h+='<h4>ОТПРАВЛЕННЫЕ ЗАЯВКИ</h4>';for(const[lg,o]of out)h+='<div class="frRow out"><span class="frAv">⏳</span><div><b>'+esc(o.n)+'</b><small>ждём ответа</small></div><button class="sec2" data-a="del" data-lg="'+esc(lg)+'">Отменить</button></div>'}
- h+='<div class="frNt"><span>🔔 Уведомления</span><button data-a="ntf" class="'+(ntfOn()?'on':'')+'">'+(ntfOn()?'ВКЛ':'ВЫКЛ')+'</button></div>';
+ h+='<div class="frNt"><span>🔔 СМС и уведомления</span><div style="display:flex;gap:6px"><button data-a="ntft" class="sec2">📩 Тест (3с)</button><button data-a="ntf" class="'+(ntfOn()?'on':'')+'">'+(ntfOn()?'ВКЛ':'ВЫКЛ')+'</button></div></div>';
  const v=$('frIn')&&$('frIn').value;e.innerHTML=h;if(v)$('frIn').value=v;const c=$('frCnt');if(c)c.textContent=L.filter(x=>frOnline(x[0])).length+' в сети'}
 function frOpen(){if(typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){accNeed(()=>frOpen());return}if(typeof ACC!='undefined'&&!ACC.on){accNeed(()=>frOpen());return}if(GC.open)gcOpen(0);scr(MENU_SCREENS.indexOf('fr'));frConnect();frRender();try{olNtfy()}catch(e){}}
 function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).length;b.classList.toggle('frq',n>0);b.dataset.n=n||''}
@@ -13459,7 +13976,8 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  $('frBack').onclick=()=>scr(0);
  $('frBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,lg=b.dataset.lg;
   if(a=='add'){frAdd($('frIn').value);$('frIn').value=''}else if(a=='ok')frAccept(lg);else if(a=='no')frDecline(lg);else if(a=='del')frDel(lg);else if(a=='inv'){frInvite(lg);frJoinRaid()}
-  else if(a=='ntf'){CFG.ntf=ntfOn()?0:1;saveCfg();if(ntfOn())ntfPerm(true);ntfPlan();frRender()}};
+  else if(a=='ntft'){ntfTest()}
+  else if(a=='ntf'){CFG.ntf=ntfOn()?0:1;saveCfg();if(ntfOn())ntfPerm(true).then(()=>{ntfPlan();frRender()});else{ntfPlan();frRender()}}};
  $('frBody').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='frIn'){frAdd(e.target.value);e.target.value=''}});
  const ms=$('mShop');if(ms){ms.textContent='ДРУЗЬЯ';ms.onclick=()=>frOpen()}
  // общий чат
@@ -13470,12 +13988,18 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  // кнопка чата видна только на главном экране меню
  setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);if(started&&GC.open)gcOpen(0);
   if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
- // новости обновления: «переходи в Рейд!»
- setTimeout(()=>{try{const K='mfNews0273';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
-  ntfNow(401,'Обновление 0.27.3 установлено 🔥','Новый режим «РЕЙД»: 5 отрядов по 3, боссы и эвакуация. Переходи в Рейд!',1);
-  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.27.3</small><b>РЕЙД</b><div>«Королевская битва» теперь называется <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Рейд</b>: онлайн-лобби на 15 игроков, 5 отрядов по 3, боссы с охраной, барьер на 20 секунд и эвакуация. Новое: общий чат в меню, друзья и уведомления.</div><button data-a="go">ПЕРЕЙТИ В РЕЙД</button><button class="sec" data-a="ntf">🔔 Включить уведомления</button><button class="sec" data-a="x">Позже</button></div>';
-  document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();if(a=='go'){try{raidLobby(0)}catch(er){}}}}catch(e){}},2600);
- setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000)})();
+ // новости обновления: «Метро Рояль» + уведомления
+ setTimeout(()=>{try{const K='mfNews0289';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(401,'Обновление 0.28.9 — МЕТРО РОЯЛЬ 🔥','Классы оружия, Таланты, Чёрный рынок, Сейф и СМС-напоминания! Заходи в Рейд!',1);
+  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.28.9</small><b>МЕТРО РОЯЛЬ</b><div>В режиме <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Рейд</b> появились классы оружия (Стальной фронт, Кобра, Очищение), главы полигона, Таланты, Контакты с подарками, Сейф и горячие лоты Чёрного рынка. А ещё теперь приходят уведомления, когда боец ждёт тебя в строй!</div><button data-a="go">ПЕРЕЙТИ В МЕТРО РОЯЛЬ</button><button class="sec" data-a="ntf">🔔 Включить СМС-уведомления</button><button class="sec" data-a="x">Позже</button></div>';
+  document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены!':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();if(a=='go'){try{raidLobby(0)}catch(er){}}}}catch(e){}},2600);
+ setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000);
+ // в браузере/PWA запрос разрешения работает только по нажатию пользователя — спрашиваем мягко на первый клик
+ if(!NAT.kind&&'Notification' in window){
+  const webAsk=()=>{try{if(localStorage.getItem('mfNtfWebAsk')||!ntfOn()||Notification.permission!=='default')return;localStorage.setItem('mfNtfWebAsk','1');ntfPerm(true)}catch(e){}};
+  document.addEventListener('pointerdown',webAsk,{once:true,passive:true});
+ }
+})();
 }
 </script><script>
 /* 0.22.14: веб-версия как приложение без сертификата.

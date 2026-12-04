@@ -7,8 +7,9 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- обновление игры прямо из приложения: скачиваем APK и открываем установку -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <!-- 0.27.3: уведомления (боец готов к бою, друзья, приглашения в рейд) -->
+    <!-- 0.27.3 / 0.28.9: уведомления (боец дождался, друзья, приглашения в рейд) и восстановление после перезагрузки -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:label="Мини-Фронт"
@@ -31,7 +32,12 @@
             </intent-filter>
         </activity>
 
-        <receiver android:name=".Notifier" android:exported="false" />
+        <receiver android:name=".Notifier" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"
