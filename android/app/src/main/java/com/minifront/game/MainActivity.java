@@ -21,6 +21,8 @@ import java.net.HttpURLConnection;
 import java.security.MessageDigest;
 import java.util.Locale;
 import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -29,6 +31,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private Updater updater;
     private String devIdCache = null;
+    private final ExecutorService httpPool = Executors.newCachedThreadPool();
     // 0.15.1: ответ на «fetch» приходит из фонового потока — мост в JS зовём в главном
     private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
 
@@ -105,7 +108,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         Relay.stopServer();
-        if (web != null) web.destroy();
+        httpPool.shutdownNow();
+        if (web != null) {
+            android.view.ViewParent p = web.getParent();
+            if (p instanceof android.view.ViewGroup) ((android.view.ViewGroup) p).removeView(web);
+            web.destroy();
+            web = null;
+        }
         super.onDestroy();
     }
 
@@ -160,9 +169,9 @@ public class MainActivity extends Activity {
                         // (как Updater.fetch на iOS) — иначе на Android баннер «вышло обновление» не появлялся
                         final String url = a.optString("url", "");
                         final String cbid = a.optString("cbid", "");
-                        new Thread(new Runnable() {
+                        httpPool.execute(new Runnable() {
                             public void run() { httpGet(url, cbid); }
-                        }).start();
+                        });
                         r.put("ok", true);
                         r.put("async", true);
                         break;
@@ -190,9 +199,9 @@ public class MainActivity extends Activity {
                         final JSONObject hd = a.optJSONObject("headers");
                         final String body = a.has("body") ? a.optString("body", null) : null;
                         final String cbid = a.optString("cbid", "");
-                        new Thread(new Runnable() {
+                        httpPool.execute(new Runnable() {
                             public void run() { httpAny(url, method, hd, body, cbid); }
-                        }).start();
+                        });
                         r.put("ok", true);
                         r.put("async", true);
                         break;

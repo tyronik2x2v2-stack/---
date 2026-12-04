@@ -400,6 +400,8 @@ final class Relay {
 final class Updater: NSObject {
     static let shared = Updater()
     weak var vc: UIViewController?
+    private var dlObs: NSKeyValueObservation?
+    private var lastPct = -1
 
     private func js(_ code: String) {
         DispatchQueue.main.async { [weak self] in
@@ -409,13 +411,15 @@ final class Updater: NSObject {
     }
 
     private func pct(_ p: Int) {
+        if p == lastPct { return }
+        lastPct = p
         js("(function(){try{if(window.mfUpdProgress)window.mfUpdProgress(\(p))}catch(e){}})()")
     }
 
     // GET-запрос к GitHub API: {"ok":true,"status":200,"text":"..."}
     func fetch(_ url: String, reply: @escaping (Any?) -> Void) {
         guard let u = URL(string: url) else {
-            reply(["ok": false, "status": 0, "text": "", "err": "плохой адрес"])
+            DispatchQueue.main.async { reply(["ok": false, "status": 0, "text": "", "err": "плохой адрес"]) }
             return
         }
         var req = URLRequest(url: u)
@@ -425,10 +429,12 @@ final class Updater: NSObject {
         URLSession.shared.dataTask(with: req) { data, resp, err in
             let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
             let text = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
-            if let e = err {
-                reply(["ok": false, "status": code, "text": text, "err": String(describing: e)])
-            } else {
-                reply(["ok": code == 200, "status": code, "text": text, "err": ""])
+            DispatchQueue.main.async {
+                if let e = err {
+                    reply(["ok": false, "status": code, "text": text, "err": String(describing: e)])
+                } else {
+                    reply(["ok": code == 200, "status": code, "text": text, "err": ""])
+                }
             }
         }.resume()
     }
@@ -436,7 +442,7 @@ final class Updater: NSObject {
     // 0.17: любой HTTP-запрос: {"status":200,"text":"...","err":""}
     func http(_ url: String, method: String, headers: [String: Any], body: String?, reply: @escaping (Any?) -> Void) {
         guard let u = URL(string: url) else {
-            reply(["status": 0, "text": "", "err": "плохой адрес"])
+            DispatchQueue.main.async { reply(["status": 0, "text": "", "err": "плохой адрес"]) }
             return
         }
         var req = URLRequest(url: u)
@@ -462,13 +468,13 @@ final class Updater: NSObject {
     // 0.22.2: несколько адресов по очереди; в ошибке — что именно ответил сервер
     func saveAny(_ urls: [String], _ ver: String, reply: @escaping (Any?) -> Void) {
         guard !urls.isEmpty else {
-            reply(["ok": false, "err": "нет адреса для скачивания"])
+            DispatchQueue.main.async { reply(["ok": false, "err": "нет адреса для скачивания"]) }
             return
         }
         var i = 0
         func next(_ lastErr: String) {
             if i >= urls.count {
-                reply(["ok": false, "err": lastErr.isEmpty ? "не удалось скачать файл" : lastErr])
+                DispatchQueue.main.async { reply(["ok": false, "err": lastErr.isEmpty ? "не удалось скачать файл" : lastErr]) }
                 return
             }
             let u = urls[i]; i += 1
@@ -483,26 +489,31 @@ final class Updater: NSObject {
     // Скачать файл и отдать в «Файлы»
     func saveFile(_ url: String, _ ver: String, reply: @escaping (Any?) -> Void) {
         guard let u = URL(string: url) else {
-            reply(["ok": false, "err": "плохой адрес"])
+            DispatchQueue.main.async { reply(["ok": false, "err": "плохой адрес"]) }
             return
         }
         var req = URLRequest(url: u)
         req.timeoutInterval = 60
         req.setValue("MiniFront-iOS", forHTTPHeaderField: "User-Agent")
+        lastPct = -1
         pct(1)
         let task = URLSession.shared.downloadTask(with: req) { [weak self] tmp, resp, err in
+            DispatchQueue.main.async {
+                self?.dlObs?.invalidate()
+                self?.dlObs = nil
+            }
             guard let self = self else { return }
             if let e = err {
-                reply(["ok": false, "err": String(describing: e)])
+                DispatchQueue.main.async { reply(["ok": false, "err": String(describing: e)]) }
                 return
             }
             let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
             guard code == 200 else {
-                reply(["ok": false, "err": "сервер ответил \(code == 0 ? "без кода" : String(code))"])
+                DispatchQueue.main.async { reply(["ok": false, "err": "сервер ответил \(code == 0 ? "без кода" : String(code))"]) }
                 return
             }
             guard let tmp = tmp else {
-                reply(["ok": false, "err": "пустой ответ"])
+                DispatchQueue.main.async { reply(["ok": false, "err": "пустой ответ"]) }
                 return
             }
             let name = "MiniFront-\(ver).ipa"
@@ -511,7 +522,7 @@ final class Updater: NSObject {
             do {
                 try FileManager.default.moveItem(at: tmp, to: dest)
             } catch {
-                reply(["ok": false, "err": "не смог сохранить: \(error.localizedDescription)"])
+                DispatchQueue.main.async { reply(["ok": false, "err": "не смог сохранить: \(error.localizedDescription)"]) }
                 return
             }
             self.pct(100)
@@ -522,12 +533,11 @@ final class Updater: NSObject {
                 reply(["ok": true, "file": name])
             }
         }
-        // прогресс по объёму
-        var obs: NSKeyValueObservation?
-        obs = task.progress.observe(\.fractionCompleted) { [weak self] pr, _ in
+        // прогресс по объёму (держим наблюдение в dlObs, чтобы ARC не снял его сразу)
+        dlObs?.invalidate()
+        dlObs = task.progress.observe(\.fractionCompleted) { [weak self] pr, _ in
             self?.pct(Int(pr.fractionCompleted * 99))
         }
         task.resume()
-        _ = obs
     }
 }

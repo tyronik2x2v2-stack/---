@@ -1,7 +1,7 @@
 {
-  "version": "0.28.4",
+  "version": "0.28.5",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.28.4: усиленный бан по устройству (Android/iOS/браузер) — при бане владельцем блокируется само устройство, повторная регистрация и вход в аккаунт закрыты до разбана. SW-кэш minifront-v64.",
+  "notes": "0.28.5: исправлена стрельба (shotgun/автомат, falloff, попадания, сетевая синхронизация), устранены утечки ресурсов в меню и нативных загрузчиках Android/iOS, оптимизированы GC-аллокации и рендеринг. SW-кэш minifront-v65.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
