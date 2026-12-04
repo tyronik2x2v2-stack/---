@@ -1,7 +1,7 @@
 {
-  "version": "0.28.13",
+  "version": "0.28.14",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.28.13: Быстрый запуск и минимальный экран кэширования при входе, а также живые акции без обновления игры (скидки в магазине, донате и Рейде, множители кредитов и удачи, подарок кредитов и панель запуска для владельца). SW-кэш minifront-v74.",
+  "notes": "0.28.14: Живая акция на 1 бесплатный Элитный кейс + поддержка подарочных Элитных кейсов в панели акций. SW-кэш minifront-v75.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
