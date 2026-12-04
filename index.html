@@ -918,7 +918,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.6</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.7</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5597,7 +5597,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.28.6';
+const APPVER='0.28.7';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -10683,32 +10683,35 @@ function raidStep2(dt){const bp=$('bping');if(bp)bp.style.display=RAID.on&&RAID.
  if(m.t=='cs'){if(started&&RAID.ct)raidCtDone(RAID.ct[m.i|0],1);return 1}return _rn(m,p)}}
 {const _ri=raidInit;raidInit=function(){RAID.tier=NET.on?(NET.L.tier|0):(RSV.tier|0);Object.assign(RAID,{pch:{},st:{srch:0,safe:0,eli:0},pg:[],srch:null,ct:[],exE:null,wk:1,wt:0,alarmT:0,armTip:0,wTip:0,eli:[]});_ri();RAID.t0=performance.now()}}
 // ---- итоги рейда ----
-raidFinish=function(kind){if(RAID.fin)return;RAID.fin=kind;for(const id of['rmates','rtags']){const q=$(id);if(q)q.style.display='none'}P.down=0;RAID.exitT=0;RAID.srch=null;{const bg=$('rbig');if(bg){bg.style.display='none';bg._h=''}}const keep=kind=='exit'||kind=='lost',T=RAID.tier|0;
+raidFinish=function(kind){if(RAID.fin)return;RAID.fin=kind;for(const id of['rmates','rtags']){const q=$(id);if(q)q.style.display='none'}P.down=0;RAID.exitT=0;RAID.srch=null;{const bg=$('rbig');if(bg){bg.style.display='none';bg._h=''}}const keep=kind=='exit'||kind=='lost',T=RAID.tier|0,baseSafe=!keep&&T===0;
  const items=raidCarry(),val=raidCarryVal(),kills=P.kills|0,kr=kind=='exit'?kills*[150,300,500][T]+RAID.bk*[3000,5000,8000][T]:0;
+ const savedItems=keep?items:baseSafe?items.filter(i=>!isXJ(i.k)):[],lostItems=keep?[]:baseSafe?items.filter(i=>isXJ(i.k)):items;
+ let savedVal=0;for(const it of savedItems)savedVal+=rPrice(it.k,it.n);
+ let lostVal=0;for(const it of lostItems)lostVal+=rPrice(it.k,it.n);
  const pch=Object.entries(RAID.pch||{}).filter(e=>e[1]>0);let pv=0;for(const[k,n]of pch){rsvAdd(k,n);pv+=rPrice(k,n)}
  let paid=0;if(kind=='exit'&&RAID.exE&&RAID.exE.pay){paid=min(RSV.rub,RAID.exE.pay);RSV.rub-=paid}
- if(keep){for(const it of items)rsvAdd(it.k,it.n);RSV.rub+=kr;RSV.ex=(RSV.ex|0)+1;RSV.earn=(RSV.earn|0)+val+kr}else RSV.lost=(RSV.lost|0)+RAID.inv0;
+ if(keep){for(const it of items)rsvAdd(it.k,it.n);RSV.rub+=kr;RSV.ex=(RSV.ex|0)+1;RSV.earn=(RSV.earn|0)+val+kr}else if(baseSafe){for(const it of savedItems)rsvAdd(it.k,it.n);RSV.lost=(RSV.lost|0)+lostVal}else RSV.lost=(RSV.lost|0)+RAID.inv0;
  RSV.runs=(RSV.runs|0)+1;const cdone=kind=='exit'?rCtApply(items):[];rsvSave();
- if(!keep&&NET.on&&items.length)lootAdd(P.x+.3,P.z,items.map(i=>({k:i.k,n:i.k[0]=='g'?(i.m|0):i.n})),'box');
- const T0={exit:'ЭВАКУИРОВАН',dead:'ПОГИБ',time:'ВРЕМЯ ВЫШЛО',lost:'СВЯЗЬ С ХОСТОМ ПОТЕРЯНА'}[kind]||'РЕЙД ОКОНЧЕН',pr=(keep?val+kr+pv-RAID.inv0:-RAID.inv0+pv)-paid;
+ if(!keep&&NET.on){const drop=baseSafe?lostItems:items;if(drop.length)lootAdd(P.x+.3,P.z,drop.map(i=>({k:i.k,n:i.k[0]=='g'?(i.m|0):i.n})),'box')}
+ const T0={exit:'ЭВАКУИРОВАН',dead:'ПОГИБ',time:'ВРЕМЯ ВЫШЛО',lost:'СВЯЗЬ С ХОСТОМ ПОТЕРЯНА'}[kind]||'РЕЙД ОКОНЧЕН',pr=(keep?val+kr+pv-RAID.inv0:baseSafe?savedVal+pv-RAID.inv0:-RAID.inv0+pv)-paid;
  const all=items.concat(pch.map(([k,n])=>({k,n})));let best=null;for(const it of all)if(!best||rRar(it.k)>rRar(best.k)||rRar(it.k)==rRar(best.k)&&rPrice(it.k,1)>rPrice(best.k,1))best=it;
- const tIn=RAID.T-max(0,RAID.t),list=items.slice().sort((a,b)=>rRar(b.k)-rRar(a.k)||rPrice(b.k,b.n)-rPrice(a.k,a.n)).map(i=>'<li class="rb'+rRar(i.k)+'">'+rItN(i.k,i.k[0]=='g'?0:i.n)+' <small>≈ '+fmtCr(rPrice(i.k,i.n))+' ₽</small></li>').join('')||'<li>ничего</li>';
+ const tIn=RAID.T-max(0,RAID.t),fmtList=arr=>arr.slice().sort((a,b)=>rRar(b.k)-rRar(a.k)||rPrice(b.k,b.n)-rPrice(a.k,a.n)).map(i=>'<li class="rb'+rRar(i.k)+'">'+rItN(i.k,i.k[0]=='g'?0:i.n)+' <small>≈ '+fmtCr(rPrice(i.k,i.n))+' ₽</small></li>').join('')||'<li>ничего</li>';
  const st=(v,l)=>'<div><b>'+v+'</b><small>'+l+'</small></div>';
  const h='<div class="rres rres2"><small class="rrT">'+RTIER[T].nm.toUpperCase()+' УРОВЕНЬ · ПОЛИГОН «РУБЕЖ»</small><h1 class="'+(keep?'ok':'bad')+'">'+(kind=='exit'?'🚁 ':kind=='dead'?'☠ ':'')+T0+'</h1>'+
   '<div class="rrSt">'+st(mmss(tIn),'в рейде')+st(kills,'убито')+st(RAID.bk|0,'боссов')+st(RAID.st.srch|0,'обыскано')+'</div>'+
   (best&&rRar(best.k)>=2?'<div class="rrBest rb'+rRar(best.k)+'"><small>ЛУЧШАЯ НАХОДКА · '+RRAR[rRar(best.k)].toUpperCase()+'</small><b>'+rItN(best.k)+'</b><span>≈ '+fmtCr(rPrice(best.k,1))+' ₽</span></div>':'')+
   '<div class="rrow"><span>Взял в рейд</span><b>'+fmtCr(RAID.inv0)+' ₽</b></div>'+
-  (keep?'<div class="rrow"><span>Вынес вещей</span><b class="ok">+'+fmtCr(val)+' ₽</b></div><div class="rrow"><span>Награда за убийства и боссов</span><b class="ok">+'+fmtCr(kr)+' ₽</b></div>':'<div class="rrow"><span>Потеряно снаряжения</span><b class="bad">−'+fmtCr(RAID.inv0)+' ₽</b></div>')+
+  (keep?'<div class="rrow"><span>Вынес вещей</span><b class="ok">+'+fmtCr(val)+' ₽</b></div><div class="rrow"><span>Награда за убийства и боссов</span><b class="ok">+'+fmtCr(kr)+' ₽</b></div>':baseSafe?'<div class="rrow"><span>Обычный уровень: снаряжение сохранено</span><b class="ok">+'+fmtCr(savedVal)+' ₽</b></div><div class="rrow"><span>Потеряно компонентов</span><b class="'+(lostVal?'bad':'')+'">'+(lostVal?'−':'')+fmtCr(lostVal)+' ₽</b></div>':'<div class="rrow"><span>Потеряно снаряжения</span><b class="bad">−'+fmtCr(RAID.inv0)+' ₽</b></div>')+
   (pv?'<div class="rrow"><span>🔒 Сохранено в подсумке</span><b class="ok">+'+fmtCr(pv)+' ₽</b></div>':'')+(paid?'<div class="rrow"><span>Платная эвакуация</span><b class="bad">−'+fmtCr(paid)+' ₽</b></div>':'')+
   '<div class="rrow big"><span>'+(pr>=0?'ИТОГ':'ПОТЕРЯНО')+'</span><b class="'+(pr>=0?'ok':'bad')+'">'+(pr>=0?'+':'−')+fmtCr(Math.abs(pr))+' ₽</b></div>'+
   (cdone.length?'<div class="rrCt">'+cdone.map(c=>'✅ Заказ выполнен: '+esc(rCtName(c))+' — забери награду у торговца').join('<br>')+'</div>':'')+
-  (keep?'<details'+(items.length<=8?' open':'')+'><summary>Вынесено на склад ('+items.length+')</summary><ul class="rrL">'+list+'</ul></details>':'<p class="help">Всё, что было при тебе, осталось на трупе — его может забрать любой. '+(pch.length?'Подсумок сохранён.':'Положи ценное в подсумок (🔒 в инвентаре), чтобы не терять.')+'</p>')+
+  (keep?'<details'+(items.length<=8?' open':'')+'><summary>Вынесено на склад ('+items.length+')</summary><ul class="rrL">'+fmtList(items)+'</ul></details>':baseSafe?'<details'+(savedItems.length<=8?' open':'')+'><summary>Сохранено снаряжение ('+savedItems.length+')</summary><ul class="rrL">'+fmtList(savedItems)+'</ul></details>'+(lostItems.length?'<details open><summary>Потеряно компонентов ('+lostItems.length+')</summary><ul class="rrL">'+fmtList(lostItems)+'</ul></details>':'')+'<p class="help">На обычном уровне снаряжение при гибели не теряется — пропадают только компоненты из рюкзака. '+(pch.length?'Подсумок сохранён.':'Положи ценные компоненты и ключи в подсумок (🔒 в инвентаре), чтобы не терять.')+'</p>':'<p class="help">Всё, что было при тебе, осталось на трупе — его может забрать любой. '+(pch.length?'Подсумок сохранён.':'Положи ценное в подсумок (🔒 в инвентаре), чтобы не терять.')+'</p>')+
   '<p class="help">На складе: '+fmtCr(RSV.rub)+' ₽ · ценности продай торговцу в лобби</p>'+(NET.on&&NET.host?'<p class="help">Ты хост: когда выйдешь, у остальных бой закончится.</p>':'')+'<button class="hero" id="rrLobby">ВЫЙТИ В ЛОББИ</button></div>';
  const go=()=>{try{localStorage.setItem('mfRaidL','1')}catch(e){}if(NET.on)try{netLeave()}catch(e){}location.reload()};
  if(NET.on){if(!keep){NET.dead=1;NET.respT=1e9;P.hp=0;P.dead=1}else P.invT=1e9;F=0;P.aim=0;try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}const o=$('rres');o.innerHTML=h;o.style.display='flex';$('rrLobby').onclick=go;$('rbig').style.display='none'}
  else{end(keep?1:0);$('menu').innerHTML=h;$('rrLobby').onclick=go}};
 // ---- уровни карты ----
-const RTIER=[{nm:'Обычный',c:'#4ade80',min:0,d:'Свободный вход · 1 элитный отряд'},{nm:'Элитный',c:'#b86bff',min:30000,d:'Снаряжение от 30 000 ₽ · броня врагов 2–5 кл. · 2 элитных отряда · больше ценностей'},{nm:'Запретный',c:'#ff4a4a',min:75000,d:'Снаряжение от 75 000 ₽ · броня до 6 кл. · 3 элитных отряда · мифический лут'}];
+const RTIER=[{nm:'Обычный',c:'#4ade80',min:0,d:'Свободный вход · 1 элитный отряд · при гибели сохраняется всё, кроме компонентов'},{nm:'Элитный',c:'#b86bff',min:30000,d:'Снаряжение от 30 000 ₽ · броня врагов 2–5 кл. · 2 элитных отряда · больше ценностей'},{nm:'Запретный',c:'#ff4a4a',min:75000,d:'Снаряжение от 75 000 ₽ · броня до 6 кл. · 3 элитных отряда · мифический лут'}];
 const rLdCap=k=>{const b=RSV.ld.b&&rsvN('b'+RSV.ld.b)>0?RSV.ld.b:0;return k[0]=='a'?60+b*80:{med:2+b,band:5+b*3,en:2+b,gr:2+b,smk:1+b}[k]};
 function rdLdVal(){const ld=RSV.ld;let v=0;for(const g of ld.s)if(g>=0&&rsvN('g'+g)>0){v+=rPrice('g'+g);const a='a'+W[g].am;v+=rPrice(a,min(rsvN(a),rLdCap(a)))}
  for(const t of['v','h','b'])if(ld[t]&&rsvN(t+ld[t])>0)v+=rPrice(t+ld[t]);for(const k of['med','band','en','gr','smk'])v+=rPrice(k,min(rsvN(k),rLdCap(k)));return v}
@@ -10768,7 +10771,7 @@ function rdPresetHtml(){let h='<div class="rdPre"><h3>БЫСТРЫЕ НАБОР�
 function rdKeysHtml(){const n=['k1','k2','k3'].map(k=>rsvN(k));if(!n.some(x=>x))return '';const on=RSV.ld.keys!==0;return '<div class="srow"><span>Ключи: '+['k1','k2','k3'].map((k,i)=>n[i]?rItN(k)+' ×'+n[i]:'').filter(Boolean).join(', ')+'</span><div class="row"><button data-a="keys" class="'+(on?'on':'')+'">'+(on?'Беру с собой':'Оставить на складе')+'</button></div></div>'}
 function msg2(t){const e=$('rdPane');if(!e)return;let n=$('rdToast');if(!n){n=document.createElement('div');n.id='rdToast';document.body.appendChild(n)}n.textContent=t;n.classList.add('on');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('on'),2600)}
 rdHowHtml=function(){return '<details class="rdHow"><summary>КАК ИГРАТЬ</summary><div>'+
- '<p><b>Риск и добыча.</b> Всё, что берёшь в рейд, можно потерять: погиб — вещи остаются на трупе, и их заберёт любой. Эвакуировался — всё уходит на склад. 🔒 <b>Подсумок</b> (кнопка 🔒 в инвентаре) сохраняет вещи даже при смерти.</p>'+
+ '<p><b>Риск и добыча.</b> На <b>обычном уровне</b> при гибели снаряжение, оружие, патроны и медицина не теряются — пропадают только компоненты из рюкзака. На <b>элитном</b> и <b>запретном</b> уровнях при смерти теряется всё, кроме подсумка. Эвакуировался — всё уходит на склад. 🔒 <b>Подсумок</b> (кнопка 🔒 в инвентаре) сохраняет ценные компоненты, ключи и медицину даже при смерти.</p>'+
  '<p><b>Лут</b> бывает 6 редкостей: <span class="rr0">обычный</span>, <span class="rr1">необычный</span>, <span class="rr2">редкий</span>, <span class="rr3">эпический</span>, <span class="rr4">легендарный</span>, <span class="rr5">мифический</span> — ценное светится. <b>Контейнеры</b> (ящики, шкафы, компьютеры, сейфы) обыскивают на F: стой на месте, вещи появляются по одной. Сейфы и закрытые склады открываются <b>ключами</b>.</p>'+
  '<p><b>Броня 1–6 класса</b> и пробитие патронов: 9 мм — 2, 5,45 — 3, 7,62×54 — 4, 9×39 — 5. Слабый патрон почти не берёт тяжёлую броню. <b>Вес</b>: перегруз замедляет.</p>'+
  '<p><b>Выходы</b>: после смерти босса, два — на 18-й минуте, платный (₽ со склада) и «без рюкзака» — открыты сразу. На F и 5 секунд не двигаться.</p>'+

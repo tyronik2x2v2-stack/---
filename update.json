@@ -1,7 +1,7 @@
 {
-  "version": "0.28.6",
+  "version": "0.28.7",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.28.6: исправлен баг в начале раунда в Рейде — рука больше не зависает в анимации ножа во время подготовки снаряжения и не сбрасывает выбранное оружие после «ГОТОВ». SW-кэш minifront-v66.",
+  "notes": "0.28.7: в Рейде на базовом (Обычном) уровне при гибели снаряжение, оружие, патроны и медицина больше не теряются — пропадают только компоненты (а подсумок сохраняет и их). SW-кэш minifront-v67.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
