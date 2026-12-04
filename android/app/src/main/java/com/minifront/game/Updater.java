@@ -65,9 +65,12 @@ public class Updater {
                 String last = "нет адреса для скачивания";
                 for (int i = 0; i < list.length; i++) {
                     String u = list[i];
+                    HttpURLConnection c = null;
+                    InputStream in = null;
+                    FileOutputStream out = null;
                     try {
                         if (apk.exists() && !apk.delete()) throw new Exception("не смог перезаписать файл");
-                        HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+                        c = (HttpURLConnection) new URL(u).openConnection();
                         c.setInstanceFollowRedirects(true);
                         c.setConnectTimeout(15000);
                         c.setReadTimeout(30000);
@@ -77,8 +80,8 @@ public class Updater {
                         int code = c.getResponseCode();
                         if (code != 200) throw new Exception("сервер ответил " + code);
                         long total = c.getContentLengthLong();
-                        InputStream in = c.getInputStream();
-                        FileOutputStream out = new FileOutputStream(apk);
+                        in = c.getInputStream();
+                        out = new FileOutputStream(apk);
                         byte[] buf = new byte[16384];
                         int n, done = 0, lastP = -1;
                         while ((n = in.read(buf)) > 0) {
@@ -89,8 +92,7 @@ public class Updater {
                                 if (p != lastP) { lastP = p; pct(p); }
                             }
                         }
-                        out.flush(); out.close(); in.close();
-                        c.disconnect();
+                        out.flush();
                         long size = apk.length();
                         if (size < 100000) throw new Exception("файл слишком маленький (" + size + " байт)");
                         // 0.22.2: обрезанная загрузка раньше проходила проверку и установка падала непонятно
@@ -107,6 +109,10 @@ public class Updater {
                     } catch (Exception e) {
                         last = String.valueOf(e.getMessage());
                         if (i == list.length - 1) break;
+                    } finally {
+                        if (out != null) try { out.close(); } catch (Exception ignored) { }
+                        if (in != null) try { in.close(); } catch (Exception ignored) { }
+                        if (c != null) try { c.disconnect(); } catch (Exception ignored) { }
                     }
                 }
                 js("(function(){try{alert('Не удалось скачать обновление: " + esc(last) + "')}catch(x){}})()");
