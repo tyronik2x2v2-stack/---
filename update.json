@@ -1,7 +1,7 @@
 {
-  "version": "0.28.11",
+  "version": "0.28.12",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.28.11: Анимация входа в лобби «Рейд» (бронедвери бункера как в PUBG), улучшенные карточки меню и картинки для всего оружия, Шлема 6 ур., брони, рюкзаков, патронов, ключей и лута. SW-кэш minifront-v72.",
+  "notes": "0.28.12: Экран загрузки игры при входе — предзагрузка всех 8 карт, 3D-моделей, текстур и иконок арсенала/рейда с кэшированием для мгновенного запуска боя. SW-кэш minifront-v73.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
