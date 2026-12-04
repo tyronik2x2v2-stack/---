@@ -2,9 +2,11 @@ package com.minifront.game;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -16,6 +18,9 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import java.net.HttpURLConnection;
+import java.security.MessageDigest;
+import java.util.Locale;
+import java.util.UUID;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -23,6 +28,7 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
     private WebView web;
     private Updater updater;
+    private String devIdCache = null;
     // 0.15.1: ответ на «fetch» приходит из фонового потока — мост в JS зовём в главном
     private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
 
@@ -114,6 +120,19 @@ public class MainActivity extends Activity {
                         r.put("ips", ips());
                         r.put("running", Relay.isRunning());
                         r.put("port", Relay.port());
+                        r.put("devId", getDevId());
+                        r.put("devBan", getDevBan());
+                        break;
+                    case "devinfo":
+                        r.put("ok", true);
+                        r.put("id", getDevId());
+                        r.put("ban", getDevBan());
+                        break;
+                    case "devban":
+                        setDevBan(a.optString("v", ""), a.optBoolean("clear", false));
+                        r.put("ok", true);
+                        r.put("id", getDevId());
+                        r.put("ban", getDevBan());
                         break;
                     case "start": {
                         int port = a.optInt("port", 47615);
@@ -299,6 +318,55 @@ public class MainActivity extends Activity {
         ui.post(new Runnable() {
             public void run() { if (web != null) web.evaluateJavascript(js, null); }
         });
+    }
+
+    private SharedPreferences devPrefs() {
+        return getSharedPreferences("mf_dev", MODE_PRIVATE);
+    }
+
+    private String getDevId() {
+        if (devIdCache != null && !devIdCache.isEmpty()) return devIdCache;
+        String id = "";
+        try {
+            String aid = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+            if (aid != null && !aid.isEmpty() && !"9774d56d682e549c".equals(aid)) {
+                MessageDigest md = MessageDigest.getInstance("SHA-256");
+                byte[] d = md.digest(("mf-and-" + aid).getBytes("UTF-8"));
+                StringBuilder sb = new StringBuilder("and-");
+                for (int i = 0; i < 10 && i < d.length; i++) {
+                    sb.append(String.format(Locale.ROOT, "%02x", d[i] & 0xff));
+                }
+                id = sb.toString();
+            }
+        } catch (Exception ignored) { }
+        if (id.isEmpty()) {
+            SharedPreferences p = devPrefs();
+            id = p.getString("id", "");
+            if (id == null || id.isEmpty()) {
+                id = "and-" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
+                p.edit().putString("id", id).apply();
+            }
+        }
+        devIdCache = id;
+        return id;
+    }
+
+    private String getDevBan() {
+        try {
+            String s = devPrefs().getString("ban", "");
+            return s == null ? "" : s;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private void setDevBan(String val, boolean clear) {
+        try {
+            SharedPreferences.Editor e = devPrefs().edit();
+            if (clear || val == null || val.isEmpty()) e.remove("ban");
+            else e.putString("ban", val);
+            e.apply();
+        } catch (Exception ignored) { }
     }
 
     /** строка в JS-литерал */
