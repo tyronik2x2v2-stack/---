@@ -5597,7 +5597,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.28.5';
+const APPVER='0.28.6';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -6863,7 +6863,7 @@ function fpHealStep(){const H=THR.h;if(!H.v)H.v=[V(),V(),V(),V(),V(),V()];const 
   H.pc.position.copy(la.position).add(V1.set(.085,.03,-.03));H.pc.rotation.set(.12,0,.04);H.pc.visible=k<.55;
   H.fl.rotation.x=-sst(.15,.3,k)*1.9;H.sy.visible=k>.33&&k<.92;H.cap.visible=k<.56;H.nd.visible=k>=.56;
   if(k>.66&&!H.stab){H.stab=1;shk=max(shk,.1);os({f0:900,f1:300,d:.05,v:.2})}if(k<.6)H.stab=0}}
-function fpThrowStep(){if(!THR)return;const th=P.thr>0,hd=P.healT>0&&!th,on=(th||hd)&&!D&&!P.veh&&!P.br;THR.g.visible=on;if(!on)return;
+function fpThrowStep(){if(!THR)return;const th=P.thr>0,hd=P.healT>0&&!th,on=(th||hd)&&!D&&!P.veh&&!P.br&&!(RAID.on&&!RAID.ldDone);THR.g.visible=on;if(!on)return;
  const sm=P.gtype==1;
  if(th){const k=1-P.thr/.8,held=k<.475;THR.gr.visible=held&&!sm;THR.gs.visible=held&&sm;THR.bd.visible=false;if(THR.h){THR.h.wr.visible=THR.h.st.visible=THR.h.pc.visible=THR.h.sy.visible=false}THR.ringA.visible=held&&!sm&&k<.2;THR.ringB.visible=!sm&&k>=.2&&k<.75;
   kfv(THK.rp,k,THR.ra.position);kfv(THK.rr,k,V1);THR.ra.rotation.set(V1.x,V1.y,V1.z);kfv(THK.lp,k,THR.la.position);kfv(THK.lr,k,V1);THR.la.rotation.set(V1.x,V1.y,V1.z)}
@@ -7363,8 +7363,8 @@ function fire(){if(P.down||RAID.on&&!RAID.prepDone)return;if(WP.melee){if(!P.spr
   if(np>1){const ca=(WP.sp||.05)*1.7,ts=Math.tan(cam.fov*PI/360);// 0.22.37: конус дроби — центр больше не «одна точка»
    for(let pi=0;pi<np;pi++){const an=rn()*PI*2,rr=Math.sqrt(rn())*ca;fireAt(innerWidth/2*(1+GA.ndx)+Math.cos(an)*rr/ts*innerHeight/2,innerHeight/2*(1-GA.ndy)+Math.sin(an)*rr/ts*innerHeight/2,pi)}}
   else fireCenter()}
-function reload(){if(P.down)return;if(P.rl>0||P.sw>0||P.thr>0||D||P.veh||P.healT>0||P.mag>=WP.mx||P.res<=0)return;const rlA=P.arm2?1.4:1;P.rlE=P.mag==0?1:0;P.rl=P.rlT=(P.rlE?WP.rle:WP.rl)*rlA;P.aim=0;SND.reload(CW,P.rlE,P.rlT)}
-function sw(i){if(P.down)return;if(i==CW||P.sw>0||P.rl>0||P.thr>0||D||P.veh||P.healT>0)return;if(!W[i])return;
+function reload(){if(P.down||(RAID.on&&!RAID.ldDone))return;if(P.rl>0||P.sw>0||P.thr>0||D||P.veh||P.healT>0||P.mag>=WP.mx||P.res<=0)return;const rlA=P.arm2?1.4:1;P.rlE=P.mag==0?1:0;P.rl=P.rlT=(P.rlE?WP.rle:WP.rl)*rlA;P.aim=0;SND.reload(CW,P.rlE,P.rlT)}
+function sw(i){if(P.down||(RAID.on&&!RAID.ldDone))return;if(i==CW||P.sw>0||P.rl>0||P.thr>0||D||P.veh||P.healT>0)return;if(!W[i])return;
  if(started&&NET.on&&NET.dead){CW=i;WP=W[i];P.mag=WP.melee?0:(WP.m|0);GD.forEach((g,k)=>g.g.visible=k==i);return}
  P.swTo=i;P.sw=.56;P.aim=0;SND.pick()}
 function doSwap(){WP.m=P.mag;CW=P.swTo;WP=W[CW];P.mag=WP.m;GD.forEach((g,k)=>g.g.visible=k==CW);SND.cloth()}
@@ -7401,7 +7401,7 @@ function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b
  const hl=P.healT>0?sin(clamp((2.4-P.healT)/2.4,0,1)*PI):0;py-=hl*.35;rx-=hl*.5;FPG.visible=false;fpThrowStep();
  {const _o={px,py,pz,rx,ry,rz};wAnim(gd,_o);({px,py,pz,rx,ry,rz}=_o)}pz+=GA.kz;rx+=GA.kr;py+=GA.kz*.2;{const fa=1-a*.55;ry+=-GA.fx*fa;rx+=GA.fy*fa;px+=-GA.fx*.09*fa;py+=GA.fy*.07*fa;rz+=-GA.fx*.6*fa}
  if(gd.am)fpAmStep(gd,dt);gd.g.position.set(px,py,pz);gd.g.rotation.set(rx,ry,rz);if(WP.melee&&kUsesClips(gd)){kAnimStep(gd,dt);bflyStep(gd)}else KA.cw=-1;try{const kd=GD[KNIFE_I];if(kd)kArmsStep(kd)}catch(e){if(!window.__kaw){window.__kaw=1;console.warn('knife arms',e)}}barrelAim(gd);gd.fh.visible=fl>0&&!D;
- const scoped=!!WP.scope&&a>.93&&!D;body.classList.toggle('sco',scoped);GUN.visible=!D&&!scoped&&!P.veh&&!P.br;body.classList.toggle('aimc',a>.5||P.sprint);body.classList.toggle('aim',!!P.aim&&!D);
+ const scoped=!!WP.scope&&a>.93&&!D;body.classList.toggle('sco',scoped);GUN.visible=!D&&!scoped&&!P.veh&&!P.br&&!(RAID.on&&!RAID.ldDone);body.classList.toggle('aimc',a>.5||P.sprint);body.classList.toggle('aim',!!P.aim&&!D);
  cam.fov=damp(cam.fov,(D&&!D.dead)?(D.type=='scout'?(K.zoom?18:62):D.type=='bomb'?80:100):P.veh?(P.vcam?70+min(8,abs(P.veh.spd)*.3):max(78,CFG.fov+4)+min(9,abs(P.veh.spd)*.34)):lerp(CFG.fov+P.spT*6+(CFG.bc?13:0),WP.zm*CFG.fov/75,a),14,dt);cam.updateProjectionMatrix();gcam.fov=lerp(62,WP.gz,a);gcam.updateProjectionMatrix();gcam.quaternion.copy(cam.quaternion)}
 function throwGr(tp){if(P.down||RAID.on&&!RAID.prepDone)return;const sm=tp=='smk';if(D||P.veh||P.br||(sm?P.smk:P.gr)<1||P.thr>0||P.sw>0||P.rl>0||P.healT>0||over)return;if(sm)P.smk--;else P.gr--;P.gtype=sm?1:0;P.thr=.8;P.thrDone=0;P.aim=0;SND.pin();if(TUT.on&&!sm)TUT.gr=1}
 function spawnGrenade(){const m=new T.Group();(P.gtype?TPL.smk:TPL.gren).forEach(p=>{const q=new T.Mesh(p.geo,p.mat);q.castShadow=Q>0;m.add(q)});m.scale.setScalar(1.3);const fw=V1.set(0,0,-1).applyQuaternion(cam.quaternion);
@@ -9650,9 +9650,9 @@ function kArmsBuild(){const src=GLBR&&GLBR.fak,cf=FPM[0],SU=window.THREE&&window
   m:new T.Matrix4(),m2:new T.Matrix4(),q:new T.Quaternion(),q2:new T.Quaternion(),v:[V(),V(),V(),V(),V(),V(),V()]}}
 function kRot(bone,from,to,A){const q=A.q.setFromUnitVectors(from.normalize(),to.normalize()),pq=A.q2;bone.parent.getWorldQuaternion(pq);
  const wq=bone.getWorldQuaternion(new T.Quaternion());bone.quaternion.copy(pq.invert().multiply(q).multiply(wq));bone.updateMatrixWorld(true)}
-function kArmsStep(gd){const on=WP.melee&&!!gd.knife&&!P.br&&!P.veh;let A=gd.karm;
- if(on&&A===undefined)A=gd.karm=kArmsBuild();if(!A){if(gd.ra)gd.ra.visible=true;return}
- if(!A.root.parent&&GUN)GUN.add(A.root);A.root.visible=on&&gd.g.visible;if(gd.ra)gd.ra.visible=!A.root.visible;if(!A.root.visible)return;
+function kArmsStep(gd){const on=WP.melee&&!!gd.knife&&!P.br&&!P.veh&&!(RAID.on&&!RAID.ldDone);let A=gd.karm;
+ if(on&&A===undefined)A=gd.karm=kArmsBuild();if(!A){if(gd.ra)gd.ra.visible=on&&gd.g.visible;return}
+ if(!A.root.parent&&GUN)GUN.add(A.root);A.root.visible=on&&gd.g.visible;if(gd.ra)gd.ra.visible=on&&gd.g.visible&&!A.root.visible;if(!A.root.visible)return;
  const kn=gd.knife;if(!kn.userData.b)kn.userData.b=[kn.position.x,kn.position.y,kn.position.z,kn.rotation.x,kn.rotation.y,kn.rotation.z];
  // керамбит висит на кольце (своя ось кручения), поэтому кисть ставим туда, где была бы рукоять обычного ножа в той же руке
  const B=A.B,[S,E,W,Wc,tmp,dir,bend]=A.v,u=kn.userData.b;
@@ -9733,12 +9733,12 @@ function invTick(dt){if(!(P.invT>0)){if(body.classList.contains('invon'))body.cl
  P.invT-=dt;body.classList.add('invon');const e=$('invT');if(e)e.textContent=fmtLeft(P.invT*1000).replace(/^0:/,'');
  if(P.invT<=0){P.invT=0;body.classList.remove('invon');msg('Невидимость закончилась',1.6)}}
 // ---- melee & inspect ----
-function melee(){if(P.melT>0||P.sw>0||P.thr>0||P.healT>0||D||P.veh||P.br)return;P.melT=.38;P.insT=0;kSlash();
+function melee(){if((RAID.on&&(!RAID.prepDone||!RAID.ldDone))||P.melT>0||P.sw>0||P.thr>0||P.healT>0||D||P.veh||P.br)return;P.melT=.38;P.insT=0;kSlash();
  nz({d:.2,f0:2600,f1:520,ty:'bandpass',q:1.4,v:.28,a:.02});setTimeout(meleeHit,105)}
 function meleeHit(){if(over||!cam)return;cam.updateMatrixWorld();RC.setFromCamera({x:0,y:-.05},cam);const old=RC.far;RC.far=2.6;let h=null;for(const it of RC.intersectObjects(BL,false)){const o=it.object.userData.o;if(o&&(o.dead||o.t=='veh'))continue;h=it;break}RC.far=old;if(!h)return;const o=h.object.userData.o;
  if(o&&o.t=='sol'){const fy=o.g.rotation.y,back=(sin(fy)*-sin(P.yaw)+cos(fy)*-cos(P.yaw))>.35,hd=!!h.object.userData.head;const d0=o.dead;dmg(o,back?999:hd?WP.hd:WP.bd,P);gore(h.point.clone(),V(-sin(P.yaw),0,-cos(P.yaw)),back);hm=.15;SND.tick(back||hd);os({f0:180,f1:70,d:.09,v:.5,dry:1});if(!d0&&o.dead){P.kk=(P.kk||0)+1;if(back)msg('Удар в спину!',1.2);if(typeof knifeLucky==='function')knifeLucky()}}
  else{impact(h.point,V(0,1,0),o?'metal':h.object.userData.surf||'stone');os({ty:'square',f0:2800,f1:1900,d:.04,v:.12});if(o&&o.t=='barrel')dmg(o,30,P)}}
-function inspect(){if(P.rl>0||P.sw>0||P.thr>0||P.melT>0||D||P.veh||P.br||P.aim)return;P.insT=2.6;SND.cloth()}
+function inspect(){if((RAID.on&&!RAID.ldDone)||P.rl>0||P.sw>0||P.thr>0||P.melT>0||D||P.veh||P.br||P.aim)return;P.insT=2.6;SND.cloth()}
 function wAnim(gd,o){if(WP.melee&&kUsesClips(gd)){const kn=gd.knife,u=kn.userData;if(!u.b)u.b=[kn.position.x,kn.position.y,kn.position.z,kn.rotation.x,kn.rotation.y,kn.rotation.z];if(!(P.insT>0)){kn.position.set(u.b[0],u.b[1],u.b[2]);kn.rotation.set(u.b[3],u.b[4],u.b[5])}}
  else if(WP.melee){
  // 0.15: замах (вверх-назад) -> рубящий удар (вниз-вперёд-вбок) -> возврат
@@ -10115,7 +10115,7 @@ function raidLoadout(){const ld=RSV.ld;INV.s=[-1,-1];for(const k in AMMO)AMMO[k]
  for(const g of INV.s){if(g<0)continue;const am=W[g].am,n=min(rsvN('a'+am),itCap('a'+am)-(AMMO[am]|0));if(n>0){rsvAdd('a'+am,-n);AMMO[am]=(AMMO[am]|0)+n}}
  for(const k of['med','band','en','gr','smk']){const n=min(rsvN(k),itCap(k));if(n>0){rsvAdd(k,-n);P[k]=n}}
  if(ld.keys!==0)for(const k of['k1','k2','k3']){const n=min(rsvN(k),itCap(k));if(n>0){rsvAdd(k,-n);RAID.bag[k]=n}}
- CW=INV.s[0]>=0?INV.s[0]:INV.s[1]>=0?INV.s[1]:KNIFE_I;WP=W[CW];P.mag=WP.melee?0:WP.m;P.rl=0;P.sw=.3;GD.forEach((g,k)=>g.g.visible=k==CW);
+ CW=INV.s[0]>=0?INV.s[0]:INV.s[1]>=0?INV.s[1]:KNIFE_I;WP=W[CW];P.mag=WP.melee?0:WP.m;P.rl=0;P.swTo=CW;P.sw=.28;if(typeof KA!=='undefined'){KA.cw=-1;KA.lp=null}if(GD[CW]&&GD[CW].am)GD[CW].am.cw=-1;GD.forEach((g,k)=>g.g.visible=k==CW);
  RAID.inv0=raidCarryVal();rsvSave()}
 // ---- что при себе и сколько стоит ----
 function raidCarry(){const o=[];for(const g of INV.s)if(g>=0)o.push({k:'g'+g,n:1,m:g==CW?P.mag:W[g].m});if(INV.vest)o.push({k:'v'+INV.vest,n:1});if(INV.helm)o.push({k:'h'+INV.helm,n:1});if(INV.bp)o.push({k:'b'+INV.bp,n:1});
@@ -10815,11 +10815,12 @@ rdHowHtml=function(){return '<details class="rdHow"><summary>КАК ИГРАТЬ
 
 // ================= 0.10: MATCH START HOOKS, FEATURES =================
 function postStart(){for(const k in AMMO)AMMO[k]=0;AMMO['545']=LOADS[CFG.lo][0];AMMO['9']=150;AMMO['762r']=60;AMMO['12']=40;AMMO['939']=60;AMMO['76239']=60;P.band=2;P.en=1;INV.vest=2;INV.helm=0;INV.bp=3;ARMK=.55;HELMK=0;
+ P.rl=0;P.sw=0;P.thr=0;P.thrDone=0;P.healT=0;P.melT=0;P.insT=0;P.mchk=0;P.cd=0;P.aim=0;P.aimT=0;if(typeof KA!=='undefined'){KA.cw=-1;KA.c='idle';KA.t=0;KA.bt=9;KA.fp=null;KA.lp=null}
  if(MODE==7&&RAID.on){for(const k in AMMO)AMMO[k]=0;P.med=0;P.gr=0;P.smk=0;P.dr=0;P.arm=0;P.band=0;P.en=0;INV.vest=0;INV.helm=0;INV.bp=0;INV.s=[-1,-1];CW=KNIFE_I;WP=W[CW];P.mag=0}
  else if(MODE==7){
   if(NET.on){netGunStart()}                      // 0.15: в сети в руках автомат, а не нож
   else{for(const k in AMMO)AMMO[k]=0;P.med=0;P.gr=0;P.smk=0;P.dr=0;P.arm=0;P.band=0;P.en=0;INV.vest=0;INV.bp=0;INV.s=[-1,-1];CW=KNIFE_I;WP=W[CW];P.mag=0}}
- skinApply();GD.forEach((g,k)=>g.g.visible=k==CW);P.kills=0;KST.n=0;KST.life=0;body.classList.toggle('brm',MODE==7);try{questsFresh()}catch(e){}}
+ P.swTo=CW;skinApply();GD.forEach((g,k)=>g.g.visible=k==CW);P.kills=0;KST.n=0;KST.life=0;body.classList.toggle('brm',MODE==7);try{questsFresh()}catch(e){}}
 // ---- killstreaks ----
 const KST={n:0,t:0,life:0,last:0};
 function ksShow(s,c){const e=$('ks');e.textContent=s;e.style.color=c||'';e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}

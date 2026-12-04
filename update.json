@@ -1,7 +1,7 @@
 {
-  "version": "0.28.5",
+  "version": "0.28.6",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.28.5: исправлена стрельба (shotgun/автомат, falloff, попадания, сетевая синхронизация), устранены утечки ресурсов в меню и нативных загрузчиках Android/iOS, оптимизированы GC-аллокации и рендеринг. SW-кэш minifront-v65.",
+  "notes": "0.28.6: исправлен баг в начале раунда в Рейде — рука больше не зависает в анимации ножа во время подготовки снаряжения и не сбрасывает выбранное оружие после «ГОТОВ». SW-кэш minifront-v66.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
