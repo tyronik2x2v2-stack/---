@@ -1,7 +1,7 @@
 {
-  "version": "0.28.17",
+  "version": "0.28.18",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.28.17: Исправлена проверка и подтягивание обновлений на Android/iOS/Web (без кэширования манифеста), плюс реалистичная физика камеры Bodycam. SW-кэш minifront-v79.",
+  "notes": "0.28.18: Запуск собственного «Шахеда» игроком за 500 кредитов (клавиша Ё / ~, кнопка под миникартой и в меню «Ещё»), мгновенное убийство при попадании Шахеда и обновлённые пакеты доната кредитов (5 000 / 15 000 / 30 000 кр.). SW-кэш minifront-v80.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
