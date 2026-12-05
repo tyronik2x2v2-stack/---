@@ -1,7 +1,7 @@
 {
-  "version": "0.28.14",
+  "version": "0.28.15",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.28.14: Живая акция на 1 бесплатный Элитный кейс + поддержка подарочных Элитных кейсов в панели акций. SW-кэш minifront-v75.",
+  "notes": "0.28.15: Новая карта «Краматорск», воздушные угрозы (Шахед, реактивная Герань-5, крылатая ракета) и пулемёт М249 SAW (5,56×45, короб на 200 патронов). SW-кэш minifront-v76.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }
