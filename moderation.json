@@ -760,11 +760,11 @@
   }
  ],
  "promo": {
-  "on": 1,
-  "id": "prmxabbmy0",
-  "title": "АКЦИЯ выходные",
-  "desc": "Всем дается элитный кейс",
-  "at": 1796469107688,
+  "on": 0,
+  "id": "",
+  "title": "",
+  "desc": "",
+  "at": 0,
   "until": 0,
   "caseDisc": 0,
   "raidDisc": 0,
@@ -772,7 +772,7 @@
   "crMul": 1,
   "luckMul": 1,
   "giftCr": 0,
-  "giftCase": 1,
+  "giftCase": 0,
   "hrs": 0
  }
 }
