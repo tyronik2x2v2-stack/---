@@ -1,7 +1,7 @@
 {
-  "version": "0.28.15",
+  "version": "0.28.16",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.28.15: Новая карта «Краматорск», воздушные угрозы (Шахед, реактивная Герань-5, крылатая ракета) и пулемёт М249 SAW (5,56×45, короб на 200 патронов). SW-кэш minifront-v76.",
+  "notes": "0.28.16: Реалистичная физика камеры Bodycam — инерция и крен грудного подвеса при поворотах, вес шага и приземлений, дыхание, отдача и реакции на попадания. SW-кэш minifront-v77.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }

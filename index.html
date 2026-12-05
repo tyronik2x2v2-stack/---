@@ -5667,7 +5667,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.28.15';
+const APPVER='0.28.16';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -7275,7 +7275,7 @@ function dmg(o,h,src){if(o.dead)return;if(o.net){netHit(o,h,src);return}if(o.t==
   const y=o.g.rotation.y;if(CFG.blood){const bd=decal(MAT.bloodD,o.x+sin(y)*f*.9,o.z+cos(y)*f*.9,(1.2+rn()*.6)*(CFG.blood==2?1.5:1),rn()*TAU,1);bd.scale.setScalar(.25);GROW.push({m:bd,t:0})}if(src=='dr'||src=='gr'||src=='art'||src=='mine')gore(V(o.x,Hf(o.x,o.z)+1,o.z),null,1);
   if(RAID.on)raidDrop(o);else if(!o.ally&&MODE==7&&!NET.on)brDrop(o);else if(!o.ally){const x=o.x+.6,z=o.z,pk=new T.Mesh(AMMOG,MAT.ammo);pk.position.set(x,Hf(x,z)+.1,z);pk.rotation.y=rn()*3;pk.castShadow=Q>0;sc.add(pk);PICK.push({m:pk,x,z});if(rn()<.25&&!o.dummy){const mx=o.x-.6,mk=new T.Mesh(AMMOG,MAT.medk);mk.position.set(mx,Hf(mx,z)+.1,z);mk.scale.setScalar(.8);sc.add(mk);PICK.push({m:mk,x:mx,z,med:1})}}}
  else tankDie(o)}
-function hurt(d,sx,sz){if(over||RAID.on&&!RAID.prepDone)return;if(NET.on&&NET.dead)return;if(P.arm>0){const a=min(P.arm/1.2,d*ARMK);P.arm=max(0,P.arm-a*1.2);d-=a;SND.armor()}P.hp-=d;if(d>=5&&rn()<.3&&!P.bleed){P.bleed=1;P.bleedT=1.4}bloodScreen(d);limbHit(d);dmgV=min(1,dmgV+d/30);SND.hurt();if(P.hp<35&&P.hp>0&&tG-(HC.hw||-99)>12){HC.hw=tG;try{say('Ранен! Нужна аптечка!')}catch(e){}}shk=max(shk,min(.6,d/50));if(sx!=null)dirInd(sx,sz);if(P.hp<=0)die()}
+function hurt(d,sx,sz){if(over||RAID.on&&!RAID.prepDone)return;if(NET.on&&NET.dead)return;if(P.arm>0){const a=min(P.arm/1.2,d*ARMK);P.arm=max(0,P.arm-a*1.2);d-=a;SND.armor()}P.hp-=d;if(d>=5&&rn()<.3&&!P.bleed){P.bleed=1;P.bleedT=1.4}bloodScreen(d);limbHit(d);dmgV=min(1,dmgV+d/30);SND.hurt();if(P.hp<35&&P.hp>0&&tG-(HC.hw||-99)>12){HC.hw=tG;try{say('Ранен! Нужна аптечка!')}catch(e){}}shk=max(shk,min(.6,d/50));if(CFG.bc&&!D&&!P.veh){const k=min(1.4,max(.25,d/18));if(sx!=null){const dx=sx-P.x,dz=sz-P.z,dl=hyp(dx,dz)||1,fwd=(-dx*sin(BC.y)-dz*cos(BC.y))/dl,rgt=(dx*cos(BC.y)-dz*sin(BC.y))/dl;BC.pkv+=(fwd*1.7-.45)*k;BC.krv+=(rgt*2.4+R()*.4)*k;BC.ywv+=rgt*1.35*k}else{BC.pkv+=1.1*k;BC.krv+=R()*1.8*k}BC.jv-=1.35*k}if(sx!=null)dirInd(sx,sz);if(P.hp<=0)die()}
 function areaDmg(p,r,src,tk,ff){if(NET.on)netSend({t:'b',p:[r2(p.x),r2(p.y),r2(p.z)],r});const sh=o=>hBlock(p.x,p.y+.3,p.z,o.x,Hf(o.x,o.z)+1,o.z)?3.3:1;for(const o of EN){if(o.dead||o.net)continue;const d=hyp(o.x-p.x,o.z-p.z)*(o.t=='tank'?1:sh(o));if(o.t=='tank'){if(tk&&d<r*.75)dmg(o,tk,src)}else if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
  if(ff)for(const o of AL){if(o.dead||o.net)continue;const d=hyp(o.x-p.x,o.z-p.z)*sh(o);if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
  for(const b of EN_B)if(!b.dead){const db=hyp(b.x-p.x,b.z-p.z);if(db<r)dmg(b,(1-db/r)*300,src)}const d=hyp(P.x-p.x,P.z-p.z,(Hf(P.x,P.z)+1-p.y)*.5)*sh(P);if(d<r*.8&&netCanHurt(NET.id))hurt((1-d/(r*.8))*95+5,p.x,p.z)}
@@ -7533,21 +7533,35 @@ function stepPlayer(dt){const kx=(K.KeyD?1:0)-(K.KeyA?1:0)+jx,kz=(K.KeyW?1:0)-(K
  if(P.leg)P.sprint=0;P.hi.y=P.py;hHint=P.hi;const grF=Hf(P.x,P.z);const spd=(P.sprint?9.2:(P.cr?2.8:5.4)*(P.aim?.6:1)*(P.rl>0?.85:1))*(P.leg?.62:1)*(P.down?.4:1)*(RAID.on?RAID.wk||1:1)*(P.boost>40?1.08:1)*(wireAt(P.x,P.z)?.35:1),c=cos(P.yaw),s=sin(P.yaw),air=P.py>grF+.01;
  P.vx=damp(P.vx,(fx*c-fz*s)*spd,air?1.5:10,dt);P.vz=damp(P.vz,(-fx*s-fz*c)*spd,air?1.5:10,dt);if(P.slT>0){P.slT-=dt;const k=max(0,P.slT/.75);P.vx=P.slX*(.3+k*.7);P.vz=P.slZ*(.3+k*.7)}P.x+=P.vx*dt;P.z+=P.vz*dt;collide(P,.5);P.x=clamp(P.x,BX0,BX1);P.z=clamp(P.z,BZ0,BZ1);if(RAID.on&&!RAID.prepDone)raidBarClamp();
  const hs=hyp(P.vx,P.vz);P.move=clamp(hs/5.4,0,1.8);
- P.vy-=22*dt;P.py+=P.vy*dt;P.h=P.py-grF;if(P.py<=grF){if(P.air&&P.vy<-5){P.land=.18;SND.land()}P.py=grF;P.h=0;P.vy=0;P.air=0}else P.air=1;
+ P.vy-=22*dt;P.py+=P.vy*dt;P.h=P.py-grF;if(P.py<=grF){if(P.air&&P.vy<-3.2){if(P.vy<-5){P.land=.18;SND.land()}if(CFG.bc){const im=clamp((-P.vy-3)/9,.25,1.4);BC.jv-=2.2*im;BC.pkv+=1.85*im;BC.krv+=((GA.step&1?1:-1)*.85+R()*.35)*im;BC.ywv+=R()*.35*im}}P.py=grF;P.h=0;P.vy=0;P.air=0}else P.air=1;
  if(P.sprint){P.sta-=19*dt;P.staD=1.1}else if(P.hold){P.sta-=24*dt;P.staD=.8}else if((P.staD-=dt)<0)P.sta+=(hs>.5?9:16)*dt;P.sta=clamp(P.sta,0,100);
  const hk=K.ShiftLeft||K.ShiftRight||K.hold;if(P.aim&&hk&&!(P.holdLock>0)&&P.sta>2&&!D){if(!P.hold)SND.cloth();P.hold=1}else{if(P.hold){SND.exhale();P.holdLock=P.sta<3?2.5:.4;GA.brA=.9}P.hold=0}if(P.holdLock>0)P.holdLock-=dt;
  exT=max(clamp((100-P.sta)/75,0,1),P.sprint?.55:0);P.ex+=(exT-P.ex)*(exT>P.ex?.9:.2)*dt;
- if(!air&&hs>.6){GA.bob+=dt*hs*1.25;const stp=floor(GA.bob/PI);if(stp!=GA.step){GA.step=stp;SND.step(P.sprint);if(!NET.on)heard(P,P.sprint?18:P.cr?3:8,EN);if(CFG.bc){const k=(P.sprint?1:P.cr?.35:.6)*(1-P.aimT*.6);BC.jv-=1.25*k;BC.krv+=(stp&1?1:-1)*.75*k;BC.pkv+=.55*k;GA.fvy-=.35*k;GA.fvx+=(stp&1?1:-1)*.25*k}}}
- BC.jv+=(-160*BC.j-15*BC.jv)*dt;BC.j+=BC.jv*dt;BC.pkv+=(-140*BC.pk-14*BC.pkv)*dt;BC.pk+=BC.pkv*dt;
+ if(!air&&hs>.6){GA.bob+=dt*hs*1.25;const stp=floor(GA.bob/PI);if(stp!=GA.step){GA.step=stp;SND.step(P.sprint);if(!NET.on)heard(P,P.sprint?18:P.cr?3:8,EN);if(CFG.bc){const k=(P.sprint?1.08:P.cr?.38:.65)*(1-P.aimT*.62),sg=stp&1?1:-1;BC.jv-=1.45*k;BC.krv+=sg*.95*k;BC.pkv+=.82*k;BC.ywv+=sg*.42*k;GA.fvy-=.38*k;GA.fvx+=sg*.28*k}}}
+ BC.jv+=(-175*BC.j-15.5*BC.jv)*dt;BC.j+=BC.jv*dt;BC.pkv+=(-145*BC.pk-13.5*BC.pkv)*dt;BC.pk+=BC.pkv*dt;
  P.crT=damp(P.crT,P.cr?1:0,10,dt);P.land=max(0,P.land-dt);
- const eye=(P.down?.5:lerp(1.68,1.12,P.crT))-(CFG.bc?.09*(1-P.aimT):0),bA=min(1,P.move)*(1-P.aimT*.7)*(P.sprint?1.6:1)*(CFG.bc?1.55:1),by=-abs(sin(GA.bob))*.045*bA,bx=sin(GA.bob)*.025*bA,ld=P.land>0?sin(P.land/.18*PI)*.12:0;
- cam.position.set(P.x+bx*c,P.py+eye+by-ld+(CFG.bc?BC.j*.06:0),P.z-bx*s);leanStep(dt,c,s);
+ const eye=(P.down?.5:lerp(1.68,1.12,P.crT))-(CFG.bc?.09*(1-P.aimT):0),bA=min(1,P.move)*(1-P.aimT*.7)*(P.sprint?1.6:1)*(CFG.bc?1.6:1),by=-abs(sin(GA.bob))*.045*bA,bx=sin(GA.bob)*.025*bA,bz=CFG.bc?cos(GA.bob*2)*.012*bA:0,ld=P.land>0?sin(P.land/.18*PI)*.12:0;
+ const hm=1-P.aimT*.75,hld=P.hold?.14:1,brLift=CFG.bc?sin(GA.brP)*.005*hm*hld:0;
+ cam.position.set(P.x+bx*c-bz*s,P.py+eye+by-ld+(CFG.bc?BC.j*.062+brLift:0),P.z-bx*s-bz*c);leanStep(dt,c,s);
  GA.brP+=dt*TAU/lerp(4.2,1.1,P.ex);const amp=(.0011+P.ex*.0085)*(P.arm2?2.3:1)*(WP.scope?1.5:1)*(P.hold?.12:1)*(P.cr?.7:1)*P.aimT;GA.swp=(sin(GA.brP)+sin(tG*1.3)*.25)*amp;GA.swy=(sin(GA.brP*.5+.6)*.8+sin(tG*.71)*.35)*amp;
  GA.roll=damp(GA.roll,-fx*.012*(1-P.aimT)+bx*.15,6,dt);
  if(shk>0){GA.swp+=R()*shk*.03;GA.swy+=R()*shk*.03}
- if(CFG.bc){if(!BC.on){BC.y=P.yaw;BC.p=P.pit;BC.on=1}const kk=1-Math.exp(-dt*(P.aimT>.5?24:10)),dy=angW(P.yaw-BC.y);BC.y+=dy*kk;BC.p+=(P.pit-BC.p)*kk;BC.ry=damp(BC.ry,clamp(dy*2.5,-.14,.14),7,dt);
-  BC.krv+=(-130*BC.kr-13*BC.krv)*dt;BC.kr+=BC.krv*dt;const run=P.sprint&&P.move>.3&&!air?1:0,sh=run?(sin(tG*23)*.0045+sin(tG*37)*.0025):0,idle=(sin(tG*.9)*.004+sin(tG*.37)*.003)*(1-min(1,P.move))*(1-P.aimT*.8);
-  cam.rotation.set(BC.p+GA.rp+GA.swp+by*.4+sh+idle-BC.pk*.05,BC.y+GA.swy+sh*.7+idle*.6,GA.roll*2.2-BC.ry*.6+BC.kr*1.15+bx*.4-(P.ln||0)*.26,'YXZ')}
+ if(CFG.bc){if(!BC.on){BC.y=P.yaw;BC.p=P.pit;BC.yv=0;BC.pv=0;BC.kr=0;BC.krv=0;BC.j=0;BC.jv=0;BC.pk=0;BC.pkv=0;BC.yw=0;BC.ywv=0;BC.acc=0;BC.hs=hs;BC.cr=P.crT;BC.lat=0;BC.runP=0;BC.nT=0;BC.on=1}
+  const stiff=lerp(135,280,P.aimT),dampC=lerp(18,28,P.aimT);let dy=angW(P.yaw-BC.y),dp=P.pit-BC.p;
+  if(abs(dy)>.26){BC.y=P.yaw-Math.sign(dy)*.26;dy=angW(P.yaw-BC.y)}if(abs(dp)>.18){BC.p=P.pit-Math.sign(dp)*.18;dp=P.pit-BC.p}
+  BC.yv+=(dy*stiff-BC.yv*dampC)*dt;BC.y=angW(BC.y+BC.yv*dt);BC.pv+=(dp*stiff-BC.pv*dampC)*dt;BC.p+=BC.pv*dt;
+  BC.ry=damp(BC.ry,clamp(dy*2.6+BC.yv*.016,-.16,.16)*(1-P.aimT*.58),9,dt);
+  const dv=clamp((hs-BC.hs)/max(dt,.008),-20,20);BC.hs=hs;BC.acc=damp(BC.acc,clamp(dv*.0022,-.042,.042)*(1-P.aimT*.7),8,dt);
+  const dcr=(P.crT-BC.cr)/max(dt,.008);BC.cr=P.crT;BC.pkv+=clamp(dcr*.14,-.6,.6)*dt*16*(1-P.aimT*.6);
+  BC.lat=damp(BC.lat,fx*(1-P.aimT*.65),8,dt);const run=P.sprint&&P.move>.3&&!air?1:0;BC.runP=damp(BC.runP,run?-.026:0,7,dt);
+  BC.ywv+=(-120*BC.yw-13*BC.ywv)*dt;BC.yw+=BC.ywv*dt;BC.krv+=(-135*BC.kr-13*BC.krv)*dt;BC.kr+=BC.krv*dt;BC.nT+=dt*(1+P.ex*.85);
+  const mv1=min(1,P.move),exM=1+P.ex*1.35+(P.hp<35?.75:0)+min(1.5,P.cont||0),brCam=sin(GA.brP)*(.0038+P.ex*.009)*hm*hld;
+  const microP=(sin(BC.nT*1.17)*.0028+sin(BC.nT*2.73+1.1)*.0017+sin(BC.nT*5.41+2.4)*.0009)*hm*hld*exM*(1-mv1*.4);
+  const microY=(sin(BC.nT*.89+.7)*.0024+sin(BC.nT*2.31+2.1)*.0014+sin(BC.nT*4.83+.4)*.0007)*hm*hld*exM*(1-mv1*.4);
+  const microR=(sin(BC.nT*1.03+1.8)*.0032+sin(BC.nT*3.17+.5)*.0014)*hm*hld*exM;
+  const shP=run?(sin(GA.bob*2)*.0065+sin(tG*21)*.0038+sin(tG*37)*.0022):0,shY=run?(sin(GA.bob)*.008+sin(tG*17)*.0028):0;
+  const gaitR=sin(GA.bob)*.013*mv1*(1-P.aimT*.72)*(P.sprint?1.4:1),gaitY=sin(GA.bob)*.0075*mv1*(1-P.aimT*.75);
+  cam.rotation.set(BC.p+GA.rp+GA.swp+by*.42+shP+microP+brCam+BC.runP-BC.acc-BC.pk*.055,BC.y+GA.swy+shY+microY+gaitY+BC.yw*.04,GA.roll*2.1-BC.ry*.62+BC.kr*1.15+bx*.42+gaitR+microR-BC.lat*.018-(P.ln||0)*.26,'YXZ')}
  else{BC.on=0;cam.rotation.set(P.pit+GA.rp+GA.swp,P.yaw+GA.swy,GA.roll-(P.ln||0)*.26,'YXZ')}cam.updateMatrixWorld();if(F)fire();
  for(let i=PICK.length-1;i>=0;i--){const k=PICK[i];if(hyp(P.x-k.x,P.z-k.z)<1.6){if(k.med){P.med=min(5,P.med+1);msg('+1 аптечка',1.2)}else{P.res+=30;msg('+30 патронов',1.2)}sc.remove(k.m);PICK.splice(i,1);SND.pick()}}
  if((GA.brA-=dt)<=0){const per=lerp(4.2,1.1,P.ex);GA.brA=per;if(P.ex>.15&&!P.hold)SND.winded(P.ex,per)}
@@ -7561,12 +7575,12 @@ function muzzle(){const gd=GD[CW];if(gd.am)fpAmShot(gd);gd.fh.rotation.z=rn()*TA
 function barrelAim(gd){try{if(!gd||WP.melee){GA.ndx=GA.ndy=0;return}gd.g.updateMatrix();GUN.updateMatrix();const m=gd.g.matrix;V4.copy(gd.fh.position).applyMatrix4(m).applyMatrix4(GUN.matrix);V5.set(0,0,-1).applyQuaternion(gd.g.quaternion).applyQuaternion(GUN.quaternion).multiplyScalar(80).add(V4).applyMatrix4(gcam.projectionMatrix);if(isFinite(V5.x)&&isFinite(V5.y)){GA.ndx=clamp(V5.x,-.9,.9);GA.ndy=clamp(V5.y,-.9,.9)}}catch(e){GA.ndx=GA.ndy=0}}
 function aimNdc(){const sp=(WP.sp||.02)*(1-P.aimT*.85)*(P.cr?.8:1)*(P.move>.2?1.4:1)*.45;return{x:GA.ndx+R()*2*sp,y:GA.ndy+R()*2*sp}}
 function fire(){if(P.down||RAID.on&&!RAID.prepDone)return;if(WP.melee){if(!P.sprint&&!P.br)melee();return}if((P.obs||0)>.6||LW.on)return;if(P.rl>0||P.cd>0||P.sw>0||P.thr>0||P.sprint||D||P.veh||P.healT>0||P.br)return;if(P.mag<1){if(!P.dry){SND.dry();P.dry=1}reload();return}
- P.mag--;P.cd=WP.rt;P.shots++;SND.shot(CW,WP.sup);heard(P,WP.sup?22:85,EN);const kk=WP.kick*(P.cr?.75:1)*(P.aimT>.5?.8:1);P.pit=min(1.4,P.pit+kk*.55);P.yaw+=(sin(P.shots*.9+CW*1.7)*.55+R()*.45)*kk*.5;GA.rpv+=kk*9;GA.kzv+=WP.kick*7;GA.krv+=WP.kick*14;GA.hkv+=(R()*1.6+sin(P.shots*1.3)*.4)*WP.kick*22;if(CFG.bc){BC.krv+=R()*WP.kick*40;BC.pkv-=WP.kick*26;BC.jv-=WP.kick*6}GA.fvy+=WP.kick*(1-P.aimT*.5)*7;GA.fvx+=R()*WP.kick*6;
+ P.mag--;P.cd=WP.rt;P.shots++;SND.shot(CW,WP.sup);heard(P,WP.sup?22:85,EN);const kk=WP.kick*(P.cr?.75:1)*(P.aimT>.5?.8:1);P.pit=min(1.4,P.pit+kk*.55);P.yaw+=(sin(P.shots*.9+CW*1.7)*.55+R()*.45)*kk*.5;GA.rpv+=kk*9;GA.kzv+=WP.kick*7;GA.krv+=WP.kick*14;GA.hkv+=(R()*1.6+sin(P.shots*1.3)*.4)*WP.kick*22;if(CFG.bc){BC.krv+=(R()*.7+.25)*WP.kick*38;BC.pkv-=WP.kick*28;BC.jv-=WP.kick*6.5;BC.ywv+=R()*WP.kick*16}GA.fvy+=WP.kick*(1-P.aimT*.5)*7;GA.fvx+=R()*WP.kick*6;
   const np=WP.pel||1;muzzle();
   if(np>1){const ca=(WP.sp||.05)*1.7,ts=Math.tan(cam.fov*PI/360);// 0.22.37: конус дроби — центр больше не «одна точка»
    for(let pi=0;pi<np;pi++){const an=rn()*PI*2,rr=Math.sqrt(rn())*ca;fireAt(innerWidth/2*(1+GA.ndx)+Math.cos(an)*rr/ts*innerHeight/2,innerHeight/2*(1-GA.ndy)+Math.sin(an)*rr/ts*innerHeight/2,pi)}}
   else fireCenter()}
-function reload(){if(P.down||(RAID.on&&!RAID.ldDone))return;if(P.rl>0||P.sw>0||P.thr>0||D||P.veh||P.healT>0||P.mag>=WP.mx||P.res<=0)return;const rlA=P.arm2?1.4:1;P.rlE=P.mag==0?1:0;P.rl=P.rlT=(P.rlE?WP.rle:WP.rl)*rlA;P.aim=0;SND.reload(CW,P.rlE,P.rlT)}
+function reload(){if(P.down||(RAID.on&&!RAID.ldDone))return;if(P.rl>0||P.sw>0||P.thr>0||D||P.veh||P.healT>0||P.mag>=WP.mx||P.res<=0)return;const rlA=P.arm2?1.4:1;P.rlE=P.mag==0?1:0;P.rl=P.rlT=(P.rlE?WP.rle:WP.rl)*rlA;P.aim=0;if(CFG.bc&&!D&&!P.veh){BC.pkv+=.95;BC.krv-=.75}SND.reload(CW,P.rlE,P.rlT)}
 function sw(i){if(P.down||(RAID.on&&!RAID.ldDone))return;if(i==CW||P.sw>0||P.rl>0||P.thr>0||D||P.veh||P.healT>0)return;if(!W[i])return;
  if(started&&NET.on&&NET.dead){CW=i;WP=W[i];P.mag=WP.melee?0:(WP.m|0);GD.forEach((g,k)=>g.g.visible=k==i);return}
  P.swTo=i;P.sw=.56;P.aim=0;SND.pick()}
@@ -7574,8 +7588,8 @@ function doSwap(){WP.m=P.mag;CW=P.swTo;WP=W[CW];P.mag=WP.m;GD.forEach((g,k)=>g.g
 function kf1(k,t){if(t<=k[0][0])return k[0][1];for(let i=0;i<k.length-1;i++){const a=k[i],b=k[i+1];if(t<=b[0])return lerp(a[1],b[1],sst(0,1,(t-a[0])/((b[0]-a[0])||1)))}return k[k.length-1][1]}
 function kfv(k,t,o){if(t<=k[0][0])return o.set(k[0][1],k[0][2],k[0][3]);for(let i=0;i<k.length-1;i++){const a=k[i],b=k[i+1];if(t<=b[0]){const u=sst(0,1,(t-a[0])/((b[0]-a[0])||1));return o.set(lerp(a[1],b[1],u),lerp(a[2],b[2],u),lerp(a[3],b[3],u))}}const z=k[k.length-1];return o.set(z[1],z[2],z[3])}
 const MOK=[[0,0,0,0],[.14,0,0,0],[.26,0,-.05,0],[.4,.02,-.42,.06],[.55,.02,-.42,.06],[.68,0,-.05,0],[.76,0,0,0]],MRK=[[.14,0],[.26,.3],[.4,.7],[.55,.7],[.68,.3],[.76,0]];
-// камера «бодикам»: сглаженный поворот, крен от поворота, пружина толчка выстрела
-const BC={on:0,y:0,p:0,ry:0,kr:0,krv:0,j:0,jv:0,pk:0,pkv:0};
+// камера «бодикам»: физика грудного подвеса — пружина поворота, крен, вес шага, дыхание и толчок выстрела
+const BC={on:0,y:0,p:0,yv:0,pv:0,ry:0,kr:0,krv:0,j:0,jv:0,pk:0,pkv:0,yw:0,ywv:0,acc:0,hs:0,cr:0,lat:0,runP:0,nT:0};
 function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b4>.6&&P.mchk<=.6)magSay()}if(P.mshow>0)P.mshow-=dt;const gd=GD[CW];obsStep(dt);P.aimT=damp(P.aimT,(P.aim&&!P.sprint&&(P.obs||0)<.5&&!LW.on&&P.rl<=0&&P.sw<=0&&P.thr<=0&&!D&&!P.veh&&P.healT<=0)?1:0,WP.scope?9:13,dt);P.spT=damp(P.spT,P.sprint?1:0,8,dt);P.cd-=dt;fl-=dt;
  if(P.rl>0){P.rl-=dt;if(P.rl<=0){P.rl=0;const n=min(WP.mx-P.mag,P.res);P.mag+=n;P.res-=n;P.dry=0}}
  if(P.sw>0){const b4=P.sw>.28;P.sw-=dt;if(b4&&P.sw<=.28)doSwap();if(P.sw<0)P.sw=0}
@@ -7589,7 +7603,7 @@ function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b
  if(P.cont>0){const ct2=min(1,P.cont*.7);rx+=sin(GA.brP*3.1+1.2)*.018*ct2;ry+=sin(GA.brP*2.3+.6)*.021*ct2;rz+=sin(GA.brP*4.1+.3)*.012*ct2;px+=sin(GA.brP*3.7)*.009*ct2}
  const la=1-a*.6;px+=GA.lx*.9*la;py+=GA.ly*.75*la;ry+=-GA.lx*1.1*la;rx+=GA.ly*la;rz+=-GA.lx*.6;
  // 0.22.7: качание ствола усилено — точка прицела должна «жить» на экране, как в Bodycam
- if(CFG.bc){px+=GA.lx*.45*la;py+=GA.ly*.35*la;ry+=-GA.lx*.9*la+BC.ry*.7*la;rz+=-GA.lx*.5+BC.ry*.5;py-=.014*(1-a);px-=.012*(1-a);rz+=sin(GA.bob)*.03*min(1,P.move)*(1-a)}
+ if(CFG.bc){const dyBc=BC.on?clamp(angW(P.yaw-BC.y),-.16,.16):0,dpBc=BC.on?clamp(P.pit-BC.p,-.12,.12):0;px+=GA.lx*.45*la;py+=GA.ly*.35*la;ry+=-GA.lx*.9*la+BC.ry*.65*la+dyBc*.55*(1-a);rx+=dpBc*.5*(1-a);rz+=-GA.lx*.5+BC.ry*.45;py-=.014*(1-a);px-=.012*(1-a);rz+=sin(GA.bob)*.03*min(1,P.move)*(1-a)}
  rz-=GA.st*.07*la;px+=GA.st*.008*la;py+=GA.ld*.055;rx+=GA.ld*.14;ry+=GA.hk*.5;rz+=GA.hk*.9;px+=GA.hk*.012;rz+=sin(a*PI)*.07;py-=(P.crT||0)*.012*(1-a);
  const sp8=P.spT*min(1,P.move);px+=sin(GA.bob)*.02*sp8;py+=sin(GA.bob*2)*.012*sp8;rz+=sin(GA.bob)*.06*sp8;ry+=cos(GA.bob)*.04*sp8;
  px=lerp(px,.07,P.spT);py=lerp(py,-.19,P.spT);pz=lerp(pz,-.27,P.spT);{const wp=LW.on?sin(min(1,LW.t/.95)*PI):0;py-=wp*.07;rx-=wp*.12;px+=wp*.03;}{const ln=P.ln||0;rz+=ln*.1;px+=ln*.015;const mc=P.mchk>0?sin(clamp(1-P.mchk/1.3,0,1)*PI):0;rz+=mc*.85;rx-=mc*.2;py+=mc*.03;px-=mc*.05;ry+=mc*.25}{const ob=P.obs||0;pz+=ob*.15;py-=ob*.02;rx+=ob*.85;rz+=ob*.25;px+=ob*.02}ry+=.8*P.spT;rx+=-.3*P.spT;rz+=.3*P.spT+P.crT*.03*(1-a);
@@ -7607,7 +7621,7 @@ function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b
  const scoped=!!WP.scope&&a>.93&&!D;body.classList.toggle('sco',scoped);GUN.visible=!D&&!scoped&&!P.veh&&!P.br&&!(RAID.on&&!RAID.ldDone);body.classList.toggle('aimc',a>.5||P.sprint);body.classList.toggle('aim',!!P.aim&&!D);
  cam.fov=damp(cam.fov,(D&&!D.dead)?(D.type=='scout'?(K.zoom?18:62):D.type=='bomb'?80:100):P.veh?(P.vcam?70+min(8,abs(P.veh.spd)*.3):max(78,CFG.fov+4)+min(9,abs(P.veh.spd)*.34)):lerp(CFG.fov+P.spT*6+(CFG.bc?13:0),WP.zm*CFG.fov/75,a),14,dt);cam.updateProjectionMatrix();gcam.fov=lerp(62,WP.gz,a);gcam.updateProjectionMatrix();gcam.quaternion.copy(cam.quaternion)}
 function throwGr(tp){if(P.down||RAID.on&&!RAID.prepDone)return;const sm=tp=='smk';if(D||P.veh||P.br||(sm?P.smk:P.gr)<1||P.thr>0||P.sw>0||P.rl>0||P.healT>0||over)return;if(sm)P.smk--;else P.gr--;P.gtype=sm?1:0;P.thr=.8;P.thrDone=0;P.aim=0;SND.pin();if(TUT.on&&!sm)TUT.gr=1}
-function spawnGrenade(){const m=new T.Group();(P.gtype?TPL.smk:TPL.gren).forEach(p=>{const q=new T.Mesh(p.geo,p.mat);q.castShadow=Q>0;m.add(q)});m.scale.setScalar(1.3);const fw=V1.set(0,0,-1).applyQuaternion(cam.quaternion);
+function spawnGrenade(){if(CFG.bc&&!D&&!P.veh){BC.ywv-=1.8;BC.krv+=2.1;BC.pkv-=1.4}const m=new T.Group();(P.gtype?TPL.smk:TPL.gren).forEach(p=>{const q=new T.Mesh(p.geo,p.mat);q.castShadow=Q>0;m.add(q)});m.scale.setScalar(1.3);const fw=V1.set(0,0,-1).applyQuaternion(cam.quaternion);
  m.position.copy(cam.position).addScaledVector(fw,.5).add(V2.set(cos(P.yaw)*.22,-.12,-sin(P.yaw)*.22));sc.add(m);GRN.push({m,p:m.position,v:fw.clone().multiplyScalar(15).add(V2.set(P.vx,3.5,P.vz)),t:P.gtype?1.6:3.2,smk:P.gtype,av:V(R()*12,R()*12,R()*12)});SND.cloth()}
 function grStep(dt){for(let i=GRN.length-1;i>=0;i--){const g=GRN[i];g.t-=dt;if(g.bot&&!g.w&&g.side===0&&hyp(g.p.x-P.x,g.p.z-P.z)<9&&g.p.y<Hf(g.p.x,g.p.z)+.6){g.w=1;msg('⚠ ГРАНАТА РЯДОМ!',1.6);say(pick(['Граната! Ложись!','Граната! В укрытие!']),1)}g.v.y-=9.8*dt;g.p.addScaledVector(g.v,dt);g.m.rotation.x+=g.av.x*dt;g.m.rotation.z+=g.av.z*dt;
  const gy=Hf(g.p.x,g.p.z)+.04;if(g.p.y<gy){g.p.y=gy;if(g.v.y<-1.5)SND.tink(cam.position.distanceTo(g.p)*.5);g.v.y=-g.v.y*.3;g.v.x*=.55;g.v.z*=.55;g.av.multiplyScalar(.6)}
@@ -7843,7 +7857,7 @@ const lp={};
 cv.onpointerdown=e=>{if(!started||over||paused)return;aInit();if(e.pointerType=='mouse'){if(document.pointerLockElement==cv){if(e.button==2){if(D)K.zoom=K.zoom?0:1;else P.aim=CFG.aimT?P.aim^1:1}else if(e.button==0){if(D)detonate();else F=1}}else{try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(er){}if(e.button==0&&!D)F=1;if(e.button==2){if(D)K.zoom=K.zoom?0:1;else P.aim=CFG.aimT?P.aim^1:1}}}else lp[e.pointerId]=[e.clientX,e.clientY]};
 cv.onpointermove=e=>{if(!started||over)return;if(e.pointerType=='mouse'){if(document.pointerLockElement==cv)look(e.movementX,e.movementY,.0022);else if(e.buttons)look(e.movementX,e.movementY,.0022)}else{const p=lp[e.pointerId];if(p){look(e.clientX-p[0],e.clientY-p[1],.005);p[0]=e.clientX;p[1]=e.clientY}}};
 cv.onpointerup=cv.onpointercancel=e=>{delete lp[e.pointerId];if(e.pointerType=='mouse'){if(e.button==2){if(!CFG.aimT)P.aim=0}else if(e.button==0)F=0}};cv.oncontextmenu=e=>e.preventDefault();
-function jump(){if(P.br){brJump();return}if(D){detonate();return}if(P.veh)return;if(P.cr){P.cr=0;return}if(P.h==0&&P.sta>8){P.vy=6.8;P.sta-=12;P.staD=.8}}
+function jump(){if(P.br){brJump();return}if(D){detonate();return}if(P.veh)return;if(P.cr){P.cr=0;return}if(P.h==0&&P.sta>8){P.vy=6.8;P.sta-=12;P.staD=.8;if(CFG.bc){BC.jv+=1.1;BC.pkv-=.75}}}
 const bt=(id,dn,up)=>{const e=$(id);e.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();if(body.classList.contains('edit')){dragStart(ev,e.closest('#tray')||e);return}if(paused)return;aInit();e.classList.add('hold');dn&&dn()};e.onpointerup=e.onpointercancel=e.onpointerleave=()=>{e.classList.remove('hold');up&&up()};e.oncontextmenu=ev=>ev.preventDefault()};
 const VCTL={l:0,r:0,gas:0,brk:0,hb:0};function vctlReset(){VCTL.l=VCTL.r=VCTL.gas=VCTL.brk=VCTL.hb=0}
 bt('bf',()=>F=1,()=>F=0);bt('br',reload);bt('bc',crouchKey);bt('bwp',()=>lensWipe());bt('bql',()=>{P.lnB=P.lnB==-1?0:-1});bt('bqr',()=>{P.lnB=P.lnB==1?0:1});try{$('am0').addEventListener('pointerdown',e=>{if(started&&!over&&!paused){e.stopPropagation();magCheck()}})}catch(e){}bt('ba',()=>P.aim^=1);bt('bw',swNext);bt('bj',jump);bt('bg',()=>throwGr());bt('bh',()=>K.hold=1,()=>K.hold=0);bt('bd',()=>launch());bt('be',ew);bt('bn',toggleNV);bt('bx',detonate);bt('bl',returnDrone);bt('bk',useMed);bt('bu',useAct);bt('bm',()=>body.classList.toggle('tray'));bt('bp',()=>pause(1));bt('bt',toggleTh);bt('bo',toggleFl);bt('bsm',()=>throwGr('smk'));bt('bart',callArt);bt('bz',()=>launch('bomb'));bt('bq',squad);bt('bgl',fireGL);bt('bsc2',()=>launch('scout'));bt('bint',()=>launchInt());bt('bzm',()=>K.zoom=K.zoom?0:1);
@@ -8680,7 +8694,7 @@ function exitVeh(){const v=P.veh;if(!v)return;P.veh=null;vctlReset();if(v.stHand
  if(hyp(o.x-lx,o.z-lz)>.45){P.x=v.x-c*dOut;P.z=v.z+s*dOut;collide(P,.5)}else{P.x=o.x;P.z=o.z}
  P.yaw=v.yaw+PI;P.pit=0;P.vx=P.vz=0}
 // ---- medkit, armor, bleeding, blood ----
-function useMed(){if(P.down)return;if(P.med<1||P.healT>0||D||P.veh||P.br||P.rl>0||P.thr>0||over)return;if(P.hp>=100&&!P.bleed&&!P.leg&&!P.arm2){msg('Ты не ранен',1);return}P.healT=2.4;P.healK='med';P.aim=0;SND.cloth();SND.zip()}
+function useMed(){if(P.down)return;if(P.med<1||P.healT>0||D||P.veh||P.br||P.rl>0||P.thr>0||over)return;if(P.hp>=100&&!P.bleed&&!P.leg&&!P.arm2){msg('Ты не ранен',1);return}P.healT=2.4;P.healK='med';P.aim=0;if(CFG.bc){BC.pkv+=1.2;BC.krv+=.9}SND.cloth();SND.zip()}
 function healStep(dt){if(P.cont>0){P.cont-=dt;if(P.cont<0)P.cont=0}if(P.healT>0){P.healT-=dt;if(P.healT<=0){P.healT=0;if(P.healK=='band'){P.band--;P.hp=max(P.hp,min(75,P.hp+25));P.bleed=0;msg('Бинт: '+(P.hp|0)+' HP',1.4)}else{P.med--;P.hp=min(100,P.hp+(MODE==7?100:55));P.bleed=0;P.leg=0;P.arm2=0;msg('Аптечка: раны перевязаны',1.6)}}}
  if(P.bleed&&!over){P.bleedT-=dt;if(P.bleedT<=0){P.bleedT=1.4;P.hp-=2.2;dmgV=max(dmgV,.22);if(CFG.blood&&!P.veh)decal(MAT.bloodD,P.x+R(),P.z+R(),.25+rn()*.2,rn()*TAU,1);if(P.hp<=0)die()}}}
 function trimDec(){if(DEC.length>90){const o=DEC.shift();sc.remove(o);if(o.geometry!==HOLEG&&o.geometry!==BLOODG)o.geometry.dispose()}}
@@ -10362,7 +10376,7 @@ function invTick(dt){if(!(P.invT>0)){if(body.classList.contains('invon'))body.cl
  P.invT-=dt;body.classList.add('invon');const e=$('invT');if(e)e.textContent=fmtLeft(P.invT*1000).replace(/^0:/,'');
  if(P.invT<=0){P.invT=0;body.classList.remove('invon');msg('Невидимость закончилась',1.6)}}
 // ---- melee & inspect ----
-function melee(){if((RAID.on&&(!RAID.prepDone||!RAID.ldDone))||P.melT>0||P.sw>0||P.thr>0||P.healT>0||D||P.veh||P.br)return;P.melT=.38;P.insT=0;kSlash();
+function melee(){if((RAID.on&&(!RAID.prepDone||!RAID.ldDone))||P.melT>0||P.sw>0||P.thr>0||P.healT>0||D||P.veh||P.br)return;P.melT=.38;P.insT=0;if(CFG.bc){BC.ywv+=2.2;BC.krv-=2.6;BC.pkv+=1.8}kSlash();
  nz({d:.2,f0:2600,f1:520,ty:'bandpass',q:1.4,v:.28,a:.02});setTimeout(meleeHit,105)}
 function meleeHit(){if(over||!cam)return;cam.updateMatrixWorld();RC.setFromCamera({x:0,y:-.05},cam);const old=RC.far;RC.far=2.6;let h=null;for(const it of RC.intersectObjects(BL,false)){const o=it.object.userData.o;if(o&&(o.dead||o.t=='veh'))continue;h=it;break}RC.far=old;if(!h)return;const o=h.object.userData.o;
  if(o&&o.t=='sol'){const fy=o.g.rotation.y,back=(sin(fy)*-sin(P.yaw)+cos(fy)*-cos(P.yaw))>.35,hd=!!h.object.userData.head;const d0=o.dead;dmg(o,back?999:hd?WP.hd:WP.bd,P);gore(h.point.clone(),V(-sin(P.yaw),0,-cos(P.yaw)),back);hm=.15;SND.tick(back||hd);os({f0:180,f1:70,d:.09,v:.5,dry:1});if(!d0&&o.dead){P.kk=(P.kk||0)+1;if(back)msg('Удар в спину!',1.2);if(typeof knifeLucky==='function')knifeLucky()}}
@@ -14815,10 +14829,10 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  // кнопка чата видна только на главном экране меню
  setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);if(started&&GC.open)gcOpen(0);
   if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
- // новости обновления: Краматорск, воздушные угрозы и пулемёт М249 SAW
- const showBootNews=()=>{try{const K='mfNews02815';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
-  ntfNow(405,'Обновление 0.28.15 — КРАМАТОРСК И ВОЗДУШНЫЕ УГРОЗЫ','Новая карта «Краматорск», налёты Шахедов, Герани-5 и крылатых ракет, а также пулемёт М249 SAW (5,56×45)!',1);
-  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.28.15</small><b>КРАМАТОРСК, УГРОЗЫ С НЕБА И М249 SAW</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Карта «Краматорск»</b>: проспект, многоэтажки, промзона НКМЗ и блокпосты.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Воздушные угрозы</b>: Шахед (сбивается огнём и подавляется РЭБ), реактивная Герань-5 и крылатая ракета.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Пулемёт М249 SAW</b>: калибр 5,56×45 и короб на 200 патронов — уже в Магазине, Рейде и Битве!</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">🔔 Включить СМС-уведомления</button></div>';
+ // новости обновления: реалистичная физика камеры Bodycam
+ const showBootNews=()=>{try{const K='mfNews02816';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(406,'Обновление 0.28.16 — РЕАЛИСТИЧНАЯ BODYCAM-КАМЕРА','Обновлённая физика нагрудной камеры: инерция и крен при поворотах, отдача шага и приземления, живое дыхание, реакции на попадания и доведение ствола!',1);
+  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.28.16</small><b>РЕАЛИСТИЧНАЯ КАМЕРА BODYCAM</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Физика грудного подвеса</b>: пружинная инерция поворота и крен корпуса в вираже — прицел в руках наводится раньше, а камера естественно следует за телом.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Вес движения и действий</b>: удары шага и жёстких приземлений, наклон при разгоне и торможении, микро-дыхание и реакция корпуса на попадания, бросок, нож и отдачу.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Точность в прицеле</b>: при прицеливании через ПКМ камера стабилизируется для чёткой стрельбы!</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">🔔 Включить СМС-уведомления</button></div>';
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены!':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();try{if(typeof promoPopOpen==='function')promoPopOpen(0)}catch(er){}}}catch(e){}};
  if(window.__BOOT_DONE)setTimeout(showBootNews,700);else addEventListener('mf-boot-done',()=>setTimeout(showBootNews,700),{once:true});
  setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000);
