@@ -282,6 +282,8 @@ public class MainActivity extends Activity {
             c.setInstanceFollowRedirects(true);
             c.setConnectTimeout(10000);
             c.setReadTimeout(10000);
+            c.setUseCaches(false);
+            c.setRequestProperty("Cache-Control", "no-cache");
             c.setRequestProperty("User-Agent", "MiniFront-Android");
             c.setRequestProperty("Accept", "application/vnd.github+json");
             status = c.getResponseCode();
@@ -299,7 +301,8 @@ public class MainActivity extends Activity {
         } finally {
             if (c != null) try { c.disconnect(); } catch (Exception ignored) { }
         }
-        final String js = "(function(){try{if(window.__updFetchDone)window.__updFetchDone(" + q(cbid) + "," + (err.isEmpty() ? "true" : "false") + "," + status + "," + q(text) + "," + q(err) + ")}catch(e){}})()";
+        final boolean ok = err.isEmpty() && status >= 200 && status < 300;
+        final String js = "(function(){try{if(window.__updFetchDone)window.__updFetchDone(" + q(cbid) + "," + (ok ? "true" : "false") + "," + status + "," + q(text) + "," + q(err) + ")}catch(e){}})()";
         ui.post(new Runnable() {
             public void run() { if (web != null) web.evaluateJavascript(js, null); }
         });

@@ -983,7 +983,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.16</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.17</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">👑 ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -1150,7 +1150,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="bigm"><canvas id="bmc"></canvas></div>
 <div id="dn"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="ks"></div>
 <div id="load"><div class="lbg"></div><div class="ltop"><span>МИНИ-ФРОНТ</span><span class="lv" id="lver"></span><span class="lchip" id="lchip">ОДИНОЧНАЯ ИГРА</span></div><div class="lmain"><div class="lkick" id="lkick">Подготовка к бою</div><b id="lmap">ЗАГРУЗКА</b><p id="ldesc"></p><div class="lmeta" id="lmeta"></div></div><div class="lbot"><div class="lst" id="lst"><span>Генерация рельефа и текстур…</span><span>Строим дома и укрепления…</span><span>Выводим технику на позиции…</span><span>Бойцы занимают позиции…</span><span>Почти готово — высадка!</span></div><div class="lb"><i></i></div><div id="ltip"></div></div></div>
-<div id="bootLoad"><div class="blbg"></div><div class="bltop"><span>МИНИ-ФРОНТ</span><span class="lv" id="blVer">v0.28.16</span><span class="blchip">КЭШИРОВАНИЕ</span></div><div class="blmain"><div class="blh"><b>КЭШИРОВАНИЕ</b><span id="blPct">0%</span></div><div class="blst" id="blSt">Подготовка игровых данных…</div><div class="blbar"><i id="blBar"></i></div></div><div class="blbot"><div id="blTip"></div></div></div>
+<div id="bootLoad"><div class="blbg"></div><div class="bltop"><span>МИНИ-ФРОНТ</span><span class="lv" id="blVer">v0.28.17</span><span class="blchip">КЭШИРОВАНИЕ</span></div><div class="blmain"><div class="blh"><b>КЭШИРОВАНИЕ</b><span id="blPct">0%</span></div><div class="blst" id="blSt">Подготовка игровых данных…</div><div class="blbar"><i id="blBar"></i></div></div><div class="blbot"><div id="blTip"></div></div></div>
 <div id="promoPop"><div class="pp"><span class="ppk">🔥 АКЦИЯ В ИГРЕ</span><h3 id="ppTitle"></h3><p id="ppDesc"></p><div class="pptags" id="ppTags"></div><div class="pptm" id="ppTime"></div><div class="ppacts"><button type="button" class="prim" id="ppGo">ПЕРЕЙТИ</button><button type="button" id="ppOk">ЗАКРЫТЬ</button></div></div></div>
 <div id="daily"><div><b>С возвращением, боец!</b><span id="dtxt"></span><button id="dok">ЗАБРАТЬ</button></div></div>
 <!-- 0.22.10: пока не обновился — игра закрыта этим экраном, кнопки «позже» нет -->
@@ -5667,7 +5667,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.28.16';
+const APPVER='0.28.17';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -13275,8 +13275,11 @@ const natKind=()=>(typeof NAT!=='undefined'&&NAT.kind)||'';
 // и работает без интернета. Сюда же ведёт обязательное обновление на iOS.
 const WEB_URL='https://tyronik2x2v2-stack.github.io/---/';
 const webGo=()=>{
- // если игра уже открыта в браузере с того же адреса — просто перезагружаем страницу (свежая версия)
- try{if(natKind()===''&&/tyronik2x2v2-stack\.github\.io$/.test(location.hostname)){location.reload();return}}catch(e){}
+ // если игра уже открыта в браузере с того же адреса — сбрасываем SW/HTTP-кэш и перезагружаем страницу
+ try{if(natKind()===''&&/tyronik2x2v2-stack\.github\.io$/.test(location.hostname)){
+  const go=()=>{try{const u=new URL(location.href);u.searchParams.set('v',UPD.latest||String(Date.now()));location.replace(u.href)}catch(e){location.reload()}};
+  if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}).finally(go)}else go();
+  return}}catch(e){}
  try{window.open(WEB_URL,'_blank','noopener')||(location.href=WEB_URL)}catch(e){location.href=WEB_URL}};
 // В приложении GitHub API зовём через нативный слой (у WebView свой origin и CORS), в браузере — обычным fetch.
 // 0.15.1: Android отвечает АСИНХРОННО через window.__updFetchDone — раньше запрос уходил
@@ -13338,10 +13341,7 @@ function uWaitFor(d){const ver=String(d.version||'').replace(/^v/,'');
  UPD.busy=0;updBanner();updRenderSet();
  if(!UPD.wait)UPD.wait=setTimeout(()=>{UPD.wait=0;try{updCheck()}catch(e){}},20000)}
 function updSyncVer(){const own=String(APPVER||'').replace(/^v/,'');
- try{const seen=String(localStorage.getItem('minifront4VerSeen')||'');
-  // если на устройстве уже была более новая сборка, доверяем ей (кэш WebView может остаться старым)
-  if(seen&&verCmp(seen,own)>0){UPD.ver=seen;return seen}
-  if(own)localStorage.setItem('minifront4VerSeen',own)}catch(e){}
+ try{if(own)localStorage.setItem('minifront4VerSeen',own)}catch(e){}
  UPD.ver=own;return own}
 function updAvail(){updSyncVer();if(UPD.pending&&UPD.pending===UPD.latest)return false;   // версия ещё не выложена целиком
  return !!UPD.latest&&verCmp(UPD.latest,UPD.ver)>0&&UPD.skip!==UPD.latest}
@@ -13363,13 +13363,20 @@ function updApply(d){
  if(!updAvail())UPD.skip='';
  updRenderSet();updBanner();
 }
-function updCheck(){
+function updCheck(manual){
  if(UPD.busy&&Date.now()-UPD.busy<15000)return;   // 0.15.1: зависшая проверка не блокирует следующую
  UPD.busy=Date.now();
- // сначала манифест update.json в репозитории (не упирается в лимиты GitHub API),
- // если его нет — обычный API последнего релиза
- const webMan=(()=>{try{return natKind()===''&&/^https?:$/.test(location.protocol)&&/github\.io$/.test(location.hostname)?new URL('update.json',location.href).href+'?t='+Date.now():''}catch(e){return ''}})();
- (webMan?updTry(webMan,9000).catch(()=>updTry(REL_API,9000)):updTry(REL_API,9000)).then(txt=>{
+ // сначала манифест update.json в репозитории с cache-buster (не упирается в лимиты GitHub API),
+ // если его нет или при ручной проверке — обычный API последнего релиза
+ const ts=Date.now(),rawMan=REL_API+'?t='+ts;
+ const webMan=(()=>{try{return natKind()===''&&/^https?:$/.test(location.protocol)&&/github\.io$/.test(location.hostname)?new URL('update.json',location.href).href+'?t='+ts:''}catch(e){return ''}})();
+ const altFetch=()=>updTry(REL_ALT+'?t='+Date.now(),9000).then(txt=>{
+  let d={};try{d=JSON.parse(txt)}catch(e){throw new Error('bad json')}
+  if(!d||!(d.tag_name||d.version))throw new Error('no release');
+  if(!d.version){d.version=String(d.tag_name).replace(/^v/,'')}
+  return Object.assign({},d,{assets:(d.assets||[]).map(a=>({name:a.name,url:a.browser_download_url}))});
+ });
+ (webMan?updTry(webMan,9000).catch(()=>updTry(rawMan,9000)):updTry(rawMan,9000)).then(txt=>{
   let d={};try{d=JSON.parse(txt)}catch(e){throw new Error('bad json')}
   if(!d||!d.version)throw new Error('no manifest');
   // 0.22.6: кнопка «обновить» появляется, только когда новая версия ВЫЛОЖЕНА ЦЕЛИКОМ
@@ -13377,14 +13384,9 @@ function updCheck(){
   if(!Array.isArray(d.assets)&&verCmp(d.version,APPVER)>0)
    return updTry('https://api.github.com/repos/'+REL_SLUG+'/releases/tags/v'+String(d.version).replace(/^v/,'')+'?t='+Date.now(),9000)
     .then(t=>{let a={};try{a=JSON.parse(t)}catch(e){}return updAssetsFix(d,a)}).catch(()=>updAssetsFix(d,null));
+  if(manual&&verCmp(d.version,APPVER)<=0)return altFetch().then(r=>verCmp(r.version,d.version)>0?r:d).catch(()=>d);
   return d;
- }).then(d=>uWaitFor(d)).catch(()=>updTry(REL_ALT+'?t='+Date.now(),9000).then(txt=>{
-  let d={};try{d=JSON.parse(txt)}catch(e){throw new Error('bad json')}
-  if(!d||!(d.tag_name||d.version))throw new Error('no release');
-  if(!d.version){d.version=String(d.tag_name).replace(/^v/,'')}
-  // в API берём всё, что нужно для решения «версия готова»
-  uWaitFor(Object.assign({},d,{assets:(d.assets||[]).map(a=>({name:a.name,url:a.browser_download_url}))}));
- })).catch(()=>{UPD.busy=0;UPD.checked=Date.now();updRenderSet()})}
+ }).then(d=>uWaitFor(d)).catch(()=>altFetch().then(d=>uWaitFor(d))).catch(()=>{UPD.busy=0;UPD.checked=Date.now();updRenderSet()})}
 function updBtnLabel(){
  const k=natKind();
 
@@ -14362,10 +14364,10 @@ window.__saveCrb=null;
 function updMenuInit(){
   const a=$('accBtn');if(a)a.onclick=()=>{ACC_GATE=0;const g=$('accGate');if(g)g.style.display='none';scr(8);accPaint();modPoll()};
   const o=$('ownNavBtn');if(o)o.onclick=()=>ownOpen();
-  const u=$('updBtn');if(u)u.onclick=()=>{scr(9);updRenderSet();updCheck()};
+  const u=$('updBtn');if(u)u.onclick=()=>{scr(9);updRenderSet();updCheck(1)};
   const g=$('updBnGo');if(g)g.onclick=()=>updGo();
   const nb=$('updBnNo');if(nb)nb.onclick=()=>updLater();
-  const chk=$('updChk');if(chk)chk.onclick=()=>updCheck();
+  const chk=$('updChk');if(chk)chk.onclick=()=>updCheck(1);
   const ub=$('updGoBtn');if(ub)ub.onclick=()=>updGo();
   updBanner();updRenderSet();
   setTimeout(updCheck,1500);
@@ -14829,10 +14831,10 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  // кнопка чата видна только на главном экране меню
  setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);if(started&&GC.open)gcOpen(0);
   if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
- // новости обновления: реалистичная физика камеры Bodycam
- const showBootNews=()=>{try{const K='mfNews02816';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
-  ntfNow(406,'Обновление 0.28.16 — РЕАЛИСТИЧНАЯ BODYCAM-КАМЕРА','Обновлённая физика нагрудной камеры: инерция и крен при поворотах, отдача шага и приземления, живое дыхание, реакции на попадания и доведение ствола!',1);
-  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.28.16</small><b>РЕАЛИСТИЧНАЯ КАМЕРА BODYCAM</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Физика грудного подвеса</b>: пружинная инерция поворота и крен корпуса в вираже — прицел в руках наводится раньше, а камера естественно следует за телом.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Вес движения и действий</b>: удары шага и жёстких приземлений, наклон при разгоне и торможении, микро-дыхание и реакция корпуса на попадания, бросок, нож и отдачу.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Точность в прицеле</b>: при прицеливании через ПКМ камера стабилизируется для чёткой стрельбы!</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">🔔 Включить СМС-уведомления</button></div>';
+ // новости обновления: реалистичная физика камеры Bodycam и фикс автообновления
+ const showBootNews=()=>{try{const K='mfNews02817';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(407,'Обновление 0.28.17 — BODYCAM И ОБНОВЛЕНИЯ','Реалистичная физика нагрудной камеры (инерция, крен, вес шага, дыхание, доведение ствола) и исправление проверки обновлений!',1);
+  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.28.17</small><b>BODYCAM-КАМЕРА И АВТООБНОВЛЕНИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Физика грудного подвеса</b>: пружинная инерция поворота и крен корпуса в вираже — прицел в руках наводится раньше, а камера естественно следует за телом.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Вес движения и действий</b>: удары шага и жёстких приземлений, наклон при разгоне и торможении, микро-дыхание и реакция корпуса на попадания, бросок, нож и отдачу.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Исправлена проверка обновлений</b>: сброс кэша манифеста и надёжное обновление на Android, iOS и в браузере!</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">🔔 Включить СМС-уведомления</button></div>';
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены!':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();try{if(typeof promoPopOpen==='function')promoPopOpen(0)}catch(er){}}}catch(e){}};
  if(window.__BOOT_DONE)setTimeout(showBootNews,700);else addEventListener('mf-boot-done',()=>setTimeout(showBootNews,700),{once:true});
  setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000);

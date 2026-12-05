@@ -422,8 +422,8 @@ final class Updater: NSObject {
             DispatchQueue.main.async { reply(["ok": false, "status": 0, "text": "", "err": "плохой адрес"]) }
             return
         }
-        var req = URLRequest(url: u)
-        req.timeoutInterval = 12
+        var req = URLRequest(url: u, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 12)
+        req.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
         req.setValue("MiniFront-iOS", forHTTPHeaderField: "User-Agent")
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         URLSession.shared.dataTask(with: req) { data, resp, err in
