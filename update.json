@@ -1,7 +1,7 @@
 {
-  "version": "0.28.16",
+  "version": "0.28.17",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.28.16: Реалистичная физика камеры Bodycam — инерция и крен грудного подвеса при поворотах, вес шага и приземлений, дыхание, отдача и реакции на попадания. SW-кэш minifront-v78.",
+  "notes": "0.28.17: Исправлена проверка и подтягивание обновлений на Android/iOS/Web (без кэширования манифеста), плюс реалистичная физика камеры Bodycam. SW-кэш minifront-v79.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }

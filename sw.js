@@ -1,6 +1,6 @@
 /* Мини-Фронт — офлайн-кэш для iPhone (и любого браузера).
    0.22.14: версия сети кешируется целиком, обновление подтягивается при следующем запуске. */
-const CACHE = 'minifront-v78';
+const CACHE = 'minifront-v79';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './update.json'];
 
 self.addEventListener('install', e => {
@@ -49,10 +49,11 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;                 // чужие хосты (github api) не трогаем
   // стратегия: сначала сеть, при обрыве — кэш (чтобы обновления игры приезжали сразу)
+  const noStore = url.pathname.endsWith('/update.json') || url.pathname.endsWith('/sw.js');
   e.respondWith((async () => {
     try {
-      const r = await fetch(req, { cache: 'no-cache' });
-      if (r && r.ok) {
+      const r = await fetch(req, { cache: noStore ? 'no-store' : 'no-cache' });
+      if (r && r.ok && !noStore) {
         const c = await caches.open(CACHE);
         c.put(req, r.clone()).catch(() => {});
       }
