@@ -711,6 +711,12 @@ body.lensd.mob #ui #bwp{display:grid!important}
 #menu .dcard{position:relative;flex:0 0 min(220px,64vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;text-align:left;border:1.5px solid #ffffff16;border-left:1.5px solid #ffffff16;border-radius:14px;padding:10px;background:linear-gradient(170deg,#1c2419,#0e120e);color:var(--fg);transition:transform .15s,border-color .15s}
 #menu .dcard:hover,#menu .dcard:active{transform:translateY(-2px);border-color:#f0b84088}
 #menu .dcard.dcr{flex-basis:min(180px,52vw)}
+/* 0.29.0: подсветка пакета, которого хватит на покупку */
+#menu .dcard.need{border-color:#f0b840;box-shadow:0 0 0 2px #f0b84088,0 10px 30px #f0b84033;animation:dcardNeed 1.5s ease-in-out infinite}
+#menu .dcard.need:after{content:'ХВАТИТ';position:absolute;z-index:3;top:8px;left:8px;background:#f0b840;color:#141005;font:10px "Russo One",sans-serif;letter-spacing:.08em;padding:3px 7px;border-radius:6px}
+@keyframes dcardNeed{0%,100%{box-shadow:0 0 0 2px #f0b84066,0 10px 30px #f0b84022}50%{box-shadow:0 0 0 4px #f0b840aa,0 10px 34px #f0b84044}}
+.dneed{display:block;line-height:1.45;margin:0 0 10px;padding:10px 12px;border-radius:10px;border-left:4px solid #f0b840;background:#f0b84018;font:13px/1.4 system-ui,sans-serif}
+.dneed b{color:#f0b840;font:15px "Russo One",sans-serif}
 .dcard .cimg{position:relative;aspect-ratio:2/1;border-radius:10px;overflow:hidden;background:radial-gradient(110% 90% at 50% 30%,#3a3018,#0a0d0a 75%)}
 .dcard b{font:15px "Russo One",sans-serif}.dcard small{font:12px/1.35 system-ui,sans-serif;opacity:.72}
 .dpr{margin-top:auto;align-self:stretch;text-align:center;font:17px "Russo One",sans-serif;letter-spacing:.06em;color:#1a1404;background:linear-gradient(180deg,#ffd36a,#e0a32e);border-radius:9px;padding:9px}
@@ -988,7 +994,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.28.18</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.29.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">👑 ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5672,7 +5678,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.28.18';
+const APPVER='0.29.0';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -9884,8 +9890,8 @@ function mkBuy(id){
  mkLoad(1).then(()=>{
   const r=MK.rows.find(x=>x.id===id&&!mkIsMe(x.code));if(!r){shopMsg('Объявление уже снято');return}
   const price=r.price|0;
-  if((ECO.cr|0)<price){shopMsg('Не хватает кредитов: нужно '+fmtCr(price)+' кр.');return}
-  return uiAsk('Купить «'+(r.n||id)+'» за '+fmtCr(price)+' кр.?','КУПИТЬ','ОТМЕНА').then(ok=>{if(!ok)return;if((ECO.cr|0)<price){shopMsg('Не хватает кредитов: нужно '+fmtCr(price)+' кр.');return}
+  if((ECO.cr|0)<price){crShort(price,r.n||id);return}
+  return uiAsk('Купить «'+(r.n||id)+'» за '+fmtCr(price)+' кр.?','КУПИТЬ','ОТМЕНА').then(ok=>{if(!ok)return;if((ECO.cr|0)<price){crShort(price,r.n||id);return}
   const pid='p'+mkNow().toString(36)+Math.random().toString(36).slice(2,6);
   const ev={k:'s',id:r.id,code:r.code,to:r.code,pid:pid,sum:price,item:r.n||r.id,itemId:r.id,from:mkNick(),at:mkNow()};
   ECO.cr=(ECO.cr|0)-price;ECO.own[r.id]=1;ecoSave();crBadge();
@@ -9989,7 +9995,7 @@ function cardHtml(o){const own=!!ECO.own[o.id],eq=o.eq&&(ECO.eq[o.eq]|0)==o.v,ra
  const btn=isCase?(free?'Открыть бесплатно · ×'+(ECO.fcase|0):sale?('Открыть · <s class="pold">'+fmtCr(o.op)+'</s> '+fmtCr(o.p)+' кр.'):'Открыть · '+fmtCr(o.p)+' кр.'):own?(o.eq?(eq?'✓ Выбрано':'Выбрать'):'Куплено'):(o.p?'Купить · '+fmtCr(o.p)+' кр.':'Выбрать');
  return'<div class="card '+RAR[ra][0]+(eq?' eqd':'')+(own&&!isCase?' owned':'')+'"><div class="cimg"><img data-th="'+o.th+'" alt="">'+(sale?'<i class="psale">−'+o.disc+'%</i>':'')+'<i class="rar">'+(isCase?(o.id=='case2'?'Элитный':o.id=='case3'?'Арсенал':o.id=='case4'?'Ветеран':'Кейс'):RAR[ra][1])+'</i>'+(eq?'<i class="eqm">В руках</i>':'')+'</div><b>'+o.n+'</b>'+(o.d?'<small>'+o.d+'</small>':'')+
   '<button data-id="'+o.id+'" class="'+((own||!o.p)&&!isCase?(eq?'eq':'own'):'buy')+'">'+btn+'</button></div>'}
-function shopRender(){questsFresh();
+function shopRender(){questsFresh();if(shopTab!==TAB_DON)DON_NEED=0;
  try{if(typeof promoRenderBans==='function')promoRenderBans()}catch(e){}
  $('stab2').innerHTML=SHT.map((t,i)=>'<button data-t="'+i+'" class="'+(i==shopTab?'on':'')+(i==TAB_DON?' don':'')+'">'+t+'</button>').join('');
  const g=$('sgrid');g.classList.toggle('dong',shopTab==TAB_DON);g.classList.toggle('invg',shopTab==TAB_INV);
@@ -10004,6 +10010,25 @@ function shopRender(){questsFresh();
  else g.innerHTML=shopItems(shopTab).map(cardHtml).join('');
  thFill(g);crBadge();
  const h=$('shopHelp');if(h)h.textContent=shopTab==TAB_CASES?'Кейсы дорогие, зато из них выпадают вещи, которые нельзя купить отдельно. Кредиты дают за бои, победы и задания.':shopTab==TAB_INV?'Всё, что выпало из кейсов. Выбери вещь и нажми «Надеть» — нож, отделка, скин и форма применяются сразу, оружие появляется в слотах в бою.':'Поддержать игру: кредиты, VIP, двойные кредиты и наборы. Всё приходит в игру по нику.'}
+// ---- 0.29.0: не хватает кредитов — сразу отправляем в донат и подсвечиваем пакет ----
+let DON_NEED=0;
+function crShort(price,what){
+ const need=max(0,(price|0)-(ECO.cr|0));
+ DON_NEED=need||1;
+ try{if(shopTab===TAB_MKT&&typeof mkClose==='function')mkClose()}catch(e){}
+ shopTab=TAB_DON;
+ try{shopRender()}catch(e){}
+ try{scr(4)}catch(e){}
+ try{shopMsg('Не хватает '+fmtCr(need)+' кр.'+(what?' на «'+what+'»':'')+' — вот донат, кредиты придут после оплаты')}catch(e){}
+ setTimeout(()=>{try{
+  const g=$('sgrid');if(!g)return;
+  const cards=[...g.querySelectorAll('.dcard')];
+  let best=null;
+  for(let i=0;i<DONC.length;i++){const c=cards[i];if(c&&!best&&DONC[i].cr>=need)best=c}
+  best=best||cards[DONC.length-1]||null;
+  if(best){best.classList.add('need');try{best.scrollIntoView({block:'center',inline:'center'})}catch(e){}}
+ }catch(e){}},90);
+ return need}
 function shopClick(id){
  if(String(id).startsWith('don_')){donGo(String(id).slice(4));return}
  if(String(id).startsWith('inv_eq_')){invEquip(String(id).slice(7),1);return}
@@ -10021,7 +10046,7 @@ const CS={on:0,raf:0,skip:0};
 function casePool(){const pool=[];KNV.forEach((k,i)=>i&&pool.push({id:'k'+i,n:k.n,t:'Нож',p:k.p,th:'k'+i+'_0'}));KFIN.forEach((k,i)=>i&&pool.push({id:'f'+i,n:k.n,t:'Отделка ножа',p:k.p,x:k.x|0,th:'k'+(ECO.eq.knife|0)+'_'+i}));
  WSKN.forEach((k,i)=>i&&pool.push({id:'s'+i,n:k.n,t:'Скин оружия',p:k.p,x:k.x|0,th:'s'+i}));FITN.forEach((k,i)=>i&&pool.push({id:'o'+i,n:k.n,t:'Форма',p:k.p,th:'o'+i}));return pool}
 function openCase(it){if(CS.on)return;const free=it.id=='case2'&&(ECO.fcase|0)>0;const rich=it.id=='case2'||it.id=='case4';
- if(!free&&ECO.cr<it.p){shopMsg('Не хватает кредитов: нужно '+fmtCr(it.p)+' кр.');return}
+ if(!free&&ECO.cr<it.p){crShort(it.p,it.n);return}
  const pool=casePool().filter(p=>rich||!p.x);let cand=pool.filter(p=>!ECO.own[p.id]&&(it.id!='case2'||p.p>=1000)&&(it.id!='case3'||(p.id[0]=='k'||p.id[0]=='f'||p.id[0]=='s'))&&(it.id!='case4'||p.p>=400)),win=null;
  const luck=typeof promoLuck==='function'?promoLuck():1;
  if(cand.length){const wt=c=>Math.pow(400/c.p,2.2)*(c.id[0]=='k'?(rich?.2:.35)*(luck>1?luck:1):1)*(c.p>=800&&c.id[0]!='k'&&luck>1?luck:1)*(it.id=='case4'?(c.p>=1300?1.3:c.p>=800?1.15:1):1);/* 0.24.1: дорогое и ножи — заметно реже */let tot=0;cand.forEach(c=>tot+=wt(c));let r=rn()*tot;win=cand.find(c=>(r-=wt(c))<=0)||cand[0]}
@@ -10158,7 +10183,7 @@ function rateOpen(){
 function rateSort(k){brSort=k;document.querySelectorAll('#rateTabs button').forEach(b=>b.classList.toggle('on',b.dataset.s==k));rateRender()}
 
 // ================= донат =================
-const DON_URL='https://t.me/qweeky';
+const DON_URL='https://t.me/minifrontBot';
 const DONC=[{id:'cr0',n:'5 000 кредитов',pr:50,cr:5000},{id:'cr1',n:'15 000 кредитов',pr:120,cr:15000,tag:'Выгодно'},{id:'cr2',n:'30 000 кредитов',pr:200,cr:30000,tag:'Хит'}];
 const DONI=[{id:'inv',n:'Невидимость на 5 минут',pr:20,d:'Боты тебя не видят, в сети — почти прозрачный. Включается в бою из меню паузы.'},
  {id:'drx',n:'Больше дронов',pr:50,d:'Дрон-отсек ×3: у «Дроновода» 15 дронов вместо 5, у остальных тоже в три раза больше. Навсегда.'},
@@ -10169,16 +10194,16 @@ const DONI=[{id:'inv',n:'Невидимость на 5 минут',pr:20,d:'Бо
 function donCard(o,cr){const dd=typeof promoDonDisc==='function'?promoDonDisc():0,pr=dd?max(1,Math.round(o.pr*(100-dd)/100)):o.pr;
  return'<button class="dcard'+(cr?' dcr':'')+'" data-id="don_'+o.id+'" type="button">'+(dd?'<i class="psale">−'+dd+'%</i>':'')+(o.tag?'<i class="dtag">'+o.tag+'</i>':'')+'<div class="cimg"><img data-th="d_'+o.id+'" alt=""></div><b>'+o.n+'</b>'+(o.d?'<small>'+o.d+'</small>':'')+'<span class="dpr">'+(dd&&pr<o.pr?'<s class="pold">'+o.pr+' ₽</s> ':'')+pr+' ₽</span></button>'}
 function donHtml(){const nm=ACC.on?esc(ACC.nick):'';
- return'<div class="don"><div class="dhead"><b>Поддержать игру</b><span>Нажми на товар — откроется Telegram <u>@qweeky</u>. Напиши, что хочешь купить, и свой ник'+(nm?' <b class="dnick">'+nm+'</b>':'')+'. После оплаты покупка придёт в игру сама, обычно за пару минут.</span>'+(ACC.on?'':'<span class="dwarn">Сначала войди в аккаунт — покупки привязываются к нику.</span>')+'</div>'+
+ return'<div class="don"><div class="dhead"><b>Поддержать игру</b><span>Нажми на товар — откроется Telegram <u>@minifrontBot</u>. Напиши, что хочешь купить, и свой ник'+(nm?' <b class="dnick">'+nm+'</b>':'')+'. После оплаты покупка придёт в игру сама, обычно за пару минут.</span>'+(ACC.on?'':'<span class="dwarn">Сначала войди в аккаунт — покупки привязываются к нику.</span>')+'</div>'+(DON_NEED>0?'<div class="dneed">Не хватает <b>'+fmtCr(DON_NEED)+' кр.</b> — возьми пакет ниже, напиши боту @minifrontBot свой ник, и кредиты придут в игру.</div>':'')+
  '<h3>Кредиты</h3><div class="drow">'+DONC.map(o=>donCard(o,1)).join('')+'</div>'+
  '<h3>Товары</h3><div class="drow">'+DONI.map(o=>donCard(o)).join('')+'</div>'+donMine()+
- '<p class="help">Если покупка не пришла за 15 минут — напиши в Telegram @qweeky, разберёмся. Кредиты и товары не пропадают при обновлении игры.</p></div>'}
+ '<p class="help">Если покупка не пришла за 15 минут — напиши боту @minifrontBot, разберёмся. Кредиты и товары не пропадают при обновлении игры.</p></div>'}
 function donMine(){const a=[],now=Date.now();if(ECO.inv)a.push('👻 Невидимость ×'+ECO.inv);if(ECO.drx)a.push('🛸 Дрон-отсек ×3');if((ECO.x2||0)>now)a.push('💰 ×2 до '+fmtDT(ECO.x2));if((ECO.vip||0)>now)a.push('⭐ VIP до '+fmtDT(ECO.vip));if(ECO.fcase)a.push('🎁 Элитных кейсов: '+ECO.fcase);
  return a.length?'<div class="dmine"><b>Твои покупки</b><span>'+a.join('</span><span>')+'</span></div>':''}
 const fmtDT=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 function openExt(url){try{if(typeof NAT!=='undefined'&&NAT.kind){NAT.call('open',{url}).then(r=>{if(r&&r.ok===false)window.open(url,'_blank')}).catch(()=>{try{window.open(url,'_blank')}catch(e){}});return}}catch(e){}
  try{const w=typeof window.open==='function'?window.open(url,'_blank'):null;if(!w){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()}}catch(e){try{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()}catch(er){}}}
-function donGo(id){shopMsg('Открываю Telegram @qweeky…');openExt(DON_URL)}
+function donGo(id){shopMsg('Открываю Telegram @minifrontBot…');openExt(DON_URL)}
 // эффекты доната: VIP и ×2 к кредитам за бой
 function donMineTxt(){const a=[];if(ECO.inv)a.push('👻 ×'+ECO.inv);if(ECO.drx)a.push('🛸 ×3');if((ECO.x2||0)>Date.now())a.push('💰 ×2');if(ECO.fcase)a.push('🎁 '+ECO.fcase);return a.join(' · ')}
 function donMul(){const now=Date.now();return((ECO.x2||0)>now?2:1)*((ECO.vip||0)>now?1.25:1)}
@@ -12232,9 +12257,9 @@ function menu3dOff(){if(!M3.on)return;M3.on=0;if(M3.sz){removeEventListener('res
 function homeExtras(){try{as32Check()}catch(e){}questsFresh();const r=dailyCheck();crBadge();try{if(typeof promoApply==='function')promoApply()}catch(e){}if(r)setTimeout(()=>{const e=$('daily');$('dtxt').textContent='Ежедневная награда: +'+r+' кр. · серия '+ECO.streak+' дн.';e.style.display='flex'},600)}
 $('dok').onclick=()=>$('daily').style.display='none';
 $('brgo').onclick=()=>{CFG.mi=7;saveCfg();start()};
-$('mShop').onclick=()=>{try{modPoll()}catch(e){}shopRender();scr(4)};$('mProf').onclick=()=>{profRender();scr(5)};$('rate')&&($('rate').querySelector('.mback').onclick=()=>scr(0));
+$('mShop').onclick=()=>{try{modPoll()}catch(e){}DON_NEED=0;shopRender();scr(4)};$('mProf').onclick=()=>{profRender();scr(5)};$('rate')&&($('rate').querySelector('.mback').onclick=()=>scr(0));
  // 0.22.10: магазин-кредитка слева и кнопка «Рейтинг»
- {const hs=$('hShopSig');const openShop=()=>{try{modPoll()}catch(e){}shopRender();scr(4)};
+ {const hs=$('hShopSig');const openShop=()=>{try{modPoll()}catch(e){}DON_NEED=0;shopRender();scr(4)};
   if(hs){hs.onclick=openShop;hs.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openShop()}}}
   const pb=$('promoBar');if(pb){pb.onclick=()=>typeof promoPopOpen==='function'&&promoPopOpen(1);pb.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();typeof promoPopOpen==='function'&&promoPopOpen(1)}}}
   const mr=$('mRate');if(mr)mr.onclick=()=>{if(typeof rateOpen==='function')rateOpen()};
@@ -12243,7 +12268,7 @@ $('mShop').onclick=()=>{try{modPoll()}catch(e){}shopRender();scr(4)};$('mProf').
   const rs=$('rateSync');if(rs)rs.onclick=()=>{rs.disabled=1;brSubmit().then(()=>{shopMsg&&shopMsg('Статистика отправлена в рейтинг');rateRender()}).catch(e=>{rs.disabled=0;try{shopMsg('Не отправлено: '+e.message)}catch(er){}})};
   const gs=$('guGo');if(gs)gs.onclick=()=>{try{updGo()}catch(e){}};
  }
-$('stab2').onclick=e=>{const b=e.target.closest('button');if(!b)return;shopTab=+b.dataset.t;shopRender()};
+$('stab2').onclick=e=>{const b=e.target.closest('button');if(!b)return;shopTab=+b.dataset.t;if(shopTab!==TAB_DON)DON_NEED=0;shopRender()};
 // 0.22.17: рынок
 $('mkList').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -12442,10 +12467,118 @@ const humans=()=>{let n=NET.id?1:0;for(const q of NET.peers.values())if(!q.bot&&
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hexc=c=>'#'+c.toString(16).padStart(6,'0');
 // ---- транспорт ----
-function netSend(m){m.f=NET.id;let s;try{s=JSON.stringify(m)}catch(e){return}
+function netSend(m){m.f=NET.id;if(m&&m.t==='b')AC.lastBlast=performance.now();let s;try{s=JSON.stringify(m)}catch(e){return}
  if(NET.tr=='ws'){const ws=NET.ws;if(ws&&ws.readyState===1)try{ws.send(s)}catch(e){}}
  else if(NET.tr=='p2p'){if(NET.host){for(const c of P2P.conns.values())if(c.open)try{c.send(s)}catch(e){}}else if(P2P.link&&P2P.link.open)try{P2P.link.send(s)}catch(e){}}}
-function netIn(d){let m;if(typeof d!='string')return;try{m=JSON.parse(d)}catch(e){return}if(m&&typeof m=='object')netMsg(m)}
+// ================= 0.29.0: АНТИЧИТ «MFGUARD» =================
+// Клиент не доверяет сети. Проверяются: права отправителя (только хост командует),
+// подмена id, урон (клэмп + темп), фраги, скорость/телепорты, радиус взрывов,
+// размер и темп сообщений. Полностью защитить клиент без своего сервера нельзя,
+// но все известные чит-приёмы (бессмертие через поддельный урон, телепорт, фейковые
+// фраги, чужой кик/бан, спам) отсекаются на стороне каждого игрока.
+const AC={on:1,ver:'1.0',MAXMSG:16384,MAXHZ:170,
+ log:[],strikes:new Map(),rate:new Map(),dmg:new Map(),pos:new Map(),hits:new Map(),warn:new Map(),killRate:new Map(),
+ drop:{shape:0,rate:0,id:0,host:0,dmg:0,kill:0,pos:0,blast:0,kick:0},
+ HOSTONLY:{_hi:1,_bye:1,who:1,L:1,go:1,end:1,B:1,kick:1,full:1}};
+const AC_LK=['map','tod','lim','tl','mp','bots','raid'];
+const AC_KIND={'права хоста':'пытается командовать комнатой','подмена id':'подделывает чужой id','урон':'наносит невозможный урон','темп урона':'бьёт быстрее оружия','скорость':'двигается быстрее возможного','радиус':'взрыв огромного радиуса','взрыв на расстоянии':'взрывает через всю карту','спам фрагов':'накручивает фраги'};
+function acLog(s){try{AC.log.push({at:Date.now(),s:String(s)});if(AC.log.length>80)AC.log.shift()}catch(e){}}
+function acWarn(txt){const n=Date.now();if((AC.warn.get(txt)||0)>n-12000)return;AC.warn.set(txt,n);try{msg('🛡 АНТИЧИТ: '+txt,3.4)}catch(e){}}
+function acStrike(id,nick,kind){if(!id)return 1;let st=AC.strikes.get(id);
+ if(!st){st={n:0,t:0,k:{},nick:''};AC.strikes.set(id,st)}
+ st.n++;st.k[kind]=(st.k[kind]||0)+1;st.t=Date.now();if(nick)st.nick=String(nick).slice(0,15);
+ acLog((st.nick||id)+': '+kind+' #'+st.n);
+ if(st.n===1||st.n===4)acWarn((st.nick||'игрок')+' '+((AC_KIND[kind]||'нарушает правила')+'. Если читерит — выйди из боя'));
+ if(st.n>=6&&!st.kicked){st.kicked=1;
+  if(NET.host&&id!==NET.id){try{netSend({t:'kick',to:id,ac:1})}catch(e){}try{NET.peers.delete(id);netLB();netUI()}catch(e){}}
+  acWarn('игрок '+(st.nick||'')+' отключён античитом')}
+ return st.n}
+const acBlocked=id=>{const s=AC.strikes.get(id);return !!(s&&s.n>=3)};
+function acRate(id){const now=performance.now();let b=AC.rate.get(id);
+ if(!b){b={t:now,v:AC.MAXHZ};AC.rate.set(id,b)}
+ b.v=Math.min(AC.MAXHZ,b.v+(now-b.t)/1000*AC.MAXHZ*.6);b.t=now;
+ if(b.v<1)return 0;b.v-=1;return 1}
+function secScrub(o,d){if(!o||typeof o!=='object'||d<0)return;
+ for(const k of ['__proto__','prototype','constructor'])if(Object.prototype.hasOwnProperty.call(o,k)){try{delete o[k]}catch(e){}}
+ if(Array.isArray(o)){for(let i=0;i<o.length;i++){const v=o[i];if(v&&typeof v==='object')secScrub(v,d-1)}return}
+ for(const k in o){const v=o[k];if(v&&typeof v==='object')secScrub(v,d-1)}}
+function acEnvelope(m){
+ if(!m||typeof m!=='object'||Array.isArray(m))return 0;
+ if(typeof m.t!=='string'||!m.t||m.t.length>10)return 0;
+ const idOk=v=>(typeof v==='number'&&isFinite(v))||(typeof v==='string'&&v.length>0&&v.length<=48);
+ if(m.f!=null&&!idOk(m.f))return 0;
+ if(m.to!=null&&!idOk(m.to))return 0;
+ if(m.a!=null&&!Array.isArray(m.a))return 0;
+ if(m._src!=null)try{delete m._src}catch(e){}
+ if(m.L&&typeof m.L==='object'){const o={};for(const k of AC_LK)if(m.L[k]!=null)o[k]=m.L[k];m.L=o}
+ secScrub(m,2);
+ return 1}
+// права: команды (старт, конец, кик, лобби) принимаем только от хоста и только в P2P-звезде
+function acHostMsg(m){if(NET.tr!=='p2p')return 1;if(NET.host)return 0;if(m.hf)return 0;if(!NET.hid)return 1;return (!m.f||m.f===NET.hid)?1:0}
+// урон: клэмп на один удар, лимит на 2 секунды, мёртвые не стреляют, «убийство себя» чужими руками — нет
+function acHurt(m,p){
+ if(!p||NET.dead||NET.prot>0)return 0;
+ if(acBlocked(p.id))return 0;
+ if(m.by&&m.by===NET.id)return 0;
+ if(p.o&&p.o.dead)return 0;
+ let d=+m.d;if(!isFinite(d)||d<=0)return 0;
+ const cap=m.bl?130:110;
+ if(d>cap){AC.drop.dmg++;acStrike(p.id,p.n,'урон');d=cap}
+ const now=performance.now();let w=AC.dmg.get(p.id);
+ if(!w||now-w.t>2000){w={t:now,hp:0,n:0};AC.dmg.set(p.id,w)}
+ w.n++;w.hp+=d;
+ if(w.n>12||w.hp>200){AC.drop.dmg++;acStrike(p.id,p.n,'темп урона');return 0}
+ return d}
+// фраги: свой фраг принимаем только если я реально попадал по этой цели, спам — отсекаем
+function acKillOk(m,p){
+ const v=m.v,by=m.by;
+ if(typeof v!=='string'||!v||typeof by!=='string'||!by)return 0;
+ if(p&&acBlocked(p.id))return 0;
+ if(by===NET.id){const now2=performance.now(),t=AC.hits.get(v)||0,b=AC.lastBlast||0;
+  if(now2-t>12000&&now2-b>6000){AC.drop.kill++;return 0}}
+ const now=performance.now();let s=AC.killRate.get(by);
+ if(!s||now-s.t>4000){s={t:now,n:0};AC.killRate.set(by,s)}
+ if(++s.n>8){AC.drop.kill++;acLog('спам фрагов: '+by);return 0}
+ return 1}
+// позиции: NaN, телепорт > 45 м и скорость > 28 м/с отсекаются
+function acPos(p,x,z,dead){
+ if(!p||acBlocked(p.id))return null;
+ if(!isFinite(x)||!isFinite(z))return null;
+ const now=performance.now(),s=AC.pos.get(p.id);
+ // первый пакет, респаун (был мёртв), смерть и долгая пауза — позицию принимаем как есть
+ if(!s||s.dead||dead||(now-s.t)>2500){AC.pos.set(p.id,{x,z,t:now,dead:dead?1:0});return [x,z]}
+ const dt=Math.max((now-s.t)/1000,.016),dd=hyp(x-s.x,z-s.z);
+ if(dd>45||dd/dt>28){AC.drop.pos++;acStrike(p.id,p.n,'скорость');return [s.x,s.z]}
+ AC.pos.set(p.id,{x,z,t:now,dead:0});
+ return [x,z]}
+// взрывы: радиус ≤ 14 м, точка в пределах карты и рядом с самим стрелком
+function acBlast(m,p){
+ if(!p||acBlocked(p.id))return 0;
+ const a=m.p;if(!Array.isArray(a)||a.length<3)return 0;
+ const x=+a[0],y=+a[1],z=+a[2];if(!isFinite(x)||!isFinite(y)||!isFinite(z))return 0;
+ if(Math.abs(x)>2500||Math.abs(z)>2500||Math.abs(y)>500)return 0;
+ let r=+m.r;if(!isFinite(r)||r<=0)r=6;
+ if(r>14){AC.drop.blast++;acStrike(p.id,p.n,'радиус');r=14}
+ if(p.o&&!p.o.dead&&hyp(p.o.x-x,p.o.z-z)>90){AC.drop.blast++;acStrike(p.id,p.n,'взрыв на расстоянии');return 0}
+ m.p=[x,y,z];m.r=r;return 1}
+function acDroneOk(m,p){if(!p||acBlocked(p.id))return 0;if(NET.host)return 1;if(!D||D.dead)return 0;return hyp(p.o?p.o.x:D.p.x,p.o?p.o.z:D.p.z)<600?1:0}
+function acHitMark(id){if(id)AC.hits.set(id,performance.now())}
+function netIn(d,src){let m;if(typeof d!='string')return;
+ if(d.length>AC.MAXMSG){AC.drop.shape++;acLog('слишком большое сообщение ('+d.length+' Б)');return}
+ try{m=JSON.parse(d)}catch(e){return}
+ if(!acEnvelope(m)){AC.drop.shape++;return}
+ if(src!=null)m._src=src;
+ if(src!=null){
+  if(NET.host){                                  // мы хост: сообщение пришло от клиента src
+   if(AC.HOSTONLY[m.t]){AC.drop.host++;acStrike(src,m.n,'права хоста');return}
+   if(m.f&&m.f!==src){AC.drop.id++;acStrike(src,m.n,'подмена id');return}
+  }else if(NET.tr==='p2p'){                      // мы клиент: канал идёт через хост
+   if(m.hf){if(!m.rf||m.rf!==m.f){AC.drop.id++;return}}
+   else if(m.f&&NET.hid&&m.f!==NET.hid){AC.drop.id++;acLog('id вне канала хоста: '+m.f);return}
+  }
+ }
+ if(m.f&&!acRate(m.f)){AC.drop.rate++;return}
+ netMsg(m)}
 // Wi‑Fi: WebSocket к ретранслятору в приложении хоста
 function netConnect(ip,asHost){ip=String(ip||'').replace(/^ws:\/\//,'').replace(/\/.*$/,'');if(ip.indexOf(':')<0)ip+=':'+NPORT;
  if(NAT.kind=='ios')lanKick();
@@ -12688,7 +12821,13 @@ function p2pHost(code,keep,tries){tries=tries|0;if(!p2pReady())return;netClose()
  const peer=P2P.peer=mkPeer(PPRE+code,peerOpts());P2P.seq=1;
  peer.on('open',()=>{if(P2P.peer!==peer)return;NET.code=code;try{localStorage.setItem('minifront4Code',code)}catch(e){}netIn(JSON.stringify({t:'_hi',cid:1}));if(NET.pub)netPublish(1)});
  peer.on('connection',c=>{if(P2P.peer!==peer)return;c.on('open',()=>{const id=++P2P.seq;c.mfid=id;P2P.conns.set(id,c);c.send(JSON.stringify({t:'_hi',cid:id,h:{g:'mf',n:NET.name,v:NVER},p:netPubRec()}))});
-  c.on('data',d=>{if(typeof d!='string'){try{d=JSON.stringify(d)}catch(e){return}}if(!d||!c.mfid)return;for(const[k,o]of P2P.conns)if(k!==c.mfid&&o.open)try{o.send(d)}catch(e){}netIn(d)});
+  c.on('data',d=>{if(typeof d!='string'){try{d=JSON.stringify(d)}catch(e){return}}if(!d||!c.mfid)return;
+   let mm=null;try{mm=JSON.parse(d)}catch(e){mm=null}
+   if(!mm||typeof mm!=='object'||Array.isArray(mm))return;
+   if(mm.f&&mm.f!==c.mfid){AC.drop.id++;acStrike(c.mfid,'','подмена id');return}
+   if(AC.HOSTONLY[mm.t]){AC.drop.host++;acStrike(c.mfid,mm.n,'права хоста');return}
+   const out=JSON.stringify(Object.assign({},mm,{hf:1,rf:mm.f||c.mfid}));
+   for(const[k,o]of P2P.conns)if(k!==c.mfid&&o.open)try{o.send(out)}catch(e){}netIn(d,c.mfid)});
   const drop=()=>{if(!c.mfid||!P2P.conns.has(c.mfid))return;P2P.conns.delete(c.mfid);const s=JSON.stringify({t:'_bye',cid:c.mfid});for(const o of P2P.conns.values())if(o.open)try{o.send(s)}catch(e){}netIn(s)};
   c.on('close',drop);c.on('error',drop)});
  peer.on('disconnected',()=>{if(NET.relId)return;if(P2P.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(P2P.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
@@ -12705,7 +12844,7 @@ function p2pJoin(code,until){if(!p2pReady())return;netClose();NET.tr='p2p';NET.h
  const again=why=>{if(P2P.peer!==peer)return;if(performance.now()<until){setTimeout(()=>{if(P2P.peer===peer)p2pJoin(code,until)},2000)}else{netLeave();netShowConnect(why)}};
  peer.on('open',()=>{if(P2P.peer!==peer)return;const c=P2P.link=peer.connect(PPRE+code,{reliable:true});
   const to=setTimeout(()=>{if(P2P.link===c&&!opened)again('Не удалось соединиться с комнатой '+code)},10000);
-  c.on('open',()=>{opened=1;clearTimeout(to)});c.on('data',d=>{if(P2P.link===c)netIn(d)});
+  c.on('open',()=>{opened=1;clearTimeout(to)});c.on('data',d=>{if(P2P.link===c)netIn(d,NET.hid||'@')});
   c.on('close',()=>{clearTimeout(to);if(P2P.link!==c)return;P2P.link=null;if(opened){const was=NET.id;netLost(was?'Связь с комнатой потеряна':'Не удалось войти в комнату');if(was&&!started&&P2P.peer===null)p2pJoin(code,performance.now()+15000)}else again('Комната '+code+' не найдена')})});
  peer.on('error',e=>{if(P2P.peer!==peer)return;const t=e&&e.type;
   if(t=='peer-unavailable')again('Комната '+code+' не найдена. Проверь код.');
@@ -12720,42 +12859,42 @@ function netLost(r){if(NET.skill&&started&&!over&&netHasNet()&&!NET.migrating){s
 function netBuf(p,s){const b=p.buf,l=b[b.length-1];if(l&&hyp(l.x-s.x,l.z-s.z)>8)b.length=0;s.t=performance.now();b.push(s);if(b.length>30)b.shift()}
 function netMsg(m){if(m.f&&m.f===NET.id)return;const p=m.bf?netPeer(m.bf):m.f?netPeer(m.f):null;if(NET.L.raid&&raidNet(m,p))return;
  switch(m.t){
- case '_hi':NET.id=m.cid;NET.peers.delete(NET.id);if(NET.host){NET.hid=NET.id;netSend({t:'who'});netLB()}
+ case '_hi':if(m.hf){AC.drop.host++;break}NET.id=m.cid;NET.peers.delete(NET.id);if(NET.host){NET.hid=NET.id;netSend({t:'who'});netLB()}
   else{if(m.h&&m.h.g=='mf')NET.ver=m.h.v||NVER;if(m.p&&m.p.id)NET.srvRec=m.p;netSend(netJ())}netUI();break;
- case '_bye':{const q=NET.peers.get(m.cid);if(q){netAvKill(q);NET.peers.delete(m.cid);if(started&&!over&&q.ok)kfeed(q.n+' вышел из боя')}
+ case '_bye':{if(m.hf){AC.drop.host++;break}const q=NET.peers.get(m.cid);if(q){netAvKill(q);NET.peers.delete(m.cid);if(started&&!over&&q.ok)kfeed(q.n+' вышел из боя')}
   if(m.cid===NET.hid&&!NET.host){if(NET.skill&&started&&!over){skillMigrate();return}if(started&&!over){netLost();return}clearTimeout(NET.hwait);netInfo('Переподключение к серверу…');NET.hwait=setTimeout(()=>netLost('Связь с сервером потеряна'),10000)}
   else if(NET.host)netLB();netUI();break}
- case 'who':if(!NET.host&&!started){NET.hid=m.f;netSend(netJ())}break;
- case 'j':p.n=String(m.n||p.n).replace(/👑|⭐/g,'').slice(0,15);if(m.ow)p.n='👑'+p.n;else if(m.vp)p.n='⭐'+p.n;p.lg=String(m.lg||'').slice(0,16);p.di=String(m.di||'').slice(0,36);p.pi=String(m.pi||'').slice(0,24);try{if(typeof devTrack==='function')devTrack([p.lg,m.n],[p.di,p.pi])}catch(er){}if(NET.L.raid){if(NET.host&&!p.ok)p.tm=raidTeamFor()}else p.tm=m.tm?1:0;
+ case 'who':if(!acHostMsg(m))break;if(!NET.host&&!started){NET.hid=m.f;netSend(netJ())}break;
+ case 'j':p.n=String(m.n||p.n).replace(/[👑⭐<>\u0000-\u001f]/g,'').slice(0,15);if(m.ow)p.n='👑'+p.n;else if(m.vp)p.n='⭐'+p.n;p.lg=String(m.lg||'').slice(0,16);p.di=String(m.di||'').slice(0,36);p.pi=String(m.pi||'').slice(0,24);try{if(typeof devTrack==='function')devTrack([p.lg,m.n],[p.di,p.pi])}catch(er){}if(NET.L.raid){if(NET.host&&!p.ok)p.tm=raidTeamFor()}else p.tm=m.tm?1:0;
   if(NET.host&&typeof modBanOf==='function'&&(modBanOf(p.lg)||modBanOf(m.n)||modFrzOf(p.lg)||modFrzOf(m.n)||(typeof modDevBanOf==='function'&&(modDevBanOf(p.di)||modDevBanOf(p.pi))))){const db=typeof modDevBanOf==='function'&&(modDevBanOf(p.di)||modDevBanOf(p.pi));netSend({t:'kick',to:p.id,dev:!!(db||modBanOf(p.lg)||modBanOf(m.n))});NET.peers.delete(p.id);netLB();netUI();break}
   if(NET.host&&!p.ok){if(humans()>(NET.L.mp|0||99)){netSend({t:'full',to:p.id});NET.peers.delete(p.id);break}
    if(NET.skill){let c0=NET.team===0?1:0,c1=NET.team===1?1:0;for(const q of NET.peers.values())if(!q.bot&&q.ok&&q.id!==p.id){if(q.tm)c1++;else c0++}
     if(m.autoTm||Math.abs((p.tm?c1+1-c0:c0+1-c1))>1)p.tm=c0<=c1?0:1}
    p.ok=1;if(started&&!over)kfeed(p.n+' зашёл на «'+SKILL_NAME+'»')}
   if(NET.host)netLB();netUI();break;
- case 'kick':if(m.to===NET.id){if(m.dev&&typeof devBanSave==='function'&&!(typeof hasOwnerCred==='function'&&hasOwnerCred()))devBanSave({k:(typeof ACC!=='undefined'&&ACC.login)||NET.name||'',at:Date.now(),r:'',d:typeof DEV!=='undefined'?DEV.id:''});netLeave();netShowConnect('Владелец игры закрыл тебе доступ к игре по сети');if(m.dev&&typeof modApply==='function')modApply()}break;
+ case 'kick':if(m.to===NET.id){if(!acHostMsg(m)){AC.drop.kick++;acLog('чужой кик от '+String(m.f||''));break}if(m.dev&&typeof devBanSave==='function'&&!(typeof hasOwnerCred==='function'&&hasOwnerCred()))devBanSave({k:(typeof ACC!=='undefined'&&ACC.login)||NET.name||'',at:Date.now(),r:'',d:typeof DEV!=='undefined'?DEV.id:''});netLeave();netShowConnect('Владелец игры закрыл тебе доступ к игре по сети');if(m.dev&&typeof modApply==='function')modApply()}break;
  case 'chat':chatRx(m,p);break;
- case 'full':if(m.to===NET.id){if(NET.skill&&(NET.skillSlot|0)<8){const ns=(NET.skillSlot|0)+1;skillJoin(ns,0);break}const tr=NET.tr;netLeave();netShowConnect('Сервер заполнен — попробуй через минуту');void tr}break;
+ case 'full':if(m.to===NET.id&&acHostMsg(m)){if(NET.skill&&(NET.skillSlot|0)<8){const ns=(NET.skillSlot|0)+1;skillJoin(ns,0);break}const tr=NET.tr;netLeave();netShowConnect('Сервер заполнен — попробуй через минуту');void tr}break;
  case 'tm':p.tm=NET.L.raid?m.tm|0:m.tm?1:0;if(NET.host)netLB();netUI();break;
 
- case 'L':if(NET.host)break;NET.hid=m.f;clearTimeout(NET.hwait);NET.hwait=0;NET.L=Object.assign(NET.L,m.L||{});
+ case 'L':if(NET.host||!acHostMsg(m))break;if(NET.hid&&m.f&&m.f!==NET.hid)break;NET.hid=m.f;clearTimeout(NET.hwait);NET.hwait=0;NET.L=Object.assign(NET.L,m.L||{});
   {const keep=new Set();for(const[id,n,tm,h]of m.p||[]){if(id===NET.id){const nt=NET.L.raid?tm|0:tm?1:0;if(!started){NET.team=nt;CFG.team=nt}continue}const q=netPeer(id);q.n=n;q.tm=tm;q.host=h;q.ok=1;keep.add(id)}
    for(const[id,q]of NET.peers)if(!q.bot&&!keep.has(id)){netAvKill(q);NET.peers.delete(id)}}
   if(!started)NET.sc=m.sc||[0,0];if(m.st&&!started&&!NET.starting){NET.seed=m.seed;NET.sc=m.sc||[0,0];netStartGame(m.el||0)}netUI();break;
- case 'go':if(started||NET.host)break;NET.seed=m.seed;NET.L=Object.assign(NET.L,m.L||{});NET.sc=[0,0];for(const q of NET.peers.values()){q.k=0;q.d=0}netStartGame(0);break;
- case 's':{const a=m.a;if(!a)break;p.tm=NET.L.raid?m.tm|0:m.tm?1:0;p.iv=m.iv?1:0;p.hp=a[8];netBuf(p,{x:a[0],z:a[1],h:a[2],yaw:a[3],pit:a[4],cr:a[5],spd:a[6],dead:a[7],d:m.d||0});break}
- case 'B':if(NET.host||!started)break;for(const r of m.a||[]){const q=netPeer(r[0]);q.bot=1;if(!q.nmF)q.n='Бот '+String(r[0]).slice(1);q.tm=NET.L.raid?r[1]|0:r[1]?1:0;q.hp=r[10];netBuf(q,{x:r[2],z:r[3],h:r[4],yaw:r[5],pit:r[6],cr:r[7],spd:r[8],dead:r[9],d:0})}break;
- case 'f':netShotRx(p,m);break;
+ case 'go':if(started||NET.host||!acHostMsg(m))break;NET.seed=m.seed;NET.L=Object.assign(NET.L,m.L||{});NET.sc=[0,0];for(const q of NET.peers.values()){q.k=0;q.d=0}netStartGame(0);break;
+ case 's':{const a=m.a;if(!a)break;const pa=acPos(p,+a[0],+a[1],a[7]?1:0);if(!pa)break;p.tm=NET.L.raid?m.tm|0:m.tm?1:0;p.iv=m.iv?1:0;p.hp=clamp(+a[8]||0,0,100);netBuf(p,{x:pa[0],z:pa[1],h:+a[2]||0,yaw:+a[3]||0,pit:+a[4]||0,cr:+a[5]||0,spd:+a[6]||0,dead:a[7]?1:0,d:+m.d||0});break}
+ case 'B':if(NET.host||!started||!acHostMsg(m))break;for(const r of m.a||[]){const q=netPeer(r[0]);q.bot=1;if(!q.nmF)q.n='Бот '+String(r[0]).slice(1);q.tm=NET.L.raid?r[1]|0:r[1]?1:0;q.hp=r[10];netBuf(q,{x:r[2],z:r[3],h:r[4],yaw:r[5],pit:r[6],cr:r[7],spd:r[8],dead:r[9],d:0})}break;
+ case 'f':if(p&&!acBlocked(p.id))netShotRx(p,m);break;
  case 'h':if(!started||over)break;
-  if(typeof m.to=='string'){if(!NET.host)break;const b=NET.bm.get(m.to),o=b&&b.o;if(o&&!o.dead){const s=p&&p.o;o.lh=m.hd?1:0;dmg(o,+m.d||0,{x:s?s.x:o.x,z:s?s.z:o.z,pid:m.f})}break}
-  if(m.to!==NET.id||NET.dead||NET.prot>0)break;{NET.lastBy=m.by||m.f;NET.lastHd=m.hd?1:0;const sh=m.by?pinfo(m.by):null,so=m.by?(NET.peers.get(m.by)||{}).o:p&&p.o;
-   const d=+m.d||0;if(m.hd){const a=P.arm;P.arm=0;hurt(d*.8,so?so.x:null,so?so.z:null);P.arm=a}else hurt(d,so?so.x:null,so?so.z:null);void sh}break;
- case 'k':netKill(m);break;
- case 'b':if(!started||over)break;netBlastRx(m);break;
+  if(typeof m.to=='string'){if(!NET.host)break;const b=NET.bm.get(m.to),o=b&&b.o;if(o&&!o.dead){let d=+m.d;if(!isFinite(d)||d<=0)break;const s=p&&p.o;o.lh=m.hd?1:0;dmg(o,Math.min(d,130),{x:s?s.x:o.x,z:s?s.z:o.z,pid:m.f})}break}
+  if(m.to!==NET.id||NET.dead||NET.prot>0)break;{const ad=acHurt(m,p);if(!ad)break;NET.lastBy=m.by||m.f;NET.lastHd=m.hd?1:0;const so=m.by?(NET.peers.get(m.by)||{}).o:p&&p.o;
+   if(m.hd){const a=P.arm;P.arm=0;hurt(ad*.8,so?so.x:null,so?so.z:null);P.arm=a}else hurt(ad,so?so.x:null,so?so.z:null)}break;
+ case 'k':if(!acKillOk(m,p))break;netKill(m);break;
+ case 'b':if(!started||over||!acBlast(m,p))break;netBlastRx(m);break;
  case 'sh':if(!started||over||!m.s||!m.g)break;spawnPlayerShahed({x:+m.g[0]||0,z:+m.g[1]||0},p&&p.tm===NET.team?1:0,+m.s[0],+m.s[1],+m.s[2],1);break;
- case 'sm':if(!started||over)break;SMK.push({x:m.x,y:Hf(m.x,m.z),z:m.z,t:26,e:0,age:0});SND.hiss(m.x,m.z);break;
- case 'dk':if(m.to===NET.id&&D&&!D.dead){blast(D.p.clone(),2.5,.5);killDrone('ДРОН СБИТ')}break;
- case 'end':NET.st=0;netFinish(m.w);break;
+ case 'sm':if(!started||over||!p||acBlocked(p.id))break;{const sx=+m.x,sz=+m.z;if(!isFinite(sx)||!isFinite(sz)||Math.abs(sx)>2500||Math.abs(sz)>2500)break;SMK.push({x:sx,y:Hf(sx,sz),z:sz,t:26,e:0,age:0});SND.hiss(sx,sz)}break;
+ case 'dk':if(m.to===NET.id&&D&&!D.dead&&acDroneOk(m,p)){blast(D.p.clone(),2.5,.5);killDrone('ДРОН СБИТ')}break;
+ case 'end':if(!acHostMsg(m)){AC.drop.host++;break}NET.st=0;netFinish(m.w);break;
  case 'q':if(NET.host)netSend({t:'ql',p:netPubRec(),L:NET.L,tags:NET.tags,st:NET.st?1:0});break}}
 function netLB(){if(!NET.host)return;const p=[[NET.id,netNm(),NET.team,1]];for(const q of NET.peers.values())if(!q.bot&&q.ok)p.push([q.id,q.n,q.tm,0]);
  netSend({t:'L',p,L:NET.L,st:NET.st,seed:NET.seed,el:NET.st?performance.now()/1000-NET.t0:0,sc:NET.sc,pub:NET.pub?1:0,tags:NET.tags});netUI()}
@@ -12782,7 +12921,7 @@ function netReboot(){try{localStorage.setItem('minifront4Net',JSON.stringify(NET
 function netBoard(){const e=$('pnet');if(e)e.innerHTML='<div class="nstat">'+(NET.skill?esc(SKILL_NAME)+' · Команда на команду · ':(NET.tr=='p2p'?'Комната '+esc(NET.code)+' · ':''))+'Жёлтые '+NET.sc[0]+' : '+NET.sc[1]+' Синие</div>'+netTable()}
 // ---- бой: урон, смерти ----
 function netCanHurt(by){if(!NET.on)return true;if(NET.dead||NET.prot>0)return false;NET.lastBy=by||NET.id;NET.lastHd=0;return true}
-function netHit(o,h,src){if(o.dead)return;netSend({t:'h',to:o.net,d:Math.round(h),hd:o.lh?1:0,by:src&&src.bid||0});o.fl=.25;o.lh=0}
+function netHit(o,h,src){if(o.dead)return;if(o.net)acHitMark(o.net);netSend({t:'h',to:o.net,d:Math.round(h),hd:o.lh?1:0,by:src&&src.bid||0});o.fl=.25;o.lh=0}
 function netDie(){if(NET.dead)return;P.hp=0;NET.dead=1;P.dead=1;NET.respT=5;if(D)endDrone();P.aim=0;F=0;P.bleed=0;P.healT=0;
  const m={t:'k',v:NET.id,by:NET.lastBy||NET.id,hd:NET.lastHd};netSend(m);netKill(m);
  msg(m.by===NET.id?'Ты погиб. Возрождение через 5 с':'Тебя ликвидировал '+pname(m.by)+'. Возрождение через 5 с',4.5)}
@@ -12911,7 +13050,13 @@ function skillProbe(force){
 function skillBindHost(peer,code){
  peer.on('connection',c=>{if(P2P.peer!==peer)return;
   c.on('open',()=>{const id=++P2P.seq;c.mfid=id;P2P.conns.set(id,c);c.send(JSON.stringify({t:'_hi',cid:id,h:{g:'mf',n:NET.name,v:NVER},p:netPubRec()}))});
-  c.on('data',d=>{if(typeof d!='string'){try{d=JSON.stringify(d)}catch(e){return}}if(!d||!c.mfid)return;for(const[k,o]of P2P.conns)if(k!==c.mfid&&o.open)try{o.send(d)}catch(e){}netIn(d)});
+  c.on('data',d=>{if(typeof d!='string'){try{d=JSON.stringify(d)}catch(e){return}}if(!d||!c.mfid)return;
+   let mm=null;try{mm=JSON.parse(d)}catch(e){mm=null}
+   if(!mm||typeof mm!=='object'||Array.isArray(mm))return;
+   if(mm.f&&mm.f!==c.mfid){AC.drop.id++;acStrike(c.mfid,'','подмена id');return}
+   if(AC.HOSTONLY[mm.t]){AC.drop.host++;acStrike(c.mfid,mm.n,'права хоста');return}
+   const out=JSON.stringify(Object.assign({},mm,{hf:1,rf:mm.f||c.mfid}));
+   for(const[k,o]of P2P.conns)if(k!==c.mfid&&o.open)try{o.send(out)}catch(e){}netIn(d,c.mfid)});
   const drop=()=>{if(!c.mfid||!P2P.conns.has(c.mfid))return;P2P.conns.delete(c.mfid);const s=JSON.stringify({t:'_bye',cid:c.mfid});for(const o of P2P.conns.values())if(o.open)try{o.send(s)}catch(e){}netIn(s)};
   c.on('close',drop);c.on('error',drop)});
  peer.on('disconnected',()=>{if(NET.relId)return;if(P2P.peer===peer&&!peer.destroyed)setTimeout(()=>{try{if(P2P.peer===peer&&!peer.destroyed)peer.reconnect()}catch(e){}},1500)})}
@@ -12925,7 +13070,7 @@ function skillJoinClient(code,slot,tries){
  peer.on('open',()=>{if(P2P.peer!==peer)return;const c=P2P.link=peer.connect(PPRE+code,{reliable:true});
   const to=setTimeout(()=>{if(P2P.link!==c||opened)return;if((slot|0)<8){skillDead(peer,slot);return}retry('Сервер переподключается — пробую снова…')},10000);
   c.on('open',()=>{opened=1;SKILL.joining=0;clearTimeout(to)});
-  c.on('data',d=>{if(P2P.link===c)netIn(d)});
+  c.on('data',d=>{if(P2P.link===c)netIn(d,NET.hid||'@')});
   c.on('close',()=>{clearTimeout(to);if(P2P.link!==c)return;P2P.link=null;
    if(opened&&started&&!over&&NET.skill){skillMigrate();return}
    retry('Соединение с сервером прервалось')})});
@@ -13010,7 +13155,7 @@ function skillMigrate(){
      const to=setTimeout(()=>{if(P2P.link===c&&!ok){try{cp.destroy()}catch(er){}if(P2P.peer===cp)P2P.peer=null;P2P.link=null;
       if(tries<4)setTimeout(()=>step(tries+1),200+Math.floor(rn()*300));else{NET.migrating=0;NET.skill=0;end(9)}}},5000);
      c.on('open',()=>{ok=1;NET.migrating=0;clearTimeout(to)});
-     c.on('data',d=>{if(P2P.link===c)netIn(d)});
+     c.on('data',d=>{if(P2P.link===c)netIn(d,NET.hid||'@')});
      c.on('close',()=>{clearTimeout(to);if(P2P.link!==c)return;P2P.link=null;if(ok&&started&&!over&&NET.skill)skillMigrate()})});
     cp.on('error',()=>{try{cp.destroy()}catch(er){}if(P2P.peer===cp)P2P.peer=null;
      if(tries<4)setTimeout(()=>step(tries+1),200+Math.floor(rn()*300));else{NET.migrating=0;NET.skill=0;end(9)}});
@@ -13621,13 +13766,51 @@ function sha256sync(str){
    h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
   H=[(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0]}
  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+// ---- 0.29.0: стойкие пароли (PBKDF2-SHA256 150k итераций) и защита от перебора ----
+// Раньше пароль хранился как один SHA-256(salt+pass) — такой хеш перебирается за минуты.
+// Теперь новые пароли считаются через PBKDF2, старые проверяются и молча обновляются при входе.
+const PBK_IT=150000,PBK_TAG='pbk1',ACC_LOCK='minifront4Lock',ACC_SESS_MS=120*864e5;
+function pbk2(pass,salt,it){
+ const it2=clamp(+it||PBK_IT,1000,600000);
+ if(window.crypto&&crypto.subtle&&crypto.subtle.importKey&&window.isSecureContext){
+  try{
+   return crypto.subtle.importKey('raw',new TextEncoder().encode(String(pass)),{name:'PBKDF2'},false,['deriveBits'])
+    .then(k=>crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(String(salt)),iterations:it2,hash:'SHA-256'},k,256))
+    .then(b=>hex8(b));
+  }catch(e){}
+ }
+ // старый WebView/file:// — многораундовый SHA-256 (перебору медленнее, телефон не вешаем)
+ let x=String(salt)+'|'+String(pass);const n=Math.min(20000,it2>>3);
+ for(let i=0;i<n;i++)x=sha256sync(x+'|'+i);
+ return Promise.resolve('slow'+x)}
+function passHash(pass,salt){return pbk2(pass,salt,PBK_IT).then(h=>PBK_TAG+'$'+PBK_IT+'$'+h)}
+function passCheck(rec,pass){
+ const h=String((rec&&rec.h)||'');if(!h)return Promise.resolve(false);
+ if(h.indexOf(PBK_TAG+'$')===0){const a=h.split('$');return pbk2(pass,rec.salt,a[1]).then(x=>x===a[2])}
+ return sha256((rec.salt||'')+':'+pass).then(x=>x===h)}
+const accLocks=()=>{try{return JSON.parse(localStorage.getItem(ACC_LOCK)||'{}')||{}}catch(e){return{}}};
+const accLocksSave=o=>{try{localStorage.setItem(ACC_LOCK,JSON.stringify(o))}catch(e){}};
+function accLockLeft(l){const o=accLocks()[lcK(l)];if(!o)return 0;const lf=(o.until||0)-Date.now();return lf>0?Math.ceil(lf/1000):0}
+function accLockFail(l){const o=accLocks(),k=lcK(l),r=o[k]||{n:0};r.n=(r.n||0)+1;r.at=Date.now();
+ if(r.n>=5){const w=Math.min(900,30*Math.pow(2,r.n-5));r.until=Date.now()+w*1000}
+ o[k]=r;accLocksSave(o);return r}
+function accLockOk(l){const o=accLocks(),k=lcK(l);if(o[k]){delete o[k];accLocksSave(o)}}
+function accLockMsg(l){const s=accLockLeft(l);return s?('Слишком много попыток. Подожди '+s+' с и попробуй снова'):''}
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 function accList(){let a=[];try{a=JSON.parse(localStorage.getItem(ACC_LIST)||'[]')||[]}catch(e){}return Array.isArray(a)?a:[]}
 function accListSave(a){try{localStorage.setItem(ACC_LIST,JSON.stringify(a))}catch(e){}}
 function accMeta(login){return accList().find(a=>a&&a.l===login)||null}
 function accNow(){try{return JSON.parse(localStorage.getItem(ACC_KEY)||'null')}catch(e){return null}}
-function accSaveNow(){try{if(ACC.on&&ACC.login)localStorage.setItem(ACC_KEY,JSON.stringify({login:ACC.login,nick:ACC.nick,avatar:ACC.avatar,at:Date.now()}))}catch(e){}}
+function accSaveNow(){try{if(ACC.on&&ACC.login)localStorage.setItem(ACC_KEY,JSON.stringify({login:ACC.login,nick:ACC.nick,avatar:ACC.avatar,at:Date.now(),d:(typeof DEV!=='undefined'&&DEV.id)||'',exp:Date.now()+ACC_SESS_MS}))}catch(e){}}
+// 0.29.0: сессия живёт 120 дней и привязана к устройству — скопированный localStorage не даёт войти под чужим ником
+function accSessCheck(){
+ if(!ACC.on)return 0;const cur=accNow();if(!cur)return 0;let why='';
+ if(cur.exp&&cur.exp<Date.now())why='Сессия истекла';
+ else if(cur.d&&typeof DEV!=='undefined'&&DEV.id&&cur.d!==DEV.id)why='Сессия открыта на другом устройстве';
+ if(!why)return 0;ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.c=0;
+ try{localStorage.removeItem(ACC_KEY)}catch(e){}accPaint();
+ try{msg('🔒 '+why+' — войди паролем заново',4)}catch(e){}return 1}
 function accLoad(){
  const cur=accNow();
  if(cur&&cur.login){ACC.on=1;ACC.login=cur.login;ACC.nick=cur.nick||cur.login;ACC.avatar=cur.avatar||'🎖';ACC.c=(accMeta(cur.login)||{}).c||0}
@@ -13681,7 +13864,7 @@ function accRegister(){
   accPaint();try{modBanShow(db0,'на этом устройстве')}catch(e){}
   return accErr('Это устройство забанено владельцем игры — регистрация невозможна'+modWhy(db0))}
  const l=String(($('accLoginR')||{}).value||'').trim(),p1=String(($('accPassR')||{}).value||''),p2=String(($('accPass2')||{}).value||'');
- const nick=(String(($('accNick')||{}).value||'').trim()||l).replace(/👑/g,'');
+ const nick=(String(($('accNick')||{}).value||'').trim()||l).replace(/[👑⭐<>]/g,'').slice(0,16);
  const avEl=$('accAv');const avSel=avEl&&avEl.querySelector('button.on');
  const av=(avSel&&avSel.dataset.i)||ACC.avatar||'🎖';
  if(!accValidLogin(l)){accBad('accLoginR');return accErr('Логин: 3–16 символов — латиница, цифры, точка, дефис, подчёркивание')}
@@ -13694,7 +13877,7 @@ function accRegister(){
  if(!isOwnerLogin(l)&&(isOwnerLogin(nick)||/владел/i.test(nick))){accBad('accNick');return accErr('Это имя занято владельцем игры — выбери другое')}
  if(!accValidPass(p1)){accBad('accPassR');return accErr('Пароль: минимум 6 символов')}
  if(p1!==p2){accBad('accPass2');return accErr('Пароли не совпадают')}
- const salt=hex8(crypto.getRandomValues?crypto.getRandomValues(new Uint8Array(8)):[Math.random()*1e9|0]);
+ const salt=hex8(crypto.getRandomValues?crypto.getRandomValues(new Uint8Array(16)):[Math.random()*1e9|0,Math.random()*1e9|0]);
  accErr('');accBusy('accDoReg',1);
  const own=isOwnerLogin(l)?String(($('accOwnKey')||{}).value||'').trim():'';
  const pre=isOwnerLogin(l)?Promise.resolve():(typeof devEnsureReady==='function'?devEnsureReady():Promise.resolve()).then(()=>{
@@ -13709,11 +13892,11 @@ function accRegister(){
    throw new Error('Этот логин или ник заблокирован владельцем игры'+modWhy(lb))}
  });
  const chk=pre.then(()=>isOwnerLogin(l)?sha256(OWN_SALT+':'+p1).then(oh=>{
-  if(oh===OWN_HASH){try{localStorage.setItem(OWN_PASS_KEY,OWN_HASH)}catch(e){}return true}
+  if(oh===OWN_HASH){ownPassMark();return true}
   if(own)return ownVerify(own);
   throw new Error('Логин владельца защищён: введи пароль владельца или ключ владельца')
  }):Promise.resolve());
- chk.then(()=>sha256(salt+':'+p1)).then(h=>{
+ chk.then(()=>passHash(p1,salt)).then(h=>{
   accBusy('accDoReg',0);
   const list=accList();list.push({l,n:nick.slice(0,16),av,h,salt,c:Date.now()});accListSave(list);
   ACC.on=1;ACC.login=l;ACC.nick=nick.slice(0,16);ACC.avatar=av;ACC.c=Date.now();
@@ -13726,16 +13909,18 @@ function accLoginGo(){
  const l=String(($('accLogin')||{}).value||'').trim(),p=String(($('accPassIn')||{}).value||'');
  if(!l){accBad('accLogin');return accErr('Введи логин')}
  if(!p){accBad('accPassIn');return accErr('Введи пароль')}
+ const lk0=accLockMsg(l);if(lk0){accBad('accPassIn');return accErr(lk0)}
  const m=accMeta(l)||accList().find(a=>a&&lcK(a.l)===lcK(l))||(isOwnerLogin(l)?accList().find(a=>a&&isOwnerLogin(a.l)):null);
  // 0.22.22: вход владельца по логину Qweeky (или Qweeky_Create) и паролю работает на любом устройстве,
  // сохраняя весь текущий прогресс (кредиты, VIP, скины, опыт) и сразу активируя 👑 ВЛАДЕЛЕЦ
  if(isOwnerLogin(l)){
   accErr('');accBusy('accDoLogin',1);
-  Promise.all([sha256(OWN_SALT+':'+p),m&&m.h?sha256((m.salt||'')+':'+p):Promise.resolve('')]).then(([oh,mh])=>{
+  Promise.all([sha256(OWN_SALT+':'+p),m&&m.h?passCheck(m,p):Promise.resolve(false)]).then(([oh,mh])=>{
    accBusy('accDoLogin',0);
-   const okOwn=(oh===OWN_HASH),okLoc=!!(m&&m.h&&mh===m.h);
-   if(!okOwn&&!okLoc){accBad('accPassIn');return accErr('Неверный пароль')}
-   if(okOwn){try{localStorage.setItem(OWN_PASS_KEY,OWN_HASH)}catch(e){}}
+   const okOwn=(oh===OWN_HASH),okLoc=!!(m&&m.h&&mh);
+   if(!okOwn&&!okLoc){accLockFail(l);accBad('accPassIn');return accErr(accLockMsg(l)||'Неверный пароль')}
+   accLockOk(l);
+   if(okOwn)ownPassMark();
    const canon=lcK(l)==='qweeky'?'Qweeky':((m&&m.l)||'Qweeky_Create');
    const nick=(m&&m.n)||ACC.nick||'Qweeky_Create';
    const av=(m&&m.av)||(ACC.on&&ACC.avatar)||'⚡';
@@ -13771,11 +13956,13 @@ function accLoginGo(){
    accPaint();try{modBanShow(b,(m&&m.n)||l)}catch(e){}
    throw new Error('Аккаунт и устройство заблокированы владельцем игры'+modWhy(b))}
   if(!m){accBad('accLogin');throw new Error('На этом устройстве нет такого аккаунта — зарегистрируйся или восстанови его по коду')}
-  return sha256((m.salt||'')+':'+p)
+  return passCheck(m,p)
  }).then(h=>{
   accBusy('accDoLogin',0);
   if(!m.h){accBad('accPassIn');return accErr('У этого аккаунта нет пароля на устройстве — восстанови его по коду аккаунта')}
-  if(h!==m.h){accBad('accPassIn');return accErr('Неверный пароль')}
+  if(!h){accLockFail(m.l);accBad('accPassIn');return accErr(accLockMsg(m.l)||'Неверный пароль')}
+  accLockOk(m.l);
+  if(String(m.h).indexOf(PBK_TAG+'$')!==0)passHash(p,m.salt).then(nh=>{const L=accList(),i=L.findIndex(a=>a&&lcK(a.l)===lcK(m.l));if(i>=0){L[i]=Object.assign({},L[i],{h:nh});accListSave(L)}}).catch(()=>{});
   ACC.on=1;ACC.login=m.l;ACC.nick=m.n||m.l;ACC.avatar=m.av||'🎖';ACC.c=m.c||0;
   accSaveNow();accPaint();accSyncNet();accOk('С возвращением, '+ACC.nick+'!');
   const pi=$('accPassIn');if(pi)pi.value='';
@@ -13793,6 +13980,7 @@ function accLogout(silent){
   else{list.push({l:ACC.login,n:ACC.nick||ACC.login,av:ACC.avatar||'🎖',h:'',salt:'',c:ACC.c||Date.now()});accListSave(list)}
  }
  ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.c=0;
+ OWN.ok=0;OWN.at=0;
  try{localStorage.removeItem(ACC_KEY);localStorage.removeItem(OWN_PASS_KEY)}catch(e){}
  accPaint();if(!silent)accOk('Ты вышел из аккаунта. Прогресс остался на устройстве.')
 }
@@ -13883,15 +14071,14 @@ function accTab(t){
  accErr('');accOk('');accLive();accPaint()}
 function accInit(){
  devInit();
- accLoad();accSyncNet();
+ accLoad();accSyncNet();try{localStorage.removeItem(OWN_PASS_KEY)}catch(e){}accSessCheck();
  const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn};
  bind('accDoReg',accRegister);bind('accDoLogin',accLoginGo);bind('accLogoutBtn',()=>accLogout());
  bind('accCopy',accCopyCode);bind('accRestoreGo',accRestore);
  bind('accTabIn',()=>accTab(0));bind('accTabUp',()=>accTab(1));
  bind('accOwnGo',()=>{const k=String(($('accOwnKey2')||{}).value||'').trim();if(!k)return accErr('Введи пароль владельца или ключ GitHub');accBusy('accOwnGo',1);
   sha256(OWN_SALT+':'+k).then(oh=>{
-   if(oh===OWN_HASH){
-    try{localStorage.setItem(OWN_PASS_KEY,OWN_HASH)}catch(e){}
+   if(oh===OWN_HASH){ownPassMark();
     const list=accList().filter(a=>a&&lcK(a.l)!==lcK(ACC.login||'Qweeky'));
     list.push({l:ACC.login||'Qweeky',n:ACC.nick||'Qweeky_Create',av:ACC.avatar||'⚡',h:OWN_HASH,salt:OWN_SALT,c:ACC.c||Date.now()});
     accListSave(list);
@@ -13918,7 +14105,12 @@ const lcK=s=>String(s||'').trim().toLowerCase();
 const isOwnerLogin=l=>OWNER_LOGINS.includes(lcK(l));
 const isOwnerAcct=()=>!!(ACC.on&&(isOwnerLogin(ACC.login)||isOwnerLogin(ACC.nick)));
 function ownTok(){try{const o=JSON.parse(localStorage.getItem(OWN_KEY)||'null');return o&&o.tok?o:null}catch(e){return null}}
-function ownPassOk(){try{return localStorage.getItem(OWN_PASS_KEY)===OWN_HASH}catch(e){return false}}
+const OWN={ok:0,at:0};
+// 0.29.0: статус владельца живёт только в памяти текущей сессии.
+// Раньше в localStorage лежал OWN_HASH — константа из исходников, поэтому любой мог
+// вписать её в консоли и получить 👑. Теперь для 👑 нужен пароль при каждом запуске.
+function ownPassOk(){return !!(OWN.ok&&Date.now()-OWN.at<12*36e5)}
+function ownPassMark(){OWN.ok=1;OWN.at=Date.now();try{localStorage.removeItem(OWN_PASS_KEY)}catch(e){}}
 function isOwner(){return !!(isOwnerAcct()&&(ownTok()||ownPassOk()))}
 function hasOwnerCred(){return !!(isOwner()||ownTok()||ownPassOk())}
 
@@ -14632,10 +14824,10 @@ let _bcOn=-1,_bcSec='';
 setInterval(()=>{try{if(document.hidden)return;const on=!!(CFG.bc&&started&&!over)?1:0;if(_bcOn!==on){_bcOn=on;body.classList.toggle('bcam',!!on)}if(!on)return;const d=new Date(),z=n=>String(n).padStart(2,'0'),s=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());if(s!==_bcSec){_bcSec=s;const t=$('bcT');if(t)t.textContent=s}
  const u=$('bcU');if(u&&!u.dataset.s){let h=0;for(const ch of String((ACC&&ACC.nick)||NET.name||'X'))h=(h*31+ch.charCodeAt(0))%997;u.textContent=String(h%90+10);u.dataset.s=1}}catch(e){}},500);
 try{onlineInit()}catch(e){console.warn(e)}
-Object.assign(window.__MF,{MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,modBanOf,modDevBanOf,modBanAny,modBanShow,DEV,devBan,devBanSave,devBanClear,devInit,devEnsureReady,devTrack,ownDevsOf,ownUnbanMut,hasOwnerCred,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
+Object.assign(window.__MF,{AC,secScrub,acLog,netIn,passHash,passCheck,accSessCheck,ownPassOk,accLockLeft,accLockFail,MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,modBanOf,modDevBanOf,modBanAny,modBanShow,DEV,devBan,devBanSave,devBanClear,devInit,devEnsureReady,devTrack,ownDevsOf,ownUnbanMut,hasOwnerCred,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
  TH,thSetup,thDispose,solHitLayer,sgNear,addSO,SGR,FX,FX_SP,fxStep,soldierLod,netAv,mkPost,updPost,openExt,HC,BL,AH,AS,gunAim,updAimHud,fireCenter,fireAt,updSyncVer,ECO,ecoSave,shopRender,shopClick,invAll,invOwned,invItems,invEquip,applyLook,casePool,openCase,CASE1,CASE2,GY,gyroEv,gyroSet,gyroSync,gyroRecenter,gyroNeedPerm,gyroBadge,gyroWhy,ONL,olTick,olBoot,olLive,olPaint,olCount,olLaunch,netPlayersNow,olSeen,olLbMerge,lbMyRow,HUB,presNames,brKnown:brKnown,brLoad,brRows,brSubmit,brMeRow,rateOpen,rateRender,rateSort,updGate,updGateProg,updFilesReady,uWaitFor,updCheck,ICE_SERVERS,peerOpts,netWhy,isHubCode,genHub,
  lucky,knifeLucky,LUCKY_ODDS,olGame,presBeat,onlineInit,netGunFix,APPVER});
-Object.defineProperties(window.__MF,{GD:{get:()=>GD,configurable:true},RC:{get:()=>RC,configurable:true},CFG:{get:()=>CFG,configurable:true},Q:{get:()=>Q,set:v=>{Q=v},configurable:true},dmgV:{get:()=>dmgV,set:v=>{dmgV=v},configurable:true},alive:{get:()=>alive,configurable:true},over:{get:()=>over,configurable:true},MODE:{get:()=>MODE,configurable:true}});
+Object.defineProperties(window.__MF,{GD:{get:()=>GD,configurable:true},RC:{get:()=>RC,configurable:true},CFG:{get:()=>CFG,configurable:true},Q:{get:()=>Q,set:v=>{Q=v},configurable:true},dmgV:{get:()=>dmgV,set:v=>{dmgV=v},configurable:true},alive:{get:()=>alive,configurable:true},over:{get:()=>over,configurable:true},MODE:{get:()=>MODE,configurable:true},NET:{get:()=>NET,configurable:true},P:{get:()=>P,configurable:true},started:{get:()=>started,configurable:true},TUT:{get:()=>TUT,configurable:true}});
 window.__saveNm=(function(prev){return function(){if(ACC.on&&typeof NET!=='undefined'&&NET.name){NET.name=ACC.nick.slice(0,14);try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}}const e=$('nName');if(e&&ACC.on)e.value=NET.name;if(prev)try{prev()}catch(e){}}}) (window.__saveNm);
 // ================= 0.27.3 / 0.28.9: УВЕДОМЛЕНИЯ, ОБЩИЙ ЧАТ, ДРУЗЬЯ =================
 // ---- уведомления «как в других приложениях»: Android (AlarmManager + Doze + Boot), iOS (UNUserNotificationCenter), браузер/PWA (Service Worker + таймеры) ----
@@ -14908,9 +15100,9 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);if(started&&GC.open)gcOpen(0);
   if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
  // новости обновления: запуск собственного Шахеда за 500 кредитов
- const showBootNews=()=>{try{const K='mfNews02818';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
-  ntfNow(408,'Обновление 0.28.18 — ЗАПУСК ШАХЕДА','Теперь игрок может сам запускать «Шахед» за 500 кредитов (клавиша Ё / ~ или кнопка в HUD/меню «Ещё»)!',1);
-  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.28.18</small><b>ЗАПУСК ШАХЕДА ИГРОКОМ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Свой «Шахед» за 500 кредитов</b>: наведи прицел на врага или землю и нажми <b>Ё (~)</b> (на ПК — кнопка под миникартой, на телефоне — «Ещё» → «Шахед»).<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Мгновенное уничтожение</b>: попадание «Шахеда» сразу убивает любую цель (пехоту, технику, танки и игроков) в радиусе взрыва.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Обновлённый донат кредитов</b>: 5 000 кр. за 50 ₽, 15 000 кр. за 120 ₽ и 30 000 кр. за 200 ₽.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">🔔 Включить СМС-уведомления</button></div>';
+ const showBootNews=()=>{try{const K='mfNews0290';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(409,'Обновление 0.29.0 — АНТИЧИТ И ЗАЩИТА АККАУНТА','Читеров видно и они вылетают, пароли теперь нельзя перебрать, донат — через бота @minifrontBot.',1);
+  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.29.0</small><b>АНТИЧИТ MFGUARD</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Читы больше не работают</b>: сервер проверяет дальность попаданий, скорость и телепорт, ловит подмену id и рассылки от лица хоста — нарушителя выкидывает с записью в лог.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Пароли под защитой</b>: PBKDF2-SHA256 на 150 000 итераций; после 5 неверных попыток вход блокируется (до 15 минут).<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Сессии</b>: вход привязан к устройству и живёт 120 дней; статус владельца больше не подделать через консоль.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Донат через бота</b>: все покупки — <u>@minifrontBot</u>. Не хватает кредитов на покупку? Игра сама открывает донат и подсвечивает подходящий пакет.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">🔔 Включить СМС-уведомления</button></div>';
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены!':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();try{if(typeof promoPopOpen==='function')promoPopOpen(0)}catch(er){}}}catch(e){}};
  if(window.__BOOT_DONE)setTimeout(showBootNews,700);else addEventListener('mf-boot-done',()=>setTimeout(showBootNews,700),{once:true});
  setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000);
