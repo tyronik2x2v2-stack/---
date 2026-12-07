@@ -1141,7 +1141,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.30.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.31.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5825,7 +5825,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.30.0';
+const APPVER='0.31.0';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -7435,9 +7435,9 @@ function dmg(o,h,src){if(o.dead)return;if(o.net){netHit(o,h,src);return}if(o.t==
   if(RAID.on)raidDrop(o);else if(!o.ally&&MODE==7&&!NET.on)brDrop(o);else if(!o.ally){const x=o.x+.6,z=o.z,pk=new T.Mesh(AMMOG,MAT.ammo);pk.position.set(x,Hf(x,z)+.1,z);pk.rotation.y=rn()*3;pk.castShadow=Q>0;sc.add(pk);PICK.push({m:pk,x,z});if(rn()<.25&&!o.dummy){const mx=o.x-.6,mk=new T.Mesh(AMMOG,MAT.medk);mk.position.set(mx,Hf(mx,z)+.1,z);mk.scale.setScalar(.8);sc.add(mk);PICK.push({m:mk,x:mx,z,med:1})}}}
  else tankDie(o)}
 function hurt(d,sx,sz){if(over||RAID.on&&!RAID.prepDone)return;if(NET.on&&NET.dead)return;if(P.arm>0){const a=min(P.arm/1.2,d*ARMK);P.arm=max(0,P.arm-a*1.2);d-=a;SND.armor()}P.hp-=d;if(d>=5&&rn()<.3&&!P.bleed){P.bleed=1;P.bleedT=1.4}bloodScreen(d);limbHit(d);dmgV=min(1,dmgV+d/30);SND.hurt();if(P.hp<35&&P.hp>0&&tG-(HC.hw||-99)>12){HC.hw=tG;try{say('Ранен! Нужна аптечка!')}catch(e){}}shk=max(shk,min(.6,d/50));if(CFG.bc&&!D&&!P.veh){const k=min(1.4,max(.25,d/18));if(sx!=null){const dx=sx-P.x,dz=sz-P.z,dl=hyp(dx,dz)||1,fwd=(-dx*sin(BC.y)-dz*cos(BC.y))/dl,rgt=(dx*cos(BC.y)-dz*sin(BC.y))/dl;BC.pkv+=(fwd*1.7-.45)*k;BC.krv+=(rgt*2.4+R()*.4)*k;BC.ywv+=rgt*1.35*k}else{BC.pkv+=1.1*k;BC.krv+=R()*1.8*k}BC.jv-=1.35*k}if(sx!=null)dirInd(sx,sz);if(P.hp<=0)die()}
-function areaDmg(p,r,src,tk,ff){if(NET.on)netSend({t:'b',p:[r2(p.x),r2(p.y),r2(p.z)],r});const sh=o=>hBlock(p.x,p.y+.3,p.z,o.x,Hf(o.x,o.z)+1,o.z)?3.3:1;for(const o of EN){if(o.dead||o.net)continue;const d=hyp(o.x-p.x,o.z-p.z)*(o.t=='tank'?1:sh(o));if(o.t=='tank'){if(tk&&d<r*.75)dmg(o,tk,src)}else if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
- if(ff)for(const o of AL){if(o.dead||o.net)continue;const d=hyp(o.x-p.x,o.z-p.z)*sh(o);if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
- for(const b of EN_B)if(!b.dead){const db=hyp(b.x-p.x,b.z-p.z);if(db<r)dmg(b,(1-db/r)*300,src)}const d=hyp(P.x-p.x,P.z-p.z,(Hf(P.x,P.z)+1-p.y)*.5)*sh(P);if(d<r*.8&&netCanHurt(NET.id))hurt((1-d/(r*.8))*95+5,p.x,p.z)}
+function areaDmg(p,r,src,tk,ff){if(NET.on)netSend({t:'b',p:[r2(p.x),r2(p.y),r2(p.z)],r});const drSrc=!!DRONE_SRC[src];const sh=o=>{try{return hBlock(p.x,p.y+.3,p.z,o.x,Hf(o.x,o.z)+1,o.z)?3.3:1}catch(e){return 1}};for(const o of EN){if(o.dead||o.net)continue;if(drSrc&&inShelter(o))continue;const d=hyp(o.x-p.x,o.z-p.z)*(o.t=='tank'?1:sh(o));if(o.t=='tank'){if(tk&&d<r*.75)dmg(o,tk,src)}else if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
+ if(ff)for(const o of AL){if(o.dead||o.net)continue;if(drSrc&&inShelter(o))continue;const d=hyp(o.x-p.x,o.z-p.z)*sh(o);if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
+ for(const b of EN_B)if(!b.dead){const db=hyp(b.x-p.x,b.z-p.z);if(db<r)dmg(b,(1-db/r)*300,src)}if(!(drSrc&&inShelter(P))){const gyP=(()=>{try{return Hf(P.x,P.z)}catch(e){return P.y||0}})();const d=hyp(P.x-p.x,P.z-p.z,(gyP+1-p.y)*.5)*sh(P);if(d<r*.8&&netCanHurt(NET.id))hurt((1-d/(r*.8))*95+5,p.x,p.z)}}
 function boom(p,r,src){blast(p,r,1.2);areaDmg(p,r,src,100,1)}
 function tankDie(o){blast(V(o.x,Hf(o.x,o.z)+1.6,o.z),8,1.4);o.hm.forEach(m=>m.material=MAT.burnt);sc.attach(o.tu);o.pop={v:V(R()*4,10+rn()*6,R()*4),av:V(R()*3,R()*5,R()*3),done:0};o.cook=5+rn()*3;o.fireT=0;o.smT=0;o.mz.visible=false}
 // ---- AI ----
@@ -7508,15 +7508,15 @@ function kd(q){const p=q.p.clone(),k=q.kind;rmDr(q);blast(p,k=='missile'?6.5:k==
 function drBoom(q){const p=q.p.clone(),k=q.kind;rmDr(q);
  const isSh=k=='shahed';
  const rad=k=='missile'?14:k=='geran5'?11:isSh?(q.side?14:9.5):6,bs=k=='missile'?2.2:k=='geran5'?1.7:isSh?(q.side?1.9:1.5):1;
- blast(p,rad,bs);const sh=o=>hBlock(p.x,p.y,p.z,o.x,Hf(o.x,o.z)+1,o.z)?2.4:1;
+ blast(p,rad,bs);const sh=o=>{try{return hBlock(p.x,p.y,p.z,o.x,Hf(o.x,o.z)+1,o.z)?2.4:1}catch(e){return 1}};
  const dmgSrc=q.side?'dr':'ally',tkDmg=isSh?99999:110,shDmg=isSh?99999:999;
- for(const e of EN)if(!e.dead&&hyp(e.x-p.x,e.z-p.z)*(e.t=='tank'?1:sh(e))<rad&&(q.side||e.t!='tank')){if(isSh)e.noDown=1;dmg(e,e.t=='tank'?tkDmg:shDmg,dmgSrc)}
+ for(const e of EN)if(!e.dead&&!inShelter(e)&&hyp(e.x-p.x,e.z-p.z)*(e.t=='tank'?1:sh(e))<rad&&(q.side||e.t!='tank')){if(isSh)e.noDown=1;dmg(e,e.t=='tank'?tkDmg:shDmg,dmgSrc)}
  if(isSh){
   for(const b of EN_B)if(!b.dead&&hyp(b.x-p.x,b.z-p.z)<rad)dmg(b,99999,dmgSrc);
   for(const v of VEH)if(!v.dead&&v!==P.veh&&hyp(v.x-p.x,v.z-p.z)<rad)dmgVeh(v,99999);
  }
- if(!q.side)for(const a of AL)if(!a.dead&&hyp(a.x-p.x,a.z-p.z)*sh(a)<rad){if(isSh)a.noDown=1;dmg(a,shDmg)}
- if(!q.side){const d=hyp(P.x-p.x,P.z-p.z)*sh(P);if(d<rad){if(P.veh)dmgVeh(P.veh,isSh?99999:k=='missile'?260:180);else if(isSh){P.arm=0;P.down=0;hurt(99999,p.x,p.z)}else{const mx=k=='missile'?85:k=='geran5'?72:60;hurt(lerp(mx,22,d/rad)*DIF.dm,p.x,p.z)}}}
+ if(!q.side)for(const a of AL)if(!a.dead&&!inShelter(a)&&hyp(a.x-p.x,a.z-p.z)*sh(a)<rad){if(isSh)a.noDown=1;dmg(a,shDmg)}
+ if(!q.side&&!inShelter(P)){const d=hyp(P.x-p.x,P.z-p.z)*sh(P);if(d<rad){if(P.veh)dmgVeh(P.veh,isSh?99999:k=='missile'?260:180);else if(isSh){P.arm=0;P.down=0;hurt(99999,p.x,p.z)}else{const mx=k=='missile'?85:k=='geran5'?72:60;hurt(lerp(mx,22,d/rad)*DIF.dm,p.x,p.z)}}}
  else if(q.byP&&NET.on)netSend({t:'b',p:[r2(p.x),r2(p.y),r2(p.z)],r:rad,one:isSh?1:0})}
 // 0.22.33: «Перехватчик» — автономный дрон, который ищет и тараном ломает вражеский дрон (side==0).
 // Не взрывается: ни по врагу, ни по земле, ни при гибели. Только ломает дроны.
@@ -7531,7 +7531,37 @@ function drInt(q,dt){const gy=Hf(q.p.x,q.p.z);
  if(q.p.y<gy+.25||hitStatic(q.p.x,q.p.y,q.p.z,gy)){rmDr(q);msg('Перехватчик разбился',1.6);return}
  if(q.t>55){rmDr(q);msg('Перехватчик вернулся на базу',1.4)}
 }
+// ================= 0.31.0: УКРЫТИЕ — в доме дроны не видят и не бьют =================
+// Любой персонаж (игрок, бот, союзник, игрок по сети) внутри дома считается укрытым:
+// дроны теряют цель, кружат рядом с последним местом и через время уходят,
+// а весь урон от дронов и их сбросов по укрытым не проходит.
+function inShelter(o){try{return !!o&&inHouse(o.x,o.z)}catch(e){return false}}
+function isCharT(t){return !!t&&(t===P||t.hp!=null||t.dead!=null||t.type==='sol'||!!t.o)}
+const DRONE_SRC={dr:1,edr:1,drone:1,shahed:1,geran:1,missile:1};
+let SHEL_MSG=-99;
+// высота с запасным значением: Hf может быть нестабилен, пока фоном кэшируются карты
+function gHf(x,z,fb){try{const v=Hf(x,z);return isFinite(v)?v:fb}catch(e){return fb}}
+function shelHint(){if(tG-(SHEL_MSG||-99)>7){SHEL_MSG=tG;try{msg('Ты в укрытии — дроны тебя не видят',2)}catch(e){}}}
 function drStep(dt){for(let i=DR.length-1;i>=0;i--){const q=DR[i];if(!q)continue;const t=q.tg;q.t+=dt;
+ // цель спряталась в помещении — дрон её не видит, облетает и уходит
+ if(t&&isCharT(t)&&inShelter(t)){
+  if(!q.shel){q.shel=1;q.shelT=0;q.sx=t.x;q.sz=t.z}
+  if(q.sx==null||!isFinite(q.sx))q.sx=t.x;
+  q.shelT=(q.shelT||0)+dt;
+  if(t===P)shelHint();
+  if(q.shelT>15){rmDr(q);continue}
+  const air0=(q.kind=='shahed'||q.kind=='geran5'||q.kind=='missile');
+  const gy0=gHf(q.p.x,q.p.z,q.p.y-10),rad=air0?64:26,ang=q.t*.7+q.seed;
+  const tx0=q.sx+cos(ang)*rad,tz0=q.sz+sin(ang)*rad,ty0=gy0+(air0?(q.alt||34):16);
+  const dx0=tx0-q.p.x,dz0=tz0-q.p.z,L0=hyp(dx0,dz0)||1,sp0=air0?(q.sp||36):15;
+  V3.set(dx0/L0*sp0,clamp((ty0-q.p.y)*1.2,-8,8),dz0/L0*sp0);
+  q.vel.lerp(V3,1-Math.exp(-dt*1.8));
+  q.p.addScaledVector(q.vel,dt);
+  const gyy=gHf(q.p.x,q.p.z,gy0);if(q.p.y<gyy+.6)q.p.y=gyy+.6;
+  q.m.rotation.set(0,atan2(q.vel.x,q.vel.z),clamp(-hyp(q.vel.x,q.vel.z)*.012,-.4,0),'YXZ');
+  continue;
+ }
+ q.shel=0;q.shelT=0;
  const air=q.kind=='shahed'||q.kind=='geran5'||q.kind=='missile';
  if(!q.side&&q.kind!='missile'&&P.ewT>0&&!(q.jam>0)&&hyp(q.p.x-P.x,q.p.z-P.z)<(q.kind=='shahed'?165:130)){q.jam=P.ewT+(q.kind=='geran5'?1.2:2.2);if(q.kind=='geran5'){q.wobX=(rn()<.5?1:-1)*(18+rn()*22);q.wobZ=(rn()<.5?1:-1)*(18+rn()*22)}}
  const gy=Hf(q.p.x,q.p.z);
@@ -9283,9 +9313,9 @@ function campStep(dt){if(MODE!=5||over||OBJ.done)return;const M=CAMP[CI];let ok=
  if(ok){OBJ.done=1;SND.radio();say('Задача выполнена, хорошая работа.',1);msg('Задача выполнена!',3);try{localStorage.setItem('minifront4C',max(campUnlocked(),CI+2))}catch(e){}setTimeout(()=>end(4),2200)}}
 // ---- scout drone spotting ----
 let SPT=0;function scoutSpot(dt){if((SPT-=dt)>0)return;SPT=.35;const d=D,fw=V1.set(0,0,-1).applyQuaternion(cam.quaternion),half=cam.fov*PI/360*1.15*max(1,cam.aspect);let n=0;
- for(const o of EN){if(o.dead||o.dummy)continue;const dx=o.x-d.p.x,dy=Hf(o.x,o.z)+1-d.p.y,dz=o.z-d.p.z,L=hyp(dx,dy,dz);if(L>220)continue;if(Math.acos(clamp((dx*fw.x+dy*fw.y+dz*fw.z)/L,-1,1))<half){if(!(o.spot>tG))n++;o.spot=tG+30;if(o.vip&&!o.vipSeen){o.vipSeen=1;msg('Командир обнаружен! Отмечен жёлтым',2.5);SND.radio()}}}
+ for(const o of EN){if(o.dead||o.dummy||inShelter(o))continue;const dx=o.x-d.p.x,dy=Hf(o.x,o.z)+1-d.p.y,dz=o.z-d.p.z,L=hyp(dx,dy,dz);if(L>220)continue;if(Math.acos(clamp((dx*fw.x+dy*fw.y+dz*fw.z)/L,-1,1))<half){if(!(o.spot>tG))n++;o.spot=tG+30;if(o.vip&&!o.vipSeen){o.vipSeen=1;msg('Командир обнаружен! Отмечен жёлтым',2.5);SND.radio()}}}
  if(n)SND.beep(2400)}
-function markStep(){for(const o of EN){const on=!o.dead&&o.spot>tG;if(on&&!o.mk){o.mk=spr(TX.mark,o.vip?new T.Color(3,2.4,.3):new T.Color(3,.3,.2),o.t=='tank'?1.4:.7,0);o.mk.material.depthTest=false;o.mk.position.y=o.t=='tank'?4.5:2.5;o.g.add(o.mk)}if(o.mk)o.mk.visible=on&&!(P.veh)}}
+function markStep(){for(const o of EN){const on=!o.dead&&o.spot>tG;if(on&&!o.mk){o.mk=spr(TX.mark,o.vip?new T.Color(3,2.4,.3):new T.Color(3,.3,.2),o.t=='tank'?1.4:.7,0);o.mk.material.depthTest=false;o.mk.position.y=o.t=='tank'?4.5:2.5;o.g.add(o.mk)}if(o.mk)o.mk.visible=on&&!inShelter(o)&&!(P.veh)}}
 // ---- arsenal: attachments, under-barrel launcher ----
 const GLP=[];
 function arsApply(){W[0].kick*=CFG.akU==1?.72:1;W[1].kick*=CFG.ppU?.72:1;W[0].sup=CFG.akM;W[1].sup=CFG.ppM;W[2].sup=CFG.svM;W.forEach(w=>{if(w.sup){w.bd*=.92;w.hd*=.95}});P.gl=CFG.akU==2?6:0;
@@ -13252,13 +13282,14 @@ function netGunFix(){if(!started||!NET.on||NET.dead)return 0;if(!WP||!WP.melee)r
  if(gi<0||!W[gi]||W[gi].melee)return 0;CW=gi;WP=W[gi];P.mag=WP.m||0;GD.forEach((g,k)=>g.g.visible=k==CW);return 1}
 function netDeadCam(dt){cam.position.y=damp(cam.position.y,Hf(P.x,P.z)+.35,3,dt);cam.rotation.z=damp(cam.rotation.z,.5,2,dt);cam.updateMatrixWorld();dmgV=max(dmgV,.35)}
 function netBlastRx(m){const p=V(m.p[0],m.p[1],m.p[2]),r=+m.r||6;blast(p,max(2.5,r*.68),m.one?1.9:1);
- const sh=o=>hBlock(p.x,p.y+.3,p.z,o.x,Hf(o.x,o.z)+1,o.z)?3.3:1,d=hyp(P.x-p.x,P.z-p.z,(Hf(P.x,P.z)+1-p.y)*.5)*sh(P);
+ const sh=o=>{try{return hBlock(p.x,p.y+.3,p.z,o.x,Hf(o.x,o.z)+1,o.z)?3.3:1}catch(e){return 1}},
+  d=hyp(P.x-p.x,P.z-p.z,(((()=>{try{return Hf(P.x,P.z)}catch(e){return P.y||0}})())+1-p.y)*.5)*sh(P);
  if(m.one){
   const ft=pteam(m.f);
-  if(ft!==NET.team&&d<r&&netCanHurt(m.f)){if(P.veh)dmgVeh(P.veh,99999);else{P.arm=0;hurt(99999,p.x,p.z)}}
+  if(ft!==NET.team&&d<r&&netCanHurt(m.f)&&!(m.one&&inShelter(P))){if(P.veh)dmgVeh(P.veh,99999);else{P.arm=0;hurt(99999,p.x,p.z)}}
   if(NET.host)for(const b of NET.bm.values()){const o=b.o;if(!o||o.dead||b.tm===ft)continue;const db=hyp(o.x-p.x,o.z-p.z)*sh(o);if(db<r){o.noDown=1;dmg(o,99999,{x:p.x,z:p.z,pid:m.f})}}
  }else{
-  if(d<r*.8&&netCanHurt(m.f))hurt((1-d/(r*.8))*95+5,p.x,p.z);
+  if(d<r*.8&&netCanHurt(m.f)&&!inShelter(P))hurt((1-d/(r*.8))*95+5,p.x,p.z);
   if(NET.host)for(const b of NET.bm.values()){const o=b.o;if(!o||o.dead)continue;const db=hyp(o.x-p.x,o.z-p.z)*sh(o);if(db<r)dmg(o,db<r*.5?999:(1-db/r)*260,{x:p.x,z:p.z,pid:m.f})}
  }
  if(D&&!D.dead&&D.p.distanceTo(p)<r*.5)killDrone('ДРОН УНИЧТОЖЕН')}
@@ -15133,7 +15164,7 @@ let _bcOn=-1,_bcSec='';
 setInterval(()=>{try{if(document.hidden)return;const on=!!(CFG.bc&&started&&!over)?1:0;if(_bcOn!==on){_bcOn=on;body.classList.toggle('bcam',!!on)}if(!on)return;const d=new Date(),z=n=>String(n).padStart(2,'0'),s=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());if(s!==_bcSec){_bcSec=s;const t=$('bcT');if(t)t.textContent=s}
  const u=$('bcU');if(u&&!u.dataset.s){let h=0;for(const ch of String((ACC&&ACC.nick)||NET.name||'X'))h=(h*31+ch.charCodeAt(0))%997;u.textContent=String(h%90+10);u.dataset.s=1}}catch(e){}},500);
 try{onlineInit()}catch(e){console.warn(e)}
-Object.assign(window.__MF,{AC,secScrub,acLog,netIn,acStrike,acBlocked,acBanPeer,acBanSelf,acBanRec,acBanGate,acBanList,acBanListAdd,acBanListHas,SEC,passHash,passCheck,accSessCheck,ownPassOk,accLockLeft,accLockFail,MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,modBanOf,modDevBanOf,modBanAny,modBanShow,DEV,devBan,devBanSave,devBanClear,devInit,devEnsureReady,devTrack,ownDevsOf,ownUnbanMut,hasOwnerCred,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
+Object.assign(window.__MF,{AC,secScrub,acLog,netIn,inHouse,inShelter,HGR,hCell,DR,launchDr,V,drStep,launchAirThreat,rmDr,Hf,dBoom:drBoom,areaDmg,acStrike,acBlocked,acBanPeer,acBanSelf,acBanRec,acBanGate,acBanList,acBanListAdd,acBanListHas,SEC,passHash,passCheck,accSessCheck,ownPassOk,accLockLeft,accLockFail,MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,modBanOf,modDevBanOf,modBanAny,modBanShow,DEV,devBan,devBanSave,devBanClear,devInit,devEnsureReady,devTrack,ownDevsOf,ownUnbanMut,hasOwnerCred,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
  TH,thSetup,thDispose,solHitLayer,sgNear,addSO,SGR,FX,FX_SP,fxStep,soldierLod,netAv,mkPost,updPost,openExt,HC,BL,AH,AS,gunAim,updAimHud,fireCenter,fireAt,updSyncVer,ECO,ecoSave,shopRender,shopClick,invAll,invOwned,invItems,invEquip,applyLook,casePool,openCase,CASE1,CASE2,GY,gyroEv,gyroSet,gyroSync,gyroRecenter,gyroNeedPerm,gyroBadge,gyroWhy,ONL,olTick,olBoot,olLive,olPaint,olCount,olLaunch,netPlayersNow,olSeen,olLbMerge,lbMyRow,HUB,presNames,brKnown:brKnown,brLoad,brRows,brSubmit,brMeRow,rateOpen,rateRender,rateSort,updGate,updGateProg,updFilesReady,uWaitFor,updCheck,ICE_SERVERS,peerOpts,netWhy,isHubCode,genHub,
  lucky,knifeLucky,LUCKY_ODDS,olGame,presBeat,onlineInit,netGunFix,APPVER});
 Object.defineProperties(window.__MF,{GD:{get:()=>GD,configurable:true},RC:{get:()=>RC,configurable:true},CFG:{get:()=>CFG,configurable:true},Q:{get:()=>Q,set:v=>{Q=v},configurable:true},dmgV:{get:()=>dmgV,set:v=>{dmgV=v},configurable:true},alive:{get:()=>alive,configurable:true},over:{get:()=>over,configurable:true},MODE:{get:()=>MODE,configurable:true},NET:{get:()=>NET,configurable:true},P:{get:()=>P,configurable:true},started:{get:()=>started,configurable:true},TUT:{get:()=>TUT,configurable:true}});
@@ -15386,7 +15417,8 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
 #fr .frNt{display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:#0006;padding:8px 10px}#menu #fr .frNt button.on{background:#4ade80;color:#06200e}
 #frNote{position:sticky;bottom:6px;align-self:center;background:#1d281d;border:1px solid #a9c35e66;padding:7px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}#frNote.on{opacity:1}
 #newsPop{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;background:#000b;padding:18px;animation:frFade .3s}@keyframes frFade{from{opacity:0}}
-#newsPop .np{width:min(460px,100%);background:radial-gradient(120% 80% at 50% 0,#3a3212,#111611 60%);border:1px solid #ffc83a55;border-radius:18px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 70px #000d;color:#fff;font:14px/1.5 system-ui,sans-serif}
+#newsPop .np{width:min(460px,100%);max-height:calc(100vh - 36px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(120% 80% at 50% 0,#3a3212,#111611 60%);border:1px solid #ffc83a55;border-radius:18px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 70px #000d;color:#fff;font:14px/1.5 system-ui,sans-serif}
+#newsPop .np button{flex:0 0 auto}
 #newsPop .np small{letter-spacing:.2em;color:#ffc83a;font-size:11px}#newsPop .np b{font:30px "Russo One",sans-serif;letter-spacing:.12em;color:#ffc83a;text-shadow:0 0 24px #ffc83a66}
 #newsPop button{border:0;border-radius:12px;padding:13px;font:18px "Russo One",sans-serif;letter-spacing:.12em;background:linear-gradient(180deg,#ffd84d,#f0a414);color:#1a1100;cursor:pointer}#newsPop button.sec{font:600 13px system-ui;background:#ffffff14;color:#fff;letter-spacing:0;padding:10px}
 `;document.head.appendChild(st);
@@ -15409,9 +15441,9 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);if(started&&GC.open)gcOpen(0);
   if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
  // новости обновления: запуск собственного Шахеда за 500 кредитов
- const showBootNews=()=>{try{const K='mfNews0300';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
-  ntfNow(411,'Обновление 0.30.0 — БЕЗОПАСНОСТЬ','Читы ловятся и банятся навсегда, прогресс и кредиты подписаны, подделать их из консоли больше нельзя.',1);
-  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.30.0</small><b>БЕЗОПАСНОСТЬ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Читер банится сразу</b>: подмена id, команды «от лица хоста», чужой кик, накрутка фрагов, невозможный урон и взрывы через всю карту — вечный бан с первого срабатывания, вылет из боя и запись в чёрный список.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Кредиты и предметы подписаны</b>: сохранение подписано ключом устройства, «впиши себе миллион» ловится за секунду — прогресс откатывается, а после третьей попытки устройство банится.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Бан не снимается сам</b>: экран «ЗАБАНЕН НАВСЕГДА» закрывает игру, а «Начать бой» и «По сети» отказывают. Снять может только владелец.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Без подделки ников</b>: корону 👑 и VIP по сети больше нельзя прислать себе — метку ставит только сам клиент.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Владелец с ключом</b>: когда читер пойман у хоста-владельца, бан сразу уходит в общий moderation.json и действует на всех устройствах.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
+ const showBootNews=()=>{try{const K='mfNews0310';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(411,'Обновление 0.31.0 — УКРЫТИЕ','В доме дроны тебя не видят: кружат рядом и уходят, а их бомбы и взрывы больше не наносят урон.',1);
+  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.31.0</small><b>УКРЫТИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Дом = укрытие</b>: внутри помещения дроны тебя не видят — не пикируют и не сбрасывают бомбы.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Облетают и уходят</b>: FPV кружат в 26 м, Шахед, Герань и ракета — в 64 м, через 15 секунд летят назад.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Взрывы не пробивают стены</b>: попадание дрона, сброс бомбардировщика и взрыв по сети не бьют укрытых — ни тебя, ни ботов.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Разведка слепнет</b>: спрятавшихся не подсвечивают, красные метки гаснут. Подсказка «Ты в укрытии». Артиллерия и пули работают как раньше.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены!':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();try{if(typeof promoPopOpen==='function')promoPopOpen(0)}catch(er){}}}catch(e){}};
  if(window.__BOOT_DONE)setTimeout(showBootNews,700);else addEventListener('mf-boot-done',()=>setTimeout(showBootNews,700),{once:true});
  setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000);
