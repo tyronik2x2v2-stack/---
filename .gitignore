@@ -4,3 +4,5 @@ android/app/build/
 android/app/src/main/assets/
 android/local.properties
 models-work/
+minifront-dev*.html
+cheats/
