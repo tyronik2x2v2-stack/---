@@ -1141,7 +1141,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.31.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.32.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5825,7 +5825,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.31.0';
+const APPVER='0.32.0';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -7535,7 +7535,16 @@ function drInt(q,dt){const gy=Hf(q.p.x,q.p.z);
 // Любой персонаж (игрок, бот, союзник, игрок по сети) внутри дома считается укрытым:
 // дроны теряют цель, кружат рядом с последним местом и через время уходят,
 // а весь урон от дронов и их сбросов по укрытым не проходит.
-function inShelter(o){try{return !!o&&inHouse(o.x,o.z)}catch(e){return false}}
+// верх дома: у многоэтажки roofY, у обычного дома y0+hh
+function roofTop(h){if(!h)return null;return h.roofY!=null?h.roofY:((h.y0||0)+(h.hh||3))}
+// дом, в котором персонаж реально находится (не на крыше и не под полом)
+function shelHouse(o){try{if(!o)return null;const h=inHouse(o.x,o.z);if(!h)return null;
+ const y=(o.y!=null?+o.y:(o.py!=null?+o.py:NaN));
+ if(!isFinite(y))return h;                            // нет высоты — считаем, что внутри
+ if(h.y0!=null&&y<h.y0-.9)return null;                 // ниже пола — это не «внутри»
+ if(y>roofTop(h)-.35)return null;                      // на крыше дроны видят
+ return h}catch(e){return null}}
+function inShelter(o){return !!shelHouse(o)}
 function isCharT(t){return !!t&&(t===P||t.hp!=null||t.dead!=null||t.type==='sol'||!!t.o)}
 const DRONE_SRC={dr:1,edr:1,drone:1,shahed:1,geran:1,missile:1};
 let SHEL_MSG=-99;
@@ -7544,7 +7553,9 @@ function gHf(x,z,fb){try{const v=Hf(x,z);return isFinite(v)?v:fb}catch(e){return
 function shelHint(){if(tG-(SHEL_MSG||-99)>7){SHEL_MSG=tG;try{msg('Ты в укрытии — дроны тебя не видят',2)}catch(e){}}}
 function drStep(dt){for(let i=DR.length-1;i>=0;i--){const q=DR[i];if(!q)continue;const t=q.tg;q.t+=dt;
  // цель спряталась в помещении — дрон её не видит, облетает и уходит
- if(t&&isCharT(t)&&inShelter(t)){
+ const hsT=(t&&isCharT(t))?shelHouse(t):null;
+ const hsQ=hsT?inHouse(q.p.x,q.p.z):null;                 // дрон, залетевший внутрь дома, цель видит
+ if(hsT&&!(hsQ&&q.p.y<roofTop(hsQ)-.35)){
   if(!q.shel){q.shel=1;q.shelT=0;q.sx=t.x;q.sz=t.z}
   if(q.sx==null||!isFinite(q.sx))q.sx=t.x;
   q.shelT=(q.shelT||0)+dt;
@@ -15164,7 +15175,7 @@ let _bcOn=-1,_bcSec='';
 setInterval(()=>{try{if(document.hidden)return;const on=!!(CFG.bc&&started&&!over)?1:0;if(_bcOn!==on){_bcOn=on;body.classList.toggle('bcam',!!on)}if(!on)return;const d=new Date(),z=n=>String(n).padStart(2,'0'),s=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());if(s!==_bcSec){_bcSec=s;const t=$('bcT');if(t)t.textContent=s}
  const u=$('bcU');if(u&&!u.dataset.s){let h=0;for(const ch of String((ACC&&ACC.nick)||NET.name||'X'))h=(h*31+ch.charCodeAt(0))%997;u.textContent=String(h%90+10);u.dataset.s=1}}catch(e){}},500);
 try{onlineInit()}catch(e){console.warn(e)}
-Object.assign(window.__MF,{AC,secScrub,acLog,netIn,inHouse,inShelter,HGR,hCell,DR,launchDr,V,drStep,launchAirThreat,rmDr,Hf,dBoom:drBoom,areaDmg,acStrike,acBlocked,acBanPeer,acBanSelf,acBanRec,acBanGate,acBanList,acBanListAdd,acBanListHas,SEC,passHash,passCheck,accSessCheck,ownPassOk,accLockLeft,accLockFail,MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,modBanOf,modDevBanOf,modBanAny,modBanShow,DEV,devBan,devBanSave,devBanClear,devInit,devEnsureReady,devTrack,ownDevsOf,ownUnbanMut,hasOwnerCred,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
+Object.assign(window.__MF,{AC,secScrub,acLog,netIn,inHouse,inShelter,shelHouse,HGR,hCell,DR,launchDr,V,drStep,launchAirThreat,rmDr,Hf,dBoom:drBoom,areaDmg,acStrike,acBlocked,acBanPeer,acBanSelf,acBanRec,acBanGate,acBanList,acBanListAdd,acBanListHas,SEC,passHash,passCheck,accSessCheck,ownPassOk,accLockLeft,accLockFail,MK,mkBootLocal,mkMyRead,mkMyPut,mkMyDel,mkIsMe,mkOpenTab,mkSetTab,mkLoad,mkSaveLocal,mkDraw,mkOpen,mkClose,mkSellPick,mkPrice,mkBuy,mkClaim,mkOff,mkMineAvail,mkMyRows,mkCode,mkNick,mkOn,mkDiag,mkTopic,mkPub,mkReadNtfy,TAB_MKT,MOD,modPoll,modApply,modBanOf,modDevBanOf,modBanAny,modBanShow,DEV,devBan,devBanSave,devBanClear,devInit,devEnsureReady,devTrack,ownDevsOf,ownUnbanMut,hasOwnerCred,netGate,isOwner,ownVerify,httpReq,edSel,edSize,UPD,ACC,updCheck,updAvail,updGo,updLater,updBanner,updRenderSet,updOlder,updPick,updFile,updDocs,updTryList,updAskAndroid,updAskIOS,accRegister,accLoginGo,accLogout,accPassport,accRestore,accApplyPassport,accPaint,accLoad,sha256,verCmp,
  TH,thSetup,thDispose,solHitLayer,sgNear,addSO,SGR,FX,FX_SP,fxStep,soldierLod,netAv,mkPost,updPost,openExt,HC,BL,AH,AS,gunAim,updAimHud,fireCenter,fireAt,updSyncVer,ECO,ecoSave,shopRender,shopClick,invAll,invOwned,invItems,invEquip,applyLook,casePool,openCase,CASE1,CASE2,GY,gyroEv,gyroSet,gyroSync,gyroRecenter,gyroNeedPerm,gyroBadge,gyroWhy,ONL,olTick,olBoot,olLive,olPaint,olCount,olLaunch,netPlayersNow,olSeen,olLbMerge,lbMyRow,HUB,presNames,brKnown:brKnown,brLoad,brRows,brSubmit,brMeRow,rateOpen,rateRender,rateSort,updGate,updGateProg,updFilesReady,uWaitFor,updCheck,ICE_SERVERS,peerOpts,netWhy,isHubCode,genHub,
  lucky,knifeLucky,LUCKY_ODDS,olGame,presBeat,onlineInit,netGunFix,APPVER});
 Object.defineProperties(window.__MF,{GD:{get:()=>GD,configurable:true},RC:{get:()=>RC,configurable:true},CFG:{get:()=>CFG,configurable:true},Q:{get:()=>Q,set:v=>{Q=v},configurable:true},dmgV:{get:()=>dmgV,set:v=>{dmgV=v},configurable:true},alive:{get:()=>alive,configurable:true},over:{get:()=>over,configurable:true},MODE:{get:()=>MODE,configurable:true},NET:{get:()=>NET,configurable:true},P:{get:()=>P,configurable:true},started:{get:()=>started,configurable:true},TUT:{get:()=>TUT,configurable:true}});
@@ -15441,9 +15452,9 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);if(started&&GC.open)gcOpen(0);
   if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
  // новости обновления: запуск собственного Шахеда за 500 кредитов
- const showBootNews=()=>{try{const K='mfNews0310';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
-  ntfNow(411,'Обновление 0.31.0 — УКРЫТИЕ','В доме дроны тебя не видят: кружат рядом и уходят, а их бомбы и взрывы больше не наносят урон.',1);
-  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.31.0</small><b>УКРЫТИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Дом = укрытие</b>: внутри помещения дроны тебя не видят — не пикируют и не сбрасывают бомбы.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Облетают и уходят</b>: FPV кружат в 26 м, Шахед, Герань и ракета — в 64 м, через 15 секунд летят назад.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Взрывы не пробивают стены</b>: попадание дрона, сброс бомбардировщика и взрыв по сети не бьют укрытых — ни тебя, ни ботов.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Разведка слепнет</b>: спрятавшихся не подсвечивают, красные метки гаснут. Подсказка «Ты в укрытии». Артиллерия и пули работают как раньше.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
+ const showBootNews=()=>{try{const K='mfNews0320';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(411,'Обновление 0.32.0 — УКРЫТИЕ 2.0','Укрытие теперь считается только внутри помещения: на крыше дроны снова видят, а залетевший в дом дрон стреляет как обычно.',1);
+  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.32.0</small><b>УКРЫТИЕ 2.0</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Укрытие = реально внутри</b>: считается только помещение между полом и крышей. Стоишь на крыше или на балконе снаружи — дроны тебя снова видят.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Дрон внутри дома стреляет</b>: если дрон всё-таки залетел в то же здание, стены его не слепят — укрытие не спасает.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Всё остальное как в 0.31.0</b>: облёт 26 м (FPV) и 64 м (Шахед, Герань, ракета), уход через 15 секунд, взрывы и сбросы не бьют укрытых, разведка их не подсвечивает.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены!':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();try{if(typeof promoPopOpen==='function')promoPopOpen(0)}catch(er){}}}catch(e){}};
  if(window.__BOOT_DONE)setTimeout(showBootNews,700);else addEventListener('mf-boot-done',()=>setTimeout(showBootNews,700),{once:true});
  setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000);
