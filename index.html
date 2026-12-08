@@ -257,6 +257,21 @@ body.lensd.mob #ui #bwp{display:grid!important}
 #padt .ptr{display:flex;gap:8px;pointer-events:auto}
 #padt button{border:0;border-radius:10px;padding:10px 20px;font:bold 14px ui-monospace,Menlo,monospace;letter-spacing:.1em;background:rgba(30,60,48,.92);color:#dfffef;box-shadow:0 0 0 1px #4fbd8c inset;cursor:pointer}
 #padt #padGo{background:linear-gradient(180deg,#3ddc8c,#1a9a5f);color:#04150d}
+#chlogBody{padding:4px 2px 30px;display:flex;flex-direction:column;gap:12px}
+#chlogBody .clV{border:1px solid #ffffff14;border-radius:14px;padding:12px 14px;background:linear-gradient(180deg,#0e1612cc,#080d0bdd)}
+#chlogBody .clV h3{margin:0 0 8px;font:700 15px "Russo One",sans-serif;letter-spacing:.08em;color:#a8ffcf}
+#chlogBody .clV h3 small{font:11px ui-monospace,monospace;color:#7fe0a8;opacity:.8;margin-left:8px;letter-spacing:.06em}
+#chlogBody .clV ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+#chlogBody .clV li{font:12.5px/1.45 system-ui,sans-serif;color:#d6e7dc}
+#chlogBody .clV li b{color:#ffe28a;font-weight:600}
+#ntfCard{display:flex;align-items:center;gap:12px;width:min(470px,100%);margin:10px 0 2px;padding:12px 14px;border-radius:14px;border:1px solid #ffc83a66;background:linear-gradient(120deg,#3a2f10ee,#171f14ee);box-shadow:0 0 0 1px #ffc83a22,0 10px 30px #0008;animation:ncPulse 2.6s ease-in-out infinite;cursor:pointer}
+@keyframes ncPulse{0%,100%{box-shadow:0 0 0 1px #ffc83a22,0 10px 30px #0008}50%{box-shadow:0 0 0 2px #ffc83a66,0 10px 34px #ffc83a22}}
+#ntfCard.on{display:none}
+#ntfCard .ncIco{font-size:26px;filter:drop-shadow(0 0 8px #ffc83a88)}
+#ntfCard .ncTx{flex:1;min-width:0}
+#ntfCard .ncTx b{display:block;font:700 14px "Russo One",sans-serif;letter-spacing:.06em;color:#ffe28a}
+#ntfCard .ncTx small{display:block;margin-top:3px;font:11px/1.3 system-ui,sans-serif;opacity:.8}
+#ntfCard .ncGo{flex:none;border:0;border-radius:10px;padding:11px 14px;font:700 12px "Russo One",sans-serif;letter-spacing:.08em;background:linear-gradient(180deg,#ffd84d,#f0a414);color:#1a1100;cursor:pointer}
 #setup{padding-bottom:90px}
 #setup .sec{margin:12px 0;padding:13px;border:1px solid #ffffff12;border-radius:16px;background:linear-gradient(180deg,#0e1612aa,#080d0bcc)}
 #setup .sec>small{display:block;font:11px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#8fd7b3;margin-bottom:10px;text-transform:uppercase}
@@ -535,6 +550,11 @@ body.lensd.mob #ui #bwp{display:grid!important}
 #menu #home .mnav button.accb{grid-column:1/3;display:flex;align-items:center;gap:8px;border-left-color:#4a86d8!important;background:#141d2ad9;color:#cfe0ff;font-size:15px}
 #menu #home .mnav button.accb small{margin-left:auto;font:11px/1.3 system-ui,sans-serif;letter-spacing:0;opacity:.62}
 #menu #home .mnav button#updBtn:not(.hot){background:#161a13d9!important;color:#cfd3c0!important;border-left-color:#5d6b4c!important;font-size:12px!important}#updBtn{grid-column:1/3;border-left-color:#e0a63a!important;background:#2a2113d9;color:#ffe6a8;font-size:14px;letter-spacing:.1em}
+#updAlarm{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:78;display:none;align-items:center;gap:10px;padding:9px 14px;border-radius:0 0 14px 14px;border:1px solid #ff5a3a66;border-top:0;background:linear-gradient(180deg,#3a120ccc,#180d0bdd);box-shadow:0 10px 26px #0009;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#ffd7c8}
+#updAlarm .uaDot{width:9px;height:9px;border-radius:50%;background:#ff5a3a;box-shadow:0 0 10px #ff5a3a;animation:uaBlink 1.4s infinite}
+@keyframes uaBlink{0%,100%{opacity:1}50%{opacity:.25}}
+#updAlarm b{font-weight:700;color:#ffb4a0}
+#updAlarm button{border:0;border-radius:9px;padding:7px 12px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;background:linear-gradient(180deg,#ffd84d,#f0a414);color:#1a1100;cursor:pointer}
 #updBn{position:absolute;left:50%;transform:translateX(-50%);bottom:max(34px,calc(env(safe-area-inset-bottom) + 26px));z-index:4;display:none;flex-direction:column;gap:3px;align-items:flex-start;
  background:#20180ae6;border-left:5px solid var(--wr);padding:9px 12px;width:min(440px,86vw);box-shadow:0 8px 30px #000a}
 #updBn b{font:14px "Russo One",sans-serif;letter-spacing:.06em;color:#ffdf8a}
@@ -1172,11 +1192,13 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="tray" class="t g"><button id="be" class="b">РЭБ</button><button id="bn" class="b">ПНВ</button><button id="bt" class="b">Тепло-<br>визор</button><button id="bo" class="b">Фонарь</button><button id="bsm" class="b">Дым</button><button id="bart" class="b">Арта</button><button id="bz" class="b">Сброс-<br>дрон</button><button id="bq" class="b">Отряд</button><button id="bsc2" class="b">Развед-<br>дрон</button><button id="bint" class="b">Перехват-<br>чик</button><button id="bsh" class="b">Шахед (1500 кр.)</button><button id="bband" class="b">Бинт</button><button id="ben" class="b">Энерг.</button><button id="bins" class="b">Осмотр</button><button id="bar" class="b">Авто-<br>бег</button></div><button id="bgl" class="b t g gv">ГП</button><button id="bchat" class="b" type="button" aria-label="Чат">💬</button><button id="binv" class="b">Рюк-<br>зак</button><button id="bmap" class="b">Карта</button><button id="bjp" class="b">ПРЫЖОК</button><div id="fst"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="fpv"><canvas id="fpvfx"></canvas><i id="oRs" style="left:16px;top:12px"></i><i id="oHd" style="left:50%;top:44px;transform:translateX(-50%)"></i><i id="oSt" style="left:16px;bottom:58px"></i><i id="oTh" style="right:16px;bottom:58px;text-align:right"></i><i id="oMd" style="left:50%;top:12px;transform:translateX(-50%)">ARMED · ACRO</i><i id="oBt" style="right:16px;top:12px;text-align:right"></i><i id="oSp" style="left:16px;top:40%"></i><i id="oHm" style="right:16px;top:40%;text-align:right"></i><i id="oTm" style="left:50%;bottom:14px;transform:translateX(-50%)"></i><i id="oAh"><b></b><u style="top:-90px" data-a="10"></u><u style="top:90px" data-a="-10"></u><u style="top:-180px" data-a="20"></u><u style="top:180px" data-a="-20"></u></i><i style="left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px">-+-</i><i id="oWn" style="left:50%;top:30%;transform:translateX(-50%)"></i><button id="bx" class="b t">ПОДРЫВ</button><button id="bl" class="b t">ВОЗВРАТ</button><button id="bzm" class="b t">ZOOM</button></div>
 </div>
+<div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.4</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.5</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
-<nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
+<div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
+<nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
 <div class="hlcol">
 <div id="promoBar" role="button" tabindex="0" aria-label="Акция в игре"><div class="pbh"><i>🔥 АКЦИЯ</i><span id="promoBarTmr"></span></div><b id="promoBarT"></b><small id="promoBarD"></small></div>
@@ -1288,6 +1310,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
  <div class="okey" id="ownKeyRow"><small id="ownKeyInfo">Статус владельца активен</small><button id="ownForget" type="button">ЗАБЫТЬ КЛЮЧ</button></div><div id="ownGhBox" class="arbody" style="display:none;margin-top:6px"><input id="ownGhIn" type="password" placeholder="github_pat_… (ключ GitHub для выдачи другим игрокам)" autocomplete="off"><button id="ownGhSave" type="button">ПОДКЛЮЧИТЬ</button></div>
 </div>
 </div></div>
+<div id="chlog" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>ЖУРНАЛ</h2></div><div id="chlogBody" class="chlogB"></div></div>
 <div id="upd" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Обновление игры</h2></div>
 <div id="updInfo"></div>
 <button id="updGoBtn" class="hero" style="display:none">ОБНОВИТЬ</button>
@@ -5860,7 +5883,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.36.4';
+const APPVER='0.36.5';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -8857,16 +8880,38 @@ function lensBlast(q,r){if(!CFG.bc||D||!started)return;const d=hyp(P.x-q.x,P.z-q
 // 0.25.0: протереть объектив (кнопка с ладонью появляется, когда камера грязная; на ПК — F, если рядом не с чем
 // взаимодействовать): перчатка в упор проходит по объективу двумя движениями и стирает грязь и капли, остаётся лёгкий развод
 const LW={on:0,t:0,lx:null,ly:null};
-function lensWipe(){if(!CFG.bc||LW.on||LDA<.04||D||P.veh||!started)return false;LW.on=1;LW.t=0;LW.lx=null;try{SND.cloth()}catch(e){}const h=$('wipeH');if(h)h.style.display='block';return true}
+// 0.36.5: при протирании объектива в кадре реальная рука в перчатке с тряпкой
+const WIPE3={g:null,built:0};
+function wipeBuild(){if(WIPE3.built||!gcam)return;const g=new T.Group();g.visible=false;g.rotation.y=PI;g.scale.setScalar(1.55);gcam.add(g);
+ const h=new Bld();
+ h.sph(.05,MAT.glove,0,0,0,1.05,.95,.85,12,10);                       // кулак
+ for(let i=0;i<4;i++){const o=(i-1.5)*.0205;                            // пальцы, прижатые к стеклу
+  h.box(.017,.030,.034,MAT.glove,o,.030,-.030,-.35,0,0);
+  h.box(.017,.020,.036,MAT.glove,o,.048,-.048,-.9,0,0)}
+ h.box(.020,.040,.026,MAT.glove,-.046,-.014,-.020,0,0,.7);             // большой палец
+ h.cyl(.034,.040,.05,MAT.glove,0,-.028,.030,'x',12);                   // обшлаг перчатки
+ h.limb(V(0,-.045,.045),V(0,-.34,.30),.048,.062,MAT.sleeve);           // предплечье
+ h.limb(V(0,-.34,.30),V(0,-.72,.52),.062,.078,MAT.sleeve);             // рукав
+ h.limb(V(0,-.052,.045),V(0,-.10,.085),.052,.056,MAT.tapeP);           // изолента на рукаве
+ h.box(.20,.155,.012,MAT.tarp,0,.012,-.062,-.12,0,.10);                // тряпка в кулаке
+ h.to(g);WIPE3.g=g;WIPE3.built=1}
+function wipeStep3d(px,py,W,H){wipeBuild();const g=WIPE3.g;if(!g||!gcam)return;g.visible=true;
+ const fovY=(gcam.fov||75)*PI/180,halfH=tan(fovY/2)*.36,halfW=halfH*(gcam.aspect||1);
+ g.position.set((px/W*2-1)*halfW,(1-py/H*2)*halfH,-.36);
+ const dx=(LW.lx!=null?px-LW.lx:0)/W,dy=(LW.ly!=null?py-LW.ly:0)/H;
+ g.rotation.set(clamp(dy*3,-.5,.5),PI+clamp(dx*2.2,-.6,.6),clamp(dx*2.6,-.5,.5),'YXZ')}
+function wipeHide3d(){if(WIPE3.g)WIPE3.g.visible=false}
+function lensWipe(){if(!CFG.bc||LW.on||LDA<.04||D||P.veh||!started)return false;try{wipeBuild()}catch(e){}LW.on=1;LW.t=0;LW.lx=null;try{SND.cloth()}catch(e){}const h=$('wipeH');if(h)h.style.display='block';return true}
 function lensWipeStep(dt){const c=$('lens'),h=$('wipeH');if(!c||!h)return;LW.t+=dt;const T0=.95,u=min(1,LW.t/T0),W=c.width,H=c.height,x=c.getContext('2d');
  const pass=u<.5?0:1,v=pass?(u-.5)*2:u*2,e=v*v*(3-2*v),px=pass?lerp(1.2,-.2,e)*W:lerp(-.2,1.2,e)*W,py=(pass?.74:.38)*H-sin(v*PI)*.08*H,R0=.33*H;
  x.save();x.globalCompositeOperation='destination-out';const step=max(8,R0*.25);
  if(LW.lx!=null&&LW.lp===pass){const dx=px-LW.lx,dy=py-LW.ly,n=max(1,Math.ceil(hyp(dx,dy)/step));for(let i=1;i<=n;i++){const qx=LW.lx+dx*i/n,qy=LW.ly+dy*i/n,g=x.createRadialGradient(qx,qy,0,qx,qy,R0);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(.7,'rgba(0,0,0,.7)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(qx,qy,R0,0,TAU);x.fill()}}
  x.restore();
  if(LW.lx!=null&&LW.lp===pass&&rn()<.5){x.fillStyle='rgba(90,72,52,.035)';x.beginPath();x.ellipse(px,py+R0*(rn()-.5),R0*.9,R0*.08,0,0,TAU);x.fill()}
+ wipeStep3d(px,py,W,H);
  LW.lx=px;LW.ly=py;LW.lp=pass;
  const hw=h.offsetWidth,hh=h.offsetHeight;h.style.transform='translate('+(px-hw/2)+'px,'+(py-hh*.35)+'px) rotate('+((pass?1:-1)*18+sin(v*PI)*8)+'deg)';h.style.opacity=String(min(1,sin(u*PI)*2.2));
- if(u>=1){LW.on=0;h.style.display='none';h.style.opacity='0';LDA=min(LDA,.1);LDT=max(LDT,2.5)}}
+ if(u>=1){LW.on=0;h.style.display='none';h.style.opacity='0';wipeHide3d();LDA=min(LDA,.1);LDT=max(LDT,2.5)}}
 function lensStep(dt){const c=$('lens');if(!c)return;if(LW.on)lensWipeStep(dt);cls(body,'lensd','lensd',CFG.bc&&!D&&LDA>.12&&!LW.on);if(!CFG.bc||D){if(LDA>0){LDA=0;c.style.opacity='0'}return}
  if(WXT==2&&!P.veh&&(LDT-=dt)<=0){LDT=.25+rn()*.6;lensDrop()}
  if(LDA>0){LDA=max(0,LDA-dt*.035);c.style.opacity=min(1,LDA*1.4).toFixed(3);if(LDA<=0){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height)}}}
@@ -13326,7 +13371,24 @@ function menu3dOff(){if(!M3.on)return;M3.on=0;if(M3.sz){removeEventListener('res
  if(M3.s){try{M3.s.clear()}catch(e){}M3.s=null}
  try{M3.r.dispose();M3.r.forceContextLoss()}catch(e){}M3.r=null;$('m3d').style.display='none'}
 // ================= MENU WIRING =================
-function homeExtras(){try{as32Check()}catch(e){}questsFresh();const r=dailyCheck();crBadge();try{if(typeof promoApply==='function')promoApply()}catch(e){}if(r)setTimeout(()=>{const e=$('daily');$('dtxt').textContent='Ежедневная награда: +'+r+' кр. · серия '+ECO.streak+' дн.';e.style.display='flex'},600)}
+// 0.36.5: карточка «включи уведомления» — важная, не прячется
+function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.classList.toggle('on',!!on);
+ if(!el._w){el._w=1;const go=()=>{try{aInit()}catch(e){}ntfPerm(true).then(ok=>{if(ok){el.classList.add('on');ntfNow(0,'Уведомления включены','Теперь ты узнаешь о приглашениях, ответах и обновлениях, даже когда игра закрыта.',1)}else msg('Разреши уведомления в настройках телефона — иначе они не придут',3)})};
+  el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
+// 0.36.5: журнал всех изменений — «память» игры о том, что делалось
+const CHANGELOG=[
+ ['0.36.5','обновления и рука',['Красный баннер «ВЫШЛО ОБНОВЛЕНИЕ» виден всем старым сборкам — в меню и в бою, плюс пуш и напоминание в бою.','Карточка «Включи уведомления» на главном экране — важная, с пульсацией, пока уведомления не включены.','При протирании объектива в кадре видно руку в перчатке с тряпкой: кулак, пальцы, обшлаг и рукав.','Журнал обновлений (этот экран) — вся история изменений внутри игры.']],
+ ['0.36.4','планшет, колесо, руки',['Планшет ПВО наводится на дрон: захват только в кадре, пуск только кнопкой «СТАРТ».','Колесо оружия по удержанию «Смена оружия» (N+Shift, колесо мыши) — компактное, не на весь экран.','Новая анимация доставания оружия; прицеливание больше не уводит ствол в бок.','Перчатки с пальцами вместо кубиков; свой звук выстрела у каждого ствола.','Экран подготовки: пресеты, крупные карточки карт, сводка выбора.']],
+ ['0.36.3','фикс джойстика',['Исправлено зависание при нажатии на джойстик (ошибка в шаге движения).','Страховка: ошибка кадра больше не морозит игру целиком.']],
+ ['0.36.2','планшет ПВО',['Перехватчик через планшет вместо ручного управления (V).','Исправлены руки у СВД, ПКП и СКС — ладони больше не висят в воздухе.','Шахед больше не фиолетовый: у воздушных целей свой материал, скины оружия их не красят.','Без прыжка с земли и без посадки в машину на ходу/в прыжке.','Фронт шире: больше бойцов, фланговые группы, техника по всей карте.','Новый фон меню: горящий город, прожекторы, трассеры, пожары.']],
+ ['0.36.1','быстрый запуск',['Текстуры кэшируются в IndexedDB — повторный запуск в разы быстрее.','Полоса загрузки показывает этап и настоящую версию игры.','Карты готовятся по требованию, а не все сразу.']],
+ ['0.36.0','техника и дроны',['Т-72 под управлением: гусеницы, башня за мышью, 125-мм с откатом.','Пилотируемые перехватчик и Шахед (1500 кр.).','Две военные карты, до 80 ботов, умный ИИ.']]
+];
+function chlogBuild(){const el=$('chlogBody');if(!el)return;
+ el.innerHTML=CHANGELOG.map(([v,tag,items])=>'<div class="clV"><h3>'+v+'<small>'+tag+'</small></h3><ul>'+items.map(i=>'<li>'+i+'</li>').join('')+'</ul></div>').join('')}
+function chlogOpen(){if(MENU_SCREENS.indexOf('chlog')<0)MENU_SCREENS.push('chlog');chlogBuild();scr(MENU_SCREENS.indexOf('chlog'))}
+try{const cb=$('chlogBtn');if(cb)cb.onclick=()=>chlogOpen()}catch(e){}
+function homeExtras(){try{ntfCard()}catch(e){}try{as32Check()}catch(e){}questsFresh();const r=dailyCheck();crBadge();try{if(typeof promoApply==='function')promoApply()}catch(e){}if(r)setTimeout(()=>{const e=$('daily');$('dtxt').textContent='Ежедневная награда: +'+r+' кр. · серия '+ECO.streak+' дн.';e.style.display='flex'},600)}
 $('dok').onclick=()=>$('daily').style.display='none';
 $('brgo').onclick=()=>{CFG.mi=7;saveCfg();start()};
 $('mShop').onclick=()=>{try{modPoll()}catch(e){}DON_NEED=0;shopRender();scr(4)};$('mProf').onclick=()=>{profRender();scr(5)};$('rate')&&($('rate').querySelector('.mback').onclick=()=>scr(0));
@@ -14808,7 +14870,13 @@ function updGate(){
  else if(!must&&GU.on){GU.on=0;g.classList.remove('on')}
 }
 function updGateProg(p,txt){const b=$('guBar'),s=$('guSt');if(b)b.style.width=clamp(p,0,1)*100+'%';if(s&&txt)s.textContent=txt}
+// 0.36.5: красный баннер сверху — виден всем старым сборкам и в меню, и в бою
+function updAlarm(){const el=$('updAlarm');if(!el)return;let show=false;try{show=updAvail()}catch(e){}
+ el.style.display=show?'flex':'none';if(!show)return;
+ const t=$('updAlarmT');if(t)t.textContent='ВЫШЛО ОБНОВЛЕНИЕ '+UPD.latest+' · У ТЕБЯ '+APPVER;
+ const b=$('updAlarmGo');if(b&&!b._w){b._w=1;b.onclick=()=>{try{updGo()}catch(e){}}}}
 function updBanner(){
+ try{updAlarm()}catch(e){}
  updGate();
  const e=$('updBn');if(!e)return;
  const show=updAvail();
@@ -15819,6 +15887,12 @@ function updMenuInit(){
   if(navigator.onLine)setTimeout(updCheck,55000);
   // 0.15.1: пока баннера нет — проверяем ещё, в том числе после возврата в меню
   setInterval(()=>{try{if(navigator.onLine&&!updAvail()&&(!UPD.checked||Date.now()-UPD.checked>120000))updCheck()}catch(e){}},120000);
+ // 0.36.5: проверка обновлений сразу после запуска и напоминание тем, кто не обновился
+ setTimeout(()=>{try{updCheck()}catch(e){}},6000);
+ setInterval(()=>{let st=false;try{st=updAvail()}catch(e){}if(!st)return;
+  try{if(typeof started!=='undefined'&&started&&!over)msg('Вышло обновление '+UPD.latest+' — обнови игру',4)}catch(e){}
+  try{ntfNow(431,'Обнови игру','Вышла версия '+UPD.latest+', у тебя '+APPVER+'. Обнови, чтобы играть с новыми возможностями.',1)}catch(e){}},180000);
+ addEventListener('visibilitychange',()=>{if(!document.hidden)try{updCheck()}catch(e){}});
 }
 
 // 0.22.26: акция за просмотр ролика (TikTok) удалена из игры полностью
@@ -16278,11 +16352,12 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);try{mambSet(!!on)}catch(e){}if(started&&GC.open)gcOpen(0);
   if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
  // новости обновления: запуск собственного Шахеда за 500 кредитов
- const showBootNews=()=>{try{const K='mfNews0364';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
-  ntfNow(414,'Обновление 0.36.4 — ПЛАНШЕТ, КОЛЕСО, ЗВУК','Текстуры кэшируются в памяти устройства, повторный запуск в разы быстрее. В шапке загрузки теперь настоящая версия игры. Плюс всё из 0.36: Т-72, перехватчик и Шахед под управлением, две военные карты, до 80 ботов.',1);
+ const showBootNews=()=>{try{const K='mfNews0365';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(415,'Обновление 0.36.5 — ОБНОВИСЬ, ВКЛЮЧИ УВЕДОМЛЕНИЯ','Включи уведомления — на главном экране теперь важная пульсирующая карточка. Если у тебя старая версия, сверху появится красный баннер: обновись, чтобы играть со всеми. При протирании объектива видно руку в перчатке с тряпкой. Плюс новый экран «ЧТО НОВОГО» — вся история изменений внутри игры.',1);
   const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.36.1</small><b>БЫСТРЫЙ ЗАПУСК</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Загрузка в разы быстрее</b>: готовые текстуры сохраняются на устройстве, повторный запуск не пересчитывает их заново.<br>• На экране загрузки видно, что именно готовится, и <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">настоящий номер версии</b> — раньше там висела старая 0.28.18.<br>• Карты больше не строятся все сразу на старте: нужная готовится при входе в бой.<br>• Всё из 0.36: <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Т-72</b> под управлением, ручной <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">перехватчик</b> и <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед за 1500</b>, две военные карты, до <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">80 ботов</b> и умный ИИ.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.36.0</small><b>ТЕХНИКА</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Т-72</b>: садись за рычаги — гусеницы, доворот на месте, башня за мышью, 125-мм с откатом и перезарядкой. Снаряд летит по-настоящему.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Перехватчик</b> теперь ведёт игрок: мышь — курс, ЛКМ — форсаж, таран вражеских дронов.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед</b> за 1500 кр. тоже под управлением: доведи его до цели и подорви ЛКМ.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Две карты</b>: «Горелый город» и «Пепелище» — новая земля, воронки, руины и сгоревшая техника.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">До 80 ботов</b> на карту и <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">умный ИИ</b>: упреждение по движущейся цели, уход с линии прицела, разворот на стрелка.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.35.0</small><b>ДВИЖЕНИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Руки оператора</b>: камера догоняет мышь с лагом и лёгким перебегом — резкий разворот больше не «приклеен» к прицелу.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Крен и вес</b>: в вираж камеру кренит, шаги качают корпус, приземление бьёт по камере и по оружию пружиной.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Оружие на пружинах</b>: ствол отстаёт, перебегает и успокаивается; в прицеле всё гаснет, чтобы не мешать стрельбе.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Смаз кадра</b>: при быстром повороте окрестность «плывёт» — как у бодикама в руке.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.34.0</small><b>ЗВУК</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Живое меню</b>: в главном меню теперь ветер, треск костра, далёкий бой и тихая минорная подложка — включается по первому касанию, гаснет в бою.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Осмотр оружия со звуком</b>: тряпка, ладонь по ствольной коробке, магазин, затвор, предохранитель — всё в такт анимации.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Настоящий «мопед» Шахеда</b>: двухтактный двигатель с неровными вспышками, слышно издалека, слышен заход в пикирование.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед наводится сам</b>: как «Перехватчик» — прицел задаёт цель, а если под ним пусто, сам берёт ближайшую к линии взгляда пехоту, технику или вражеский дрон в воздухе.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.33.0</small><b>НОЖ И ОРУЖИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Инерция как в Bodycam</b>: оружие отстаёт от поворота камеры и плавно догоняет — при резком развороте, приседе и беге ствол живёт отдельно от рук.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Новый нож</b>: замах → удар → проводка вместо рывка. Комбо чередует правый и левый удар, на бегу — колющий удар вперёд.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Патроны на месте</b>: в магазине снова показывается число, а не «?».<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Живое меню</b>: угольки, пыль, дым, приземный туман, прожекторы и тёплый свет костра + виньетка.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
   d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.36.2</small><b>ПЛАНШЕТ ПВО</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Перехватчик через планшет</b>: нажал «Перехватчик» — в руках планшет, на экране карта и чужой дрон; «СТАРТ» — пуск, дальше дрон ведёт автопилот. Клавиша V.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Руки и оружие</b>: ладони больше не висят в воздухе — СВД, ПКП и СКС держатся как надо.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед больше не фиолетовый</b>: скины оружия больше не перекрашивают корпус дронов.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Без прыжков</b> и без «бодикамовской» посадки в машину: только с места.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Фронт шире</b>: больше бойцов, фланговые группы и техника по всей карте — уже не перестрелка на пятачке.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Новый фон меню</b>: горящий город на горизонте, прожекторы, трассеры и пожары.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Анимации движения</b>: шаги бьют по камере, двойной подскок, наклон на бегу.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
   d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.36.4</small><b>НАВЕДИ И ЖМИ СТАРТ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Планшет ПВО</b>: его надо навести на дрон — цель берётся в захват только в кадре, и пуск идёт <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">только кнопкой «СТАРТ»</b>, а не тапом по экрану.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Колесо оружия</b>: держи «Смена оружия» (или N+Shift, или колесо мыши) — рядом с прицелом появляется компактное колесо, ведёшь мышью/пальцем и отпускаешь. Не на весь экран.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Доставание оружия</b>: ствол выносится снизу-справа, короткий мах и доводка в прицел.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Прицел больше не уводит ствол в бок</b>: инерция и покачивание гаснут при прицеливании.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Руки</b>: вместо кубиков — перчатки с пальцами, костяшками и большим пальцем.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Звук</b>: у каждого ствола свой выстрел (банк сэмпла + свой низ и хвост), ВСС и АС-32 всегда глушёные.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Экран подготовки</b>: пресеты (быстрый бой, мясорубка, тихо-ночь, только техника), крупные карточки карт и живая сводка выбора.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
+  d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.36.5</small><b>ВАЖНОЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Уведомления</b>: на главном экране пульсирующая карточка — включи, иначе приглашения в отряд, ответы и обновления ты увидишь только когда сам зайдёшь.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Обновления для всех</b>: если у тебя старая версия — сверху красный баннер «ВЫШЛО ОБНОВЛЕНИЕ», пуш и напоминание в бою. Обновляйся, чтобы играть с остальными.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Рука при протирании объектива</b>: теперь в кадре видно перчатку с тряпкой — кулак, пальцы, обшлаг и рукав.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Журнал</b>: кнопка «ЧТО НОВОГО» в меню — вся история изменений игры, чтобы ничего не потерялось.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить уведомления</button></div>';
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены!':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();try{if(typeof promoPopOpen==='function')promoPopOpen(0)}catch(er){}}}catch(e){}};
  if(window.__BOOT_DONE)setTimeout(showBootNews,700);else addEventListener('mf-boot-done',()=>setTimeout(showBootNews,700),{once:true});
  setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000);
