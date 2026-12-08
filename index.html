@@ -7744,7 +7744,7 @@ function react(o,dt,th){const dd=th?hyp(th.x-o.x,th.z-o.z):999;o.rt=(o.rt||0)-dt
  if(o.rc==1&&th){const ax=o.x-th.x,az=o.z-th.z,l=hyp(ax,az)||1;o.x+=ax/l*5.5*dt;o.z+=az/l*5.5*dt;o.yaw=atan2(ax,az)}
  else if(o.rc==3&&th){const l=dd||1,sg=o.sg=o.sg||(rn()<.5?1:-1);o.x+=-(th.z-o.z)/l*sg*4*dt;o.z+=(th.x-o.x)/l*sg*4*dt}
  if(o.rc==3&&!(o.jy>0))o.vy=6.5;o.vy-=20*dt;o.jy=max(0,o.jy+o.vy*dt);if(!o.jy&&o.vy<0)o.vy=0;return o.rc==1||o.rc==2}
-function esh(o,t,d,dm){if(o.mag!=null){o.mag--;if(o.mag<=0){o.rl=2+rn()*.9;o.aiT=min(o.aiT||0,.2);if(o.ally&&rn()<.25&&tG-(VO.r||-99)>18){VO.r=tG;say(pick(['Перезаряжаюсь!','Меняю магазин, прикройте!']),0,o)}else if(!o.ally&&rn()<.5)shout(o,['Перезарядка!','Пустой! Прикрой!','Меняю магазин!'])}}o.rk=1;o.zero=min(1,(o.zero||0)+.16);o.mzT=.06;heard(o,55,o.ally||MODE==7?EN:AL);o.arms.rotation.x-=.06;o.mz.getWorldPosition(V1);SND.far(V1.x,V1.y,V1.z,o.ally?1:0);
+function esh(o,t,d,dm){if(o.mag!=null){o.mag--;if(o.mag<=0){o.rl=2+rn()*.9;o.aiT=min(o.aiT||0,.2);if(o.ally&&rn()<.25&&tG-(VO.r||-99)>18){VO.r=tG;say(pick(['Перезаряжаюсь!','Меняю магазин, прикройте!']),0,o)}else if(!o.ally&&rn()<.5)shout(o,['Перезарядка!','Пустой! Прикрой!','Меняю магазин!'])}}o.rk=1;o.zero=min(1,(o.zero||0)+.16);o.mzT=.06;try{botMzFx(o)}catch(e){}heard(o,55,o.ally||MODE==7?EN:AL);o.arms.rotation.x-=.06;o.mz.getWorldPosition(V1);SND.far(V1.x,V1.y,V1.z,o.ally?1:0);
  let ph=o.ally?.3:max(.08,.5-d/160)*(t===P&&P.cr?.75:1)*(t===P&&D?.8:1)*DIF.acc;ph*=(.72+.48*(o.zero||0))*((o.tv||0)>4?.7:(o.tv||0)>1.5?.88:1.06);if(smokeBlock(o.x,o.z,t.x,t.z))ph*=.12;if(inTrench(t.x,t.z))ph*=((t===P&&P.cr)||(t!==P&&t.crv>.5))?.25:.6;const hit=rn()<ph,ty=t===P?Hf(P.x,P.z)+1.3+P.h:Hf(t.x,t.z)+1.2;
  const ld=t===P?clamp(d/560,0,.16):0;   // 0.36.0: ИИ берёт упреждение по скорости цели
  V2.set(t.x+(t===P?P.vx:0)*ld,ty,t.z+(t===P?P.vz:0)*ld);if(!hit)V2.add(V3.set(R()*2.4,R()*1.4,R()*2.4));
@@ -8390,13 +8390,24 @@ function stepPlayer(dt){const _lk=PAD.open?0:1,kx=_lk*((K.KeyD?1:0)-(K.KeyA?1:0)
 function groundHit(o,d,maxD){for(let t=1;t<maxD;t+=1.5){if(o.y+d.y*t<Hf(o.x+d.x*t,o.z+d.z*t)){let a=t-1.5,b=t;for(let k=0;k<6;k++){const m=(a+b)/2;if(o.y+d.y*m<Hf(o.x+d.x*m,o.z+d.z*m))b=m;else a=m}return b}}return -1}
 // 0.22.36: падение урона пули по дистанции — полный до 30 м, дальше линейно до 60% на 260+ м (дробь считается отдельно)
 function bFall(d){return d<=30?1:d>=260?.6:1-.4*(d-30)/230}
-function muzzle(){const gd=GD[CW];if(gd.am)fpAmShot(gd);gd.fh.rotation.z=rn()*TAU;gd.fh.scale.setScalar((.8+rn()*.5)*(WP.sup?.3:1));fl=.05;casing()}
+function muzzle(){const gd=GD[CW];if(gd.am)fpAmShot(gd);gd.fh.rotation.z=rn()*TAU;gd.fh.scale.setScalar((.95+rn()*.75)*(WP.sup?.3:1.25));gd.fh.scale.z*=.75+rn()*.9;fl=.05;casing();try{mzFx(gd)}catch(e){}}
+// 0.40.0: выстрел видно — искры из ствола, дым из дула, вспышка света по стенам и земле
+function mzFx(gd){const sup=WP.sup,pel=(WP.pel||1)>1;gcam.updateMatrixWorld();gd.fh.updateWorldMatrix(true,false);gd.fh.getWorldPosition(V4);V4.project(gcam);
+ const p=V(clamp(V4.x,-1,1),clamp(V4.y,-1,1),.5).unproject(cam).sub(cam.position).normalize(),pos=cam.position.clone().addScaledVector(p,.85),fw=V(GA.ndx||0,GA.ndy||0,.5).unproject(cam).sub(cam.position).normalize();
+ GA.mzP=pos;GA.mzR=rn();const sm=new T.Color(.62,.6,.56);
+ for(let i=0,n=sup?3:pel?3:2;i<n;i++)fxS(TX.smoke,sm,pos.clone().addScaledVector(fw,.1+rn()*.3),fw.clone().multiplyScalar(.6+rn()*1.3).add(V(R()*.3,.3+rn()*.35,R()*.3)),1.2+rn()*.9,.06,.5+rn()*.45,sup?.3:.2,0,-.12,1.4);
+ if(!sup){const fc=new T.Color(4,2.3,.9);for(let i=0,n=pel?6:3;i<n;i++)fxS(TX.flash||TX.fire,fc,pos.clone().addScaledVector(fw,.12),fw.clone().multiplyScalar(9+rn()*12).add(V(R()*2.5,R()*2.5,R()*2.5)),.05+rn()*.06,.05,.015,1,1,0,0)}}
+// у ботов: вспышка-спрайт, дымок и свет рядом с игроком
+function botMzFx(o){if(!o.mz)return;o.mz.getWorldPosition(V1);const d=hyp(V1.x-P.x,V1.z-P.z);if(d>140)return;
+ fxS(TX.flash||TX.fire,new T.Color(4,2.4,1),V1.clone(),V(0,0,0),.05,.28+rn()*.2,.45,1,1,0,0);
+ if(d<70)fxS(TX.smoke,new T.Color(.6,.58,.55),V1.clone(),V(R()*.4,.35,R()*.4),1+rn()*.6,.08,.55,.16,0,-.1,1.2);
+ if(exL&&d<45){exL.position.copy(V1);exL.intensity=max(exL.intensity,1.6)}}
 // 0.22.4: пуля уходит ровно в центр экрана — туда же, где прицел (раньше чуть в сторону от ствола)
 // 0.23.1: как в бодикаме — пуля летит по стволу: точка, куда ствол смотрит на экране (barrelAim), + разброс от бедра
 function barrelAim(gd){try{if(!gd||WP.melee){GA.ndx=GA.ndy=0;return}gd.g.updateMatrix();GUN.updateMatrix();const m=gd.g.matrix;V4.copy(gd.fh.position).applyMatrix4(m).applyMatrix4(GUN.matrix);V5.set(0,0,-1).applyQuaternion(gd.g.quaternion).applyQuaternion(GUN.quaternion).multiplyScalar(80).add(V4).applyMatrix4(gcam.projectionMatrix);if(isFinite(V5.x)&&isFinite(V5.y)){GA.ndx=clamp(V5.x,-.9,.9);GA.ndy=clamp(V5.y,-.9,.9)}}catch(e){GA.ndx=GA.ndy=0}}
 function aimNdc(){const sp=(WP.sp||.02)*(1-P.aimT*.85)*(P.cr?.8:1)*(P.move>.2?1.4:1)*.45;return{x:GA.ndx+R()*2*sp,y:GA.ndy+R()*2*sp}}
 function fire(){if(P.down||RAID.on&&!RAID.prepDone)return;if(WP.melee){if(!P.sprint&&!P.br)melee();return}if((P.obs||0)>.6||LW.on)return;if(P.rl>0||P.cd>0||P.sw>0||P.thr>0||P.sprint||D||P.veh||P.healT>0||P.br)return;if(P.mag<1){if(!P.dry){SND.dry();P.dry=1}reload();return}
- P.mag--;P.cd=WP.rt;P.shots++;SND.shot(CW,WP.sup);heard(P,WP.sup?22:85,EN);const kk=WP.kick*(P.cr?.75:1)*(P.aimT>.5?.8:1);P.pit=min(1.4,P.pit+kk*.55);P.yaw+=(sin(P.shots*.9+CW*1.7)*.55+R()*.45)*kk*.5;GA.rpv+=kk*9;GA.kzv+=WP.kick*7;GA.krv+=WP.kick*14;GA.hkv+=(R()*1.6+sin(P.shots*1.3)*.4)*WP.kick*22;if(CFG.bc){BC.krv+=(R()*.7+.25)*WP.kick*38;BC.pkv-=WP.kick*28;BC.jv-=WP.kick*6.5;BC.ywv+=R()*WP.kick*16}GA.fvy+=WP.kick*(1-P.aimT*.5)*7;GA.fvx+=R()*WP.kick*6;
+ P.mag--;P.cd=WP.rt;P.shots++;SND.shot(CW,WP.sup);heard(P,WP.sup?22:85,EN);const kk=WP.kick*(P.cr?.75:1)*(P.aimT>.5?.8:1);P.pit=min(1.4,P.pit+kk*.55);P.yaw+=(sin(P.shots*.9+CW*1.7)*.55+R()*.45)*kk*.5;GA.rpv+=kk*9;GA.kzv+=WP.kick*9.5;GA.krv+=WP.kick*18;GA.hkv+=(R()*1.6+sin(P.shots*1.3)*.4)*WP.kick*26;if(CFG.bc){BC.krv+=(R()*.7+.25)*WP.kick*38;BC.pkv-=WP.kick*28;BC.jv-=WP.kick*6.5;BC.ywv+=R()*WP.kick*16}GA.fvy+=WP.kick*(1-P.aimT*.5)*7;GA.fvx+=R()*WP.kick*6;
   const np=WP.pel||1;try{muzzle()}catch(e){frameErr(e)}
   if(np>1){const ca=(WP.sp||.05)*1.7,ts=Math.tan(cam.fov*PI/360);// 0.22.37: конус дроби — центр больше не «одна точка»
    for(let pi=0;pi<np;pi++){const an=rn()*PI*2,rr=Math.sqrt(rn())*ca;fireAt(innerWidth/2*(1+GA.ndx)+Math.cos(an)*rr/ts*innerHeight/2,innerHeight/2*(1-GA.ndy)+Math.sin(an)*rr/ts*innerHeight/2,pi)}}
@@ -8529,7 +8540,7 @@ function lightsStep(dt){const cx=D?D.p.x:P.x,cz=D?D.p.z:P.z,yw=cam.rotation.y,sx
  if(rd&&rd.shadowMap.autoUpdate)rd.shadowMap.autoUpdate=false;
  if(sx!==_sunX||sz!==_sunZ){_sunX=sx;_sunZ=sz;sun.target.position.set(sx,Hf(cx,cz),sz);sun.position.copy(sun.target.position).addScaledVector(SUND,150);if(rd)rd.shadowMap.needsUpdate=true}
  if(rd&&rd.shadowMap.enabled&&!rd.shadowMap.autoUpdate){_shdF=(_shdF+1)&1;if(!_shdF)rd.shadowMap.needsUpdate=true}
- if(mzL){mzL.intensity=fl>0?2.2:0;if(fl>0)mzL.position.copy(cam.position).addScaledVector(V1.set(0,0,-1).applyQuaternion(cam.quaternion),1.2)}if(gmzL){gmzL.intensity=fl>0&&!D?2.5:0;gmzL.position.set(.1,-.1,-.9).applyQuaternion(cam.quaternion)}
+ if(mzL){mzL.intensity=fl>0?(WP.sup?.5:(3+(GA.mzR||0)*2.5)*(NIGHT?1.6:1)):0;if(fl>0){if(GA.mzP)mzL.position.copy(GA.mzP);else mzL.position.copy(cam.position).addScaledVector(V1.set(0,0,-1).applyQuaternion(cam.quaternion),1.2);mzL.color.setRGB(1,.62+(GA.mzR||0)*.14,.3)}}if(gmzL){gmzL.intensity=fl>0&&!D?2.5:0;gmzL.position.set(.1,-.1,-.9).applyQuaternion(cam.quaternion)}
  if(exL)exL.intensity=max(0,exL.intensity-dt*16);TX.prop.rotation+=dt*40;
  if(DPROPS.length)for(let i=DPROPS.length-1;i>=0;i--){const d=DPROPS[i];   // винты крутятся
   if(!d.own.parent){if((d.gone=(d.gone||0)+1)>90)DPROPS.splice(i,1);continue}
