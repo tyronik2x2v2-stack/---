@@ -1223,7 +1223,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.38.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.39.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5912,7 +5912,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.38.0';
+const APPVER='0.39.0';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -6020,9 +6020,35 @@ const FLAG_SVG={ru:'<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-ru" v
 for(const k of ['ru','ua']){try{const im=new Image();im.onload=()=>{try{const x=FLAGTEX[k].image.getContext('2d');x.clearRect(0,0,96,64);x.drawImage(im,0,0,96,64);x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=2;x.strokeRect(1,1,94,62);FLAGTEX[k].needsUpdate=true}catch(e){}};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(FLAG_SVG[k])}catch(e){}}
 function glbBuf(b64){const s=atob(b64),n=s.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=s.charCodeAt(i);return u.buffer}
 const GLB_PROG={done:0,total:18,cur:'',onStep:null};
+// 0.39.0: чёткие модели — у встроенных текстур 256–1024 px и не было анизотропной фильтрации,
+// поэтому под углом форма, оружие и техника «мылились». Теперь: анизотропия ×16 (ограничит сам GPU),
+// повышение резкости цветовых карт (unsharp mask) и ×2 с резкостью для оружия от первого лица.
+const TEXCR=new WeakSet();
+function texSharpen(tex,up,amt){ try{ const im=tex&&tex.image; if(!im||TEXCR.has(tex))return; TEXCR.add(tex);
+  const w0=im.width|0,h0=im.height|0; if(w0<16||h0<16||w0>2048||h0>2048)return;
+  const k=up?2:1,w=w0*k,h=h0*k,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const x=cv.getContext('2d');if(!x)return;x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high'}catch(e){}x.drawImage(im,0,0,w,h);
+  const d=x.getImageData(0,0,w,h),s=d.data,o=new Uint8ClampedArray(s.length),W4=w*4;
+  for(let yy=0;yy<h;yy++){const ym=(yy?yy-1:0)*W4,y0=yy*W4,yp=(yy<h-1?yy+1:yy)*W4;
+   for(let xx=0;xx<w;xx++){const xm=(xx?xx-1:0)*4,x0=xx*4,xp=(xx<w-1?xx+1:xx)*4;
+    for(let ch=0;ch<3;ch++){const cc=s[y0+x0+ch];
+     const bl=(s[ym+xm+ch]+s[ym+xp+ch]+s[yp+xm+ch]+s[yp+xp+ch]+2*(s[ym+x0+ch]+s[yp+x0+ch]+s[y0+xm+ch]+s[y0+xp+ch])+4*cc)/16;
+     o[y0+x0+ch]=cc+(cc-bl)*amt}
+    o[y0+x0+3]=s[y0+x0+3]}}
+  d.data.set(o);x.putImageData(d,0,0);tex.image=cv;tex.needsUpdate=true;
+ }catch(e){console.warn('tex sharpen',e)} }
+function glbCrisp(key,root){ try{ let lowQ=false;try{lowQ=CFG.q===0}catch(e){}
+  const fp=key[0]==='f'||key==='gun',up=fp&&!lowQ;
+  root.traverse(m=>{ if(!m.isMesh)return; const L=Array.isArray(m.material)?m.material:[m.material];
+   for(const mt of L){ if(!mt)continue;
+    for(const nm of['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap','specularMap']){const t=mt[nm];if(!t)continue;t.anisotropy=16;t.minFilter=window.THREE.LinearMipmapLinearFilter;t.magFilter=window.THREE.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true}
+    if(mt.map)texSharpen(mt.map,up&&((mt.map.image&&mt.map.image.width)|0)<=512,fp?0.85:0.6);
+    if(mt.normalMap&&mt.normalScale)mt.normalScale.multiplyScalar(1.15);
+    mt.needsUpdate=true } });
+ }catch(e){console.warn('glb crisp',key,e)} }
 function glbBoot(){ try{ if(!window.THREE.GLTFLoader||!window.THREE.SkeletonUtils){console.warn('glb: загрузчик не встроился');GLBR={};GLB_PROG.done=GLB_PROG.total;return}
   const ld=new window.THREE.GLTFLoader(), out={}, done={n:0}; try{ if(window.MeshoptDecoder&&ld.setMeshoptDecoder)ld.setMeshoptDecoder(window.MeshoptDecoder) }catch(e){} const fin=(key)=>{ ++done.n; GLB_PROG.done=done.n; GLB_PROG.cur=key||''; if(done.n>=18)GLBR=out; if(GLB_PROG.onStep)try{GLB_PROG.onStep(done.n,18,key)}catch(e){} }; try{ if(window.MFMO&&window.MOCAP_J)MFMO.load(MOCAP_J) }catch(e){ console.warn('mocap load',e) }
-  const load=(key)=>{ try{ ld.parse(glbBuf(GLB_B64[key]),'',g=>{ try{g.scene.updateMatrixWorld(true);if(key[0]==='f'){out[key]={src:g.scene,anims:g.animations}}else if(key[0]==='v'){out[key]={src:g.scene}}else if(key==='gun'){out.gun={src:g.scene}}else{let M=null;try{M=window.MFMO?MFMO.prep(g.scene):null}catch(e){console.warn('mocap prep',key,e)}out[key]={src:g.scene,P:prepTemplate(window.THREE,g.scene),M}}}catch(e){console.warn('glb prep',key,e)} fin(key) },e=>{console.warn('glb parse',key,e); fin(key)}) }catch(e){console.warn('glb parse',key,e); fin(key) } };
+  const load=(key)=>{ try{ ld.parse(glbBuf(GLB_B64[key]),'',g=>{ try{g.scene.updateMatrixWorld(true);glbCrisp(key,g.scene);if(key[0]==='f'){out[key]={src:g.scene,anims:g.animations}}else if(key[0]==='v'){out[key]={src:g.scene}}else if(key==='gun'){out.gun={src:g.scene}}else{let M=null;try{M=window.MFMO?MFMO.prep(g.scene):null}catch(e){console.warn('mocap prep',key,e)}out[key]={src:g.scene,P:prepTemplate(window.THREE,g.scene),M}}}catch(e){console.warn('glb prep',key,e)} fin(key) },e=>{console.warn('glb parse',key,e); fin(key)}) }catch(e){console.warn('glb parse',key,e); fin(key) } };
   load('ua'); load('ru'); load('bs'); load('gun'); load('fak'); load('fsg'); load('fsvd'); load('fpkp'); load('fsks'); load('fvit'); load('fkn0'); load('fkn1'); load('fkn2'); load('fkn3'); load('fkn5'); load('fkn6'); load('vt72'); load('vbmp'); 
  }catch(e){console.warn('glb boot',e);GLBR=GLBR||{}} }
 glbBoot();
@@ -8448,7 +8474,7 @@ function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b
  {const _o={px,py,pz,rx,ry,rz};wAnim(gd,_o);({px,py,pz,rx,ry,rz}=_o)}pz+=GA.kz;rx+=GA.kr;py+=GA.kz*.2;{const fa=1-a*.55;ry+=-GA.fx*fa;rx+=GA.fy*fa;px+=-GA.fx*.09*fa;py+=GA.fy*.07*fa;rz+=-GA.fx*.6*fa}
  if(gd.am)fpAmStep(gd,dt);hhGunStep(dt,a);px+=HH.gx;py+=HH.gy;pz+=HH.gz;rx+=HH.grx;ry+=HH.gry;rz+=HH.grz;gd.g.position.set(px,py,pz);gd.g.rotation.set(rx,ry,rz);if(WP.melee&&kUsesClips(gd)){kAnimStep(gd,dt);bflyStep(gd)}else KA.cw=-1;try{const kd=GD[KNIFE_I];if(kd)kArmsStep(kd)}catch(e){if(!window.__kaw){window.__kaw=1;console.warn('knife arms',e)}}barrelAim(gd);gd.fh.visible=fl>0&&!D;
  const scoped=!!WP.scope&&a>.93&&!D;body.classList.toggle('sco',scoped);GUN.visible=!D&&!scoped&&!P.veh&&!P.br&&!(RAID.on&&!RAID.ldDone);body.classList.toggle('aimc',a>.5||P.sprint);body.classList.toggle('aim',!!P.aim&&!D);
- cam.fov=damp(cam.fov,(D&&!D.dead)?(D.type=='scout'?(K.zoom?18:62):D.type=='bomb'?80:100):P.veh?(P.vcam?70+min(8,abs(P.veh.spd)*.3):max(78,CFG.fov+4)+min(9,abs(P.veh.spd)*.34)):lerp(CFG.fov+P.spT*6+(CFG.bc?13:0),WP.zm*CFG.fov/75,a),14,dt);cam.updateProjectionMatrix();gcam.fov=lerp(62,WP.gz,a);gcam.updateProjectionMatrix();gcam.quaternion.copy(cam.quaternion)}
+ cam.fov=damp(cam.fov,(D&&!D.dead)?(D.type=='scout'?(K.zoom?18:62):D.type=='bomb'?80:100):P.veh?(P.vcam?70+min(8,abs(P.veh.spd)*.3):max(78,CFG.fov+4)+min(9,abs(P.veh.spd)*.34)):lerp(CFG.fov+P.spT*6+(CFG.bc?22:0),WP.zm*CFG.fov/75,a),14,dt);cam.updateProjectionMatrix();gcam.fov=lerp(62,WP.gz,a);gcam.updateProjectionMatrix();gcam.quaternion.copy(cam.quaternion)}
 function throwGr(tp){if(P.down||RAID.on&&!RAID.prepDone)return;const sm=tp=='smk';if(D||P.veh||P.br||(sm?P.smk:P.gr)<1||P.thr>0||P.sw>0||P.rl>0||P.healT>0||over)return;if(sm)P.smk--;else P.gr--;P.gtype=sm?1:0;P.thr=.8;P.thrDone=0;P.aim=0;SND.pin();if(TUT.on&&!sm)TUT.gr=1}
 function spawnGrenade(){if(CFG.bc&&!D&&!P.veh){BC.ywv-=1.8;BC.krv+=2.1;BC.pkv-=1.4}const m=new T.Group();(P.gtype?TPL.smk:TPL.gren).forEach(p=>{const q=new T.Mesh(p.geo,p.mat);q.castShadow=Q>0;m.add(q)});m.scale.setScalar(1.3);const fw=V1.set(0,0,-1).applyQuaternion(cam.quaternion);
  m.position.copy(cam.position).addScaledVector(fw,.5).add(V2.set(cos(P.yaw)*.22,-.12,-sin(P.yaw)*.22));sc.add(m);GRN.push({m,p:m.position,v:fw.clone().multiplyScalar(15).add(V2.set(P.vx,3.5,P.vz)),t:P.gtype?1.6:3.2,smk:P.gtype,av:V(R()*12,R()*12,R()*12)});SND.cloth()}
@@ -8556,11 +8582,15 @@ const POSTF=`uniform sampler2D tD;uniform float uT;uniform float uFp;uniform flo
 varying vec2 vUv;
 float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 uv=vUv;vec2 c=uv-0.5;
- if(uBc>0.0){float r2=dot(c,c);uv=0.5+c*(1.0+uBc*0.42*r2)/(1.0+uBc*0.21);}
+ // 0.39.0: объектив нагрудной камеры — сильный «рыбий глаз», края уходят за кадр в тёмный корпус
+ float hob=0.0,hr=0.0;
+ if(uBc>0.0){vec2 cn=c*vec2(uRes.x/uRes.y,1.0);float r2=dot(cn,cn)/(0.25*uRes.x*uRes.x/(uRes.y*uRes.y)+0.25);hr=r2;
+  uv=0.5+c*mix(1.0,(1.0+0.24*r2+0.10*r2*r2)*0.925,uBc);
+  vec2 q=abs(uv-0.5)*2.0;hob=pow(pow(q.x,5.0)+pow(q.y,5.0),0.2)-1.0;uv=clamp(uv,0.0005,0.9995);}
  if(uFp>0.0){float r2=dot(c,c);uv=0.5+c*(1.0+uFp*0.32*r2)/(1.0+uFp*0.16);float bad=1.0-uSig;float ln=floor(uv.y*220.0);float j=(rnd(vec2(ln,floor(uT*30.0)))-0.5)*bad*bad*0.08*step(0.75-bad*0.6,rnd(vec2(floor(uT*14.0),ln*0.13)));uv.x+=j*uFp;}
- float ca=(uHit*0.006)*uFx+uFp*0.0035+uBc*0.0028*dot(c,c)*4.0;
+ float ca=(uHit*0.006)*uFx+uFp*0.0035+uBc*0.0065*hr;
  vec3 col;if(ca>0.0002){vec2 dir=c*ca*2.0;col=vec3(texture2D(tD,uv+dir).r,texture2D(tD,uv).g,texture2D(tD,uv-dir).b);}else col=texture2D(tD,uv).rgb;
- if(uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0)col=vec3(0.0);
+ if(uBc<0.001&&(uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0))col=vec3(0.0);
  // 0.35.0: смаз кадра — окрестность «плывёт» при быстром повороте, как у бодикама в руке
  if(uMb>0.003){vec2 mv=uMv*uMb*0.026;vec3 ac=col;float ws=1.0;
   for(int i=1;i<6;i++){float f=float(i)*0.2;ac+=texture2D(tD,clamp(uv-mv*f,0.001,0.999)).rgb*(1.0-f*0.72);ws+=1.0-f*0.72;}
@@ -8601,6 +8631,14 @@ void main(){vec2 uv=vUv;vec2 c=uv-0.5;
   float L2=dot(col*0.6+bb*0.1,vec3(0.3,0.59,0.11));float bl=max(0.0,dot(bb*0.25,vec3(0.333))-0.7)*2.0;L2=pow(clamp(L2*1.6,0.0,1.0),0.8)+bl;
   vec3 nv=uNvc*L2+uNvc*0.03;nv+=(rnd(uv*uRes+uT*13.0)-0.5)*0.12;float tube=smoothstep(1.32,0.92,length(c*2.0));col=mix(col,nv*tube,uNv);}
  if(uTh>0.0){float L3=dot(col,vec3(0.3,0.59,0.11));vec3 th=vec3(pow(clamp(L3*1.25,0.0,1.0),1.5));th+=(rnd(uv*uRes*0.7+uT)-0.5)*0.05;col=mix(col,th,uTh);}
+ // 0.39.0: как на записи с бодикама — пересвет неба и окон, засвет и тёмный корпус объектива по краю
+ if(uBc>0.001){float ll=dot(col,vec3(0.299,0.587,0.114));
+  col=mix(col,vec3(1.0,0.99,0.97),smoothstep(0.62,0.98,ll)*0.55*uBc);
+  col=mix(col,col*col*1.25,0.18*uBc);
+  vec3 flr=vec3(1.0,0.48,0.12);
+  col+=flr*pow(clamp(hr,0.0,1.4),3.0)*0.10*(0.4+ll)*uBc;
+  float rim=exp(-abs(hob+0.012)*55.0);col+=flr*rim*(0.35+ll*0.9)*0.55*uBc+vec3(0.25,0.35,1.0)*exp(-abs(hob-0.02)*70.0)*0.12*uBc;
+  float hs=smoothstep(-0.015,0.05,hob);col=mix(col,vec3(0.012,0.010,0.009)+flr*rim*0.08,hs*uBc);}
  gl_FragColor=vec4(col,1.0);}`;
 function mkPost(){try{const w2=rd.capabilities.isWebGL2,o={minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,encoding:T.sRGBEncoding};let rt;
  if(w2&&Q>0&&T.WebGLMultisampleRenderTarget){rt=new T.WebGLMultisampleRenderTarget(4,4,o);rt.samples=Q>1?4:2}else rt=new T.WebGLRenderTarget(4,4,o);
@@ -13619,6 +13657,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.39.0','объектив бодикама и чёткие модели',['Камера как на настоящей записи с бодикама: сильный «рыбий глаз», края кадра уходят в тёмный корпус объектива, по краю — оранжевый засвет линзы, сильнее радужные края.','Небо и окна пересвечены, как у маленькой камеры; угол обзора шире.','Модели солдат, оружия и техники чётче: анизотропная фильтрация текстур, повышение резкости, у оружия от первого лица — текстуры ×2.']],
  ['0.38.0','реализм как в Bodycam',['Киногрейд: мягкость к краям объектива (как у настоящей камеры), киношный контраст, холодные тени и тёплые света, зерно по светам и теням, усиленная виньетка.','Пылинки в воздухе вокруг игрока — ловят свет, кадр перестаёт быть «стерильным».','Рельеф текстур усилен (нормали +12%) — кирпич, бетон и форма читаются объёмнее.','Отключается в настройках: «Киногрейд (реализм)».']],
  ['0.37.0','руки и скорость',['Рукава в кадре теперь того же камуфляжа, что и форма модели, а перчатка — того же тёмного цвета: руки больше не «чужие».','Профиль устройства: игра сама распознаёт слабый Android, iPhone или мощный телефон и с первого запуска ставит подходящее качество.','Адаптивное качество: если кадры падают ниже 27 — игра сама снижает разрешение, потом тени, потом ограничивает до 30 FPS; когда отпускает — возвращает обратно.','Меню на слабых устройствах крутится реже — телефон не греется в меню.','Включён индикатор «АВТО» и уровень понижения в счётчике FPS.']],
  ['0.36.9','оружие — фикс',['Вторая скрытая ошибка: в расчёте рук «a» использовалась до объявления — из-за неё оружие замирало ровно по центру экрана (казалось, что всегда в прицеле), не переключалось и не стреляло.','Выстрел и вспышка обёрнуты в предохранители: даже при сбое внутри отдачи пуля всё равно уходит в цель.','Красный баннер и напоминание об обновлении больше не мешают бою.']],
