@@ -12262,9 +12262,6 @@ function rmmHtml(){const go=RMM.go,t=RTIER[RSV.tier|0]||RTIER[0];return '<div id
  +'<div class="rmxSq" id="rmmSq"></div>'
  +'<div class="rmxFoot"><button data-a="inv">👥 ПОЗВАТЬ ДРУЗЕЙ</button><button data-a="rinfo">ⓘ ПРАВИЛА РЕЙДА</button>'
  +'<div class="rmxTips"><b>СОВЕТ</b><span id="rmmTip"></span></div></div></div>'}
-function rmmHtml(){const go=RMM.go;return '<div id="rmmBox" class="rmx'+(go?' go':'')+'"><div class="rmxHead"><div class="radar"><i class="sw"></i><i class="rg"></i><i class="rg r2"></i><div id="rmmDots"></div></div>'+
- '<div class="rmxInfo"><b class="rmxT">'+(go?'МАТЧ НАЙДЕН!':'ПОИСК ИГРОКОВ<em class="dts"><u>.</u><u>.</u><u>.</u></em>')+'</b><div class="rmxS"><span id="rmmTm">0:00</span><span>Найдено <b id="rmmN">1</b> / 15</span></div><div class="rmxBar"><i id="rmmBar"></i></div><small id="rmmSt"></small></div>'+
- '<div class="rmxBtns">'+(go?'':(isOwner()?'<button class="rdOwn" data-a="now">👑 ЗАПУСТИТЬ СЕЙЧАС</button>':'')+'<button class="rmxX" data-a="cancel">✕ ОТМЕНА</button>')+'</div></div><div class="rmxSq" id="rmmSq"></div></div>'}
 function rmmNow(){const L=rmmList();if(L.length<=1){rmmStop();CFG.mi=7;saveCfg();start();return}rmmGo(L.slice(0,15))}
 function rmmGo(L){if(RMM.go)return;RMM.go=1;const d={k:'go',code:genCode(),seed:(Math.random()*2e9)|0,ids:L.map(x=>x.i),h:RMM.id};rmmPub(d);rmmLaunch(d)}
 function rmmLaunch(d){clearInterval(RMM.bT);clearInterval(RMM.uT);clearInterval(RMM.pT);RMM.pT=0;if(RMM.ws){try{RMM.ws.close()}catch(e){}RMM.ws=null}RMM.st='Соединяемся с хостом…';const e=$('rmmBox');if(e){e.outerHTML=rmmHtml();RMM.sig='';rmmUpd()}
