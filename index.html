@@ -1223,7 +1223,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.8</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.9</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5912,7 +5912,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.36.8';
+const APPVER='0.36.9';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -8304,7 +8304,7 @@ function stepPlayer(dt){const _lk=PAD.open?0:1,kx=_lk*((K.KeyD?1:0)-(K.KeyA?1:0)
   const shP=run?(sin(GA.bob*2)*.0065+sin(tG*21)*.0038+sin(tG*37)*.0022):0,shY=run?(sin(GA.bob)*.008+sin(tG*17)*.0028):0;
   const gaitR=sin(GA.bob)*.013*mv1*(1-P.aimT*.72)*(P.sprint?1.4:1),gaitY=sin(GA.bob)*.0075*mv1*(1-P.aimT*.75);
   cam.rotation.set(BC.p+HH.pit+GA.rp+GA.swp+(GA.impP||0)*.006+P.sprint*.012+by*.42+shP+microP+brCam+BC.runP-BC.acc-BC.pk*.055,BC.y+HH.yaw+GA.swy+shY+microY+gaitY+BC.yw*.04,GA.roll*2.1+HH.roll-BC.ry*.62+BC.kr*1.15+bx*.42+gaitR+microR+(GA.impR||0)*.005-BC.lat*.018-(P.ln||0)*.26,'YXZ')}
- else{BC.on=0;cam.rotation.set(P.pit+HH.pit*.55+GA.rp+GA.swp+(GA.impP||0)*.008+P.sprint*.014,P.yaw+HH.yaw*.55+GA.swy,GA.roll+HH.roll*.55+(GA.impR||0)*.006-(P.ln||0)*.26,'YXZ')}cam.updateMatrixWorld();if(F&&!PAD.open)fire();
+ else{BC.on=0;cam.rotation.set(P.pit+HH.pit*.55+GA.rp+GA.swp+(GA.impP||0)*.008+P.sprint*.014,P.yaw+HH.yaw*.55+GA.swy,GA.roll+HH.roll*.55+(GA.impR||0)*.006-(P.ln||0)*.26,'YXZ')}cam.updateMatrixWorld();if(F&&!PAD.open){try{fire()}catch(e){frameErr(e)}}
  for(let i=PICK.length-1;i>=0;i--){const k=PICK[i];if(hyp(P.x-k.x,P.z-k.z)<1.6){if(k.med){P.med=min(5,P.med+1);msg('+1 аптечка',1.2)}else{P.res+=30;msg('+30 патронов',1.2)}sc.remove(k.m);PICK.splice(i,1);SND.pick()}}
  if((GA.brA-=dt)<=0){const per=lerp(4.2,1.1,P.ex);GA.brA=per;if(P.ex>.15&&!P.hold)SND.winded(P.ex,per)}
  if(P.hp<35&&(GA.hbA-=dt)<=0){GA.hbA=lerp(.55,.9,P.hp/35);SND.heart()}hHint=null;}
@@ -8318,7 +8318,7 @@ function barrelAim(gd){try{if(!gd||WP.melee){GA.ndx=GA.ndy=0;return}gd.g.updateM
 function aimNdc(){const sp=(WP.sp||.02)*(1-P.aimT*.85)*(P.cr?.8:1)*(P.move>.2?1.4:1)*.45;return{x:GA.ndx+R()*2*sp,y:GA.ndy+R()*2*sp}}
 function fire(){if(P.down||RAID.on&&!RAID.prepDone)return;if(WP.melee){if(!P.sprint&&!P.br)melee();return}if((P.obs||0)>.6||LW.on)return;if(P.rl>0||P.cd>0||P.sw>0||P.thr>0||P.sprint||D||P.veh||P.healT>0||P.br)return;if(P.mag<1){if(!P.dry){SND.dry();P.dry=1}reload();return}
  P.mag--;P.cd=WP.rt;P.shots++;SND.shot(CW,WP.sup);heard(P,WP.sup?22:85,EN);const kk=WP.kick*(P.cr?.75:1)*(P.aimT>.5?.8:1);P.pit=min(1.4,P.pit+kk*.55);P.yaw+=(sin(P.shots*.9+CW*1.7)*.55+R()*.45)*kk*.5;GA.rpv+=kk*9;GA.kzv+=WP.kick*7;GA.krv+=WP.kick*14;GA.hkv+=(R()*1.6+sin(P.shots*1.3)*.4)*WP.kick*22;if(CFG.bc){BC.krv+=(R()*.7+.25)*WP.kick*38;BC.pkv-=WP.kick*28;BC.jv-=WP.kick*6.5;BC.ywv+=R()*WP.kick*16}GA.fvy+=WP.kick*(1-P.aimT*.5)*7;GA.fvx+=R()*WP.kick*6;
-  const np=WP.pel||1;muzzle();
+  const np=WP.pel||1;try{muzzle()}catch(e){frameErr(e)}
   if(np>1){const ca=(WP.sp||.05)*1.7,ts=Math.tan(cam.fov*PI/360);// 0.22.37: конус дроби — центр больше не «одна точка»
    for(let pi=0;pi<np;pi++){const an=rn()*PI*2,rr=Math.sqrt(rn())*ca;fireAt(innerWidth/2*(1+GA.ndx)+Math.cos(an)*rr/ts*innerHeight/2,innerHeight/2*(1-GA.ndy)+Math.sin(an)*rr/ts*innerHeight/2,pi)}}
   else fireCenter()}
@@ -8391,7 +8391,7 @@ function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b
  if(P.rl>0){P.rl-=dt;if(P.rl<=0){P.rl=0;const n=min(WP.mx-P.mag,P.res);P.mag+=n;P.res-=n;P.dry=0}}
  if(P.sw>0){const b4=P.sw>.28;P.sw-=dt;if(b4&&P.sw<=.28)doSwap();if(P.sw<0)P.sw=0}
  if(P.thr>0){P.thr-=dt;if(!P.thrDone&&P.thr<.42){P.thrDone=1;spawnGrenade()}if(P.thr<0)P.thr=0}
- GA.kzv+=(-140*GA.kz-16*GA.kzv)*dt;GA.kz+=GA.kzv*dt;GA.krv+=(-120*GA.kr-14*GA.krv)*dt;GA.kr+=GA.krv*dt;GA.rpv+=(-60*GA.rp-11*GA.rpv)*dt;GA.rp+=GA.rpv*dt;GA.lx=damp(GA.lx,0,7+a*10,dt);GA.ly=damp(GA.ly,0,7+a*10,dt);{const ak=P.aimT>.5?150:70,ac=P.aimT>.5?17:9;GA.fvx+=(-ak*GA.fx-ac*GA.fvx)*dt;GA.fvy+=(-ak*GA.fy-ac*GA.fvy)*dt;GA.fx=clamp(GA.fx+GA.fvx*dt,-.16,.16);GA.fy=clamp(GA.fy+GA.fvy*dt,-.12,.12)}
+ GA.kzv+=(-140*GA.kz-16*GA.kzv)*dt;GA.kz+=GA.kzv*dt;GA.krv+=(-120*GA.kr-14*GA.krv)*dt;GA.kr+=GA.krv*dt;GA.rpv+=(-60*GA.rp-11*GA.rpv)*dt;GA.rp+=GA.rpv*dt;GA.lx=damp(GA.lx,0,7+P.aimT*10,dt);GA.ly=damp(GA.ly,0,7+P.aimT*10,dt);{const ak=P.aimT>.5?150:70,ac=P.aimT>.5?17:9;GA.fvx+=(-ak*GA.fx-ac*GA.fvx)*dt;GA.fvy+=(-ak*GA.fy-ac*GA.fvy)*dt;GA.fx=clamp(GA.fx+GA.fvx*dt,-.16,.16);GA.fy=clamp(GA.fy+GA.fvy*dt,-.12,.12)}
  GA.hkv+=(-110*GA.hk-13*GA.hkv)*dt;GA.hk+=GA.hkv*dt;GA.ldv+=(-95*GA.ld-11*GA.ldv)*dt;GA.ld+=GA.ldv*dt;
  {const air=(P.h||0)>.05;if(GA.air&&!air)GA.ldv-=1.9;GA.air=air;const lat=(P.vx||0)*cos(P.yaw)-(P.vz||0)*sin(P.yaw);GA.st=damp(GA.st,clamp(lat/5,-1,1),7,dt)}
  const a=P.aimT,h=gd.hip,ad=gd.ads;let px=lerp(h[0],ad[0],a),py=lerp(h[1],ad[1],a),pz=lerp(h[2],ad[2],a),rx=0,ry=0,rz=0;
@@ -13541,6 +13541,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.36.9','оружие — фикс',['Вторая скрытая ошибка: в расчёте рук «a» использовалась до объявления — из-за неё оружие замирало ровно по центру экрана (казалось, что всегда в прицеле), не переключалось и не стреляло.','Выстрел и вспышка обёрнуты в предохранители: даже при сбое внутри отдачи пуля всё равно уходит в цель.','Красный баннер и напоминание об обновлении больше не мешают бою.']],
  ['0.36.8','бойцы и ствол — фикс',['Найден настоящий виновник T-позы: переменная шага «sg» объявлялась внутри блока бодикама, а использовалась снаружи — при первом же шаге кадр падал, бойцы замирали, оружие висело в камере чёрной плитой.','Каждый этап боя (движение, оружие, ИИ, эффекты) теперь в своём предохранителе: падение одной системы не останавливает анимацию остальных.','Ошибка движения или оружия пишется в игре строкой «Сбой кадра: …».','Исправлен вызов tan() при протирании объектива.']],
  ['0.36.7','лобби рейда',['Лобби рейда переделано: плашки уровня карты и режима поиска, твой ник и стоимость снаряжения сверху.','Живая лента событий: кто вошёл в лобби, кто вышел — видно сразу.','Отряды по 3 бойца с бейджами: ТЫ, 👑 хост, ★ друг, ◆ лидер отряда, «поиск свободного бойца…» с бегущей полосой.','Обратный отсчёт до старта крупно и с подсветкой, отдельно — сколько ещё игроков нужно в продвинутом режиме.','Кнопки «Позвать друзей» и «Правила рейда», внизу — вращающиеся советы по рейду.']],
  ['0.36.7 · бой','чёрный экран в бою — фикс',['Кадр больше не умирает целиком: движение, ИИ, пост-эффект и отрисовка идут отдельными блоками — если одна система упала, мир всё равно рисуется.','Если упал пост-эффект, игра автоматически рисует напрямую, без него, и продолжает бой.','Сторож «чёрной картинки»: если экран полностью чёрный 8 секунд — игра сама переключается на простой рендер и убирает тени.','Восстановление после потери графического контекста (свёрнутое приложение, нехватка памяти): экран сам оживает.','Текст ошибки кадра теперь выводится в игре, а не только в консоли.']],
