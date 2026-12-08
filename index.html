@@ -1223,7 +1223,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.37.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.38.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5912,7 +5912,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.37.0';
+const APPVER='0.38.0';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -6195,7 +6195,7 @@ const C=h=>new T.Color(h).convertSRGBToLinear();
 
 // ---------- materials helper ----------
 function MS(o){const p={color:o.c!=null?C(o.c):new T.Color(1,1,1)};if(o.map)p.map=o.map;if(o.vc)p.vertexColors=true;if(o.side)p.side=o.side;if(o.tr){p.transparent=true;p.depthWrite=false}if(o.at)p.alphaTest=o.at;if(o.op!=null)p.opacity=o.op;if(o.em!=null){p.emissive=C(o.em);if(o.ei)p.emissiveIntensity=o.ei}
- let m;if(Q>0&&!o.lam){if(o.nm){p.normalMap=o.nm;p.normalScale=new T.Vector2(o.ns||1,o.ns||1)}if(o.rm)p.roughnessMap=o.rm;p.roughness=o.r!=null?o.r:.85;p.metalness=o.m||0;if(o.env!=null)p.envMapIntensity=o.env;m=new T.MeshStandardMaterial(p)}else m=new T.MeshLambertMaterial(p);
+ let m;if(Q>0&&!o.lam){if(o.nm){p.normalMap=o.nm;const _ns=(o.ns||1)*1.12;p.normalScale=new T.Vector2(_ns,_ns)}if(o.rm)p.roughnessMap=o.rm;p.roughness=o.r!=null?o.r:.85;p.metalness=o.m||0;if(o.env!=null)p.envMapIntensity=o.env;m=new T.MeshStandardMaterial(p)}else m=new T.MeshLambertMaterial(p);
  if(o.wuv)m.userData.wuv=o.wuv;m.userData.surf=o.surf||'stone';if(o.po){m.polygonOffset=true;m.polygonOffsetFactor=-2;m.polygonOffsetUnits=-2}return m}
 function windify(m,a,s){m.onBeforeCompile=sh=>{sh.uniforms.uTime=U.time;sh.uniforms.uWA={value:a};sh.uniforms.uWS={value:s};sh.vertexShader='uniform float uTime;\nuniform float uWA;\nuniform float uWS;\n'+sh.vertexShader.replace('#include <begin_vertex>',
 '#include <begin_vertex>\nfloat wh=max(transformed.y,0.0);\nvec3 wp=vec3(0.0);\n#ifdef USE_INSTANCING\nwp=instanceMatrix[3].xyz;\n#endif\nfloat wph=uTime*uWS+wp.x*0.21+wp.z*0.17;\ntransformed.x+=(sin(wph)+0.35*sin(wph*2.3+1.0))*wh*wh*uWA;\ntransformed.z+=cos(wph*0.83)*wh*wh*uWA*0.6;')}}
@@ -8544,6 +8544,7 @@ function step(dt){tG+=dt;U.time.value=tG;if(sky)sky.material.uniforms.uT.value=t
 if(NET.on)netStep(dt);
  try{for(const o of EN)o.t=='tank'?upTank(o,dt):o.para?paraBot(o,dt):lodSol(o,dt);for(const o of AL)lodSol(o,dt)}catch(e){frameErr(e)}
  try{drStep(dt);grStep(dt);casStep(dt);shellStep(dt);pshStep(dt);fxStep(dt);flareStep(dt)}catch(e){}
+ try{dustStep(dt)}catch(e){}
  if(P.ewC>0)P.ewC-=dt;if(P.ewT>0)P.ewT-=dt;if(winT>0){winT-=dt;if(winT<=0&&!over)end(1)}featStep(dt);lightsStep(dt);updAudio(dt);hud(dt)}
 function end(win){try{mambSet(0)}catch(e){}if(over)return;over=1;F=0;if(D)endDrone();if(VEHV){VEHV.stop();VEHV=null}if(BR.wind){BR.wind.stop();BR.wind=null}if(BR.eng){BR.eng.stop();BR.eng=null}if(invOn)invClose();bigMap(0);body.classList.remove('tut','veh','tray','canuse','bleed','air');let rec='';if(MODE==3){const s0=P.score+P.kills*100;let best=0;try{best=+localStorage.getItem('minifront4R')||0}catch(e){}if(s0>best){try{localStorage.setItem('minifront4R',s0)}catch(e){}rec='<br>Волна: '+P.wave+'<br>Новый рекорд: '+s0}else rec='<br>Волна: '+P.wave+'<br>Счёт: '+s0+' · рекорд: '+best}try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}body.classList.remove('on','sco','aim','aimc');
  rec+=profEnd(win)+econEnd(win);if(MODE==7&&NET.on)rec+=netEndInfo();const t=Math.round(tG),acc=P.shots?Math.round(P.hits/P.shots*100):0;$('menu').innerHTML='<div class="mw" style="margin:8vh auto;padding:0 6vw"><h1>'+(MODE==7?(NET.on?netTitle(win):(win?'ПОБЕДА! ТОП-1':'МЕСТО #'+(alive+1)+' ИЗ '+(BR.n+1))):MODE==5?(win==4?'МИССИЯ ВЫПОЛНЕНА':'МИССИЯ ПРОВАЛЕНА'):win==3?'ТРИБУНАЛ: УБИТО 3 СВОИХ':win==2?'ОБУЧЕНИЕ ПРОЙДЕНО':MODE==8?((CFG.team|0)===1?(win?'ПОДЪЕЗД ОТСТОЯН':'ПОДЪЕЗД ПАЛ'):(win?'ПОДЪЕЗД ВЗЯТ':'ШТУРМ ОТБИТ')):win?'ПОБЕДА':MODE==3?'ОТРЯД ПАЛ':MODE==6?'ПОРАЖЕНИЕ':'ВЫ ПОГИБЛИ')+'</h1><div class="stats">Время: '+floor(t/60)+':'+String(t%60).padStart(2,'0')+'<br>Уничтожено: '+P.kills+'<br>Точность: '+acc+'%<br>Осталось дронов: '+P.dr+rec+'</div>'+(MODE==5&&win==4&&CI+1<CAMP.length?'<button class="hero" id="nextm">СЛЕДУЮЩАЯ МИССИЯ</button> ':'')+'<button class="big" id="again">'+(MODE==5&&win==4?'ПЕРЕИГРАТЬ':'ЗАНОВО')+'</button> <button class="big" id="tomenu">В МЕНЮ</button></div>';$('menu').style.display='block';
@@ -8551,7 +8552,7 @@ function end(win){try{mambSet(0)}catch(e){}if(over)return;over=1;F=0;if(D)endDro
 
 // ================= POST / RENDER / UI =================
 const POSTV='varying vec2 vUv;\nvoid main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
-const POSTF=`uniform sampler2D tD;uniform float uT;uniform float uFp;uniform float uSig;uniform float uSat;uniform float uNv;uniform float uHit;uniform float uSt;uniform vec2 uRes;uniform float uTh;uniform vec3 uNvc;uniform float uFx;uniform float uBc;uniform float uBl;uniform float uMb;uniform vec2 uMv;
+const POSTF=`uniform sampler2D tD;uniform float uT;uniform float uFp;uniform float uSig;uniform float uSat;uniform float uNv;uniform float uHit;uniform float uSt;uniform vec2 uRes;uniform float uTh;uniform vec3 uNvc;uniform float uFx;uniform float uBc;uniform float uBl;uniform float uGd;uniform float uMb;uniform vec2 uMv;
 varying vec2 vUv;
 float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 uv=vUv;vec2 c=uv-0.5;
@@ -8581,6 +8582,20 @@ void main(){vec2 uv=vUv;vec2 c=uv-0.5;
   float lt=clamp(l,0.0,1.0);col+=(vec3(-0.010,0.002,0.016)*(1.0-lt)+vec3(0.018,0.008,-0.012)*lt)*uFx;
   float g=rnd(uv*uRes+fract(uT)*91.7)-0.5;col+=g*(0.014*uFx+uFp*0.08+(1.0-uSig)*uFp*0.25+uBc*0.03);
  }
+ // 0.38.0: реализм как у бодикама — мягкость к краям объектива, киношный контраст, холодные тени, зерно
+ if(uGd>0.001){
+  float rs=dot(c,c);
+  vec2 sof=vec2(1.0/uRes.x,1.0/uRes.y)*rs*3.0;
+  vec3 bls=(texture2D(tD,uv+vec2(sof.x,0.0)).rgb+texture2D(tD,uv-vec2(sof.x,0.0)).rgb+texture2D(tD,uv+vec2(0.0,sof.y)).rgb+texture2D(tD,uv-vec2(0.0,sof.y)).rgb)*0.25;
+  col=mix(col,bls,clamp(rs*1.9,0.0,0.6)*uGd);
+  col=clamp((col-0.5)*1.09+0.5,0.0,1.0);
+  float lg=dot(col,vec3(0.299,0.587,0.114));
+  col=mix(col,vec3(lg),0.10*uGd);
+  col+=vec3(-0.014,0.0,0.020)*(1.0-lg)*uGd+vec3(0.022,0.008,-0.012)*lg*uGd;
+  float gr2=(rnd(uv*uRes+fract(uT)*77.3)-0.5);
+  col+=gr2*(0.021*(1.0-lg*0.55))*uGd;
+  float vg=smoothstep(0.98,0.28,length(c*vec2(1.0,0.84)));col*=mix(1.0,vg,0.34*uGd);
+ }
  if(uFp>0.0){col=mix(col,vec3(l)*vec3(0.95,1.02,0.92),0.3*uFp);col*=0.94+0.06*sin(uv.y*uRes.y*1.6);col=mix(col,vec3(rnd(uv*uRes*0.5+uT)),clamp(uSt,0.0,1.0));}
  if(uNv>0.0){vec2 px=1.5/uRes;vec3 bb=texture2D(tD,uv+vec2(px.x,0.0)).rgb+texture2D(tD,uv-vec2(px.x,0.0)).rgb+texture2D(tD,uv+vec2(0.0,px.y)).rgb+texture2D(tD,uv-vec2(0.0,px.y)).rgb;
   float L2=dot(col*0.6+bb*0.1,vec3(0.3,0.59,0.11));float bl=max(0.0,dot(bb*0.25,vec3(0.333))-0.7)*2.0;L2=pow(clamp(L2*1.6,0.0,1.0),0.8)+bl;
@@ -8589,14 +8604,14 @@ void main(){vec2 uv=vUv;vec2 c=uv-0.5;
  gl_FragColor=vec4(col,1.0);}`;
 function mkPost(){try{const w2=rd.capabilities.isWebGL2,o={minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,encoding:T.sRGBEncoding};let rt;
  if(w2&&Q>0&&T.WebGLMultisampleRenderTarget){rt=new T.WebGLMultisampleRenderTarget(4,4,o);rt.samples=Q>1?4:2}else rt=new T.WebGLRenderTarget(4,4,o);
- const m=new T.ShaderMaterial({uniforms:{tD:{value:rt.texture},uT:{value:0},uFp:{value:0},uSig:{value:1},uSat:{value:1},uNv:{value:0},uHit:{value:0},uSt:{value:0},uRes:{value:new T.Vector2(1,1)},uTh:{value:0},uNvc:{value:new T.Vector3(.35,1,.45)},uFx:{value:1},uBc:{value:0},uBl:{value:Q>1?1:Q>0?.5:0},uMb:{value:0},uMv:{value:new T.Vector2(1,0)}},vertexShader:POSTV,fragmentShader:POSTF,depthTest:false,depthWrite:false});
+ const m=new T.ShaderMaterial({uniforms:{tD:{value:rt.texture},uT:{value:0},uFp:{value:0},uSig:{value:1},uSat:{value:1},uNv:{value:0},uHit:{value:0},uSt:{value:0},uRes:{value:new T.Vector2(1,1)},uTh:{value:0},uNvc:{value:new T.Vector3(.35,1,.45)},uFx:{value:1},uBc:{value:0},uBl:{value:Q>1?1:Q>0?.5:0},uGd:{value:0},uMb:{value:0},uMv:{value:new T.Vector2(1,0)}},vertexShader:POSTV,fragmentShader:POSTF,depthTest:false,depthWrite:false});
  const s=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,0,1),q=new T.Mesh(new T.PlaneGeometry(2,2),m);q.frustumCulled=false;s.add(q);rd.compile(s,c);
  if((rd.info.programs||[]).some(p=>p.diagnostics&&p.diagnostics.runnable===false))throw new Error('post shader failed');PO={rt,s,c,m,pass:0}}catch(e){console.warn('post off',e);PO=null}}
 function updPost(dt){if(!PO)return;const u=PO.m.uniforms;u.uT.value=tG;
  // 0.22.12: FPV-«рыбий глаз» + глитч по сигналу дрона искажали весь кадр (белая пелена, рваные
  // цветные края). Больше не включаем: у дрона остаются только HUD и лёгкое затемнение по краям.
- u.uFp.value=0;u.uSig.value=1;u.uTh.value=damp(u.uTh.value,P.th?1:0,10,dt);u.uBc.value=damp(u.uBc.value,(CFG.bc&&CFG.post&&!D)?1:0,6,dt);u.uFx.value=CFG.post?1:0;if(CFG.nvc)u.uNvc.value.set(.85,.95,1);else u.uNvc.value.set(.35,1,.45);u.uSat.value=lerp(.5,1.04,clamp(P.hp/60,0,1));u.uNv.value=damp(u.uNv.value,P.nv?1:0,8,dt);u.uHit.value=dmgV*.45;const _mbs=(CFG.post&&!D)?clamp(HH.mb,0,.6):0;u.uMb.value=damp(u.uMb.value,_mbs,12,dt);if(_mbs>.01){u.uMv.value.x=HH.mbx;u.uMv.value.y=HH.mby};u.uSt.value=(D&&D.dead)?clamp(D.deadT/.35,0,1):max(0,u.uSt.value-dt*4);
- PO.pass=Q===0&&u.uBc.value<.005&&u.uMb.value<.003&&u.uNv.value<.005&&u.uTh.value<.005&&u.uHit.value<.005&&u.uSt.value<.005&&u.uSat.value>.98?1:0}
+ u.uFp.value=0;u.uSig.value=1;u.uTh.value=damp(u.uTh.value,P.th?1:0,10,dt);u.uBc.value=damp(u.uBc.value,(CFG.bc&&CFG.post&&!D)?1:0,6,dt);u.uFx.value=CFG.post?1:0;if(CFG.nvc)u.uNvc.value.set(.85,.95,1);else u.uNvc.value.set(.35,1,.45);u.uSat.value=lerp(.5,1.04,clamp(P.hp/60,0,1));u.uNv.value=damp(u.uNv.value,P.nv?1:0,8,dt);u.uHit.value=dmgV*.45;u.uGd.value=damp(u.uGd.value,(CFG.grade!==0&&CFG.post&&!D&&!over)?1:0,6,dt);const _mbs=(CFG.post&&!D)?clamp(HH.mb,0,.6):0;u.uMb.value=damp(u.uMb.value,_mbs,12,dt);if(_mbs>.01){u.uMv.value.x=HH.mbx;u.uMv.value.y=HH.mby};u.uSt.value=(D&&D.dead)?clamp(D.deadT/.35,0,1):max(0,u.uSt.value-dt*4);
+ PO.pass=Q===0&&u.uBc.value<.005&&u.uGd.value<.005&&u.uMb.value<.003&&u.uNv.value<.005&&u.uTh.value<.005&&u.uHit.value<.005&&u.uSt.value<.005&&u.uSat.value>.98?1:0}
 function render(){const gv=!D&&GUN&&GUN.visible;if(PO&&!PO.pass){rd.setRenderTarget(PO.rt);rd.clear();rd.render(sc,cam);if(gv){rd.setRenderTarget(PO.rt);rd.clearDepth();rd.render(gsc,gcam)}rd.setRenderTarget(null);rd.clear();rd.render(PO.s,PO.c)}
  else{rd.setRenderTarget(null);rd.clear();rd.render(sc,cam);if(gv){rd.clearDepth();rd.render(gsc,gcam)}}}
 let _idleRd=0;
@@ -8838,6 +8853,19 @@ addEventListener('keyup',e=>{K[e.code]=0;if(e.code=='KeyN'&&WHL.on){whlCommit();
  if(e.code=='KeyQ'&&P.qd){const t=now-P.qd;P.qd=0;if(!P.qL&&t<300&&!D&&!P.veh)launch()}
  if(e.code=='KeyE'&&P.ed){const t=now-P.ed;P.ed=0;if(!P.eL&&t<300&&!D)ew()}});
 addEventListener('blur',()=>{for(const k in K)K[k]=0;vctlReset();F=0});
+// 0.38.0: пылинки в воздухе вокруг камеры — свет ловится на солнце, кадр «живёт» как на видео
+let DUST=null,DUSTP=null;
+function dustMotBuild(){try{if(!sc)return;const N=MOB?130:230,pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*15;pos[i*3+1]=Math.random()*5.2;pos[i*3+2]=(Math.random()-.5)*15}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));
+ const m=new T.PointsMaterial({size:.05,color:new T.Color(1,.95,.85),transparent:true,opacity:.46,depthWrite:false,sizeAttenuation:true,blending:T.AdditiveBlending,fog:false});
+ DUST=new T.Points(g,m);DUST.frustumCulled=false;sc.add(DUST);DUSTP=pos}catch(e){}}
+function dustStep(dt){if(!DUST||!cam||!started||over)return;const p=DUSTP;
+ DUST.position.set(cam.position.x,cam.position.y-.55,cam.position.z);DUST.visible=!(D&&D.type=='bomb');
+ for(let i=0;i<p.length;i+=3){const ph=i*.37;
+  p[i]+=(Math.sin(tG*.55+ph)*.10)*dt;p[i+1]+=(.06+Math.sin(tG*.33+ph*.7)*.05)*dt;p[i+2]+=(Math.cos(tG*.47+ph*.3)*.10)*dt;
+  if(p[i+1]>5.2){p[i+1]=0;p[i]=(Math.random()-.5)*15;p[i+2]=(Math.random()-.5)*15}}
+ DUST.geometry.attributes.position.needsUpdate=true}
 // ---------- build & menu ----------
 function prFloor(){return CFG.dyn?PRmax:min(PRmax,Q>1?max(1,PRmax*.8):Q>0?max(.9,PRmax*.7):.8)}
 function maxDpr(){const cap=MOB?(Q==2?1.9:Q==1?1.55:1.2):(Q==2?2:Q==1?1.75:1.33),f=PERFD.tier===0?.8:PERFD.tier===1?.95:1;return min(devicePixelRatio||1,cap*f)}
@@ -8850,7 +8878,7 @@ function build(){ICH.length=0;try{body.classList.remove('nvcss','thcss');P.nv=0;
   for(const k in TX){const v=TX[k];if(!v)continue;if(v.isTexture)boost(v);else{boost(v.map);boost(v.nm);boost(v.rm)}}}catch(e){console.warn('tex aniso',e)}
  sc=new T.Scene();cam=new T.PerspectiveCamera(75,1,.08,[380,620,900][CFG.vd??2]);cam.layers.enable(1);cam.rotation.order='YXZ';sc.add(cam);SUND=V(...TOD.sun).normalize();
  RC=new T.Raycaster();RC.far=300;TRG=new T.BoxGeometry(1,1,1);DEBG=new T.BoxGeometry(.25,.25,.25);CHG=new T.BoxGeometry(.05,.05,.05);CASG=new T.CylinderGeometry(.005,.005,.026,6);CASG.rotateZ(PI/2);HOLEG=new T.PlaneGeometry(.09,.09);AMMOG=new T.BoxGeometry(.32,.18,.22);RC2=new T.Raycaster();BLOODG=new T.PlaneGeometry(1,1);
- texPhoto();materials();templates();layout();heightGrid();terrain();lights();skyBuild();gsc.environment=sc.environment;world();vegetation();wxInit();minimapInit();guns();fpvOverlay();mkPost();compassBuild();
+ texPhoto();materials();templates();layout();heightGrid();terrain();lights();skyBuild();try{dustMotBuild()}catch(e){}gsc.environment=sc.environment;world();vegetation();wxInit();minimapInit();guns();fpvOverlay();mkPost();compassBuild();
  rd.toneMappingExposure=expo();P.yaw=0;cam.position.set(P.x,Hf(P.x,P.z)+1.68,P.z);resize();try{rd.compile(sc,cam);rd.compile(gsc,gcam)}catch(e){console.warn(e)}}
 function start(){if(typeof acBanGate==='function'&&acBanGate())return;if(started||!T)return;if(!ACC.on){accNeed(()=>start());return}aInit();if(!MOB&&cv.requestPointerLock){try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
  $('go').disabled=true;$('ld').textContent='Генерация местности и текстур…';loadShow();menu3dOff();try{if(typeof thDispose==='function')thDispose()}catch(e){}
@@ -10345,7 +10373,7 @@ $('edS').oninput=e=>edSize(+e.target.value);$('edmv').onclick=()=>body.classList
 function editLayout(){$('set').style.display='none';body.classList.add('edit');$('mm').style.pointerEvents='auto'}
 $('edok').onclick=()=>{edSel(null);try{localStorage.setItem('minifront4L',JSON.stringify(LAYO))}catch(e){}body.classList.remove('edit');$('mm').style.pointerEvents='';$('set').style.display='flex'};
 $('edrs').onclick=()=>{LAYO={};document.querySelectorAll('#ui .cust').forEach(e=>{e.classList.remove('cust');e.style.left=e.style.top=''});document.querySelectorAll('#ui [style*="--ps"]').forEach(e=>e.style.removeProperty('--ps'));edSel(null);try{localStorage.removeItem('minifront4L')}catch(e){}};
-const SETS=[['Графика',[['q','Качество графики',['Низкое','Среднее','Высокое'],1],['shd','Тени',['Выкл','Вкл'],1],['grass','Трава',['Мало','Средне','Много'],1],['rs','Масштаб рендера',[50,100,5,'%']],['dyn','Чёткость картинки',['Авто (плавнее)','Всегда максимум']],['autoq','Авто-качество',['Выкл','Вкл'],1],['@devq','Профиль устройства'],['post','Плёночные эффекты (зерно, виньетка)',['Выкл','Вкл']],['bc','Камера «бодикам»: нагрудная камера, без прицела, ствол с инерцией',['Выкл','Вкл']],['fps','Показывать FPS',['Нет','Да']],['vd','Дальность прорисовки',['Близко','Средне','Далеко'],1],['fcap','Ограничение FPS (экономит батарею)',['Нет','30','60']],['@perf','Режим производительности']]],
+const SETS=[['Графика',[['q','Качество графики',['Низкое','Среднее','Высокое'],1],['shd','Тени',['Выкл','Вкл'],1],['grass','Трава',['Мало','Средне','Много'],1],['rs','Масштаб рендера',[50,100,5,'%']],['dyn','Чёткость картинки',['Авто (плавнее)','Всегда максимум']],['autoq','Авто-качество',['Выкл','Вкл'],1],['grade','Киногрейд (реализм)',['Выкл','Вкл']],['@devq','Профиль устройства'],['post','Плёночные эффекты (зерно, виньетка)',['Выкл','Вкл']],['bc','Камера «бодикам»: нагрудная камера, без прицела, ствол с инерцией',['Выкл','Вкл']],['fps','Показывать FPS',['Нет','Да']],['vd','Дальность прорисовки',['Близко','Средне','Далеко'],1],['fcap','Ограничение FPS (экономит батарею)',['Нет','30','60']],['@perf','Режим производительности']]],
  ['Управление',[['sens','Чувствительность',[10,100,1,'']],['asens','Чувствительность в прицеле',[30,200,5,'%']],['inv','Инверсия по вертикали',['Нет','Да']],['aimT','Прицел мышью (ПКМ)',['Удерживать','Переключать']],['bs','Размер кнопок',[70,140,5,'%']],['bo','Непрозрачность кнопок',[30,100,5,'%']],['xc','Цвет прицела',['Белый','Зелёный','Красный','Жёлтый','Голубой']],['aimLag','Точка прицела на стволе',['Мягко','Жёстко']],['gyro','Гироскоп (наклонять телефон)',['Выкл','Вкл']],['gys','Гироскоп: чувствительность',[20,200,5,'%']],['gyd','Гироскоп: сглаживание',[20,180,5,'%']],['vib','Вибрация при попаданиях (Android)',['Выкл','Вкл']],['@edit','Расположение кнопок']]],
  ['Звук',[['vol','Общая громкость',[0,100,1,'%']],['amb','Фон боя и ветер',[0,100,1,'%']],['voice','Голосовая рация союзников',['Выкл','Вкл']],['@file','Свой звук дрона (mp3, wav, ogg)']]],
  ['Игра',[['diff','Сложность',['Легко','Нормально','Сложно']],['blood','Кровь',['Выкл','Обычная','Много']],['fov','Поле зрения',[60,100,1,'°']],['wx','Погода',['По карте','Ясно','Дождь','Снег','Утренний туман'],1],['nvc','Свечение ПНВ',['Зелёное','Белое']],['aloot','Автоподбор патронов и аптечек в «Битве»',['Выкл','Вкл']],['ntf','Уведомления (СМС от бойца и события)',['Выкл','Вкл']],['@ntftest','Проверить СМС-уведомления']]]];
@@ -13591,6 +13619,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.38.0','реализм как в Bodycam',['Киногрейд: мягкость к краям объектива (как у настоящей камеры), киношный контраст, холодные тени и тёплые света, зерно по светам и теням, усиленная виньетка.','Пылинки в воздухе вокруг игрока — ловят свет, кадр перестаёт быть «стерильным».','Рельеф текстур усилен (нормали +12%) — кирпич, бетон и форма читаются объёмнее.','Отключается в настройках: «Киногрейд (реализм)».']],
  ['0.37.0','руки и скорость',['Рукава в кадре теперь того же камуфляжа, что и форма модели, а перчатка — того же тёмного цвета: руки больше не «чужие».','Профиль устройства: игра сама распознаёт слабый Android, iPhone или мощный телефон и с первого запуска ставит подходящее качество.','Адаптивное качество: если кадры падают ниже 27 — игра сама снижает разрешение, потом тени, потом ограничивает до 30 FPS; когда отпускает — возвращает обратно.','Меню на слабых устройствах крутится реже — телефон не греется в меню.','Включён индикатор «АВТО» и уровень понижения в счётчике FPS.']],
  ['0.36.9','оружие — фикс',['Вторая скрытая ошибка: в расчёте рук «a» использовалась до объявления — из-за неё оружие замирало ровно по центру экрана (казалось, что всегда в прицеле), не переключалось и не стреляло.','Выстрел и вспышка обёрнуты в предохранители: даже при сбое внутри отдачи пуля всё равно уходит в цель.','Красный баннер и напоминание об обновлении больше не мешают бою.']],
  ['0.36.8','бойцы и ствол — фикс',['Найден настоящий виновник T-позы: переменная шага «sg» объявлялась внутри блока бодикама, а использовалась снаружи — при первом же шаге кадр падал, бойцы замирали, оружие висело в камере чёрной плитой.','Каждый этап боя (движение, оружие, ИИ, эффекты) теперь в своём предохранителе: падение одной системы не останавливает анимацию остальных.','Ошибка движения или оружия пишется в игре строкой «Сбой кадра: …».','Исправлен вызов tan() при протирании объектива.']],
