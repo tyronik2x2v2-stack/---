@@ -1223,7 +1223,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.6</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.7</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5912,7 +5912,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.36.6';
+const APPVER='0.36.7';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -8579,8 +8579,56 @@ addEventListener('resize',resize);
 const PF={t:0,n:0,w:2.4};
 function perf(dt){PF.t+=dt;PF.n++;if(PF.t<1.2)return;const fps=PF.n/PF.t,el=PF.t;PF.t=0;PF.n=0;const f=$('fps');if(HC.fpsD!==(CFG.fps?1:0)){HC.fpsD=CFG.fps?1:0;f.style.display=CFG.fps?'block':'none'}if(CFG.fps)f.textContent='FPS '+(fps|0)+' · '+PR.toFixed(2)+'x';
  if((PF.w-=el)<=0){const lo=CFG.fcap==1?24:34,hi=CFG.fcap==1?28.5:52,fl=prFloor();if(fps<lo&&PR>fl+.01){PR=max(fl,PR-.1);PF.w=3.5;resize()}else if(!CFG.dyn&&fps<lo*.8&&sun&&sun.castShadow){sun.castShadow=false;if(rd)rd.shadowMap.needsUpdate=true;PF.w=5}else if(fps>hi&&PR<PRmax-.01){PR=min(PRmax,PR+.15);PF.w=3.5;resize()}}}
+// 0.36.7: если какая-то система боя падает, мир всё равно рисуется — раньше любая ошибка в кадре
+// оставляла чёрный экран с живым HUD. Плюс сторож «чёрной картинки» с самовосстановлением.
+let _erT=0,_erDone=0,_ctxHk=0;
+const BLK={n:0,t:0,lvl:0};
+function frameErr(err){
+ try{window.__mfLastErr=(err&&err.stack)||String(err||'')}catch(e){}
+ if(!_erDone){_erDone=1;try{console.error('frame',err)}catch(e){}}
+ if(Date.now()-_erT>8000){_erT=Date.now();try{msg('Сбой кадра: '+((err&&err.message)||err),4)}catch(e){}}
+}
+function ctxHook(){if(_ctxHk||!rd||!rd.domElement)return;_ctxHk=1;
+ rd.domElement.addEventListener('webglcontextlost',e=>{try{e.preventDefault()}catch(x){}try{msg('Графика перезагружается — подожди пару секунд',3)}catch(x){}},false);
+ rd.domElement.addEventListener('webglcontextrestored',()=>{try{PR=min(PR,1);resize();if(typeof renderSet==='function')renderSet();msg('Графика восстановлена',2)}catch(x){}},false)}
+function blkCheck(t){
+ if(!started||over||paused||!rd||document.hidden)return;
+ if(t-(BLK.t||0)<2000)return;BLK.t=t;
+ let gl=null;try{gl=rd.getContext()}catch(e){return}
+ if(!gl||typeof gl.readPixels!=='function')return;
+ let dark=false;
+ try{
+  const bw=gl.drawingBufferWidth|0,bh=gl.drawingBufferHeight|0,w=min(48,bw),h=min(48,bh);
+  if(w<8||h<8)return;
+  const px=new Uint8Array(w*h*4);
+  gl.readPixels((bw-w)>>1,(bh-h)>>1,w,h,gl.RGBA,gl.UNSIGNED_BYTE,px);
+  let sum=0;for(let i=0;i<px.length;i+=4)sum+=px[i]+px[i+1]+px[i+2];
+  dark=sum/(w*h)<2.4;
+ }catch(e){return}
+ if(!dark){BLK.n=0;return}
+ if(++BLK.n<4)return;
+ if(BLK.lvl<1){BLK.lvl=1;
+  try{if(PO)PO.pass=1}catch(e){}
+  try{CFG.post=0}catch(e){}
+  try{resize()}catch(e){}
+  try{msg('Картинка пропала — включаю простой рендер',3)}catch(e){}
+ }else if(BLK.lvl<2){BLK.lvl=2;
+  try{PO=null}catch(e){}
+  try{if(sun)sun.castShadow=false}catch(e){}
+  try{PR=1;resize()}catch(e){}
+ }
+}
 let last=0;function loop(t){requestAnimationFrame(loop);if(document.hidden){last=t;return}if(CFG.fcap&&last&&t-last<(CFG.fcap==1?1000/30:1000/60)-2.5)return;drCamGuard();const raw=(t-last)/1000,dt=isFinite(raw)?min(max(raw,0),.05):.016;last=t;
- if(started&&!over&&!paused){_idleRd=0;try{step(dt);instFog(dt);updPost(dt);render();perf(raw)}catch(err){if(!loop._e||t-loop._e>1500){loop._e=t;console.error('loop',err)}}}
+ if(started&&!over&&!paused){_idleRd=0;let _e=null;
+  try{step(dt)}catch(err){_e=err}
+  try{instFog(dt)}catch(e){}
+  try{updPost(dt)}catch(e){}
+  try{render()}catch(err){if(!_e)_e=err;
+   // если сломался пост-эффект — рисуем напрямую, без него
+   try{PO=null;render()}catch(e2){try{rd.setRenderTarget(null);rd.clear();rd.render(sc,cam)}catch(e3){}}}
+  try{perf(raw)}catch(e){}
+  try{ctxHook();blkCheck(t)}catch(e){}
+  if(_e)frameErr(_e)}
  else if(!_idleRd||body.classList.contains('edit')){_idleRd=1;updPost(dt);render()}}
 function fpvOverlay(){FPVG=new T.Group();const b=new Bld();b.col=0x4a5530;b.add(new T.ConeGeometry(.028,.075,14).rotateX(-PI/2),MAT.dpl,M4(0,-.15,-.2));b.cyl(.028,.028,.06,MAT.dpl,0,-.15,-.135,'z',14);b.col=0x8a8a70;b.cyl(.006,.005,.025,MAT.dpl,0,-.15,-.245,'z',8);b.to(FPVG);
  FPVG.visible=false;cam.add(FPVG)}
@@ -12150,19 +12198,70 @@ function rmmSub(){try{const ws=RMM.ws=new WebSocket('wss://ntfy.sh/'+RMM.TOP+'/w
   ws.onmessage=ev=>{let m=null;try{m=JSON.parse(ev.data)}catch(e){return}if(!m||m.event!=='message'||!m.message)return;let d=null;try{d=JSON.parse(m.message)}catch(e){return}rmmRx(d)};
   ws.onerror=()=>{try{ws.close()}catch(e){}};ws.onclose=()=>{if(RMM.ws===ws){RMM.ws=null;if(RMM.on&&!RMM.go){clearInterval(RMM.pT);RMM.pT=setInterval(rmmPoll,6000);setTimeout(()=>{if(RMM.on&&!RMM.ws&&!RMM.go)rmmSub()},15000)}}}}catch(e){RMM.pT=setInterval(rmmPoll,6000)}}
 function rmmPoll(){if(!RMM.on||RMM.ws)return;httpReq({url:'https://ntfy.sh/'+RMM.TOP+'/json?poll=1&since=40s',ms:9000}).then(r=>{for(const ln of String(r.text||'').split('\n')){try{const m=JSON.parse(ln);if(m.event=='message')rmmRx(JSON.parse(m.message))}catch(e){}}}).catch(()=>{})}
-function rmmList(){const now=Date.now(),L=[{i:RMM.id,n:rmmName(),j:RMM.j,me:1}];for(const[i,m]of RMM.mem)if(i!==RMM.id&&now-m.at<22000)L.push({i,n:m.n,j:m.j});L.sort((a,b)=>a.j-b.j||(a.i<b.i?-1:1));return L}
+function rmmList(){const now=Date.now(),L=[{i:RMM.id,n:rmmName(),j:RMM.j,me:1,ow:isOwner()?1:0,lg:typeof ACC!=='undefined'&&ACC.on?lcK(ACC.login):''}];for(const[i,m]of RMM.mem)if(i!==RMM.id&&now-m.at<22000)L.push({i,n:m.n,j:m.j,ow:m.ow?1:0});L.sort((a,b)=>a.j-b.j||(a.i<b.i?-1:1));return L}
 const RMM_WAIT=60000;
 function rmmTick(){if(!RMM.on||RMM.go)return;const L=rmmList();if(L[0].i===RMM.id&&(L.length>=15||L.length>=2&&Date.now()-RMM.j>=RMM_WAIT))rmmGo(L.slice(0,15));rmmUpd()}
 function rmmHash(i){let h=7;for(const c of String(i))h=(h*31+c.charCodeAt(0))>>>0;return h}
+const RMM_TIPS=['Снаряжение не тратится при гибели на обычном уровне — но только компоненты из рюкзака остаются в луте.',
+ 'На элитном и запретном уровнях при смерти теряется всё, кроме подсумка. Рискуй только с тем, что не жалко.',
+ 'Боссы отмечены черепом на карте — тревога по ним поднимает всех элитных на полигоне.',
+ 'После смерти босса открывается ближний выход, второй — на 18-й минуте. Не тяни до последнего.',
+ 'Ключи от закрытых складов бери с собой: без них дверь не вскрыть, а внутри самый дорогой лут.',
+ 'Подсумок не теряется никогда — дорогие компоненты и флешки сразу клади туда.',
+ 'Платный выход стоит денег со склада, но сохраняет рюкзак. Бесплатный «без рюкзака» — только снаряжение.',
+ 'Броня 6 класса держит 9 мм, но 7,62×54 пробивает: смотри, чем по тебе стреляют, и меняй позицию.',
+ 'Спринт с перегрузом почти не работает — выкинь лишнее или оставь в подсумке на выходе.',
+ 'Жми Z, чтобы поставить метку «враг» — её видят все свои в отряде.'];
+function rmmFeed(L){
+ const ids=L.map(m=>m.i);
+ if(!RMM.prev){RMM.prev=ids;RMM.lastN={};for(const m of L)RMM.lastN[m.i]=m.n;return}
+ const adds=L.filter(m=>RMM.prev.indexOf(m.i)<0),lastN=RMM.lastN||{},h=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ RMM.lastN={};for(const m of L)RMM.lastN[m.i]=m.n;RMM.prev=ids;
+ const out=[];
+ for(const m of adds)out.push('<span class="in">＋ '+esc(m.n)+(m.me?' (ты)':'')+' вошёл в лобби</span>');
+ for(const i of(RMM.prevPrev||[]))if(ids.indexOf(i)<0&&lastN[i])out.push('<span class="out">− '+esc(lastN[i])+' вышел из лобби</span>');
+ RMM.prevPrev=ids;
+ if(!out.length)return;
+ RMM.log=(RMM.log||[]).concat(out.map(x=>({t:h(new Date()),x}))).slice(-3);
+ const f=$('rmmFeed');if(f)f.innerHTML=RMM.log.map(l=>'<em>'+l.t+'</em>'+l.x).join('');
+}
 function rmmUpd(){if(!$('rmmBox'))return;const L=rmmList().slice(0,15),n=L.length,sec=max(0,(Date.now()-RMM.j)/1000|0);
- const t=$('rmmTm');if(t)t.textContent=(sec/60|0)+':'+String(sec%60).padStart(2,'0');const nn=$('rmmN');if(nn)nn.textContent=n;const br=$('rmmBar');if(br)br.style.width=(n/15*100)+'%';
- const st=$('rmmSt');if(st){const ld=L[0]||{},left=Math.ceil((RMM_WAIT-(Date.now()-(ld.j||RMM.j)))/1000);st.textContent=RMM.st||(n>=15?'Лобби заполнено — запуск!':n<2?'Нужен хотя бы ещё 1 игрок — позови друзей (вкладка «Друзья» в меню)':left>0?'Старт через '+left+' с — свободные места займут боты · или когда наберётся 15':'Запускаем…')}
+ const t=$('rmmTm');if(t)t.textContent=(sec/60|0)+':'+String(sec%60).padStart(2,'0');const nn=$('rmmN');if(nn)nn.textContent=n;
+ const br=$('rmmBar');if(br)br.style.width=(n/15*100)+'%';
+ const me=$('rmmMe');if(me)me.innerHTML='<i>'+esc(String(rmmName()).slice(0,1).toUpperCase())+'</i><span>'+esc(rmmName())+'</span><em>'+fmtCr(rdLdVal())+' ₽</em>';
+ const ld=L[0]||{},left=Math.ceil((RMM_WAIT-(Date.now()-(ld.j||RMM.j)))/1000);
+ const cd=$('rmmCd');if(cd){cd.textContent=RMM.mo?('ещё '+max(0,15-n)+' игр.'):(left>0?'старт через '+left+' с':'старт вот-вот');
+  cd.classList.toggle('hot',!RMM.mo&&left<=10&&!RMM.go)}
+ const st=$('rmmSt');if(st&&!RMM.st)st.textContent=n>=15?'Лобби заполнено — запускаем!':!RMM.mo&&left<=0?'Свободные места займут боты — старт…':(RMM.mo?'Ждём полное лобби на 15 живых':'Можно стартовать вдвоём — остальных добьют боты');
+ rmmFeed(L);
+ const tip=$('rmmTip');if(tip){const k=(Date.now()/8000|0)%RMM_TIPS.length;if(RMM.tipI!==k){RMM.tipI=k;tip.textContent=RMM_TIPS[k]}}
  const sig=L.map(m=>m.i).join(',');if(sig===RMM.sig)return;RMM.sig=sig;RMM.seen=RMM.seen||new Set();
- let h='';for(let q=0;q<5;q++){h+='<div class="rsq" style="--c:'+RTC[q]+'"><b>ОТРЯД «'+RTN[q].toUpperCase()+'»</b>';
-  for(let k=0;k<3;k++){const m=L[q*3+k];if(m){const nw=!RMM.seen.has(m.i);RMM.seen.add(m.i);h+='<div class="rsl on'+(m.me?' me':'')+(nw?' nw':'')+'"><i>'+esc(String(m.n||'?').slice(0,1).toUpperCase())+'</i><span>'+esc(m.n)+(m.me?' <em>ТЫ</em>':'')+'</span></div>'}
-   else h+='<div class="rsl"><i></i><span>поиск…</span></div>'}h+='</div>'}
+ const frL=typeof FR!=='undefined'&&FR.list?FR.list:{};
+ let h='';for(let q=0;q<5;q++){const cnt=L.slice(q*3,q*3+3).filter(Boolean).length;
+  h+='<div class="rsq'+(cnt?'':' empty')+'" style="--c:'+RTC[q]+'"><b>ОТРЯД «'+RTN[q].toUpperCase()+'»<em>'+cnt+'/3</em></b>';
+  for(let k=0;k<3;k++){const m=L[q*3+k];
+   if(m){const nw=!RMM.seen.has(m.i);RMM.seen.add(m.i);
+    const fr=!!(m.lg&&frL[String(m.lg).toLowerCase()]);
+    h+='<div class="rsl on'+(m.me?' me':'')+(nw?' nw':'')+'"><i>'+esc(String(m.n||'?').slice(0,1).toUpperCase())+'</i><span>'+esc(m.n)+(m.me?' <em>ТЫ</em>':'')+(m.ow?' <u title="хост">👑</u>':'')+(fr?' <u title="друг">★</u>':'')+'</span>'+(k==0?'<s class="ldr">◆</s>':'')+'</div>'}
+   else h+='<div class="rsl"><i></i><span>поиск свободного бойца…</span></div>'}
+  h+='</div>'}
  const sq=$('rmmSq');if(sq)sq.innerHTML=h;
- const d=$('rmmDots');if(d)d.innerHTML=L.map((m,i)=>{const hh=rmmHash(m.i),a=(hh%360)*PI/180,r=m.me?0:18+(hh>>9)%28;return '<s class="'+(m.me?'me':'')+'" style="left:'+(50+cos(a)*r).toFixed(1)+'%;top:'+(50+sin(a)*r).toFixed(1)+'%;animation-delay:'+(-(hh%2000)/1000).toFixed(2)+'s"></s>'}).join('')}
+ const d=$('rmmDots');if(d)d.innerHTML=L.map((m,i)=>{const hh=rmmHash(m.i),a=(hh%360)*PI/180,r=m.me?0:18+(hh>>9)%28;
+  return '<s class="'+(m.me?'me':'')+'" style="left:'+(50+cos(a)*r).toFixed(1)+'%;top:'+(50+sin(a)*r).toFixed(1)+'%;animation-delay:'+(-(hh%2000)/1000).toFixed(2)+'s"></s>'}).join('')}
+function rmmHtml(){const go=RMM.go,t=RTIER[RSV.tier|0]||RTIER[0];return '<div id="rmmBox" class="rmx'+(go?' go':'')+'">'
+ +'<div class="rmxTop"><span class="rmxTag">ЛОББИ РЕЙДА</span>'
+ +'<span class="rmxPill" style="--c:'+t.c+'">'+t.nm.toUpperCase()+'</span>'
+ +'<span class="rmxPill" style="--c:'+(RMM.mo?'#ff9f3a':'#4ade80')+'">'+(RMM.mo?'ПРОДВИНУТЫЙ · 15 ИГРОКОВ':'БАЗОВЫЙ · ОТ 2 ИГРОКОВ')+'</span>'
+ +'<span class="rmxMe" id="rmmMe"></span></div>'
+ +'<div class="rmxHead"><div class="radar"><i class="sw"></i><i class="rg"></i><i class="rg r2"></i><div id="rmmDots"></div></div>'
+ +'<div class="rmxInfo"><b class="rmxT">'+(go?'МАТЧ НАЙДЕН — СОБИРАЕМСЯ':'ПОИСК ИГРОКОВ<em class="dts"><u>.</u><u>.</u><u>.</u></em>')+'</b>'
+ +'<div class="rmxS"><span id="rmmTm">0:00</span><span>В лобби <b id="rmmN">1</b> / 15</span><b id="rmmCd" class="rmxCd"></b></div>'
+ +'<div class="rmxBar"><i id="rmmBar"></i></div><small id="rmmSt"></small></div>'
+ +'<div class="rmxBtns">'+(go?'':(isOwner()?'<button class="rdOwn" data-a="now">👑 ЗАПУСТИТЬ СЕЙЧАС</button>':'')+'<button class="rmxX" data-a="cancel">✕ ОТМЕНА ПОИСКА</button>')+'</div></div>'
+ +'<div class="rmxFeed" id="rmmFeed"><em>—</em><span>Ты в лобби рейда · ждём бойцов</span></div>'
+ +'<div class="rmxSq" id="rmmSq"></div>'
+ +'<div class="rmxFoot"><button data-a="inv">👥 ПОЗВАТЬ ДРУЗЕЙ</button><button data-a="rinfo">ⓘ ПРАВИЛА РЕЙДА</button>'
+ +'<div class="rmxTips"><b>СОВЕТ</b><span id="rmmTip"></span></div></div></div>'}
 function rmmHtml(){const go=RMM.go;return '<div id="rmmBox" class="rmx'+(go?' go':'')+'"><div class="rmxHead"><div class="radar"><i class="sw"></i><i class="rg"></i><i class="rg r2"></i><div id="rmmDots"></div></div>'+
  '<div class="rmxInfo"><b class="rmxT">'+(go?'МАТЧ НАЙДЕН!':'ПОИСК ИГРОКОВ<em class="dts"><u>.</u><u>.</u><u>.</u></em>')+'</b><div class="rmxS"><span id="rmmTm">0:00</span><span>Найдено <b id="rmmN">1</b> / 15</span></div><div class="rmxBar"><i id="rmmBar"></i></div><small id="rmmSt"></small></div>'+
  '<div class="rmxBtns">'+(go?'':(isOwner()?'<button class="rdOwn" data-a="now">👑 ЗАПУСТИТЬ СЕЙЧАС</button>':'')+'<button class="rmxX" data-a="cancel">✕ ОТМЕНА</button>')+'</div></div><div class="rmxSq" id="rmmSq"></div></div>'}
@@ -12250,6 +12349,38 @@ button.off{opacity:.4}.rdnet{background:#2f6cf0!important;color:#fff!important}.
 .rsl:not(.on):after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff12,transparent);transform:translateX(-100%);animation:rdShim 1.6s infinite}@keyframes rdShim{to{transform:translateX(100%)}}
 .rsl.on{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),#ffffff08)}.rsl.on i{background:var(--c);color:#111}.rsl.on span{opacity:1}.rsl.me{outline:1px solid #ffc83a}.rsl em{font-style:normal;font-size:9px;background:#ffc83a;color:#111;padding:1px 4px;margin-left:3px}
 .rsl.nw{animation:rdPop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes rdPop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+/* 0.36.7: обновлённое лобби рейда */
+.rmxTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #ffffff12}
+.rmxTag{font:700 15px "Russo One",sans-serif;letter-spacing:.16em;color:#ffd15a;text-shadow:0 0 18px #ffd15a44}
+.rmxPill{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:5px 9px;border-radius:999px;color:var(--c);
+ border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.rmxMe{margin-left:auto;display:flex;align-items:center;gap:7px;font:700 12px system-ui,sans-serif;letter-spacing:.04em;color:#dfe7dd;
+ background:#ffffff0b;border:1px solid #ffffff14;border-radius:999px;padding:4px 10px 4px 5px}
+.rmxMe i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;
+ background:linear-gradient(180deg,#ffd84d,#f0a414);color:#1a1100}
+.rmxMe em{font:11px ui-monospace,monospace;font-style:normal;color:#9ef7a8;letter-spacing:.02em}
+.rmxCd{font:700 12px ui-monospace,Menlo,monospace;color:#7fd4ff;letter-spacing:.04em;padding:2px 8px;border-radius:6px;background:#7fd4ff14}
+.rmxCd.hot{color:#141000;background:#ffcf4d;animation:rdPing2 1s infinite}
+@keyframes rdPing2{50%{opacity:.55}}
+.rmxFeed{display:flex;flex-direction:column;gap:2px;max-height:52px;overflow:hidden;padding:6px 9px;border-radius:8px;
+ background:#00000055;border-left:3px solid #2f8cff55;font:11.5px/1.5 ui-monospace,Menlo,monospace}
+.rmxFeed em{color:#7fd4ff;font-style:normal;margin-right:7px;opacity:.8}
+.rmxFeed .in{color:#9ef7a8}.rmxFeed .out{color:#ff9d8a}
+.rsq{position:relative;border-radius:9px}
+.rsq>b{display:flex;align-items:center;gap:6px}
+.rsq>b em{margin-left:auto;font:10px ui-monospace,monospace;font-style:normal;opacity:.55}
+.rsq.empty{opacity:.62}
+.rsl{border-radius:6px;transition:background .25s,box-shadow .25s}
+.rsl.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
+.rsl u{margin-left:auto;font-size:11px;text-decoration:none;opacity:.9}
+.rsl s.ldr{position:absolute;right:4px;bottom:2px;font-size:8px;text-decoration:none;color:#ffd15a;opacity:.8}
+.rsl:not(.on) span{font-style:italic}
+.rmxFoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #ffffff12;padding-top:10px}
+#menu #raid .rmxFoot button{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:8px 12px;border-radius:9px;
+ background:#ffffff0d;border:1px solid #ffffff1f;color:#dfe7dd;cursor:pointer}
+#menu #raid .rmxFoot button:hover{border-color:#ffd15a88;color:#ffe6a6}
+.rmxTips{margin-left:auto;flex:1;min-width:200px;display:flex;gap:8px;align-items:baseline;font:11.5px/1.4 system-ui,sans-serif;color:#cfe0d4}
+.rmxTips b{flex:none;font:700 9.5px ui-monospace,monospace;letter-spacing:.14em;color:#ffd15a;padding:3px 6px;border-radius:5px;background:#ffd15a1a}
 @media (max-width:980px){.rdL{grid-template-columns:minmax(190px,1fr) minmax(170px,1fr) minmax(200px,1fr);gap:10px}.rdLogo small{display:none}.rdGun{grid-template-columns:64px 1fr}.rdGun img{width:64px;height:32px}.rdGun b{font-size:12px}.rdStats b{font-size:14px}}
 @media (max-width:860px) and (min-height:501px){.rmxSq{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-height:500px){.rsq{padding:5px}.rsl{height:24px}.rmx{gap:8px}}
 @media (max-width:600px){.rdL{grid-template-columns:1fr}.rdRight{grid-column:auto;order:-1}.rdStage{order:-2;min-height:160px}.rdNav{order:5;width:100%;margin:0!important}.rmxSq{grid-template-columns:1fr 1fr}.radar{width:96px;height:96px}}
@@ -12584,6 +12715,8 @@ function rdPresetHtml(){let h='<div class="rdPre"><h3>БЫСТРЫЕ НАБОР�
  all.forEach((p,i)=>{const{cost}=rPreNeed(p[2],p[3]),g=p[2].s.filter(x=>x>=0).map(x=>RGN(x).split(' ')[0]).join(' + ');h+='<button data-a="pre" data-v="'+i+'" style="--c:'+p[1]+'"'+(cost>RSV.rub?' class="off"':'')+'><b>'+p[0]+'</b><small>'+esc(g||'без оружия')+' · броня '+(p[2].v||0)+' · шлем '+(p[2].h||0)+'</small><em>'+(cost?'Докупить и надеть · '+fmtCr(cost)+' ₽':'Надеть — всё есть на складе')+'</em></button>'});
  return h+'<button data-a="presave" class="sec2"><b>💾 Сохранить текущий</b><small>как «Мой набор»</small></button></div></div>'}
 {const _rc=rdClick;rdClick=function(e,prep){const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v||'';
+ if(a=='inv'){try{frOpen()}catch(er){}return}
+ if(a=='rinfo'){try{const d=$('rmmInfo');if(d)d.open=!d.open;else msg2('15 бойцов · 5 отрядов по 3 · 20 минут · 3 босса · эвакуация')}catch(er){}return}
  if(a=='keys'){RSV.ld.keys=RSV.ld.keys===0?1:0;rsvSave();if(prep)rdPrepRender();else rdRender();return}
  if(a=='rmo'){if(!RMM.on){RSV.rmo=+v?1:0;rsvSave()}rdRender();return}
  if(a=='tier'){const t=+v;if(!rdTierOk(t)){msg2('Нужно снаряжение от '+fmtCr(RTIER[t].min)+' ₽ — сейчас '+fmtCr(rdLdVal())+' ₽');return}RSV.tier=t;rsvSave();rdRender();return}
@@ -13406,6 +13539,8 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.36.7','лобби рейда',['Лобби рейда переделано: плашки уровня карты и режима поиска, твой ник и стоимость снаряжения сверху.','Живая лента событий: кто вошёл в лобби, кто вышел — видно сразу.','Отряды по 3 бойца с бейджами: ТЫ, 👑 хост, ★ друг, ◆ лидер отряда, «поиск свободного бойца…» с бегущей полосой.','Обратный отсчёт до старта крупно и с подсветкой, отдельно — сколько ещё игроков нужно в продвинутом режиме.','Кнопки «Позвать друзей» и «Правила рейда», внизу — вращающиеся советы по рейду.']],
+ ['0.36.7 · бой','чёрный экран в бою — фикс',['Кадр больше не умирает целиком: движение, ИИ, пост-эффект и отрисовка идут отдельными блоками — если одна система упала, мир всё равно рисуется.','Если упал пост-эффект, игра автоматически рисует напрямую, без него, и продолжает бой.','Сторож «чёрной картинки»: если экран полностью чёрный 8 секунд — игра сама переключается на простой рендер и убирает тени.','Восстановление после потери графического контекста (свёрнутое приложение, нехватка памяти): экран сам оживает.','Текст ошибки кадра теперь выводится в игре, а не только в консоли.']],
  ['0.36.6','чёрный экран — фикс',['Если игра не запустилась, теперь не чёрный экран, а понятное окно с текстом ошибки и кнопками «Перезапустить» / «Сбросить кэш».','Сторож загрузки: если через 20 секунд меню так и не появилось — оно принудительно откроется, а сверху будет объяснение.','Экран «нужно обновить» больше не запирает игру навсегда: появилась кнопка «Позже (играть сейчас)», а красный баннер с версией остаётся.','Красный баннер теперь открывает экран обновлений, а не запускает скачивание сразу.']],
  ['0.36.5','обновления и рука',['Красный баннер «ВЫШЛО ОБНОВЛЕНИЕ» виден всем старым сборкам — в меню и в бою, плюс пуш и напоминание в бою.','Карточка «Включи уведомления» на главном экране — важная, с пульсацией, пока уведомления не включены.','При протирании объектива в кадре видно руку в перчатке с тряпкой: кулак, пальцы, обшлаг и рукав.','Журнал обновлений (этот экран) — вся история изменений внутри игры.']],
  ['0.36.4','планшет, колесо, руки',['Планшет ПВО наводится на дрон: захват только в кадре, пуск только кнопкой «СТАРТ».','Колесо оружия по удержанию «Смена оружия» (N+Shift, колесо мыши) — компактное, не на весь экран.','Новая анимация доставания оружия; прицеливание больше не уводит ствол в бок.','Перчатки с пальцами вместо кубиков; свой звук выстрела у каждого ствола.','Экран подготовки: пресеты, крупные карточки карт, сводка выбора.']],
