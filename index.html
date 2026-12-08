@@ -1142,7 +1142,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.1</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -1309,7 +1309,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="bigm"><canvas id="bmc"></canvas></div>
 <div id="dn"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="ks"></div>
 <div id="load"><div class="lbg"></div><div class="ltop"><span>МИНИ-ФРОНТ</span><span class="lv" id="lver"></span><span class="lchip" id="lchip">ОДИНОЧНАЯ ИГРА</span></div><div class="lmain"><div class="lkick" id="lkick">Подготовка к бою</div><b id="lmap">ЗАГРУЗКА</b><p id="ldesc"></p><div class="lmeta" id="lmeta"></div></div><div class="lbot"><div class="lst" id="lst"><span>Генерация рельефа и текстур…</span><span>Строим дома и укрепления…</span><span>Выводим технику на позиции…</span><span>Бойцы занимают позиции…</span><span>Почти готово — высадка!</span></div><div class="lb"><i></i></div><div id="ltip"></div></div></div>
-<div id="bootLoad"><div class="blbg"></div><div class="bltop"><span>МИНИ-ФРОНТ</span><span class="lv" id="blVer">v0.28.18</span><span class="blchip">КЭШИРОВАНИЕ</span></div><div class="blmain"><div class="blh"><b>КЭШИРОВАНИЕ</b><span id="blPct">0%</span></div><div class="blst" id="blSt">Подготовка игровых данных…</div><div class="blbar"><i id="blBar"></i></div></div><div class="blbot"><div id="blTip"></div></div></div>
+<div id="bootLoad"><div class="blbg"></div><div class="bltop"><span>МИНИ-ФРОНТ</span><span class="lv" id="blVer"></span><span class="blchip" id="blChip">ЗАГРУЗКА</span></div><div class="blmain"><div class="blh"><b id="blH">ЗАГРУЗКА</b><span id="blPct">0%</span></div><div class="blst" id="blSt">Подготовка игровых данных…</div><div class="blbar"><i id="blBar"></i></div></div><div class="blbot"><div id="blTip"></div></div></div>
 <div id="promoPop"><div class="pp"><span class="ppk">🔥 АКЦИЯ В ИГРЕ</span><h3 id="ppTitle"></h3><p id="ppDesc"></p><div class="pptags" id="ppTags"></div><div class="pptm" id="ppTime"></div><div class="ppacts"><button type="button" class="prim" id="ppGo">ПЕРЕЙТИ</button><button type="button" id="ppOk">ЗАКРЫТЬ</button></div></div></div>
 <div id="daily"><div><b>С возвращением, боец!</b><span id="dtxt"></span><button id="dok">ЗАБРАТЬ</button></div></div>
 <!-- 0.22.10: пока не обновился — игра закрыта этим экраном, кнопки «позже» нет -->
@@ -5826,7 +5826,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.36.0';
+const APPVER='0.36.1';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -6116,10 +6116,88 @@ function jit(g,amt,seed){const p=g.attributes.position;for(let i=0;i<p.count;i++
 function mkC(w,h){const c=document.createElement('canvas');c.width=w;c.height=h||w;return c}
 function mkT(c,srgb,rx=1,ry=rx,clampW){const t=new T.CanvasTexture(c);if(clampW)t.wrapS=t.wrapT=T.ClampToEdgeWrapping;else{t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry)}t.anisotropy=ANISO;if(srgb)t.encoding=window.THREE.sRGBEncoding;return t}
 function nrmMap(h,n,s){const c=mkC(n),x=c.getContext('2d'),im=x.createImageData(n,n),d=im.data;for(let y=0;y<n;y++)for(let i=0;i<n;i++){const l=h[y*n+(i-1+n)%n],r=h[y*n+(i+1)%n],u=h[((y-1+n)%n)*n+i],dn=h[((y+1)%n)*n+i],nx=(l-r)*s,ny=(dn-u)*s,k=1/Math.sqrt(nx*nx+ny*ny+1),j=(y*n+i)*4;d[j]=(nx*k*.5+.5)*255;d[j+1]=(ny*k*.5+.5)*255;d[j+2]=(k*.5+.5)*255;d[j+3]=255}x.putImageData(im,0,0);return c}
-function gen(n,f,o={}){const c=mkC(n),x=c.getContext('2d'),im=x.createImageData(n,n),d=im.data,hg=new Float32Array(n*n),rg=o.r?new Uint8ClampedArray(n*n):null,q=[0,0,0,0,.8,1];
+// ================= 0.36.1: КЭШ ПРОЦЕДУРНЫХ ТЕКСТУР =================
+// Процедурные текстуры (шум fbm, 256/512²) — самая долгая часть запуска: на телефоне это
+// несколько секунд каждый раз. Готовые картинки складываем в IndexedDB и на следующем
+// запуске просто рисуем их на canvas: те же пиксели, но без пересчёта шума.
+const TXC={mem:new Map(),new:new Map(),q:-1,tag:null,k:0,hit:0,miss:0,mode:'none',saved:0,loading:null};
+function txHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function txKey(n,f,o){if(!TXC.tag)return null;TXC.k=(TXC.k||0)+1;
+ return 'q'+TXC.q+'|'+TXC.tag+'#'+TXC.k+':'+n+'_'+txHash(f.toString()+'|'+(o&&o.n||0)+'|'+(o&&o.r?1:0))}
+function txcIdb(){return new Promise((res,rej)=>{try{
+ if(typeof indexedDB==='undefined'||!indexedDB)return rej(new Error('no idb'));
+ const r=indexedDB.open('mfTex3',1);
+ r.onupgradeneeded=()=>{try{r.result.createObjectStore('t')}catch(e){}};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'));
+}catch(e){rej(e)}})}
+async function blobBmp(b){try{if(typeof createImageBitmap==='function')return await createImageBitmap(b)}catch(e){}
+ const u=URL.createObjectURL(b);
+ try{const im=new Image();im.src=u;if(im.decode)await im.decode();else await new Promise((r,j)=>{im.onload=r;im.onerror=j});return im}
+ finally{setTimeout(()=>{try{URL.revokeObjectURL(u)}catch(e){}},5000)}}
+async function txcLoad(q){
+ TXC.q=q|0;TXC.mode='off';
+ if(typeof indexedDB==='undefined'||!indexedDB)return 0;
+ try{
+  const db=await txcIdb();
+  const st=()=>db.transaction('t','readonly').objectStore('t');
+  const [keys,vals]=await Promise.all([
+   new Promise((res,rej)=>{const r=st().getAllKeys();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)}),
+   new Promise((res,rej)=>{const r=st().getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})]);
+  const pre='q'+(q|0)+'|';let got=0;
+  for(let i=0;i<keys.length;i++){
+   const k=keys[i],v=vals[i];
+   if(typeof k!=='string'||k.indexOf(pre)!==0||!v||!v.im)continue;
+   try{
+    const e={n:v.n|0,im:await blobBmp(v.im)};
+    if(v.nm)e.nm=await blobBmp(v.nm);
+    if(v.rm)e.rm=await blobBmp(v.rm);
+    TXC.mem.set(k.slice(pre.length),e);got++;
+   }catch(e){}
+  }
+  try{db.close()}catch(e){}
+  TXC.hit=got;TXC.mode=got?'hit':'miss';
+  return got;
+ }catch(e){TXC.mode='off';return 0}
+}
+async function txcSave(){
+ if(!TXC.new.size||typeof indexedDB==='undefined'||!indexedDB)return 0;
+ let db=null;try{db=await txcIdb()}catch(e){return 0}
+ // лёгкая уборка: если записей слишком много (копились от старых версий) — чистим всё
+ try{
+  const cnt=await new Promise(res=>{const rq=db.transaction('t','readonly').objectStore('t').count();rq.onsuccess=()=>res(rq.result|0);rq.onerror=()=>res(0)});
+  if(cnt>200)await new Promise(res=>{const tx=db.transaction('t','readwrite');tx.objectStore('t').clear();tx.oncomplete=res;tx.onerror=res;tx.onabort=res});
+ }catch(e){}
+ const jobs=[...TXC.new.entries()];TXC.new.clear();let n=0;
+ // альфа важна для листвы/ткани: если в текстуре есть прозрачность — сохраняем PNG, иначе JPEG
+ const hasA=c=>{try{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i]<250)return true}catch(e){}return false};
+ const blb=c=>new Promise(r=>{try{c.toBlob(b=>r(b),hasA(c)?'image/png':'image/jpeg',.92)}catch(e){r(null)}});
+ for(const [k,v] of jobs){
+  try{
+   const rec={n:v.n,im:await blb(v.c)};
+   if(v.nm)rec.nm=await blb(v.nm);
+   if(v.rm)rec.rm=await blb(v.rm);
+   if(!rec.im)continue;
+   await new Promise(res=>{const tx=db.transaction('t','readwrite');tx.objectStore('t').put(rec,k);tx.oncomplete=res;tx.onerror=res;tx.onabort=res});
+   n++;TXC.saved=n;
+  }catch(e){}
+  await new Promise(r=>setTimeout(r,0));
+ }
+ try{db.close()}catch(e){}
+ return n;
+}
+
+function gen(n,f,o={}){const ck=txKey(n,f,o),hit=ck?TXC.mem.get(ck):null;
+ if(hit&&hit.n===n&&(!o.n||hit.nm)&&(!o.r||hit.rm)){
+  const c=mkC(n);c.getContext('2d').drawImage(hit.im,0,0,n,n);const r={map:mkT(c,1),cv:c};
+  if(o.n){const cn=mkC(n);cn.getContext('2d').drawImage(hit.nm,0,0,n,n);r.nm=mkT(cn,0)}
+  if(o.r){const c2=mkC(n);c2.getContext('2d').drawImage(hit.rm,0,0,n,n);r.rm=mkT(c2,0)}
+  return r}
+ const c=mkC(n),x=c.getContext('2d'),im=x.createImageData(n,n),d=im.data,hg=new Float32Array(n*n),rg=o.r?new Uint8ClampedArray(n*n):null,q=[0,0,0,0,.8,1];
  for(let y=0;y<n;y++)for(let i=0;i<n;i++){const k=y*n+i,j=k*4;q[3]=0;q[4]=.8;q[5]=1;f(i/n,y/n,q,i,y);d[j]=q[0]*255;d[j+1]=q[1]*255;d[j+2]=q[2]*255;d[j+3]=q[5]*255;hg[k]=q[3];if(rg)rg[k]=q[4]*255}
  x.putImageData(im,0,0);const r={map:mkT(c,1),cv:c};if(o.n)r.nm=mkT(nrmMap(hg,n,o.n),0);
- if(rg){const c2=mkC(n),x2=c2.getContext('2d'),i2=x2.createImageData(n,n);for(let k=0;k<n*n;k++){i2.data[k*4]=i2.data[k*4+1]=i2.data[k*4+2]=rg[k];i2.data[k*4+3]=255}x2.putImageData(i2,0,0);r.rm=mkT(c2,0)}return r}
+ if(rg){const c2=mkC(n),x2=c2.getContext('2d'),i2=x2.createImageData(n,n);for(let k=0;k<n*n;k++){i2.data[k*4]=i2.data[k*4+1]=i2.data[k*4+2]=rg[k];i2.data[k*4+3]=255}x2.putImageData(i2,0,0);r.rm=mkT(c2,0)}
+ if(ck)try{TXC.new.set(ck,{n,c,nm:r.nm?r.nm.image:null,rm:r.rm?r.rm.image:null})}catch(e){}
+ return r}
 function cTex(n,draw,clampW=1){const c=mkC(n),x=c.getContext('2d');draw(x,n);return mkT(c,1,1,1,clampW)}
 // 0.24.0: фотореалистичные материалы Poly Haven (CC0): трава с тропами, повреждённая штукатурка, заводской кирпич, бетон, черепица, доски.
 // Картинки декодируются заранее; если ещё не готовы — подменяются, как только загрузятся (процедурные остаются запасным вариантом).
@@ -13060,43 +13138,52 @@ window.__MF.x={nearLoot,end,BR,INV,LOOT,AMMO,ECO,W,brJump,invOpen,invClose,swNex
 async function bootGame(){
  const bl=$('bootLoad'),pctEl=$('blPct'),stEl=$('blSt'),barEl=$('blBar'),tipEl=$('blTip');
  const nowMs=()=>typeof performance!=='undefined'?performance.now():Date.now();
- let sliceStart=nowMs();
+ const T0=nowMs();let sliceStart=T0;
  const yieldTick=()=>new Promise(r=>setTimeout(()=>{sliceStart=nowMs();r()},0));
- const maybeYield=async()=>{if(nowMs()-sliceStart>12)await yieldTick()};
+ const maybeYield=async(ms=10)=>{if(nowMs()-sliceStart>ms)await yieldTick()};
  const setP=(p)=>{
   const v=clamp(Math.round(p),0,100);
   if(pctEl)pctEl.textContent=v+'%';
   if(barEl)barEl.style.transform='scaleX('+Math.max(.02,v/100)+')';
  };
- if(stEl)stEl.textContent='Подготовка игровых данных…';
- if(tipEl&&typeof TIPS!=='undefined'&&TIPS.length)tipEl.textContent=TIPS[floor(rn()*TIPS.length)];
-
- const allMaps=MAPS.concat([BRMAP]);
+ const stage=(t)=>{if(stEl)stEl.textContent=t};
+ // версия в шапке — из сборки, а не из старой вёрстки (раньше тут висело 0.28.18)
+ try{const v=$('blVer');if(v)v.textContent='v'+APPVER}catch(e){}
+ try{const c=$('blChip');if(c)c.textContent='ЗАГРУЗКА'}catch(e){}
+ // подсказки внизу сменяются, пока идёт загрузка
+ if(tipEl&&typeof TIPS!=='undefined'&&TIPS.length){
+  let ti=floor(rn()*TIPS.length);tipEl.textContent=TIPS[ti];
+  const tv=setInterval(()=>{try{
+   if(window.__BOOT_DONE){clearInterval(tv);return}
+   ti=(ti+1)%TIPS.length;tipEl.textContent=TIPS[ti];
+  }catch(e){clearInterval(tv)}},3400);
+ }
+ stage('Подготовка…');setP(2);
  Q=clamp(CFG.q|0,0,2);
 
- // 1. 3D-модели (GLB)
- setP(5);
- GLB_PROG.onStep=(d,tot)=>setP(5+20*(d/tot));
- await new Promise(res=>{
-  if(GLB_PROG.done>=GLB_PROG.total||(typeof GLBR!=='undefined'&&GLBR&&Object.keys(GLBR).length>=18)){res();return}
-  let wait=0;
-  const chk=()=>{if(GLB_PROG.done>=GLB_PROG.total||++wait>120){res();return}setTimeout(chk,10)};
-  chk();
- });
- GLB_PROG.onStep=null;
- setP(25);
- await yieldTick();
+ // 1. Кэш готовых текстур из прошлого запуска (не ждём дольше 240 мс)
+ const setChip=m=>{try{const c=$('blChip');if(c)c.textContent=m==='hit'?'ИЗ КЭША':m==='miss'?'ПЕРВЫЙ ЗАПУСК':'ЗАГРУЗКА'}catch(e){}};
+ await Promise.race([
+  Promise.resolve().then(()=>{try{return txcLoad(Q).then(n=>{setChip(TXC.mode);return n})}catch(e){}}),
+  new Promise(r=>setTimeout(r,240))]);
+ setChip(TXC.mode);
 
- // 2. Процедурные текстуры и фото-материалы (пакетно без лишних задержек)
+ // 2. Модели грузятся параллельно с текстурами — ждём их в конце (см. шаг 4).
+
+ // 3. Процедурные текстуры: сначала кэш, недостающие считаем и сохраняем
+ const q=Q,N=q>1?512:256,n=q>1?256:128;
+ let steps=[];try{steps=txSteps(n,N)}catch(e){console.warn('boot txSteps',e)}
+ const totTex=steps.length+2;let td=0;
+ const texStep=(label,fn)=>{stage('Текстуры '+td+'/'+totTex+(TXC.mode==='hit'?' · из кэша':''));try{fn()}catch(e){console.warn('tex',label,e)}td++;setP(6+48*(td/totTex))};
  try{
-  const q=clamp(CFG.q|0,0,2),N=q>1?512:256,n=q>1?256:128;
-  const steps=txSteps(n,N),totTex=steps.length+2;
-  let td=0;
-  TX_PRE.groundNorm=mkGroundTex(false,N);setP(25+22*(++td/totTex));await maybeYield();
-  TX_PRE.groundSnow=mkGroundTex(true,N);setP(25+22*(++td/totTex));await maybeYield();
+  TXC.tag='ground:grass';TXC.k=0;texStep('ground:grass',()=>{TX_PRE.groundNorm=mkGroundTex(false,N)});TXC.tag=null;
+  await maybeYield();
+  TXC.tag='ground:snow';TXC.k=0;texStep('ground:snow',()=>{TX_PRE.groundSnow=mkGroundTex(true,N)});TXC.tag=null;
+  await maybeYield();
   for(let i=0;i<steps.length;i++){
-   steps[i][1]();
-   setP(25+22*(++td/totTex));
+   TXC.tag=steps[i][0];TXC.k=0;
+   texStep(steps[i][0],steps[i][1]);
+   TXC.tag=null;
    await maybeYield();
   }
   const shared={};
@@ -13105,67 +13192,72 @@ async function bootGame(){
   TX.ground=TX_PRE.groundNorm;
   const prevMapd=MAPD;MAPD=MAPS[0];texPhoto();MAPD=prevMapd;
  }catch(e){console.warn('boot tex',e)}
- setP(48);
- await maybeYield();
+ TXC.tag=null;
+ setP(54);
 
- // 3. Кэширование всех 9 карт
+ // 4. Модели: если ещё не готовы — ждём не дольше ~1.4 с (обычно уже готовы)
+ stage('Модели и оружие…');
  try{
-  const prevMapd=MAPD,prevLay=LAY,prevMode=MODE,prevSupp=SUPP.slice(),
-        prevZn=ZN.slice(),prevCr=CR.slice(),prevOut=OUTS.slice(),prevOtr=OTR.slice(),
-        prevHG=HG,prevNX=NX,prevNZ=NZ,prevGS=GS,prevGX0=GX0,prevGZ0=GZ0;
-  for(let i=0;i<allMaps.length;i++){
-   const m=allMaps[i];
-   MAPD=m;LAY=m.lay;MODE=m.br?7:0;
-   if(m.br){SUPP[0]=SUPP[1]=4000}else{SUPP[0]=5.5;SUPP[1]=47.5}
-   MAP_PRE[i]={ready:0,q:Q};
-   layout();
-   heightGrid();
-   let cvPreview=null;
-   try{
-    const cw=320,ch=m.br?367:220;
-    cvPreview=document.createElement('canvas');cvPreview.width=cw;cvPreview.height=ch;
-    drawMap(cvPreview.getContext('2d'),m,cw,ch);
-   }catch(e){}
-   MAP_PRE[i]={ready:1,q:Q,ZN:ZN.slice(),CR:CR.slice(),OUTS:OUTS.slice(),OTR:OTR.slice(),HG,NX,NZ,GS,GX0,GZ0,cv:cvPreview};
-   setP(48+38*((i+1)/allMaps.length));
-   await maybeYield();
-  }
-  MAPD=prevMapd;LAY=prevLay;MODE=prevMode;SUPP[0]=prevSupp[0];SUPP[1]=prevSupp[1];
-  ZN.length=0;for(const v of prevZn)ZN.push(v);
-  CR.length=0;for(const v of prevCr)CR.push(v);
-  OUTS=prevOut;OTR=prevOtr;HG=prevHG;NX=prevNX;NZ=prevNZ;GS=prevGS;GX0=prevGX0;GZ0=prevGZ0;
-  trInit();
-  try{const mp=$('mp');if(mp)[...mp.children].forEach((b,i)=>{const c=b.querySelector('canvas');if(c&&MAP_PRE[i]&&MAP_PRE[i].cv)c.getContext('2d').drawImage(MAP_PRE[i].cv,0,0,c.width,c.height)})}catch(e){}
- }catch(e){console.warn('boot maps',e)}
- setP(86);
+  GLB_PROG.onStep=(d,tot)=>setP(54+16*min(1,d/max(1,tot)));
+  await new Promise(res=>{
+   if(GLB_PROG.done>=GLB_PROG.total||(typeof GLBR!=='undefined'&&GLBR&&Object.keys(GLBR).length>=18)){res();return}
+   let wait=0;
+   const chk=()=>{if(GLB_PROG.done>=GLB_PROG.total||++wait>140){res();return}setTimeout(chk,10)};
+   chk();
+  });
+  GLB_PROG.onStep=null;
+ }catch(e){console.warn('boot glb',e)}
+ setP(72);
 
- // 4. Быстрое кэширование иконок (пакетный рендер, без долгого ожидания)
- try{
-  const keys=[];
-  for(let i=0;i<=10;i++)keys.push('g'+i);
+ // 5. Превью карт уже нарисованы карточками меню; сетки карт строим лениво
+ //    (по требованию при старте боя) — это убирает самую долгую часть запуска.
+ stage('Карты…');setP(76);
+ await yieldTick();
+
+ // 6. Меню
+ stage('Интерфейс…');setP(82);
+ try{menu3d()}catch(e){console.warn('menu3d',e)}
+ try{homeExtras()}catch(e){console.warn('homeExtras',e)}
+ setP(92);
+ // иконки магазина — фоном, старт из-за них не ждёт
+ setTimeout(()=>{try{
+  const keys=[];for(let i=0;i<=10;i++)keys.push('g'+i);
   ['case1','case2','case3','case4','rsq0','rsq1','rbs'].forEach(k=>keys.push(k));
   if(typeof RVAL!=='undefined')for(const k of Object.keys(RVAL))if(!/^g\d+$/.test(k))keys.push('ri_'+k);
   if(typeof RAMV!=='undefined')for(const k of Object.keys(RAMV))keys.push('ri_a'+k);
-  const totIco=keys.length;
-  let doneIco=0;
-  const pAll=Promise.all(keys.map(k=>thGet(k).then(()=>{
-   doneIco++;
-   setP(86+10*(doneIco/totIco));
-  }).catch(()=>{doneIco++})));
-  await Promise.race([pAll,new Promise(r=>setTimeout(r,650))]);
- }catch(e){console.warn('boot thumbs',e)}
+  for(const k of keys){try{thGet(k)}catch(e){}}
+ }catch(e){}},420);
 
- // 5. Запуск меню
- setP(97);
- try{menu3d()}catch(e){console.warn('menu3d',e)}
- try{homeExtras()}catch(e){console.warn('homeExtras',e)}
  setP(100);
  window.__BOOT_DONE=true;
  try{window.dispatchEvent(new CustomEvent('mf-boot-done'))}catch(e){}
+ try{console.log('[boot] '+(nowMs()-T0).toFixed(0)+' мс · текстур из кэша: '+TXC.hit+'/'+(TXC.hit+TXC.new.size)+' · режим: '+TXC.mode)}catch(e){}
  if(bl){
   setTimeout(()=>{bl.classList.add('off');setTimeout(()=>{bl.style.display='none'},220)},60);
  }
+ // фон: сохранить новые текстуры в кэш и прогреть выбранную карту
+ setTimeout(()=>{try{txcSave()}catch(e){}},700);
+ setTimeout(()=>{try{warmMap()}catch(e){}},1500);
+ // освобождаем декодированные копии: текстуры уже живут на GPU
+ setTimeout(()=>{try{TXC.mem.clear();TXC.new.clear()}catch(e){}},4200);
 }
+// прогрев одной карты (той, что выбрана) — чтобы «В БОЙ» срабатывал мгновенно
+function warmMap(){try{
+ if(started||over||!MAPS.length)return;
+ const m=MAPS[clamp(CFG.map|0,0,MAPS.length-1)];if(!m||!m.lay)return;
+ const i=MAPS.indexOf(m);if(i<0)return;
+ const pr=MAP_PRE[i];if(pr&&pr.ready&&pr.q===Q)return;
+ const sv={MAPD,LAY,MODE,s0:SUPP[0],s1:SUPP[1],ZN:ZN.slice(),CR:CR.slice(),OUTS,OTR,HG,NX,NZ,GS,GX0,GZ0};
+ MAPD=m;LAY=m.lay;MODE=0;SUPP[0]=5.5;SUPP[1]=47.5;
+ MAP_PRE[i]={ready:0,q:Q};
+ layout();heightGrid();
+ MAP_PRE[i]={ready:1,q:Q,ZN:ZN.slice(),CR:CR.slice(),OUTS:OUTS.slice(),OTR:OTR.slice(),HG,NX,NZ,GS,GX0,GZ0,cv:null};
+ MAPD=sv.MAPD;LAY=sv.LAY;MODE=sv.MODE;SUPP[0]=sv.s0;SUPP[1]=sv.s1;
+ ZN.length=0;for(const v of sv.ZN)ZN.push(v);
+ CR.length=0;for(const v of sv.CR)CR.push(v);
+ OUTS=sv.OUTS;OTR=sv.OTR;HG=sv.HG;NX=sv.NX;NZ=sv.NZ;GS=sv.GS;GX0=sv.GX0;GZ0=sv.GZ0;
+ trInit();
+}catch(e){console.warn('warmMap',e)}}
 window.__MF_BOOT={get done(){return !!window.__BOOT_DONE},txPre:TX_PRE,mapPre:MAP_PRE,glbProg:GLB_PROG,thCache:TH.c,textures,layout,heightGrid,get MAPS(){return MAPS},get BRMAP(){return BRMAP},get HG(){return HG},get TX(){return TX},get ZN(){return ZN},setMap(m,md){MAPD=m;LAY=m.lay;MODE=md|0}};
 bootGame();
 // ================= NETWORK: КОМАНДНЫЙ БОЙ ПО WI‑FI И ИНТЕРНЕТУ =================
@@ -15957,9 +16049,9 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);try{mambSet(!!on)}catch(e){}if(started&&GC.open)gcOpen(0);
   if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
  // новости обновления: запуск собственного Шахеда за 500 кредитов
- const showBootNews=()=>{try{const K='mfNews0360';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
-  ntfNow(411,'Обновление 0.36.0 — ТЕХНИКА','Танк Т-72 под управлением, ручной перехватчик, пилотируемый Шахед за 1500, две военные карты, до 80 ботов и умный ИИ.',1);
-  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.36.0</small><b>ТЕХНИКА</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Т-72</b>: садись за рычаги — гусеницы, доворот на месте, башня за мышью, 125-мм с откатом и перезарядкой. Снаряд летит по-настоящему.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Перехватчик</b> теперь ведёт игрок: мышь — курс, ЛКМ — форсаж, таран вражеских дронов.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед</b> за 1500 кр. тоже под управлением: доведи его до цели и подорви ЛКМ.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Две карты</b>: «Горелый город» и «Пепелище» — новая земля, воронки, руины и сгоревшая техника.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">До 80 ботов</b> на карту и <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">умный ИИ</b>: упреждение по движущейся цели, уход с линии прицела, разворот на стрелка.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.35.0</small><b>ДВИЖЕНИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Руки оператора</b>: камера догоняет мышь с лагом и лёгким перебегом — резкий разворот больше не «приклеен» к прицелу.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Крен и вес</b>: в вираж камеру кренит, шаги качают корпус, приземление бьёт по камере и по оружию пружиной.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Оружие на пружинах</b>: ствол отстаёт, перебегает и успокаивается; в прицеле всё гаснет, чтобы не мешать стрельбе.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Смаз кадра</b>: при быстром повороте окрестность «плывёт» — как у бодикама в руке.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.34.0</small><b>ЗВУК</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Живое меню</b>: в главном меню теперь ветер, треск костра, далёкий бой и тихая минорная подложка — включается по первому касанию, гаснет в бою.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Осмотр оружия со звуком</b>: тряпка, ладонь по ствольной коробке, магазин, затвор, предохранитель — всё в такт анимации.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Настоящий «мопед» Шахеда</b>: двухтактный двигатель с неровными вспышками, слышно издалека, слышен заход в пикирование.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед наводится сам</b>: как «Перехватчик» — прицел задаёт цель, а если под ним пусто, сам берёт ближайшую к линии взгляда пехоту, технику или вражеский дрон в воздухе.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.33.0</small><b>НОЖ И ОРУЖИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Инерция как в Bodycam</b>: оружие отстаёт от поворота камеры и плавно догоняет — при резком развороте, приседе и беге ствол живёт отдельно от рук.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Новый нож</b>: замах → удар → проводка вместо рывка. Комбо чередует правый и левый удар, на бегу — колющий удар вперёд.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Патроны на месте</b>: в магазине снова показывается число, а не «?».<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Живое меню</b>: угольки, пыль, дым, приземный туман, прожекторы и тёплый свет костра + виньетка.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
+ const showBootNews=()=>{try{const K='mfNews0361';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(411,'Обновление 0.36.1 — БЫСТРЫЙ ЗАПУСК','Текстуры кэшируются в памяти устройства, повторный запуск в разы быстрее. В шапке загрузки теперь настоящая версия игры. Плюс всё из 0.36: Т-72, перехватчик и Шахед под управлением, две военные карты, до 80 ботов.',1);
+  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.36.1</small><b>БЫСТРЫЙ ЗАПУСК</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Загрузка в разы быстрее</b>: готовые текстуры сохраняются на устройстве, повторный запуск не пересчитывает их заново.<br>• На экране загрузки видно, что именно готовится, и <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">настоящий номер версии</b> — раньше там висела старая 0.28.18.<br>• Карты больше не строятся все сразу на старте: нужная готовится при входе в бой.<br>• Всё из 0.36: <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Т-72</b> под управлением, ручной <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">перехватчик</b> и <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед за 1500</b>, две военные карты, до <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">80 ботов</b> и умный ИИ.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.36.0</small><b>ТЕХНИКА</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Т-72</b>: садись за рычаги — гусеницы, доворот на месте, башня за мышью, 125-мм с откатом и перезарядкой. Снаряд летит по-настоящему.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Перехватчик</b> теперь ведёт игрок: мышь — курс, ЛКМ — форсаж, таран вражеских дронов.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед</b> за 1500 кр. тоже под управлением: доведи его до цели и подорви ЛКМ.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Две карты</b>: «Горелый город» и «Пепелище» — новая земля, воронки, руины и сгоревшая техника.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">До 80 ботов</b> на карту и <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">умный ИИ</b>: упреждение по движущейся цели, уход с линии прицела, разворот на стрелка.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.35.0</small><b>ДВИЖЕНИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Руки оператора</b>: камера догоняет мышь с лагом и лёгким перебегом — резкий разворот больше не «приклеен» к прицелу.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Крен и вес</b>: в вираж камеру кренит, шаги качают корпус, приземление бьёт по камере и по оружию пружиной.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Оружие на пружинах</b>: ствол отстаёт, перебегает и успокаивается; в прицеле всё гаснет, чтобы не мешать стрельбе.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Смаз кадра</b>: при быстром повороте окрестность «плывёт» — как у бодикама в руке.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.34.0</small><b>ЗВУК</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Живое меню</b>: в главном меню теперь ветер, треск костра, далёкий бой и тихая минорная подложка — включается по первому касанию, гаснет в бою.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Осмотр оружия со звуком</b>: тряпка, ладонь по ствольной коробке, магазин, затвор, предохранитель — всё в такт анимации.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Настоящий «мопед» Шахеда</b>: двухтактный двигатель с неровными вспышками, слышно издалека, слышен заход в пикирование.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед наводится сам</b>: как «Перехватчик» — прицел задаёт цель, а если под ним пусто, сам берёт ближайшую к линии взгляда пехоту, технику или вражеский дрон в воздухе.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.33.0</small><b>НОЖ И ОРУЖИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Инерция как в Bodycam</b>: оружие отстаёт от поворота камеры и плавно догоняет — при резком развороте, приседе и беге ствол живёт отдельно от рук.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Новый нож</b>: замах → удар → проводка вместо рывка. Комбо чередует правый и левый удар, на бегу — колющий удар вперёд.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Патроны на месте</b>: в магазине снова показывается число, а не «?».<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Живое меню</b>: угольки, пыль, дым, приземный туман, прожекторы и тёплый свет костра + виньетка.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены!':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();try{if(typeof promoPopOpen==='function')promoPopOpen(0)}catch(er){}}}catch(e){}};
  if(window.__BOOT_DONE)setTimeout(showBootNews,700);else addEventListener('mf-boot-done',()=>setTimeout(showBootNews,700),{once:true});
  setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000);
