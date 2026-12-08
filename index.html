@@ -1240,7 +1240,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.46.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.47.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5930,7 +5930,8 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.46.0';
+const APPVER='0.47.0';
+// 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
 // 0.44.0: реализм как в Bodycam — пробитие тонких материалов, автоэкспозиция и тёмные здания (фонарь выдаёт), шум и артефакты видео, звук через стены, шаги ботов и битое стекло, магазины по отдельности, перелезание, хардкор-интерфейс, взрыв отбрасывает тела.
@@ -6593,7 +6594,7 @@ function sgAdd(o){const r=o.r,x0=floor((o.x-r)/SGC),x1=floor((o.x+r)/SGC),z0=flo
 function addSO(x,z,r,h){const o={x,z,r,h:h||3};SO.push(o);sgAdd(o);return o}
 function sgNear(x,z,pad){const x0=floor((x-pad)/SGC),x1=floor((x+pad)/SGC),z0=floor((z-pad)/SGC),z1=floor((z+pad)/SGC);
  for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const a=SGR.get(i*1000+j);if(!a)continue;for(let q=0;q<a.length;q++){const s=a[q],dx=x-s.x,dz=z-s.z,m=s.r+pad;if(dx*dx+dz*dz<m*m)return true}}return false}
-function collide(o,pad,skip){const a=SGR.get(floor(o.x/SGC)*1000+floor(o.z/SGC));hCollide(o,pad);if(o.t=='sol')heroWellBlock(o);if(a)for(const s of a){if(s.hs)continue;if(o===P&&P.vlt>0&&s.h&&s.h<=1.4)continue;const dx=o.x-s.x,dz=o.z-s.z,d=hyp(dx,dz)||.01,m=s.r+pad;if(d<m){o.x=s.x+dx/d*m;o.z=s.z+dz/d*m}}
+function collide(o,pad,skip){if(o===P||o.t=='sol')try{charCol(o)}catch(e){}const a=SGR.get(floor(o.x/SGC)*1000+floor(o.z/SGC));hCollide(o,pad);if(o.t=='sol')heroWellBlock(o);if(a)for(const s of a){if(s.hs)continue;if(o===P&&P.vlt>0&&s.h&&s.h<=1.4)continue;const dx=o.x-s.x,dz=o.z-s.z,d=hyp(dx,dz)||.01,m=s.r+pad;if(d<m){o.x=s.x+dx/d*m;o.z=s.z+dz/d*m}}
  for(const t of EN)if(t.t=='tank'){const dx=o.x-t.x,dz=o.z-t.z,d=hyp(dx,dz)||.01,m=4.2+pad;if(d<m&&t!==o){o.x=t.x+dx/d*m;o.z=t.z+dz/d*m}}
  for(const v of VEH)if(v!==skip&&v!==o&&!v.dead){const dx=o.x-v.x,dz=o.z-v.z,d=hyp(dx,dz)||.01,m=2.1+pad;if(d<m){o.x=v.x+dx/d*m;o.z=v.z+dz/d*m}}}
 function hitStatic(x,y,z,gy){const a=SGR.get(floor(x/SGC)*1000+floor(z/SGC));if(a)for(const s of a)if(!s.hs&&hyp(x-s.x,z-s.z)<s.r-.25&&y<gy+s.h)return true;return hHit(x,y,z)}
@@ -7746,10 +7747,10 @@ function casing(){if(CAS.length>40){const o=CAS.shift();sc.remove(o.m);if(CAS_P.
 function casStep(dt){for(let i=CAS.length-1;i>=0;i--){const c=CAS[i];c.t+=dt;if(c.t>6){sc.remove(c.m);if(CAS_P.length<44)CAS_P.push(c.m);CAS.splice(i,1);continue}if(c.b>2)continue;c.v.y-=9.8*dt;c.m.position.addScaledVector(c.v,dt);c.m.rotation.x+=c.av.x*dt;c.m.rotation.z+=c.av.z*dt;const gy=Hf(c.m.position.x,c.m.position.z)+.01;if(c.m.position.y<gy){c.m.position.y=gy;c.v.multiplyScalar(.3);c.v.y=abs(c.v.y);c.av.multiplyScalar(.4);if(!c.b)SND.tink(cam.position.distanceTo(c.m.position));c.b++}}}
 // ---- damage ----
 function kfeed(s){const e=document.createElement('div');e.textContent=s;$('kf').prepend(e);setTimeout(()=>e.style.opacity=0,2400);setTimeout(()=>e.remove(),3100)}
-function dmg(o,h,src){if(o.dead)return;if(o.net){netHit(o,h,src);return}if(o.t=='barrel'){o.hp-=h;if(o.hp<=0)barrelBoom(o);return}if(o.t=='veh'){dmgVeh(o,h);return}const byP=src===P||src=='gr'||src=='art'||src=='dr';if(o.ally&&o.t=='sol'&&!byP&&rn()<.2)say(pick(['Трёхсотый! Меня зацепило!','Ранен! Прикройте!']));if(o.ally&&byP&&o.t=='sol'&&!over){say('Эй! Свои, свои!',1);P.ffT=3;msg('⚠ НЕ СТРЕЛЯЙ ПО СВОИМ! Свои — с '+TEAMN[CFG.team|0]+' изолентой',2.8);SND.radio()}o.hp-=h;if(o.t=='sol'&&h>3)grunt(o,o.hp>0?1:1.3);if(o.hp>0){if(o.t=='sol'&&!o.ally&&src&&src.x!=null){o.lth=src;o.aiT=0;o.lkT=tG;o.lkx=src.x;o.lkz=src.z;o.dgT=0}if(o.t=='sol'){o.fl=.2;if(!o.ally&&rn()<.22)shout(o,['Чёрт, зацепило!','Я ранен!','Попали в меня!','А-а! Твою мать!']);o.hitS=rn()<.5?-1:1;o.sup=max(o.sup||0,2.5);o.aiT=min(o.aiT||0,.5)}return}
+function dmg(o,h,src){if(o.dead)return;if(o.net){netHit(o,h,src);return}if(o.t=='barrel'){o.hp-=h;if(o.hp<=0)barrelBoom(o);return}if(o.t=='veh'){dmgVeh(o,h);return}const byP=src===P||src=='gr'||src=='art'||src=='dr';if(o.ally&&o.t=='sol'&&!byP&&rn()<.2)say(pick(['Трёхсотый! Меня зацепило!','Ранен! Прикройте!']));if(o.ally&&byP&&o.t=='sol'&&!over){say('Эй! Свои, свои!',1);P.ffT=3;msg('⚠ НЕ СТРЕЛЯЙ ПО СВОИМ! Свои — с '+TEAMN[CFG.team|0]+' изолентой',2.8);SND.radio()}o.hp-=h;if(o.t=='sol'&&h>3)grunt(o,o.hp>0?1:1.3);if(o.hp>0){if(o.t=='sol'&&!o.ally&&src&&src.x!=null){o.lth=src;o.aiT=0;o.lkT=tG;o.lkx=src.x;o.lkz=src.z;o.dgT=0}if(o.t=='sol'){o.fl=.2;o.hitR=.3;{let hx=0,hz=0;if(o.hitD&&src===P){hx=o.hitD[0];hz=o.hitD[2]}else if(src&&src.x!=null){hx=o.x-src.x;hz=o.z-src.z}const hl=hyp(hx,hz)||1;o.hitX=hx/hl;o.hitZ=hz/hl;o.hitF=clamp(h/40,.5,1.6)}if(!o.ally&&rn()<.22)shout(o,['Чёрт, зацепило!','Я ранен!','Попали в меня!','А-а! Твою мать!']);o.hitS=rn()<.5?-1:1;o.sup=max(o.sup||0,2.5);o.aiT=min(o.aiT||0,.5)}return}
  o.dead=1;o.dT=0;o.dsrc=typeof src==='string'?src:'b';if(o.t=='sol'){solHitLayer(o,0);scare(o.x,o.z,15)}if(o.ally&&o.t=='sol')say(pick(['Двухсотый! Потеряли бойца!','Минус один!']));if(o.ally&&byP&&o.t=='sol'){P.tk=(P.tk||0)+1;kfeed('Убит свой боец ('+P.tk+'/3)');if(P.tk>=3&&!over)setTimeout(()=>end(3),900)}if(!o.ally){alive--;if(src===P||src=='dr'||src=='gr'||src=='art'||src=='mine'){P.kills++;if(o.t=='tank')P.tkl=(P.tkl||0)+1;if(src=='dr')P.dk=(P.dk||0)+1;if(o.lh&&src===P)P.hs=(P.hs||0)+1;kfeed(o.t=='tank'?'Танк уничтожен':'Противник ликвидирован');hmK=.45}if(alive<=0&&!winT&&MODE<3)winT=2.6;if(MODE==6)alive=max(0,alive);if(o.dummy)TUT.k++}
  if(o.t=='sol'){let f=rn()<.5?1:-1;if(src&&src.x!=null){const dx=o.x-src.x,dz=o.z-src.z,y=o.g.rotation.y;f=(dx*sin(y)+dz*cos(y))>0?1:-1}o.fd=f;o.fz=R()*.7;o.fv=0;o.fa=0;o.mz.visible=false;
-  const y=o.g.rotation.y;if(CFG.blood){const bd=decal(MAT.bloodD,o.x+sin(y)*f*.9,o.z+cos(y)*f*.9,(1.2+rn()*.6)*(CFG.blood==2?1.5:1),rn()*TAU,1);bd.scale.setScalar(.25);GROW.push({m:bd,t:0})}if(src=='dr'||src=='gr'||src=='art'||src=='mine')gore(V(o.x,uH(o)+1,o.z),null,1);
+  const y=o.g.rotation.y;if(CFG.blood){const bd=decal(MAT.bloodD,o.x+sin(y)*f*.9,o.z+cos(y)*f*.9,(1.2+rn()*.6)*(CFG.blood==2?1.5:1),rn()*TAU,1);bd.scale.setScalar(.25);GROW.push({m:bd,t:0});o.bpd=bd}if(src=='dr'||src=='gr'||src=='art'||src=='mine')gore(V(o.x,uH(o)+1,o.z),null,1);
   if(RAID.on)raidDrop(o);else if(!o.ally&&MODE==7&&!NET.on)brDrop(o);else if(!o.ally){const x=o.x+.6,z=o.z,pk=new T.Mesh(AMMOG,MAT.ammo);pk.position.set(x,Hf(x,z)+.1,z);pk.rotation.y=rn()*3;pk.castShadow=Q>0;sc.add(pk);PICK.push({m:pk,x,z});if(rn()<.25&&!o.dummy){const mx=o.x-.6,mk=new T.Mesh(AMMOG,MAT.medk);mk.position.set(mx,Hf(mx,z)+.1,z);mk.scale.setScalar(.8);sc.add(mk);PICK.push({m:mk,x:mx,z,med:1})}}}
  else tankDie(o)}
 function hurt(d,sx,sz){if(over||PD.on||RAID.on&&!RAID.prepDone)return;if(sx!=null){P.lhx=sx;P.lhz=sz}if(NET.on&&NET.dead)return;
@@ -9513,7 +9514,15 @@ function rgInit(o){rgTmp();o.g.updateMatrixWorld(true);const W3=(b,x,y,z)=>{cons
  const C=[];const eq=(i,j)=>C.push([i,j,D(i,j),0]),mn=(i,j,k)=>C.push([i,j,D(i,j)*k,1]),mnA=(i,j,d)=>C.push([i,j,d,1]);
  eq(0,1);eq(1,2);eq(0,3);eq(0,4);eq(3,4);eq(1,3);eq(1,4);eq(3,5);eq(5,7);eq(4,6);eq(6,8);eq(1,9);
  mn(0,2,.9);mnA(3,7,.5);mnA(4,8,.5);mnA(7,8,.14);mnA(5,6,.12);mnA(9,0,.3);mnA(9,2,.22);mnA(5,1,.42);mnA(6,1,.42);mnA(7,1,.3);mnA(8,1,.3);
- const RS={p,v,r,C,t:0,sl:0,qt:0,land:0,s:o.g.scale.x||1,tone:o.lh?0:.12+rn()*.22,stg:!o.lh&&rn()<.4?.25+rn()*.3:0};
+ const RS={p,v,r,C,t:0,sl:0,qt:0,land:0,kl:0,s:o.g.scale.x||1};
+ // 0.47.0: живое падение — тонус уходит по частям: ноги подламываются первыми, корпус держится чуть дольше, шея — дольше всех;
+ // руки рефлекторно выставляются вперёд; иногда шаг от удара перед падением. В голову — обмяк сразу, оседает на месте.
+ {const gy0=rgGround(o,p[0][0],p[0][2]);RS.h0=max(.5,p[0][1]-gy0);RS.rest=p.map(a=>[a[0]-p[0][0],a[1]-p[0][1],a[2]-p[0][2]]);RS.fx=sin(o.g.rotation.y);RS.fz=cos(o.g.rotation.y);
+  const sr0=o.dsrc,ex0=sr0=='gr'||sr0=='art'||sr0=='mine'||sr0=='dr';
+  if(ex0){RS.tL=0;RS.dL=.01;RS.tC=0;RS.dC=.01;RS.tN=0;RS.dN=.01;RS.cat=0;RS.stg=0}
+  else if(o.lh){RS.tL=0;RS.dL=.14;RS.tC=.04;RS.dC=.3;RS.tN=0;RS.dN=.08;RS.cat=0;RS.stg=0}
+  else{RS.tL=o.zl=='leg'?0:.05+rn()*.2;RS.dL=.22+rn()*.22;RS.tC=RS.tL+.12+rn()*.28;RS.dC=.3+rn()*.25;RS.tN=RS.tC+.2+rn()*.45;RS.dN=.35+rn()*.3;RS.cat=rn()<.6;RS.stg=rn()<.35?(rn()<.5?7:8):0;
+   if(RS.stg){RS.sx=p[RS.stg][0];RS.sz=p[RS.stg][2]}}}
  // импульс
  const sr=o.dsrc,ex=sr=='gr'||sr=='art'||sr=='mine'||sr=='dr';
  let dx=0,dz=0,dy=0;if(o.hitD&&!ex){dx=o.hitD[0];dz=o.hitD[2];dy=o.hitD[1]}else if(o.kbA!=null){dx=sin(o.kbA);dz=cos(o.kbA)}else{const y=o.g.rotation.y;dx=-sin(y)*o.fd;dz=-cos(y)*o.fd;dx=-dx;dz=-dz}
@@ -9521,24 +9530,39 @@ function rgInit(o){rgTmp();o.g.updateMatrixWorld(true);const W3=(b,x,y,z)=>{cons
  if(ex){const P0=.5+(o.kbP||.5);for(let i=0;i<10;i++){v[i][0]=dx*(3+5*P0)*(.8+rn()*.4);v[i][2]=dz*(3+5*P0)*(.8+rn()*.4);v[i][1]=(2.5+4*P0)*(i<3?1.1:.8)+R()*1.5}RS.tone=0;RS.stg=0}
  else{const k=clamp((o.hitK||40)/40,.6,2.4);for(let i=0;i<10;i++){v[i][0]=dx*.5*k;v[i][2]=dz*.5*k}
   let hi=1;if(o.hitP){let bd=1e9;for(let i=0;i<10;i++){const d=hyp(p[i][0]-o.hitP[0],p[i][1]-o.hitP[1],p[i][2]-o.hitP[2]);if(d<bd){bd=d;hi=i}}}else if(o.lh)hi=2;
-  const kk=(hi==2?3.2:2.2)*k;v[hi][0]+=dx*kk;v[hi][2]+=dz*kk;v[hi][1]+=clamp(dy,-.3,.3)*kk;
+  const kk=(hi==2?2.6:1.7)*k;v[hi][0]+=dx*kk;v[hi][2]+=dz*kk;v[hi][1]+=clamp(dy,-.3,.3)*kk;
   // ноги подламываются: колени вперёд-вниз
-  const fx=sin(o.g.rotation.y),fz=cos(o.g.rotation.y),kb=.6+rn()*.7;for(const i of[5,6]){v[i][0]+=fx*kb;v[i][2]+=fz*kb;v[i][1]-=.3}}
+  const fx=sin(o.g.rotation.y),fz=cos(o.g.rotation.y),kb=.2+rn()*.3;for(const i of[5,6]){v[i][0]+=fx*kb;v[i][2]+=fz*kb}}
  o.rg=RS;o.hips.position.y=.95;o.hips.rotation.set(0,0,0);o.spine.rotation.set(0,0,0);o.g.rotation.order='YXZ';return RS}
 function rgStep(o,dt){if(!o.rg||o.dT<=1e-6){o.dT=0;rgInit(o)}const R=o.rg;o.dT+=dt;if(R.sl){rgApply(o);return 1}
  const n=dt>.02?2:1,h=min(.033,dt)/n,p=R.p,v=R.v,C=R.C;
- for(let s=0;s<n;s++){R.t+=h;const tone=R.t<R.tone?1-R.t/R.tone:0;
+ const st=(t0,d)=>R.t<t0?1:max(0,1-(R.t-t0)/d);
+ for(let s=0;s<n;s++){R.t+=h;const Lg=st(R.tL,R.dL),Co=st(R.tC,R.dC),Nk=st(R.tN,R.dN);
   const q=p.map(a=>a.slice());
-  for(let i=0;i<10;i++){const a=v[i];a[1]-=9.8*h;if(tone>0&&i<5)a[1]+=9.8*h*tone*.9;if(R.stg&&R.t<R.stg&&i<2){a[0]+=R.dx*h*2.2;a[2]+=R.dz*h*2.2}
-   p[i][0]+=a[0]*h;p[i][1]+=a[1]*h;p[i][2]+=a[2]*h}
+  for(let i=0;i<10;i++){const a=v[i];a[1]-=9.8*h;p[i][0]+=a[0]*h;p[i][1]+=a[1]*h;p[i][2]+=a[2]*h}
+  // мышцы: ноги держат таз (оседает по мере слабости), колени уходят вперёд
+  const P0=p[0],gp=rgGround(o,P0[0],P0[2]);
+  if(Lg>0){const ty=gp+R.h0*(.4+.6*Lg);if(P0[1]<ty)P0[1]+=(ty-P0[1])*.45;for(const i of[5,6]){p[i][0]+=R.fx*(1-Lg)*.9*h;p[i][2]+=R.fz*(1-Lg)*.9*h}}
+  // шаг от удара: одна стопа переступает по направлению толчка
+  if(R.stg&&R.t<R.tL+.1){const f=p[R.stg],u=clamp(R.t/(R.tL+.1),0,1),tx=R.sx+R.dx*.45*u,tz=R.sz+R.dz*.45*u,ty=rgGround(o,tx,tz)+R.r[R.stg]+sin(u*PI)*.13;f[0]+=(tx-f[0])*.5;f[1]+=(ty-f[1])*.5;f[2]+=(tz-f[2])*.5}
+  // корпус держит осанку относительно таза, пока есть тонус
+  if(Co>0)for(const i of[1,3,4]){const T0=R.rest[i],a=p[i],k=.32*Co;a[0]+=(P0[0]+T0[0]-a[0])*k;a[1]+=(P0[1]+T0[1]-a[1])*k;a[2]+=(P0[2]+T0[2]-a[2])*k}
+  // шея держит голову по оси корпуса
+  if(Nk>0){const c=p[1],up0=c[0]-P0[0],up1=c[1]-P0[1],up2=c[2]-P0[2],ul=hyp(up0,up1,up2)||1,nl=hyp(R.rest[2][0]-R.rest[1][0],R.rest[2][1]-R.rest[1][1],R.rest[2][2]-R.rest[1][2]),hd=p[2],k=.35*Nk;
+   hd[0]+=(c[0]+up0/ul*nl-hd[0])*k;hd[1]+=(c[1]+up1/ul*nl-hd[1])*k;hd[2]+=(c[2]+up2/ul*nl-hd[2])*k}
+  // руки: пока тонус — держат оружие; потом рефлекторно выставляются навстречу земле
+  {const hn=p[9],c=p[1];if(Co>.3){const T9=R.rest[9],k=.2*Co;hn[0]+=(P0[0]+T9[0]-hn[0])*k;hn[1]+=(P0[1]+T9[1]-hn[1])*k;hn[2]+=(P0[2]+T9[2]-hn[2])*k}
+   else if(R.cat&&R.t<R.tN+.6&&c[1]-rgGround(o,c[0],c[2])<1.05){let fx=c[0]-P0[0],fz=c[2]-P0[2];const fl=hyp(fx,fz)||1;fx/=fl;fz/=fl;const tx=c[0]+fx*.42,tz=c[2]+fz*.42,ty=rgGround(o,tx,tz)+.08,k=.22;hn[0]+=(tx-hn[0])*k;hn[1]+=(ty-hn[1])*k;hn[2]+=(tz-hn[2])*k}}
+  R.Lg=Lg;
   for(let it=0;it<6;it++){for(const c of C){const A=p[c[0]],B=p[c[1]];let dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2];const d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6;if(c[3]&&d>=c[2])continue;const k=(d-c[2])/d*.5;dx*=k;dy*=k;dz*=k;A[0]+=dx;A[1]+=dy;A[2]+=dz;B[0]-=dx;B[1]-=dy;B[2]-=dz}
    for(let i=0;i<10;i++){const a=p[i],gy=rgGround(o,a[0],a[2])+R.r[i];if(a[1]<gy){a[1]=gy;a[3]=1}}}
   for(let i=0;i<10;i++){const a=p[i],b=q[i];
    if(abs(a[0]-b[0])+abs(a[2]-b[2])>.002){const yy=max(a[1],rgGround(o,a[0],a[2])+.2);if(hBlock(b[0],yy,b[2],a[0],yy,a[2])){a[0]=b[0];a[2]=b[2];v[i][0]*=-.15;v[i][2]*=-.15}}
+   {const sg=SGR.get(floor(a[0]/SGC)*1000+floor(a[2]/SGC));if(sg){const g0=rgGround(o,a[0],a[2]);for(const c of sg){if(c.hs||!c.h||a[1]>g0+c.h+R.r[i])continue;const ddx=a[0]-c.x,ddz=a[2]-c.z,dd=hyp(ddx,ddz)||.01,m=c.r+R.r[i];if(dd<m){if(c.h<1.3&&a[1]>g0+c.h-.25){a[1]=max(a[1],g0+c.h+R.r[i])}else{a[0]=c.x+ddx/dd*m;a[2]=c.z+ddz/dd*m}}}}}
    const nv0=(a[0]-b[0])/h,nv1=(a[1]-b[1])/h,nv2=(a[2]-b[2])/h;
-   if(a[3]){a.length=3;const imp=-v[i][1];v[i][0]=nv0*.55;v[i][2]=nv2*.55;v[i][1]=max(0,nv1)*.2;if(i<2&&imp>2.2&&!R.land){R.land=1;try{bodyThud(o)}catch(e){}if(CFG.blood&&i==0)try{decal(MAT.bloodD,a[0],a[2],.8+rn()*.5,rn()*TAU,1)}catch(e){}}}
+   if(a[3]){a.length=3;const imp=-v[i][1];if((i==7||i==8)&&R.Lg>.25&&i!==R.stg){a[0]=b[0];a[2]=b[2];v[i][0]=0;v[i][2]=0;v[i][1]=0;continue}v[i][0]=nv0*.55;v[i][2]=nv2*.55;v[i][1]=max(0,nv1)*.2;if((i==5||i==6)&&imp>1.4&&R.kl<2){R.kl++;try{const S=s3(a[0],a[1],a[2]);nz({d:.12,f0:300,f1:90,ty:'lowpass',q:.8,v:clamp(.45/(1+S.d/5),.01,.3),dl:S.dl,pan:S.pan})}catch(e){}}if(i<2&&imp>2.2&&!R.land){R.land=1;try{bodyThud(o)}catch(e){}if(CFG.blood&&i==0)try{decal(MAT.bloodD,a[0],a[2],.8+rn()*.5,rn()*TAU,1)}catch(e){}}}
    else{v[i][0]=nv0*.998;v[i][1]=nv1;v[i][2]=nv2*.998}}}
- let mv=0;for(let i=0;i<10;i++)mv=max(mv,abs(v[i][0])+abs(v[i][1])+abs(v[i][2]));R.qt=mv<.12?R.qt+dt:0;if((R.t>1&&R.qt>.45)||R.t>7)R.sl=1;
+ let mv=0;for(let i=0;i<10;i++)mv=max(mv,abs(v[i][0])+abs(v[i][1])+abs(v[i][2]));R.qt=mv<.12?R.qt+dt:0;if((R.t>1.4&&R.qt>.45)||R.t>7){R.sl=1;if(o.bpd)try{const mx=(p[0][0]+p[1][0])/2,mz=(p[0][2]+p[1][2])/2;o.bpd.position.set(mx,rgGround(o,mx,mz)+.05,mz);o.bpd.rotation.set(0,0,0)}catch(e){}}
  rgApply(o);return 1}
 function rgApply(o){const R=o.rg,p=R.p,V0=RG.v,s=R.s;
  const pel=V0[0].fromArray(p[0]),ch=V0[1].fromArray(p[1]);
@@ -9600,6 +9624,21 @@ function mdStep(dt){for(let i=MDROP.length-1;i>=0;i--){const d=MDROP[i];d.t+=dt;
   try{const S=s3(p.x,p.y,p.z);os({ty:'square',f0:1500+rn()*500,f1:900,d:.035,v:clamp(.16/(1+S.d/3),.01,.12)});nz({d:.08,f0:2400,f1:900,ty:'bandpass',q:1.4,v:clamp(.25/(1+S.d/3),.01,.18),dl:S.dl,pan:S.pan})}catch(e){}
   if(d.b>2){d.m.rotation.x=PI/2*(rn()<.5?1:-1)*.98;d.m.rotation.z=0}}}}
 {const _cs=casStep;casStep=function(dt){_cs(dt);try{mdStep(dt);if(P.melHS>0)P.melHS-=dt}catch(e){}}}
+
+// ================= 0.47.0: столкновения персонажей =================
+// игрок не проходит сквозь бойцов, бойцы — сквозь игрока и друг друга (обе команды); этажи учитываются; лежачих раненых и тела можно переступить
+function charCol(o){const isP=o===P;if(isP&&(P.veh||D||(NET.on&&NET.dead)))return;if(!isP&&(o.dead||o.wd||o.down))return;const ro=isP?.32:.3,yo=uH(o);
+ const one=t=>{if(t===o||!t||t.dead||t.wd||t.down||t.t!='sol')return;if(abs(uH(t)-yo)>1.4)return;const dx=o.x-t.x,dz=o.z-t.z,m=ro+.3;if(abs(dx)>m||abs(dz)>m)return;const d=hyp(dx,dz);if(d>=m)return;
+  if(d<1e-3){o.x+=m;return}const k=(m-d)/d;if(isP){o.x+=dx*k*.85;o.z+=dz*k*.85;if(!t.net){t.x-=dx*k*.15;t.z-=dz*k*.15}}else{const kk=o.nv&&t.nv?.45:1;o.x+=dx*k*kk;o.z+=dz*k*kk}};
+ for(const t of EN)one(t);for(const t of AL)one(t);
+ if(!isP&&!P.veh&&!P.dead&&!(NET.on&&NET.dead)&&abs(uH(P)-yo)<1.4){const dx=o.x-P.x,dz=o.z-P.z,m=ro+.32,d=hyp(dx,dz);if(d<m&&d>1e-3){const k=(m-d)/d;o.x+=dx*k;o.z+=dz*k}}}
+
+// ================= 0.47.0: живая реакция на попадание и кровавый след =================
+// боец вздрагивает и отшатывается по направлению пули (корпус кренится, полшага назад), потом выравнивается
+{const _pz=pose;pose=function(o,dt){_pz(o,dt);if(o.hitR>0&&!o.dead){o.hitR-=dt;const u=1-o.hitR/.3,e=sin(clamp(u,0,1)*PI)*(1-u*.35)*(o.hitF||1),ry=o.g.rotation.y,lf=o.hitX*sin(ry)+o.hitZ*cos(ry),lr=o.hitX*cos(ry)-o.hitZ*sin(ry);
+ o.g.rotation.x+=lf*.28*e;o.g.rotation.z+=-lr*.3*e;if(u<.45&&!o.wd){const sp=.55*(o.hitF||1)*dt,nx=o.x+o.hitX*sp,nz2=o.z+o.hitZ*sp;if(!hBlock(o.x,uH(o)+.8,o.z,nx,uH(o)+.8,nz2)){o.x=nx;o.z=nz2}}}}}
+// раненый ползёт — за ним остаётся кровь
+{const _wb=woundBot;woundBot=function(o,dt){const x0=o.x,z0=o.z;_wb(o,dt);if(!CFG.blood||o.dead)return;o.btr=(o.btr||0)+hyp(o.x-x0,o.z-z0);if(o.btr>.45){o.btr=0;try{const d=decal(MAT.bloodD,o.x+R()*.15,o.z+R()*.15,.35+rn()*.25,rn()*TAU,1);if(o.fy!=null)d.position.y=o.fy+.03}catch(e){}}}}
 // ================= MAPS =================
 // 0.40.0: все 10 карт сделаны заново. Индексы сохранены: 0 — обучение и 1-я миссия, 4 — «Штурм подъезда» (heroFlat/pod),
 // кампания ссылается на 0/1/2/3. Новые ключи раскладки: pp (пропсы Poly Haven), garages (ряды гаражей), frames (каркасы-недострои), rocks.
