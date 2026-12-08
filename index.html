@@ -1223,7 +1223,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.9</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.37.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5912,7 +5912,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.36.9';
+const APPVER='0.37.0';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -6152,6 +6152,27 @@ let RNG=Math.random;
 const T=window.THREE,$=id=>document.getElementById(id),rn=()=>RNG(),PI=Math.PI,TAU=PI*2,hyp=Math.hypot,sin=Math.sin,cos=Math.cos,abs=Math.abs,min=Math.min,max=Math.max,atan2=Math.atan2,floor=Math.floor;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)},R=()=>rn()-.5,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt)),fract=x=>x-floor(x),alerp=(a,b,t)=>{const d=((b-a+PI)%TAU+TAU)%TAU-PI;return a+d*t};
 const MOB=matchMedia('(pointer:coarse)').matches;
+// 0.37.0: профиль устройства — Android, iPhone, слабый/средний/сильный
+const PERFD=(function(){
+ const ua=navigator.userAgent||'';
+ const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const and=/Android/i.test(ua);
+ const cores=navigator.hardwareConcurrency||4, mem=navigator.deviceMemory||4;
+ let gpu='';
+ try{const c=document.createElement('canvas'),gl=c.getContext('webgl')||c.getContext('experimental-webgl');
+  const ex=gl&&gl.getExtension('WEBGL_debug_renderer_info');if(ex)gpu=String(gl.getParameter(ex.UNMASKED_RENDERER_WEBGL)||'');
+  try{const lc=gl&&gl.getExtension('WEBGL_lose_context');if(lc)lc.loseContext()}catch(e){} }catch(e){}
+ const lowCpu=cores<=4||mem<=3, lowGpu=/Mali-[T4]|Mali-4|Adreno [1-5]|PowerVR|Intel|SwiftShader|Vivante/i.test(gpu);
+ let tier=2;
+ if(MOB){tier=(lowCpu||lowGpu)?0:1;if(ios&&cores<=4&&!/Apple GPU/i.test(gpu))tier=0}
+ else tier=lowCpu?1:2;
+ return {ios,and,cores,mem,gpu,tier};
+})();
+try{if(!localStorage.getItem('mfPerf3')){localStorage.setItem('mfPerf3','1');
+ if(PERFD.tier===0){CFG.q=0;CFG.shd=0;CFG.rs=75;CFG.vd=1;CFG.fcap=1;CFG.autoq=1}
+ else if(PERFD.tier===1&&MOB){CFG.q=1;CFG.shd=1;CFG.rs=88;CFG.vd=1;CFG.autoq=1}
+ else CFG.autoq=1;
+ saveCfg()}}catch(e){}
 const TEAMC=[0xf2c01a,0x2f6cf0],TEAMN=['жёлтой','синей'];const CFG={voice:1,camp:0,akS:0,akM:0,akU:0,ppM:0,ppU:0,svM:0,gsk:0,tps:0,team:0,q:MOB?((navigator.deviceMemory||4)<=3||(navigator.hardwareConcurrency||8)<=4?0:1):2,tod:0,sens:50,asens:100,fps:0,mi:0,lo:0,vol:80,map:0,diff:1,blood:1,inv:0,aimT:0,fov:75,rs:100,dyn:0,shd:1,post:1,grass:1,bs:100,bo:100,amb:80,wx:0,nvc:0,vd:MOB?1:2,fcap:0,xc:0,vib:1,gyro:0,gys:100,gyd:0,aloot:1,brn:1,nb:0,na:4,bc:1,ntf:1};
 try{const s=JSON.parse(localStorage.getItem('minifront4')||'{}');for(const k in CFG)if(typeof s[k]=='number')CFG[k]=s[k]}catch(e){}
 // 0.22.34: «бодикам» (грудь, как в Arma) возвращаем всем: широкий объектив, инерция поворота, тряска при стрельбе
@@ -6386,8 +6407,8 @@ function materials(){
  MAT.plum=MS({map:TX.poly.map,nm:TX.poly.nm,c:0xb86040,r:.55});
  MAT.wood=MS({map:TX.wood.map,nm:TX.wood.nm,rm:TX.wood.rm,r:1,env:.8});
  MAT.rubber=MS({c:0x161616,r:.95});
- MAT.glove=MS({map:TX.cloth.map,nm:TX.cloth.nm,c:0x4a4a40,r:.9});
- MAT.sleeve=MS({map:TX.camoA.map,nm:TX.camoA.nm,ns:.6,r:.92});
+ MAT.glove=MS({map:TX.cloth.map,nm:TX.cloth.nm,c:0x262622,vc:1,r:.86,surf:'cloth'});   // 0.37.0: перчатка того же цвета, что у модели (dark)
+ MAT.sleeve=MAT.camoA;   // 0.37.0: рукав в кадре — тот же камуфляж, что у модели, без отдельной текстуры
  MAT.lens=MS({c:0x1a2a3a,r:.04,m:.6,env:2.2});
  MAT.brass=MS({c:0xc8963c,r:.3,m:1,env:1.2});
  MAT.redDot=new T.MeshBasicMaterial({color:new T.Color(3,.25,.1),toneMapped:false});
@@ -6526,7 +6547,7 @@ function skyBuild(){const g=new T.SphereGeometry(500,32,16),m=new T.ShaderMateri
  sky=new T.Mesh(g,m);sky.renderOrder=-10;sky.frustumCulled=false;sc.add(sky);sc.fog=new T.FogExp2(C(TOD.hor),TOD.fog*(WXT==2?1.35:WXT==3?1.6:WXT==4?2.2:1)*[1.7,1.15,1][CFG.vd??2]);rd.setClearColor(C(TOD.hor));
  if(Q>0){try{const pm=new T.PMREMGenerator(rd),s2=new T.Scene();s2.add(new T.Mesh(g,m));const rt=pm.fromScene(s2,0,.1,1000);sc.environment=rt.texture;pm.dispose()}catch(e){console.warn(e)}}}
 function lights(){hemi=new T.HemisphereLight(C(TOD.hs),C(TOD.hg),TOD.hI);sc.add(hemi);sun=new T.DirectionalLight(C(TOD.sunC),TOD.sunI);sc.add(sun,sun.target);
- if(Q>0){sun.castShadow=!!CFG.shd;const s=sun.shadow,ms=Q>1?(MOB?2048:min(4096,rd.capabilities.maxTextureSize||2048)):1024;s.mapSize.set(ms,ms);const c=s.camera;c.layers.enable(1);c.left=c.bottom=-55;c.right=c.top=55;c.near=1;c.far=300;c.updateProjectionMatrix();s.bias=-.0006;s.normalBias=.04;
+ if(Q>0){sun.castShadow=!!CFG.shd;const s=sun.shadow,ms=Q>1?(MOB?(PERFD.tier===0?1024:PERFD.tier===1?1536:2048):min(4096,rd.capabilities.maxTextureSize||2048)):1024;s.mapSize.set(ms,ms);const c=s.camera;c.layers.enable(1);c.left=c.bottom=-55;c.right=c.top=55;c.near=1;c.far=300;c.updateProjectionMatrix();s.bias=-.0006;s.normalBias=.04;
   mzL=new T.PointLight(C(0xffc070),0,18,2);sc.add(mzL);exL=new T.PointLight(C(0xff9a40),0,60,2);sc.add(exL);if(NIGHT){flL=new T.PointLight(C(0xfff0d8),0,280,1.2);sc.add(flL)}}
  SPOT=new T.SpotLight(C(0xfff0dc),0,55,.42,.55,1.3);sc.add(SPOT,SPOT.target);
  gsc=new T.Scene();gsc.environment=sc.environment;ghemi=new T.HemisphereLight(C(TOD.hs),C(TOD.hg),TOD.hI*1.05);gsun=new T.DirectionalLight(C(TOD.sunC),TOD.sunI*.75);gsun.position.copy(SUND).multiplyScalar(10);gsc.add(ghemi,gsun,gsun.target);
@@ -8582,7 +8603,25 @@ let _idleRd=0;
 function resize(){if(!rd)return;_idleRd=0;const w=innerWidth,h=innerHeight;rd.setPixelRatio(PR);rd.setSize(w,h,false);cam.aspect=gcam.aspect=w/h;cam.updateProjectionMatrix();gcam.updateProjectionMatrix();if(PO){const W2=max(1,floor(w*PR)),H2=max(1,floor(h*PR));PO.rt.setSize(W2,H2);PO.m.uniforms.uRes.value.set(W2,H2)}}
 addEventListener('resize',resize);
 const PF={t:0,n:0,w:2.4};
-function perf(dt){PF.t+=dt;PF.n++;if(PF.t<1.2)return;const fps=PF.n/PF.t,el=PF.t;PF.t=0;PF.n=0;const f=$('fps');if(HC.fpsD!==(CFG.fps?1:0)){HC.fpsD=CFG.fps?1:0;f.style.display=CFG.fps?'block':'none'}if(CFG.fps)f.textContent='FPS '+(fps|0)+' · '+PR.toFixed(2)+'x';
+// 0.37.0: лестница качества — сама снижает нагрузку на слабом железе и возвращает обратно
+const OPT={lvl:0,cd:3,good:0,fcap0:0};
+function optApply(){
+ try{
+  const base=PRmax,want=[base,max(.8,base*.86),max(.72,base*.72),max(.66,base*.62)][clamp(OPT.lvl,0,3)]||base;
+  if(abs(want-PR)>.012){PR=want;resize()}
+  if(sun){const sh=OPT.lvl<2;if(!!sun.castShadow!==sh){sun.castShadow=sh;if(rd)rd.shadowMap.needsUpdate=true}}
+  CFG.fcap=OPT.lvl>=3?1:OPT.fcap0;
+ }catch(e){}
+}
+function optStep(fps){
+ try{
+  if(!CFG.autoq)return;
+  if(fps<27){OPT.good=0;if(OPT.lvl<3&&(OPT.cd-=1)<=0){OPT.lvl++;OPT.cd=4;optApply()}}
+  else if(fps>53){OPT.good++;if(OPT.good>=6&&OPT.lvl>0){OPT.lvl--;OPT.good=0;optApply()}}
+  else OPT.good=0;
+ }catch(e){}
+}
+function perf(dt){if(!OPT.fcap0&&CFG.fcap)OPT.fcap0=CFG.fcap|0;PF.t+=dt;PF.n++;if(PF.t<1.2)return;const fps=PF.n/PF.t,el=PF.t;PF.t=0;PF.n=0;optStep(fps);const f=$('fps');if(HC.fpsD!==(CFG.fps?1:0)){HC.fpsD=CFG.fps?1:0;f.style.display=CFG.fps?'block':'none'}if(CFG.fps)f.textContent='FPS '+(fps|0)+' · '+PR.toFixed(2)+'x'+(CFG.autoq?' · АВТО':'')+(OPT.lvl?' Q-'+OPT.lvl:'');
  if((PF.w-=el)<=0){const lo=CFG.fcap==1?24:34,hi=CFG.fcap==1?28.5:52,fl=prFloor();if(fps<lo&&PR>fl+.01){PR=max(fl,PR-.1);PF.w=3.5;resize()}else if(!CFG.dyn&&fps<lo*.8&&sun&&sun.castShadow){sun.castShadow=false;if(rd)rd.shadowMap.needsUpdate=true;PF.w=5}else if(fps>hi&&PR<PRmax-.01){PR=min(PRmax,PR+.15);PF.w=3.5;resize()}}}
 // 0.36.7: если какая-то система боя падает, мир всё равно рисуется — раньше любая ошибка в кадре
 // оставляла чёрный экран с живым HUD. Плюс сторож «чёрной картинки» с самовосстановлением.
@@ -8801,7 +8840,7 @@ addEventListener('keyup',e=>{K[e.code]=0;if(e.code=='KeyN'&&WHL.on){whlCommit();
 addEventListener('blur',()=>{for(const k in K)K[k]=0;vctlReset();F=0});
 // ---------- build & menu ----------
 function prFloor(){return CFG.dyn?PRmax:min(PRmax,Q>1?max(1,PRmax*.8):Q>0?max(.9,PRmax*.7):.8)}
-function maxDpr(){return min(devicePixelRatio||1,MOB?(Q==2?2:Q==1?1.6:1.25):(Q==2?2:Q==1?1.75:1.33))}
+function maxDpr(){const cap=MOB?(Q==2?1.9:Q==1?1.55:1.2):(Q==2?2:Q==1?1.75:1.33),f=PERFD.tier===0?.8:PERFD.tier===1?.95:1;return min(devicePixelRatio||1,cap*f)}
 function build(){ICH.length=0;try{body.classList.remove('nvcss','thcss');P.nv=0;P.th=0}catch(e){}FX_SP.length=0;_sunX=_sunZ=1e9;Q=clamp(CFG.q|0,0,2);TOD=TODS[clamp(CFG.tod|0,0,3)];NIGHT=TOD.night?1:0;MODE=CFG.mi|0;CI=clamp(CFG.camp|0,0,CAMP.length-1);if(MODE==5)TOD=TODS[CAMP[CI].tod],NIGHT=TOD.night?1:0;MAPD=(MODE==7&&(!NET.on||NET.L.raid))?BRMAP:MODE==8?MAPS[4]:MAPS[MODE==5?CAMP[CI].map:MODE==4?0:clamp(CFG.map|0,0,MAPS.length-1)];LAY=MAPD.lay;if(MAPD.br){[BX0,BX1,BZ0,BZ1]=BRBND;SUPP[0]=SUPP[1]=4000}else{BX0=-500;BX1=500;BZ0=-650;BZ1=450;SUPP[0]=5.5;SUPP[1]=47.5}WXT=CFG.wx?CFG.wx:(MAPD.snow?3:1);DIF=DIFFS[clamp(CFG.diff|0,0,2)];if(NIGHT)body.classList.add('night');
  rd=new T.WebGLRenderer({canvas:cv,antialias:!MOB,stencil:false,powerPreference:'high-performance'});rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=TOD.exp;rd.autoClear=false;rd.shadowMap.enabled=Q>0&&!!CFG.shd;rd.shadowMap.type=Q>1&&!MOB?T.PCFSoftShadowMap:T.PCFShadowMap;if(rd.shadowMap.enabled&&(MOB||Q<2)){rd.shadowMap.autoUpdate=false;rd.shadowMap.needsUpdate=true}
  ANISO=min(MOB?(Q>1?8:4):16,rd.capabilities.getMaxAnisotropy());PRmax=maxDpr()*clamp(CFG.rs,50,100)/100;PR=PRmax;
@@ -10306,7 +10345,7 @@ $('edS').oninput=e=>edSize(+e.target.value);$('edmv').onclick=()=>body.classList
 function editLayout(){$('set').style.display='none';body.classList.add('edit');$('mm').style.pointerEvents='auto'}
 $('edok').onclick=()=>{edSel(null);try{localStorage.setItem('minifront4L',JSON.stringify(LAYO))}catch(e){}body.classList.remove('edit');$('mm').style.pointerEvents='';$('set').style.display='flex'};
 $('edrs').onclick=()=>{LAYO={};document.querySelectorAll('#ui .cust').forEach(e=>{e.classList.remove('cust');e.style.left=e.style.top=''});document.querySelectorAll('#ui [style*="--ps"]').forEach(e=>e.style.removeProperty('--ps'));edSel(null);try{localStorage.removeItem('minifront4L')}catch(e){}};
-const SETS=[['Графика',[['q','Качество графики',['Низкое','Среднее','Высокое'],1],['shd','Тени',['Выкл','Вкл'],1],['grass','Трава',['Мало','Средне','Много'],1],['rs','Масштаб рендера',[50,100,5,'%']],['dyn','Чёткость картинки',['Авто (плавнее)','Всегда максимум']],['post','Плёночные эффекты (зерно, виньетка)',['Выкл','Вкл']],['bc','Камера «бодикам»: нагрудная камера, без прицела, ствол с инерцией',['Выкл','Вкл']],['fps','Показывать FPS',['Нет','Да']],['vd','Дальность прорисовки',['Близко','Средне','Далеко'],1],['fcap','Ограничение FPS (экономит батарею)',['Нет','30','60']],['@perf','Режим производительности']]],
+const SETS=[['Графика',[['q','Качество графики',['Низкое','Среднее','Высокое'],1],['shd','Тени',['Выкл','Вкл'],1],['grass','Трава',['Мало','Средне','Много'],1],['rs','Масштаб рендера',[50,100,5,'%']],['dyn','Чёткость картинки',['Авто (плавнее)','Всегда максимум']],['autoq','Авто-качество',['Выкл','Вкл'],1],['@devq','Профиль устройства'],['post','Плёночные эффекты (зерно, виньетка)',['Выкл','Вкл']],['bc','Камера «бодикам»: нагрудная камера, без прицела, ствол с инерцией',['Выкл','Вкл']],['fps','Показывать FPS',['Нет','Да']],['vd','Дальность прорисовки',['Близко','Средне','Далеко'],1],['fcap','Ограничение FPS (экономит батарею)',['Нет','30','60']],['@perf','Режим производительности']]],
  ['Управление',[['sens','Чувствительность',[10,100,1,'']],['asens','Чувствительность в прицеле',[30,200,5,'%']],['inv','Инверсия по вертикали',['Нет','Да']],['aimT','Прицел мышью (ПКМ)',['Удерживать','Переключать']],['bs','Размер кнопок',[70,140,5,'%']],['bo','Непрозрачность кнопок',[30,100,5,'%']],['xc','Цвет прицела',['Белый','Зелёный','Красный','Жёлтый','Голубой']],['aimLag','Точка прицела на стволе',['Мягко','Жёстко']],['gyro','Гироскоп (наклонять телефон)',['Выкл','Вкл']],['gys','Гироскоп: чувствительность',[20,200,5,'%']],['gyd','Гироскоп: сглаживание',[20,180,5,'%']],['vib','Вибрация при попаданиях (Android)',['Выкл','Вкл']],['@edit','Расположение кнопок']]],
  ['Звук',[['vol','Общая громкость',[0,100,1,'%']],['amb','Фон боя и ветер',[0,100,1,'%']],['voice','Голосовая рация союзников',['Выкл','Вкл']],['@file','Свой звук дрона (mp3, wav, ogg)']]],
  ['Игра',[['diff','Сложность',['Легко','Нормально','Сложно']],['blood','Кровь',['Выкл','Обычная','Много']],['fov','Поле зрения',[60,100,1,'°']],['wx','Погода',['По карте','Ясно','Дождь','Снег','Утренний туман'],1],['nvc','Свечение ПНВ',['Зелёное','Белое']],['aloot','Автоподбор патронов и аптечек в «Битве»',['Выкл','Вкл']],['ntf','Уведомления (СМС от бойца и события)',['Выкл','Вкл']],['@ntftest','Проверить СМС-уведомления']]]];
@@ -10314,7 +10353,7 @@ let setTab=0,setFrom=0;
 function setLive(k){if(k=='vol'&&A.out)A.out.gain.value=CFG.vol/100;if(k=='bs'||k=='bo')applyLayout();if(k=='diff')DIF=DIFFS[CFG.diff];if(k=='xc')applyXc();if(k=='gyro')gyroSync();gyroBadge();if(k=='gys'||k=='gyd')gyroRecenter();if((k=='rs'||k=='dyn')&&rd){PRmax=maxDpr()*CFG.rs/100;PR=PRmax;resize()}if(k=='ntf'){if(CFG.ntf){ntfPerm(true).then(ok=>{ntfPlan();const st=$('ntfSt');if(st)st.textContent=ok?'Уведомления включены!':'Разреши уведомления в настройках телефона'})}else ntfPlan()}}
 function renderSet(){$('stabs').innerHTML=SETS.map((t,i)=>'<button data-t="'+i+'" class="'+(i==setTab?'on':'')+'">'+t[0]+'</button>').join('');let h='';
  for(const[k,lab,opt,rs]of SETS[setTab][1]){h+='<div class="srow"><span>'+lab+(rs&&started?' <small>— применится при следующем запуске</small>':'')+'</span>';
-  if(k=='@perf')h+='<div class="row"><button data-a="perf">Включить</button></div><small>Низкая графика, без теней и эффектов, 30 FPS, ближняя дальность — для слабых телефонов</small>';else if(k=='@edit')h+='<div class="row"><button data-a="edit">Изменить раскладку</button></div><small>Перетаскивай кнопки, стик и миникарту пальцем. Размер и прозрачность — ползунками выше.</small>';
+  if(k=='@devq')h+='<div class="row"><button data-a="devq">Пересчитать</button></div><small id="devqS">'+devqText()+'</small>';else if(k=='@perf')h+='<div class="row"><button data-a="perf">Включить</button></div><small>Низкая графика, без теней и эффектов, 30 FPS, ближняя дальность — для слабых телефонов</small>';else if(k=='@edit')h+='<div class="row"><button data-a="edit">Изменить раскладку</button></div><small>Перетаскивай кнопки, стик и миникарту пальцем. Размер и прозрачность — ползунками выше.</small>';
   else if(k=='@ntftest')h+='<div class="row"><button data-a="ntftest">📩 Тест (через 3 сек)</button></div><small id="ntfSt">Отправит СМС «Твой боец тебя дождался! 🪖» через 3 секунды — можно свернуть игру и проверить.</small>';
   else if(k=='@file')h+='<input id="dsf" type="file" accept="audio/*"><small id="dsn">'+(A.droneBuf?'Загружен свой звук':'Сейчас: синтез FPV (гармоники винтов, биения моторов, Доплер). Лучше брать ровную запись полёта без начала и конца.')+'</small>';
   else if(typeof opt[0]=='string')h+='<div class="row">'+opt.map((o,i)=>'<button data-k="'+k+'" data-v="'+i+'" class="'+((CFG[k]===undefined?1:CFG[k])==i?'on':'')+'">'+o+'</button>').join('')+'</div>';
@@ -10322,7 +10361,7 @@ function renderSet(){$('stabs').innerHTML=SETS.map((t,i)=>'<button data-t="'+i+'
  $('spane').innerHTML=h;$('spane').querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{const k=r.dataset.k;CFG[k]=+r.value;const o=SETS[setTab][1].find(x=>x[0]==k);$('sv_'+k).textContent=r.value+o[2][3];saveCfg();setLive(k)});
  const f=$('dsf');if(f)f.onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;aInit();if(!A.c){$('dsn').textContent='Звук недоступен в этом браузере';return}const fr=new FileReader();fr.onload=()=>{try{const pr=A.c.decodeAudioData(fr.result,b=>{A.droneBuf=b;$('dsn').textContent='Загружен свой звук: '+fl.name},()=>{$('dsn').textContent='Не удалось прочитать этот файл'});if(pr&&pr.catch)pr.catch(()=>{})}catch(er){$('dsn').textContent='Ошибка: '+er.message}};fr.readAsArrayBuffer(fl)}}
 $('stabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;setTab=+b.dataset.t;renderSet()};
-$('spane').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a=='perf'){perfPreset();return}if(b.dataset.a=='edit'){editLayout();return}if(b.dataset.a=='ntftest'){if(typeof ntfTest==='function')ntfTest($('ntfSt'));return}const k=b.dataset.k;if(!k)return;CFG[k]=+b.dataset.v;saveCfg();setLive(k);renderSet()};
+$('spane').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a=='perf'){perfPreset();return}if(b.dataset.a=='devq'){devqApply(1);return}if(b.dataset.a=='edit'){editLayout();return}if(b.dataset.a=='ntftest'){if(typeof ntfTest==='function')ntfTest($('ntfSt'));return}const k=b.dataset.k;if(!k)return;CFG[k]=+b.dataset.v;saveCfg();setLive(k);renderSet()};
 function openSet(from){setFrom=from;renderSet();$('set').style.display='flex';$('pause').style.display='none';try{gyroBadge()}catch(e){}}
 $('sback').onclick=()=>{$('set').style.display='none';if(setFrom&&paused)$('pause').style.display='flex'};
 $('st').onclick=()=>openSet(0);$('pset').onclick=()=>openSet(1);$('pres').onclick=()=>pause(0);$('pexit').onclick=()=>location.reload();$('tsk').onclick=()=>{if(TUT.on)tutNext()};
@@ -13436,6 +13475,17 @@ function loadShow(){const e=$('load');$('ltip').textContent=pick(TIPS);
 (function(){try{for(const id of['playSolo','playNet','soStorm','soPlay','soBR','soCamp','soSurv','soTut']){const b=document.getElementById(id);if(b&&!b.classList.contains('sci')){b.classList.add('sci');const i=document.createElement('i');i.className='chev';b.appendChild(i);const j=document.createElement('i');j.className='scico';b.appendChild(j)}}}catch(e){}})();
 function loadHide(){$('load').style.display='none'}
 // ---- performance preset ----
+// 0.37.0: профиль устройства — что определили и как применить
+function devqText(){const t=['слабый','средний','сильный'][PERFD.tier]||'средний';
+ return (PERFD.ios?'iPhone/iPad':PERFD.and?'Android':'ПК')+' · '+t+' · ядер '+PERFD.cores+(PERFD.gpu?(' · '+PERFD.gpu.slice(0,26)):'')+' · сейчас: качество '+(['низкое','среднее','высокое'][CFG.q|0]||'?')+', тени '+(CFG.shd?'вкл':'выкл')+', масштаб '+CFG.rs+'%'}
+function devqApply(force){try{
+ if(PERFD.tier===0){CFG.q=0;CFG.shd=0;CFG.rs=75;CFG.vd=1;CFG.fcap=1}
+ else if(PERFD.tier===1){CFG.q=1;CFG.shd=MOB?1:Math.max(1,CFG.shd|0);CFG.rs=88;CFG.vd=1;CFG.fcap=MOB?1:0}
+ else{CFG.q=2;CFG.shd=1;CFG.rs=100;CFG.vd=2;CFG.fcap=0}
+ CFG.autoq=1;saveCfg();
+ if(rd){PRmax=maxDpr()*clamp(CFG.rs,50,100)/100;PR=PRmax;resize();renderSet()}
+ if(force)msg('Качество подстроено под устройство: '+devqText(),4)
+ }catch(e){}}
 function perfPreset(){Object.assign(CFG,{q:0,shd:0,post:0,grass:0,rs:80,fcap:1,vd:0});saveCfg();renderSet();if(started)msg('Режим производительности включён (полностью — со следующего боя)',3)}
 function applyXc(){document.documentElement.style.setProperty('--xc',['#fff','#5dff6a','#ff4a3a','#ffe14a','#4ad8ff'][CFG.xc|0])}
 // ================= MENU: 3D SOLDIERS =================
@@ -13522,9 +13572,9 @@ function menu3d(){if(!T)return;try{if(!GLBR){M3._r=(M3._r||0)+1;if(M3._r<60){set
   c3.position.y=1.25+Math.sin(t2*.42)*.045+Math.sin(t2*1.3)*.012;
   c3.position.z=(c3.aspect<1.5?8.6:6.6)+Math.sin(t2*.23)*.06;};
 r3.shadowMap.enabled=Q>0;r3.shadowMap.type=T.PCFSoftShadowMap;
- const sz=()=>{const w=innerWidth,h=innerHeight;r3.setPixelRatio(min(devicePixelRatio||1,MOB?(CFG.q>1?2:1.5):2));r3.setSize(w,h,false);c3.aspect=w/h;const nar=w/h<1.5;c3.position.set(nar?1.2:0,1.25,nar?8.6:6.6);if(w/h>1.9)c3.setViewOffset(w,h,-w*.14,0,w,h);else c3.clearViewOffset();c3.updateProjectionMatrix()};sz();addEventListener('resize',sz);
+ const sz=()=>{const w=innerWidth,h=innerHeight;r3.setPixelRatio(min(devicePixelRatio||1,PERFD.tier===0?1.15:MOB?(CFG.q>1?1.8:1.4):2));r3.setSize(w,h,false);c3.aspect=w/h;const nar=w/h<1.5;c3.position.set(nar?1.2:0,1.25,nar?8.6:6.6);if(w/h>1.9)c3.setViewOffset(w,h,-w*.14,0,w,h);else c3.clearViewOffset();c3.updateProjectionMatrix()};sz();addEventListener('resize',sz);
  M3.on=1;M3.r=r3;M3.s=s3;M3.sz=sz;M3.own=[t1.map,t2.map,cmA,cmB,bagM,pg,crM,crG,gt,gndG,gndM,mfxGlow,embGeo,embMat,embers,dstGeo,dstMat,dust,coneM.geometry,coneM.material,mfxGlowSpr.material,cone2.geometry,cone2.material,spkGeo,spkMat,sparks,...fogSpr.map(x=>x.material)];
- let t=0,lt=performance.now();const fr=ts=>{if(!M3.on)return;requestAnimationFrame(fr);if(document.hidden||$('menu').style.display=='none'||$('home').style.display=='none'){lt=ts;return}if(ts-lt<(MOB?31:21))return;const dt=min(.05,(ts-lt)/1000);lt=ts;t+=dt;
+ let t=0,lt=performance.now();const fr=ts=>{if(!M3.on)return;requestAnimationFrame(fr);if(document.hidden||$('menu').style.display=='none'||$('home').style.display=='none'){lt=ts;return}if(ts-lt<(PERFD.tier===0?45:MOB?33:21))return;const dt=min(.05,(ts-lt)/1000);lt=ts;t+=dt;
   S.forEach((s,i)=>{const lk=sin(t*.23+s.ph*2),look=lk>.75?(lk-.75)*4:0;
   if(s.glb&&s.mo&&!s.mo.off){s.mo.hly=look*.9*(i%2?1:-1)+sin(t*.35+s.ph)*.25;mocDrive(s.mo,s.w,s.glb,dt,{speed:0,dx:0,dz:1,crouch:s.mo.cr})}
   else if(s.glb){const bp=s.pose;fitGlb(T,s.glb.G,s.glb.bones,{hipsYaw:0,hipsY:(bp.hipsY!=null?bp.hipsY:.95),spineX:s.sx+sin(t*1.5+s.ph)*.018,spineZ:sin(t*.4+s.ph)*.025,headX:bp.headX||0,headY:s.hy+sin(t*.35+s.ph)*.12+look*.5*(i%2?1:-1),armsX:s.ax+sin(t*1.5+s.ph+.4)*.012+(sin(t*.9+s.ph)>.97?.04:0),armsZ:0,thL:bp.thL||0,thR:bp.thR||0,shL:bp.shL||0,shR:bp.shR||0})}
@@ -13541,6 +13591,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.37.0','руки и скорость',['Рукава в кадре теперь того же камуфляжа, что и форма модели, а перчатка — того же тёмного цвета: руки больше не «чужие».','Профиль устройства: игра сама распознаёт слабый Android, iPhone или мощный телефон и с первого запуска ставит подходящее качество.','Адаптивное качество: если кадры падают ниже 27 — игра сама снижает разрешение, потом тени, потом ограничивает до 30 FPS; когда отпускает — возвращает обратно.','Меню на слабых устройствах крутится реже — телефон не греется в меню.','Включён индикатор «АВТО» и уровень понижения в счётчике FPS.']],
  ['0.36.9','оружие — фикс',['Вторая скрытая ошибка: в расчёте рук «a» использовалась до объявления — из-за неё оружие замирало ровно по центру экрана (казалось, что всегда в прицеле), не переключалось и не стреляло.','Выстрел и вспышка обёрнуты в предохранители: даже при сбое внутри отдачи пуля всё равно уходит в цель.','Красный баннер и напоминание об обновлении больше не мешают бою.']],
  ['0.36.8','бойцы и ствол — фикс',['Найден настоящий виновник T-позы: переменная шага «sg» объявлялась внутри блока бодикама, а использовалась снаружи — при первом же шаге кадр падал, бойцы замирали, оружие висело в камере чёрной плитой.','Каждый этап боя (движение, оружие, ИИ, эффекты) теперь в своём предохранителе: падение одной системы не останавливает анимацию остальных.','Ошибка движения или оружия пишется в игре строкой «Сбой кадра: …».','Исправлен вызов tan() при протирании объектива.']],
  ['0.36.7','лобби рейда',['Лобби рейда переделано: плашки уровня карты и режима поиска, твой ник и стоимость снаряжения сверху.','Живая лента событий: кто вошёл в лобби, кто вышел — видно сразу.','Отряды по 3 бойца с бейджами: ТЫ, 👑 хост, ★ друг, ◆ лидер отряда, «поиск свободного бойца…» с бегущей полосой.','Обратный отсчёт до старта крупно и с подсветкой, отдельно — сколько ещё игроков нужно в продвинутом режиме.','Кнопки «Позвать друзей» и «Правила рейда», внизу — вращающиеся советы по рейду.']],
