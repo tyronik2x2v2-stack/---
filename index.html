@@ -1163,6 +1163,22 @@ body.lensd.mob #ui #bwp{display:grid!important}
 }
 
 body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.hc #rngf,body.hc #hmk,body.hc #dirs{display:none!important}
+#pdFade{font-family:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;color:#d9ddd6;overflow:hidden;user-select:none}
+#pdFade canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0}
+#pdFade .slSc{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.45) 0 1px,transparent 1px 3px);animation:slFl 2.3s steps(1) infinite}
+#pdFade .slTL,#pdFade .slTR{position:absolute;top:4.5vh;font-size:clamp(12px,1.6vw,18px);letter-spacing:.18em;opacity:.85}
+#pdFade .slTL{left:4vw}#pdFade .slTR{right:4vw}
+#pdFade .slDot{display:inline-block;width:.7em;height:.7em;background:#b8b8b8;margin-right:.6em;vertical-align:-.05em;animation:slBl 1s steps(1) infinite}
+#pdFade .slC{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;width:min(86vw,620px)}
+#pdFade .slH{font-size:clamp(26px,5.2vw,58px);letter-spacing:.32em;font-weight:700;text-shadow:2px 0 rgba(255,40,40,.35),-2px 0 rgba(40,200,255,.3);animation:slJ 3.1s infinite}
+#pdFade .slS{margin-top:2.2vh;font-size:clamp(13px,1.9vw,20px);letter-spacing:.25em;min-height:1.3em;color:#aab0a6}
+#pdFade .slBar{margin:2.4vh auto 0;width:62%;height:4px;background:rgba(255,255,255,.1);overflow:hidden}
+#pdFade .slBar i{display:block;height:100%;width:0;background:#d9ddd6}
+#pdFade .slM{margin-top:1.8vh;font-size:clamp(10px,1.3vw,13px);letter-spacing:.2em;color:#6d736a;text-transform:uppercase}
+#pdFade .slB{position:absolute;left:4vw;bottom:5vh;font-size:clamp(10px,1.3vw,14px);letter-spacing:.14em;color:#8a9086}
+#pdFade .slK{position:absolute;right:4vw;bottom:5vh;font-size:clamp(10px,1.2vw,12px);letter-spacing:.14em;color:#4f544c;text-transform:uppercase}
+@keyframes slBl{50%{opacity:0}}@keyframes slFl{0%{opacity:1}37%{opacity:.7}38%{opacity:1}81%{opacity:.85}}
+@keyframes slJ{0%,92%,100%{transform:none}93%{transform:translateX(-6px) skewX(8deg)}95%{transform:translateX(5px)}97%{transform:translateX(-2px)}}
 </style></head><body><script id="crashGuard">/* 0.36.6: игра больше никогда не оставляет чёрный экран без объяснения */
 (function(){var shown=0;
  function box(txt,warn){
@@ -1224,7 +1240,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.44.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.45.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5914,7 +5930,8 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.44.0';
+const APPVER='0.45.0';
+// 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
 // 0.44.0: реализм как в Bodycam — пробитие тонких материалов, автоэкспозиция и тёмные здания (фонарь выдаёт), шум и артефакты видео, звук через стены, шаги ботов и битое стекло, магазины по отдельности, перелезание, хардкор-интерфейс, взрыв отбрасывает тела.
 // 0.43.0: боты не стреляют сквозь стены — каждая пуля проверяется по геометрии; умнее: передают цель своим, быстрее реагируют там, где ждали, кидают гранату туда, где видели цель, раненые отходят.
 // 0.42.0: облачный аккаунт — вход с любого устройства по логину или почте и паролю; проломы стен от взрывов в многоэтажках; оружие дальше от лица (настройка); эхо в помещениях.
@@ -7784,9 +7801,10 @@ function pose(o,dt){if(o.t=='sol'&&!o.dead&&(o.spd||0)>1.1&&dt>0){o.stp=(o.stp||
 // по физике опрокидывания (ускоряется к земле), отскок и дрожь при ударе о землю, руки и голова болтаются.
 // Попадание в голову — обмякает сразу; взрыв — тело отбрасывает. Глухой удар тела слышно рядом.
 function death(o,dt){o.dT+=dt;const t=o.dT,FA=1.5;
- if(o.dk==null||t<=dt+1e-6){const sr=o.dsrc;o.dk=(sr=='gr'||sr=='art'||sr=='mine'||sr=='dr')?3:o.lh?2:(rn()<.35?1:0);if(o.fd==null)o.fd=1;o.dy0=o.g.rotation.y;o.dtw=R()*(o.dk==1?1.5:.6);o.dsd=(o.fz||R())>0?1:-1;
-  o.fa=o.dk==2?.02:.06;o.fv=o.dk==3?3.4:o.dk==2?.15:.9+rn()*.7;o.dbx=0;o.dbz=0;o.dby=0;o.dbv=o.dk==3?3.6+(o.kbP||0)*2.6:0;o.dland=0;o.dlt=0;if(o.dk==1)o.fz=o.dsd*(.6+rn()*.5);else o.fz=(o.fz||0)*.6}
- const L=o.dk==2?.85:1.05,dly=o.dk==2?.04:o.dk==3?0:.14;
+ if(o.dk==null||t<=dt+1e-6){const sr=o.dsrc;const rr=rn();o.dk=(sr=='gr'||sr=='art'||sr=='mine'||sr=='dr')?3:o.lh?2:(rr<.25?1:rr<.47?4:rr<.68?5:0);if(o.dk==5)o.fd=1;o.dsx=sin(o.g.rotation.y)*o.fd;o.dsz=cos(o.g.rotation.y)*o.fd;if(o.fd==null)o.fd=1;o.dy0=o.g.rotation.y;o.dtw=R()*(o.dk==1?1.5:.6);o.dsd=(o.fz||R())>0?1:-1;
+  o.fa=o.dk==2?.02:o.dk==5?.03:.06;o.fv=o.dk==3?3.4:o.dk==2?.15:o.dk==4?.5:o.dk==5?.2:.9+rn()*.7;o.dkn=o.dk==4?.55+rn()*.25:o.dk==5?.75+rn()*.35:0;o.dbx=0;o.dbz=0;o.dby=0;o.dbv=o.dk==3?3.6+(o.kbP||0)*2.6:0;o.dland=0;o.dlt=0;if(o.dk==1)o.fz=o.dsd*(.6+rn()*.5);else o.fz=(o.fz||0)*.6}
+ const L=o.dk==2?.85:1.05,dly=o.dk==2?.04:o.dk==3?0:o.dk>=4?o.dkn:.14;
+ if(o.dk==4&&t<o.dkn+.25){const u=clamp(t/o.dkn,0,1),sp=(2.3*(1-u)+.35)*dt,nx=o.dbx+o.dsx*sp,nz2=o.dbz+o.dsz*sp,yy=(o.fy!=null?o.fy:Hf(o.x,o.z))+.6;if(!hBlock(o.x+o.dbx,yy,o.z+o.dbz,o.x+nx,yy,o.z+nz2)){o.dbx=nx;o.dbz=nz2}if(t<o.dkn)o.fa=max(o.fa,.06+.16*u)}
  const cr=clamp(t/(o.dk==2?.12:o.dk==3?.08:.36),0,1),c=cr*cr*(3-2*cr);
  if(t>dly&&!(o.fa>=FA&&o.fv===0)){o.fv+=(14.5/L)*sin(max(.06,o.fa))*dt;o.fa+=o.fv*dt;
   if(o.fa>=FA){o.fa=FA;if(o.fv>1.1){o.fv=-o.fv*.2;if(!o.dland){o.dland=1;o.dlt=t;bodyThud(o)}}else{o.fv=0;if(!o.dland){o.dland=1;o.dlt=t;bodyThud(o)}}}}
@@ -7801,6 +7819,16 @@ function death(o,dt){o.dT+=dt;const t=o.dT,FA=1.5;
  o.spine.rotation.x=lp(.35*c,o.fd*.15)-o.fd*.32*wl+jt*.25;o.spine.rotation.z=o.dsd*.18*wl;
  o.head.rotation.x=lp(.3*c,o.fd*.4)-o.fd*.55*wl+jt*.6;if(o.head.rotation)o.head.rotation.y=o.dsd*.5*k;
  o.arms.rotation.x=lerp(o.arms.rotation.x,(F2?-1.4:.6)+sin(t*9)*.25*wl,min(1,dt*6));o.arms.rotation.z=o.dsd*(.55*wl+.2*k)+jt*.3;
+ if(o.dk==4){const w=clamp(1-(o.fa-.2)/.5,0,1),ph=t*13.5;if(w>0){
+  o.thL.rotation.x=lerp(o.thL.rotation.x,sin(ph)*.6-.15,w);o.thR.rotation.x=lerp(o.thR.rotation.x,-sin(ph)*.6-.15,w);
+  o.shL.rotation.x=lerp(o.shL.rotation.x,.25+max(0,cos(ph))*.8,w);o.shR.rotation.x=lerp(o.shR.rotation.x,.25+max(0,-cos(ph))*.8,w);
+  o.hips.position.y=lerp(o.hips.position.y,.9+abs(sin(ph))*.03,w);o.spine.rotation.x=lerp(o.spine.rotation.x,-o.fd*.25,w);o.head.rotation.x=lerp(o.head.rotation.x,-o.fd*.45,w);
+  o.arms.rotation.x=lerp(o.arms.rotation.x,-1.7+sin(t*10)*.45,w);o.arms.rotation.z=lerp(o.arms.rotation.z,sin(t*7)*.5,w)}}
+ if(o.dk==5){const kn=sst(0,1,clamp(t/.32,0,1)),w=kn*clamp(1-o.fa/.9,0,1);if(w>0){const sw=sin(t*5.5)*.06*(1-k);
+  o.hips.position.y=lerp(o.hips.position.y,.47,w);o.thL.rotation.x=lerp(o.thL.rotation.x,-.12,w);o.shL.rotation.x=lerp(o.shL.rotation.x,1.6,w);
+  o.thR.rotation.x=lerp(o.thR.rotation.x,-.3,w);o.shR.rotation.x=lerp(o.shR.rotation.x,1.5,w);o.spine.rotation.x=lerp(o.spine.rotation.x,.35+sw,w);
+  o.head.rotation.x=lerp(o.head.rotation.x,.6,w);o.arms.rotation.x=lerp(o.arms.rotation.x,.35,w);o.arms.rotation.z=lerp(o.arms.rotation.z,sw*3,w);
+  if(kn>.98&&!o.dkl){o.dkl=1;bodyThud(o)}}}
  if(o.glb){fitGlbPose(o);mocGunBones(o,o.g,o.glb)}}
 function bodyThud(o){try{if(!A.c)return;const s=s3(o.x,uH(o)+.3,o.z);if(s.d>45)return;const v=clamp(1.1/(1+s.d/6),.03,.6);
  nz({d:.24,f0:240,f1:55,ty:'lowpass',q:.9,v:v,dl:s.dl,pan:s.pan});nz({d:.1,f0:3000,f1:1300,ty:'bandpass',q:1.2,v:v*.22,dl:s.dl+.035,pan:s.pan})}catch(e){}}
@@ -10602,7 +10630,7 @@ function pdStart(fn){if(PD.on)return;if(!cam||D||P.veh||over){fn();return}
  let fb=rn()<.5?1:-1,sd=rn()<.5?-1:1;
  if(P.lhx!=null){const dx=P.lhx-P.x,dz=P.lhz-P.z,dl=hyp(dx,dz)||1,fwd=(-dx*sin(PD.yw)-dz*cos(PD.yw))/dl,rgt=(dx*cos(PD.yw)-dz*sin(PD.yw))/dl;fb=fwd>-.25?1:-1;sd=rgt>0?-1:1}
  PD.fb=fb;PD.sd=sd;F=0;P.aim=0;P.sprint=0;try{GUN.visible=false}catch(e){}
- try{let d=$('pdFade');if(!d){d=document.createElement('div');d.id='pdFade';document.body.appendChild(d)}d.style.cssText='position:fixed;inset:0;background:#050404;opacity:0;pointer-events:none;z-index:60';PD.el=d}catch(e){PD.el=null}
+ try{let d=$('pdFade');if(!d){d=document.createElement('div');d.id='pdFade';document.body.appendChild(d)}d.style.cssText='position:fixed;inset:0;background:#050404;opacity:0;pointer-events:none;z-index:60';d.innerHTML='';PD.el=d}catch(e){PD.el=null}PD.sl=0;PD.cam=String(10+(rn()*89|0));PD.tc=tG;
  try{nz({d:.3,f0:1400,f1:160,ty:'lowpass',q:.8,v:.3})}catch(e){}}
 function pdStep(dt){PD.t+=dt;const t=PD.t,fb=PD.fb,sd=PD.sd,T1=.78;
  const f=min(1,(t/T1)*(t/T1)),e=sst(0,1,clamp(t/(T1*1.04),0,1)),mv=.8*e;
@@ -10613,8 +10641,24 @@ function pdStep(dt){PD.t+=dt;const t=PD.t,fb=PD.fb,sd=PD.sd,T1=.78;
  const jolt=t<.18?sin(t/.18*PI)*.09*(fb>0?1:-1):0,sh=PD.land?Math.exp(-(t-T1)*6)*sin(t*47)*.03:0;
  const pF=fb>0?.42:-.32;cam.position.set(nx,gy+h,nz2);
  cam.rotation.set(lerp(PD.p,pF,e)+jolt+sh,PD.yw+sd*.45*e+sh*.5,lerp(PD.r,sd*1.32,e*e)+sh,'YXZ');cam.updateMatrixWorld();
- if(PD.el)PD.el.style.opacity=(clamp((t-.95)/1.15,0,1)*.94).toFixed(3);if(t>2.35)pdEnd()}
-function pdEnd(){PD.on=0;const fn=PD.fn;PD.fn=null;try{const d=$('pdFade');if(d){d.style.transition='none';d.style.opacity='0'}}catch(e){}try{GUN.visible=true}catch(e){}if(fn)fn()}
+ if(PD.el)PD.el.style.opacity=PD.sl?'1':(clamp((t-.95)/1.15,0,1)*.94).toFixed(3);if(t>2.15&&!PD.sl)slStart();if(PD.sl)slStep(dt);if(t>PD.T2)pdEnd()}
+// 0.45.0: экран потери сигнала после смерти
+const SLRP=MODE=>MODE==6||MODE==8||(MODE==7&&NET.on);PD.T2=2.35;
+function slFmt(t){t=max(0,t|0);const p=n=>String(n).padStart(2,'0');return p(t/3600|0)+':'+p((t/60|0)%60)+':'+p(t%60)}
+function slStart(){PD.sl=1;PD.T2=PD.t+(SLRP(MODE)?3.1:3.6);PD.sk=0;const d=PD.el;if(!d)return;const rp=SLRP(MODE);
+ d.innerHTML='<canvas id="slNz" width="160" height="90"></canvas><div class="slSc"></div><div class="slTL"><b class="slDot"></b><span id="slSt">NO SIGNAL</span></div><div class="slTR">CAM-'+PD.cam+'</div>'
+ +'<div class="slC"><div class="slH">SIGNAL LOST</div><div class="slS" id="slRc">RECONNECTING</div><div class="slBar"><i id="slBr"></i></div><div class="slM" id="slMs">'+(rp?'searching for next unit':'feed terminated · link unstable')+'</div></div>'
+ +'<div class="slB">CAM-'+PD.cam+' · LAST FRAME '+slFmt(PD.tc)+' · <span id="slLk">LINK 0%</span></div><div class="slK">'+(MOB?'tap':'press any key')+' to skip</div>';
+ d.style.pointerEvents='auto';d.onpointerdown=()=>{if(PD.t>PD.T2-PD.ln+.5)PD.T2=PD.t};PD.kd=e=>{if(PD.on&&PD.sl&&PD.t>PD.T2-PD.ln+.5)PD.T2=PD.t};document.addEventListener('keydown',PD.kd);PD.ln=PD.T2-PD.t;
+ try{nz({d:.45,f0:6000,f1:2500,ty:'highpass',q:.4,v:.32});nz({d:.2,f0:900,f1:300,ty:'bandpass',q:1,v:.18,dl:.05})}catch(e){}}
+function slStep(dt){const d=PD.el;if(!d)return;const u=PD.t-(PD.T2-PD.ln),L=PD.ln,cv=$('slNz');PD.nzT=(PD.nzT||0)-dt;
+ if(cv&&PD.nzT<=0){PD.nzT=.05;const g=cv.getContext('2d'),im=g.createImageData(160,90),a=im.data,bur=u<.3?1:u<.55?1-(u-.3)/.25:0,amp=.07+bur*.93;for(let i=0;i<a.length;i+=4){const v=rn()*255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}g.putImageData(im,0,0);cv.style.opacity=(amp*(.85+rn()*.15)).toFixed(3);if(rn()<.04)cv.style.opacity='.35'}
+ const p=clamp((u-.5)/(L-.9),0,1),br=$('slBr'),lk=$('slLk'),rc=$('slRc');if(br)br.style.width=(p*100).toFixed(1)+'%';if(lk)lk.textContent='LINK '+(p*100|0)+'%';
+ if(rc)rc.textContent=(p>=1?(SLRP(MODE)?'CONNECTED':'CONNECTION FAILED'):'RECONNECTING'+'.'.repeat(1+((u*2.5)|0)%3));
+ if(p>=1&&!PD.slD){PD.slD=1;try{os({d:.09,f0:SLRP(MODE)?1320:440,v:.08,ty:'square'});os({d:.14,f0:SLRP(MODE)?1760:330,v:.07,ty:'square',dl:.12})}catch(e){}}
+ const tk=(u*1.25)|0;if(tk!==PD.tk&&u>.6&&p<1){PD.tk=tk;try{os({d:.05,f0:880,v:.035,ty:'square'})}catch(e){}}
+}
+function pdEnd(){PD.on=0;PD.sl=0;PD.slD=0;PD.T2=2.35;const fn=PD.fn;PD.fn=null;try{if(PD.kd)document.removeEventListener('keydown',PD.kd);PD.kd=null;const d=$('pdFade');if(d){d.style.transition='none';d.style.opacity='0';d.style.pointerEvents='none';d.onpointerdown=null;d.innerHTML=''}}catch(e){}try{GUN.visible=true}catch(e){}if(fn)fn()}
 function die(){if(PD.on)return;if(over||!started){dieNow();return}pdStart(dieNow)}
 function dieNow(){if(RAID.on){raidDie();return}if(MODE==7&&NET.on){netDie();return}if(MODE==6||MODE==8){respawn();return}P.hp=0;end(0)}
 // ---- radio voice ----
