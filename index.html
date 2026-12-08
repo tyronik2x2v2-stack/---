@@ -1223,7 +1223,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.7</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.8</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5912,7 +5912,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.36.7';
+const APPVER='0.36.8';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -8278,7 +8278,7 @@ function stepPlayer(dt){const _lk=PAD.open?0:1,kx=_lk*((K.KeyD?1:0)-(K.KeyA?1:0)
  if(P.sprint){P.sta-=19*dt;P.staD=1.1}else if(P.hold){P.sta-=24*dt;P.staD=.8}else if((P.staD-=dt)<0)P.sta+=(hs>.5?9:16)*dt;P.sta=clamp(P.sta,0,100);
  const hk=K.ShiftLeft||K.ShiftRight||K.hold;if(P.aim&&hk&&!(P.holdLock>0)&&P.sta>2&&!D){if(!P.hold)SND.cloth();P.hold=1}else{if(P.hold){SND.exhale();P.holdLock=P.sta<3?2.5:.4;GA.brA=.9}P.hold=0}if(P.holdLock>0)P.holdLock-=dt;
  exT=max(clamp((100-P.sta)/75,0,1),P.sprint?.55:0);P.ex+=(exT-P.ex)*(exT>P.ex?.9:.2)*dt;
- if(!air&&hs>.6){GA.bob+=dt*hs*1.25;const stp=floor(GA.bob/PI);if(stp!=GA.step){GA.step=stp;SND.step(P.sprint);if(!NET.on)heard(P,P.sprint?18:P.cr?3:8,EN);if(CFG.bc){const k=(P.sprint?1.08:P.cr?.38:.65)*(1-P.aimT*.62),sg=stp&1?1:-1;BC.jv-=1.45*k;BC.krv+=sg*.95*k;BC.pkv+=.82*k;BC.ywv+=sg*.42*k;GA.fvy-=.38*k;GA.fvx+=sg*.28*k}hhStepImp(P.sprint?1.3:P.cr?.55:1,sg)}const sgs=(GA.step&1)?1:-1;GA.impP=(GA.impP||0)+sgs*.9*min(1,P.move)*(P.sprint?1.5:P.cr?.5:1);GA.impR=(GA.impR||0)-sgs*.7*min(1,P.move)*(P.sprint?1.3:.8)}
+ if(!air&&hs>.6){GA.bob+=dt*hs*1.25;const stp=floor(GA.bob/PI);if(stp!=GA.step){GA.step=stp;SND.step(P.sprint);if(!NET.on)heard(P,P.sprint?18:P.cr?3:8,EN);const sg=stp&1?1:-1;if(CFG.bc){const k=(P.sprint?1.08:P.cr?.38:.65)*(1-P.aimT*.62);BC.jv-=1.45*k;BC.krv+=sg*.95*k;BC.pkv+=.82*k;BC.ywv+=sg*.42*k;GA.fvy-=.38*k;GA.fvx+=sg*.28*k}hhStepImp(P.sprint?1.3:P.cr?.55:1,sg)}const sgs=(GA.step&1)?1:-1;GA.impP=(GA.impP||0)+sgs*.9*min(1,P.move)*(P.sprint?1.5:P.cr?.5:1);GA.impR=(GA.impR||0)-sgs*.7*min(1,P.move)*(P.sprint?1.3:.8)}
  BC.jv+=(-175*BC.j-15.5*BC.jv)*dt;BC.j+=BC.jv*dt;BC.pkv+=(-145*BC.pk-13.5*BC.pkv)*dt;BC.pk+=BC.pkv*dt;
  P.crT=damp(P.crT,P.cr?1:0,10,dt);P.land=max(0,P.land-dt);GA.impP=damp(GA.impP||0,0,13,dt);GA.impR=damp(GA.impR||0,0,13,dt);
  const eye=(P.down?.5:lerp(1.68,1.12,P.crT))-(CFG.bc?.09*(1-P.aimT):0),bA=min(1,P.move)*(1-P.aimT*.7)*(P.sprint?1.6:1)*(CFG.bc?1.6:1),by=-abs(sin(GA.bob))*.045*bA-.5*(1-cos(GA.bob*2))*.015*bA,bx=sin(GA.bob)*.03*bA,bz=CFG.bc?cos(GA.bob*2)*.012*bA:0,ld=P.land>0?sin(P.land/.18*PI)*.12:0;
@@ -8516,8 +8516,13 @@ function updAudio(dt){if(!A.c)return;const L=cam.position,yw=cam.rotation.y;
  if(AMB.eng){let bt=null,bd=1e9;for(const o of EN)if(o.t=='tank'&&!o.dead){const d=hyp(o.x-L.x,o.z-L.z);if(d<bd){bd=d;bt=o}}if(bt){const s=s3(bt.x,1,bt.z),m=abs(bt.spd)/1.6;AMB.eng.set(m,clamp(1.4/(1+bd/15),0,.5)*(.55+m*.45),s.pan,300+3000/(1+bd/30))}else AMB.eng.set(0,0,0,300)}
  if((AMB.art-=dt)<0){AMB.art=6+rn()*14;const a=rn()*TAU,d=700+rn()*1500;if(CFG.amb>5)SND.boom(L.x+cos(a)*d,0,L.z+sin(a)*d,CFG.amb/80)}if(RAINV)RAINV.set(0,.07*CFG.amb/80,0,9000);
  if((AMB.mg-=dt)<0){AMB.mg=8+rn()*16;const a=rn()*TAU,d=280+rn()*160,x=L.x+cos(a)*d,z=L.z+sin(a)*d,n=4+rn()*8|0;if(CFG.amb>15)for(let i=0;i<n;i++)setTimeout(()=>SND.far(x,0,z,0),i*95)}}
-function step(dt){tG+=dt;U.time.value=tG;if(sky)sky.material.uniforms.uT.value=tG;if(NET.on&&NET.dead)netDeadCam(dt);else preStep(dt);if(D)stepDrone(dt);else if(P.veh)stepVehicle(dt);else if(P.br)brAir(dt);else stepPlayer(dt);stepWeapon(dt);padStep(dt);if(NET.on)netStep(dt);
- for(const o of EN)o.t=='tank'?upTank(o,dt):o.para?paraBot(o,dt):lodSol(o,dt);for(const o of AL)lodSol(o,dt);drStep(dt);grStep(dt);casStep(dt);shellStep(dt);pshStep(dt);fxStep(dt);flareStep(dt);
+function step(dt){tG+=dt;U.time.value=tG;if(sky)sky.material.uniforms.uT.value=tG;if(NET.on&&NET.dead)netDeadCam(dt);else preStep(dt);
+ try{if(D)stepDrone(dt);else if(P.veh)stepVehicle(dt);else if(P.br)brAir(dt);else stepPlayer(dt)}catch(e){frameErr(e)}
+ try{stepWeapon(dt)}catch(e){frameErr(e)}
+ try{padStep(dt)}catch(e){}
+if(NET.on)netStep(dt);
+ try{for(const o of EN)o.t=='tank'?upTank(o,dt):o.para?paraBot(o,dt):lodSol(o,dt);for(const o of AL)lodSol(o,dt)}catch(e){frameErr(e)}
+ try{drStep(dt);grStep(dt);casStep(dt);shellStep(dt);pshStep(dt);fxStep(dt);flareStep(dt)}catch(e){}
  if(P.ewC>0)P.ewC-=dt;if(P.ewT>0)P.ewT-=dt;if(winT>0){winT-=dt;if(winT<=0&&!over)end(1)}featStep(dt);lightsStep(dt);updAudio(dt);hud(dt)}
 function end(win){try{mambSet(0)}catch(e){}if(over)return;over=1;F=0;if(D)endDrone();if(VEHV){VEHV.stop();VEHV=null}if(BR.wind){BR.wind.stop();BR.wind=null}if(BR.eng){BR.eng.stop();BR.eng=null}if(invOn)invClose();bigMap(0);body.classList.remove('tut','veh','tray','canuse','bleed','air');let rec='';if(MODE==3){const s0=P.score+P.kills*100;let best=0;try{best=+localStorage.getItem('minifront4R')||0}catch(e){}if(s0>best){try{localStorage.setItem('minifront4R',s0)}catch(e){}rec='<br>Волна: '+P.wave+'<br>Новый рекорд: '+s0}else rec='<br>Волна: '+P.wave+'<br>Счёт: '+s0+' · рекорд: '+best}try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}body.classList.remove('on','sco','aim','aimc');
  rec+=profEnd(win)+econEnd(win);if(MODE==7&&NET.on)rec+=netEndInfo();const t=Math.round(tG),acc=P.shots?Math.round(P.hits/P.shots*100):0;$('menu').innerHTML='<div class="mw" style="margin:8vh auto;padding:0 6vw"><h1>'+(MODE==7?(NET.on?netTitle(win):(win?'ПОБЕДА! ТОП-1':'МЕСТО #'+(alive+1)+' ИЗ '+(BR.n+1))):MODE==5?(win==4?'МИССИЯ ВЫПОЛНЕНА':'МИССИЯ ПРОВАЛЕНА'):win==3?'ТРИБУНАЛ: УБИТО 3 СВОИХ':win==2?'ОБУЧЕНИЕ ПРОЙДЕНО':MODE==8?((CFG.team|0)===1?(win?'ПОДЪЕЗД ОТСТОЯН':'ПОДЪЕЗД ПАЛ'):(win?'ПОДЪЕЗД ВЗЯТ':'ШТУРМ ОТБИТ')):win?'ПОБЕДА':MODE==3?'ОТРЯД ПАЛ':MODE==6?'ПОРАЖЕНИЕ':'ВЫ ПОГИБЛИ')+'</h1><div class="stats">Время: '+floor(t/60)+':'+String(t%60).padStart(2,'0')+'<br>Уничтожено: '+P.kills+'<br>Точность: '+acc+'%<br>Осталось дронов: '+P.dr+rec+'</div>'+(MODE==5&&win==4&&CI+1<CAMP.length?'<button class="hero" id="nextm">СЛЕДУЮЩАЯ МИССИЯ</button> ':'')+'<button class="big" id="again">'+(MODE==5&&win==4?'ПЕРЕИГРАТЬ':'ЗАНОВО')+'</button> <button class="big" id="tomenu">В МЕНЮ</button></div>';$('menu').style.display='block';
@@ -8973,7 +8978,7 @@ function wipeBuild(){if(WIPE3.built||!gcam)return;const g=new T.Group();g.visibl
  h.box(.20,.155,.012,MAT.tarp,0,.012,-.062,-.12,0,.10);                // тряпка в кулаке
  h.to(g);WIPE3.g=g;WIPE3.built=1}
 function wipeStep3d(px,py,W,H){wipeBuild();const g=WIPE3.g;if(!g||!gcam)return;g.visible=true;
- const fovY=(gcam.fov||75)*PI/180,halfH=tan(fovY/2)*.36,halfW=halfH*(gcam.aspect||1);
+ const fovY=(gcam.fov||75)*PI/180,halfH=Math.tan(fovY/2)*.36,halfW=halfH*(gcam.aspect||1);
  g.position.set((px/W*2-1)*halfW,(1-py/H*2)*halfH,-.36);
  const dx=(LW.lx!=null?px-LW.lx:0)/W,dy=(LW.ly!=null?py-LW.ly:0)/H;
  g.rotation.set(clamp(dy*3,-.5,.5),PI+clamp(dx*2.2,-.6,.6),clamp(dx*2.6,-.5,.5),'YXZ')}
@@ -13536,6 +13541,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.36.8','бойцы и ствол — фикс',['Найден настоящий виновник T-позы: переменная шага «sg» объявлялась внутри блока бодикама, а использовалась снаружи — при первом же шаге кадр падал, бойцы замирали, оружие висело в камере чёрной плитой.','Каждый этап боя (движение, оружие, ИИ, эффекты) теперь в своём предохранителе: падение одной системы не останавливает анимацию остальных.','Ошибка движения или оружия пишется в игре строкой «Сбой кадра: …».','Исправлен вызов tan() при протирании объектива.']],
  ['0.36.7','лобби рейда',['Лобби рейда переделано: плашки уровня карты и режима поиска, твой ник и стоимость снаряжения сверху.','Живая лента событий: кто вошёл в лобби, кто вышел — видно сразу.','Отряды по 3 бойца с бейджами: ТЫ, 👑 хост, ★ друг, ◆ лидер отряда, «поиск свободного бойца…» с бегущей полосой.','Обратный отсчёт до старта крупно и с подсветкой, отдельно — сколько ещё игроков нужно в продвинутом режиме.','Кнопки «Позвать друзей» и «Правила рейда», внизу — вращающиеся советы по рейду.']],
  ['0.36.7 · бой','чёрный экран в бою — фикс',['Кадр больше не умирает целиком: движение, ИИ, пост-эффект и отрисовка идут отдельными блоками — если одна система упала, мир всё равно рисуется.','Если упал пост-эффект, игра автоматически рисует напрямую, без него, и продолжает бой.','Сторож «чёрной картинки»: если экран полностью чёрный 8 секунд — игра сама переключается на простой рендер и убирает тени.','Восстановление после потери графического контекста (свёрнутое приложение, нехватка памяти): экран сам оживает.','Текст ошибки кадра теперь выводится в игре, а не только в консоли.']],
  ['0.36.6','чёрный экран — фикс',['Если игра не запустилась, теперь не чёрный экран, а понятное окно с текстом ошибки и кнопками «Перезапустить» / «Сбросить кэш».','Сторож загрузки: если через 20 секунд меню так и не появилось — оно принудительно откроется, а сверху будет объяснение.','Экран «нужно обновить» больше не запирает игру навсегда: появилась кнопка «Позже (играть сейчас)», а красный баннер с версией остаётся.','Красный баннер теперь открывает экран обновлений, а не запускает скачивание сразу.']],
