@@ -1223,7 +1223,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.39.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.40.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5912,7 +5912,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.39.0';
+const APPVER='0.40.0';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -8395,8 +8395,8 @@ function muzzle(){const gd=GD[CW];if(gd.am)fpAmShot(gd);gd.fh.rotation.z=rn()*TA
 function mzFx(gd){const sup=WP.sup,pel=(WP.pel||1)>1;gcam.updateMatrixWorld();gd.fh.updateWorldMatrix(true,false);gd.fh.getWorldPosition(V4);V4.project(gcam);
  const p=V(clamp(V4.x,-1,1),clamp(V4.y,-1,1),.5).unproject(cam).sub(cam.position).normalize(),pos=cam.position.clone().addScaledVector(p,.85),fw=V(GA.ndx||0,GA.ndy||0,.5).unproject(cam).sub(cam.position).normalize();
  GA.mzP=pos;GA.mzR=rn();const sm=new T.Color(.62,.6,.56);
- for(let i=0,n=sup?3:pel?3:2;i<n;i++)fxS(TX.smoke,sm,pos.clone().addScaledVector(fw,.1+rn()*.3),fw.clone().multiplyScalar(.6+rn()*1.3).add(V(R()*.3,.3+rn()*.35,R()*.3)),1.2+rn()*.9,.06,.5+rn()*.45,sup?.3:.2,0,-.12,1.4);
- if(!sup){const fc=new T.Color(4,2.3,.9);for(let i=0,n=pel?6:3;i<n;i++)fxS(TX.flash||TX.fire,fc,pos.clone().addScaledVector(fw,.12),fw.clone().multiplyScalar(9+rn()*12).add(V(R()*2.5,R()*2.5,R()*2.5)),.05+rn()*.06,.05,.015,1,1,0,0)}}
+ for(let i=0,n=sup?3:pel?3:2;i<n;i++)fxS(TX.smoke,sm,pos.clone().addScaledVector(fw,.75+rn()*.7),fw.clone().multiplyScalar(.6+rn()*1.3).add(V(R()*.3,.3+rn()*.35,R()*.3)),1.3+rn()*.9,.12,.8+rn()*.5,sup?.36:.3,0,-.12,1.4);
+ if(!sup){const fc=new T.Color(4,2.3,.9);for(let i=0,n=pel?6:3;i<n;i++)fxS(TX.flash||TX.fire,fc,pos.clone().addScaledVector(fw,.55),fw.clone().multiplyScalar(9+rn()*12).add(V(R()*2.5,R()*2.5,R()*2.5)),.05+rn()*.06,.05,.015,1,1,0,0)}}
 // у ботов: вспышка-спрайт, дымок и свет рядом с игроком
 function botMzFx(o){if(!o.mz)return;o.mz.getWorldPosition(V1);const d=hyp(V1.x-P.x,V1.z-P.z);if(d>140)return;
  fxS(TX.flash||TX.fire,new T.Color(4,2.4,1),V1.clone(),V(0,0,0),.05,.28+rn()*.2,.45,1,1,0,0);
@@ -10221,7 +10221,7 @@ function pdStart(fn){if(PD.on)return;if(!cam||D||P.veh||over){fn();return}
  let fb=rn()<.5?1:-1,sd=rn()<.5?-1:1;
  if(P.lhx!=null){const dx=P.lhx-P.x,dz=P.lhz-P.z,dl=hyp(dx,dz)||1,fwd=(-dx*sin(PD.yw)-dz*cos(PD.yw))/dl,rgt=(dx*cos(PD.yw)-dz*sin(PD.yw))/dl;fb=fwd>-.25?1:-1;sd=rgt>0?-1:1}
  PD.fb=fb;PD.sd=sd;F=0;P.aim=0;P.sprint=0;try{GUN.visible=false}catch(e){}
- try{let d=$('pdFade');if(!d){d=document.createElement('div');d.id='pdFade';document.body.appendChild(d)}d.style.cssText='position:fixed;inset:0;background:#050404;opacity:0;pointer-events:none;z-index:60;transition:opacity 1.2s ease-in .95s';void d.offsetWidth;d.style.opacity='.94'}catch(e){}
+ try{let d=$('pdFade');if(!d){d=document.createElement('div');d.id='pdFade';document.body.appendChild(d)}d.style.cssText='position:fixed;inset:0;background:#050404;opacity:0;pointer-events:none;z-index:60';PD.el=d}catch(e){PD.el=null}
  try{nz({d:.3,f0:1400,f1:160,ty:'lowpass',q:.8,v:.3})}catch(e){}}
 function pdStep(dt){PD.t+=dt;const t=PD.t,fb=PD.fb,sd=PD.sd,T1=.78;
  const f=min(1,(t/T1)*(t/T1)),e=sst(0,1,clamp(t/(T1*1.04),0,1)),mv=.8*e;
@@ -10232,7 +10232,7 @@ function pdStep(dt){PD.t+=dt;const t=PD.t,fb=PD.fb,sd=PD.sd,T1=.78;
  const jolt=t<.18?sin(t/.18*PI)*.09*(fb>0?1:-1):0,sh=PD.land?Math.exp(-(t-T1)*6)*sin(t*47)*.03:0;
  const pF=fb>0?.42:-.32;cam.position.set(nx,gy+h,nz2);
  cam.rotation.set(lerp(PD.p,pF,e)+jolt+sh,PD.yw+sd*.45*e+sh*.5,lerp(PD.r,sd*1.32,e*e)+sh,'YXZ');cam.updateMatrixWorld();
- if(t>2.35)pdEnd()}
+ if(PD.el)PD.el.style.opacity=(clamp((t-.95)/1.15,0,1)*.94).toFixed(3);if(t>2.35)pdEnd()}
 function pdEnd(){PD.on=0;const fn=PD.fn;PD.fn=null;try{const d=$('pdFade');if(d){d.style.transition='none';d.style.opacity='0'}}catch(e){}try{GUN.visible=true}catch(e){}if(fn)fn()}
 function die(){if(PD.on)return;if(over||!started){dieNow();return}pdStart(dieNow)}
 function dieNow(){if(RAID.on){raidDie();return}if(MODE==7&&NET.on){netDie();return}if(MODE==6||MODE==8){respawn();return}P.hp=0;end(0)}
@@ -13855,6 +13855,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.40.0','новые карты, объектив, анимации, смерть и огонь как в Bodycam',['Все 10 карт сделаны заново: «Развилка», «Автобаза», «Балка», «Дачи зимой», «Микрорайон», «Депо», «Гаражи», «Окраина», «Разбитый квартал», «Стройка».','Скачанные фотореалистичные модели Poly Haven (CC0): бетонные блоки, машины под тентом, бочки и печки-бочки, шины, коробки, электрощиты, диваны, пластиковые стулья, столы, валуны, сухие стволы. 15 моделей упрощены для телефонов и рисуются инстансами — на FPS почти не влияют.','Новые постройки: ряды гаражей с открытыми и закрытыми боксами, бетонные каркасы-недострои с колоннами для ближнего боя.','Блокпосты из бетонных блоков на дорогах, дворы с машинами и хламом. Блоки, машины и щиты держат пули и закрывают от ботов.','Кампания, обучение, «Штурм подъезда» и сетевые бои идут на новых картах, Рейд не менялся.','Объектив бодикама переделан: честная широкоугольная (стереографическая) проекция без чёрного корпуса и оранжевого кольца, углы кадра заполнены, лица в центре не тянутся.','Оружие тяжёлое: тянется за поворотом камеры на пружинах и проскакивает, кренится при беге боком; немного живёт даже в прицеле.','Перезарядка для всех стволов: разворот к себе, рывок при выбросе магазина, шлепок при досылании, на пустом — разворот и рывок затвора; у ПКП и M249 — крышка короба. Новый осмотр оружия.','Смерть как в Bodycam: у врагов подламываются колени, тело валится с ускорением, отскакивает и вздрагивает от удара о землю, слышно глухой удар; в голову — обмякает сразу, от взрыва отбрасывает. Игрок падает вместе с камерой на груди, кадр заваливается набок и гаснет.','Выстрел видно: крупнее и разнообразнее пламя, искры из ствола, дым из дула, вспышка освещает стены и землю, отдача сильнее. У врагов — вспышка, дымок и подсветка на каждый выстрел.']],
  ['0.39.0','объектив бодикама, настоящие звуки оружия, музыка, лобби рейда, оптимизация',['Камера как на записи с бодикама: «рыбий глаз», тёмный корпус объектива по краям, оранжевый засвет и радужные края, пересвеченное небо, шире угол. Работает и в режиме производительности — раньше на телефонах его не было.','Звуки оружия — настоящие записи (The Free Firearm Sound Library, CC0): у каждого ствола свой выстрел (АК, СКС, Мосин для СВД и ПКП, Mossberg для «Сайги», M45 для «Витязя», AR-15 для M249), перезарядка (магазин, затвор), щелчок пустого магазина, далёкая стрельба врагов.','Фоновая музыка в меню и лобби (HoliznaCC0 «Tension In The Air», CC0); в поиске рейда она напряжённее. Громкость — «Музыка в меню и лобби» в настройках звука.','Лобби рейда: брифинг карты, твоя экипировка, проверка готовности с подсказками, честный таймер старта, звуки входа бойцов, отсчёт и «матч найден».','Модели чётче: анизотропная фильтрация, резкость запечена в текстуры (оружие от первого лица — ×2), без лишней обработки при загрузке.','Оптимизация: лес и кусты за спиной больше не рисуются (−25% треугольников), карта теней — через кадр, проверка чёрного экрана не тормозит раз в 2 секунды.']],
  ['0.38.0','реализм как в Bodycam',['Киногрейд: мягкость к краям объектива (как у настоящей камеры), киношный контраст, холодные тени и тёплые света, зерно по светам и теням, усиленная виньетка.','Пылинки в воздухе вокруг игрока — ловят свет, кадр перестаёт быть «стерильным».','Рельеф текстур усилен (нормали +12%) — кирпич, бетон и форма читаются объёмнее.','Отключается в настройках: «Киногрейд (реализм)».']],
  ['0.37.0','руки и скорость',['Рукава в кадре теперь того же камуфляжа, что и форма модели, а перчатка — того же тёмного цвета: руки больше не «чужие».','Профиль устройства: игра сама распознаёт слабый Android, iPhone или мощный телефон и с первого запуска ставит подходящее качество.','Адаптивное качество: если кадры падают ниже 27 — игра сама снижает разрешение, потом тени, потом ограничивает до 30 FPS; когда отпускает — возвращает обратно.','Меню на слабых устройствах крутится реже — телефон не греется в меню.','Включён индикатор «АВТО» и уровень понижения в счётчике FPS.']],
