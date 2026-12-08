@@ -1142,7 +1142,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 </div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.33.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.34.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
@@ -5826,7 +5826,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.33.0';
+const APPVER='0.34.0';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -7339,7 +7339,28 @@ const SND={
  thump(){os({f0:120,f1:60,d:.1,v:.2,dry:1})},
  jam(){for(let i=0;i<10;i++)nz({d:.08+rn()*.1,f0:1500+rn()*1500,ty:'bandpass',q:4,v:.12,dl:i*.12})},
  launch(){nz({d:.5,f0:600,f1:3000,ty:'bandpass',q:2,v:.12,a:.3})},
- pin(){os({ty:'square',f0:2200,f1:1600,d:.03,v:.1});nz({d:.12,f0:4000,ty:'highpass',v:.06,dl:.08})}
+ pin(){os({ty:'square',f0:2200,f1:1600,d:.03,v:.1});nz({d:.12,f0:4000,ty:'highpass',v:.06,dl:.08})},
+ // 0.34.0: заход на цель — слышно, как Шахед/Герань/ракета переходят в пикирование
+ dive(p,kind){const s=s3(p.x,p.y,p.z);if(s.d>240)return;const k=1-s.d/240,f=kind=='missile'?1700:kind=='geran5'?900:520;
+  os({ty:'sawtooth',f0:f*.4,f1:f*1.5,d:1.7,v:.05*k,pan:s.pan,dl:s.dl});
+  nz({d:1.9,f0:600,f1:3200,ty:'bandpass',q:1.2,v:.14*k,pan:s.pan,dl:s.dl})},
+ // 0.34.0: осмотр оружия со звуком — тряпка, ладонь по ствольной коробке, магазин, затвор, предохранитель
+ inspect(w){const knife=!!(w&&w.melee);SND.cloth();
+  if(knife){
+   os({f0:2600,f1:1500,d:.18,v:.10,dl:.12});nz({d:.22,f0:3200,f1:900,ty:'bandpass',q:2.2,v:.12,dl:.12});
+   os({ty:'square',f0:2400,f1:1800,d:.03,v:.08,dl:.42});
+   nz({d:.16,f0:1800,ty:'bandpass',q:.8,v:.05,dl:.95,dry:1});
+   os({f0:3400,f1:2800,d:.05,v:.05,dl:1.5});
+   nz({d:.2,f0:1200,ty:'bandpass',q:.7,v:.04,dl:2.0,dry:1});return}
+  os({f0:150,f1:70,d:.09,v:.18,dl:.30});                          // ладонь по ствольной коробке
+  nz({d:.05,f0:3400,ty:'bandpass',q:3,v:.16,dl:.62});             // удар по дну магазина
+  nz({d:.04,f0:4200,f1:2600,ty:'bandpass',q:3.4,v:.20,dl:.66});   // щелчок магазина
+  nz({d:.09,f0:2600,f1:1200,ty:'bandpass',q:2,v:.14,dl:.86});     // затвор назад
+  os({ty:'square',f0:2100,f1:1500,d:.03,v:.09,dl:.86});
+  nz({d:.06,f0:3000,ty:'bandpass',q:2.6,v:.18,dl:1.24});          // затвор вперёд
+  os({f0:900,f1:320,d:.07,v:.12,dl:1.24});
+  os({ty:'square',f0:2600,f1:2000,d:.025,v:.07,dl:1.62});         // предохранитель
+  nz({d:.14,f0:2000,ty:'bandpass',q:.8,v:.04,dl:2.05,dry:1})}
 };
 function voice(kind){const c=A.c;if(!c)return null;const out=c.createGain();out.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=8000;lp.connect(out);let pn=null;if(c.createStereoPanner){pn=c.createStereoPanner();out.connect(pn);pn.connect(A.bus)}else out.connect(A.bus);
  const srcs=[],t0=c.currentTime;let set;
@@ -7349,12 +7370,28 @@ function voice(kind){const c=A.c;if(!c)return null;const out=c.createGain();out.
   const wh=c.createOscillator();wh.type='sine';const wg=c.createGain();wg.gain.value=.012;wh.connect(wg);wg.connect(lp);wh.start();srcs.push(wh);
   set=(r,dop)=>{const t=c.currentTime,f=(250+r*640)*dop;oo.forEach((o,i)=>{mo[i]=clamp(mo[i]+(rn()-.5)*.014,-.035,.035);o.frequency.setTargetAtTime(f*det[i]*(1+mo[i]),t,.04)});bp.frequency.setTargetAtTime(f*2.3,t,.05);ng.gain.setTargetAtTime(.12+r*.3,t,.08);wh.frequency.setTargetAtTime(f*7.3,t,.05)}}
  else if(kind=='shahed'){
-  const o1=c.createOscillator(),o2=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),mg=c.createGain();
-  o1.type='sawtooth';o2.type='sawtooth';lfo.type='sine';lfo.frequency.value=26;lg.gain.value=.14;mg.gain.value=.34;
-  o1.connect(mg);o2.connect(mg);lfo.connect(lg);lg.connect(mg.gain);mg.connect(lp);
-  const ns=c.createBufferSource();ns.buffer=A.nb;ns.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=2.2;const ng=c.createGain();ng.gain.value=.25;ns.connect(bp);bp.connect(ng);ng.connect(lp);
-  [o1,o2,lfo,ns].forEach(s=>{s.start();srcs.push(s)});
-  set=(r,dop)=>{const t=c.currentTime,f=(54+r*34)*dop;o1.frequency.setTargetAtTime(f,t,.05);o2.frequency.setTargetAtTime(f*2.02,t,.05);lfo.frequency.setTargetAtTime((22+r*14)*dop,t,.06);bp.frequency.setTargetAtTime((210+r*180)*dop,t,.06)}
+  // 0.34.0: «мопедный» двухтактник Шахеда/Герани — неровные вспышки, гармоники, корпус и поток воздуха
+  const o1=c.createOscillator(),o2=c.createOscillator(),o3=c.createOscillator(),o4=c.createOscillator();
+  const g1=c.createGain(),g2=c.createGain(),g3=c.createGain(),am=c.createGain();
+  const lfo=c.createOscillator(),lg=c.createGain(),lfo2=c.createOscillator(),lg2=c.createGain();
+  o1.type='sawtooth';o2.type='square';o3.type='sine';o4.type='triangle';
+  g1.gain.value=.34;g2.gain.value=.10;g3.gain.value=.30;am.gain.value=.46;
+  lfo.type='square';lfo.frequency.value=18;lg.gain.value=.30;      // такт двигателя — квадрат, «пуф-пуф»
+  lfo2.type='sine';lfo2.frequency.value=6;lg2.gain.value=.13;      // неровность хода
+  lfo.connect(lg);lg.connect(am.gain);lfo2.connect(lg2);lg2.connect(am.gain);
+  o1.connect(g1);o2.connect(g2);o3.connect(g3);o4.connect(g3);
+  g1.connect(am);g2.connect(am);g3.connect(am);am.connect(lp);
+  const ns=c.createBufferSource();ns.buffer=A.nb;ns.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.5;const ng=c.createGain();ng.gain.value=.20;ns.connect(bp);bp.connect(ng);ng.connect(lp);
+  [o1,o2,o3,o4,lfo,lfo2,ns].forEach(s=>{s.start();srcs.push(s)});
+  set=(r,dop)=>{const t=c.currentTime,f=(56+r*26)*dop;
+   o1.frequency.setTargetAtTime(f*1.55,t,.05);
+   o2.frequency.setTargetAtTime(f*3.10,t,.05);
+   o3.frequency.setTargetAtTime(f*.52,t,.07);
+   o4.frequency.setTargetAtTime(f*.78,t,.07);
+   lfo.frequency.setTargetAtTime((15+r*8)*dop,t,.07);
+   lfo2.frequency.setTargetAtTime((4.6+r*2.4)*dop,t,.09);
+   bp.frequency.setTargetAtTime((420+r*420)*dop,t,.07);
+   ng.gain.setTargetAtTime(.10+r*.26,t,.08)}
  }
  else if(kind=='geran5'){
   const o1=c.createOscillator(),o2=c.createOscillator(),g1=c.createGain(),g2=c.createGain();
@@ -7583,10 +7620,21 @@ function drStep(dt){for(let i=DR.length-1;i>=0;i--){const q=DR[i];if(!q)continue
  if(air){
   if(!t||q.t>65){rmDr(q);continue}
   if(q.side&&t.dead)q.tg={x:t.x,z:t.z};
+  if(q.airTg){ // 0.34.0: свой Шахед умеет гнаться за вражеским дроном/Шахедом в воздухе
+   const a=q.airTg;
+   if(!a||DR.indexOf(a)<0||a.side){q.airTg=null;q.tg={x:a?a.p.x:t.x,z:a?a.p.z:t.z}}
+   else{
+    const dx=a.p.x-q.p.x,dy=a.p.y-q.p.y,dz=a.p.z-q.p.z,ll=hyp(dx,dy,dz)||.01,spq=(q.sp||44)*1.3;
+    V3.set(dx/ll*spq,dy/ll*spq,dz/ll*spq);q.vel.lerp(V3,1-Math.exp(-dt*3.4));q.p.addScaledVector(q.vel,dt);
+    const hs2=hyp(q.vel.x,q.vel.z)||1;
+    q.m.rotation.set(-atan2(q.vel.y,hs2),atan2(q.vel.x,q.vel.z),sin(q.t*2+q.seed)*.06,'YXZ');
+    if(ll<2.4)drBoom(q);
+    continue}
+  }
   if(q.jam>0)q.jam-=dt;
   const wob=q.jam>0?1:0,tx=t.x+(wob?q.wobX+sin(q.t*4)*9:0),tz=t.z+(wob?q.wobZ+cos(q.t*3.7)*9:0),ty=Hf(t.x,t.z)+(t===P?1.1+P.h:1),dx=tx-q.p.x,dz=tz-q.p.z,hd=hyp(dx,dz)||.01;
   const diveD=q.kind=='missile'?145:q.kind=='geran5'?115:(q.side?95:88);
-  if(q.ph=='cruise'&&hd<diveD)q.ph='dive';
+  if(q.ph=='cruise'&&hd<diveD){q.ph='dive';if(air&&hyp(q.p.x-P.x,q.p.z-P.z)<210)SND.dive(q.p,q.kind)}
   const sp=(q.sp||36)*(q.ph=='dive'?1.15:1);
   if(q.ph=='cruise')V3.set(dx/hd*sp,clamp((gy+q.alt-q.p.y)*1.5+(wob?sin(q.t*5)*6:0),-10,10),dz/hd*sp);
   else{const dy=ty-q.p.y,l=hyp(hd,dy)||1;V3.set(dx/l*sp,dy/l*sp+(wob?sin(q.t*6)*4:0),dz/l*sp)}
@@ -7637,35 +7685,56 @@ function spawnPlayerShahed(tg,side=1,sx0,sy0,sz0,remote){
  return q}
 function launchShahed(){
  if(over||!started||paused||P.br)return;
- if(D&&D.type!='scout'){msg('Сначала верни FPV-дрон',1.6);return}
  if(P.shC>0){msg('Шахед перезаряжается: '+Math.ceil(P.shC)+' с',1.4);return}
  if((ECO.cr|0)<SHAHED_COST){msg('Не хватает кредитов: нужно '+SHAHED_COST+' кр. (есть '+fmtCr(ECO.cr)+')',2.2);return}
  if(DR.length>=8){msg('Слишком много дронов в воздухе',1.5);return}
+ // 0.34.0: наведение как у «Перехватчика» — прицел задаёт приоритет, но если под ним никого нет,
+ // Шахед сам берёт ближайшую к линии взгляда цель: пехоту, технику или вражеский дрон в воздухе.
  const foes=shahedTargets();
- let tg=null;
+ let tg=null,aimP=null,airTg=null,autoTg=0;
+ const lookX=-sin(P.yaw),lookZ=-cos(P.yaw);
  if(cam&&RC){
   cam.updateMatrixWorld();RC.setFromCamera({x:0,y:0},cam);
   const g=groundHit(RC.ray.origin,RC.ray.direction,480);
   if(g>=0){
    const ap=V1.copy(RC.ray.origin).addScaledVector(RC.ray.direction,g);
+   aimP={x:ap.x,z:ap.z};
    let best=null,bd=35;
    for(const e of foes){const d=hyp(e.x-ap.x,e.z-ap.z);if(d<bd){bd=d;best=e}}
-   tg=best||{x:ap.x,z:ap.z}
+   if(best)tg=best
   }
  }
- if(!tg&&foes.length){
+ if(!tg){
   let best=null,bd=1e9;
-  for(const e of foes){const d=hyp(e.x-P.x,e.z-P.z);if(d<bd){bd=d;best=e}}
-  tg=best
+  for(const e of foes){
+   const dx=e.x-P.x,dz=e.z-P.z,dd=hyp(dx,dz)||1;
+   const off=(dx*lookX+dz*lookZ)/dd;                   // 1 — точно по курсу взгляда
+   const sc=dd*(1.55-clamp(off,-1,1)*1.05);
+   if(dd<430&&sc<bd){bd=sc;best=e}
+  }
+  if(best){tg=best;autoTg=1}
  }
- if(!tg){msg('Наведи прицел на землю или цель для удара Шахедом',1.8);return}
+ if(!tg){                                               // своих дронов-сбивателей нет цели — ищем воздух
+  let best=null,bd=1e9;
+  for(const q of DR){
+   if(q.side||q.kind=='int'||q.kind=='scout')continue;
+   const dx=q.p.x-P.x,dz=q.p.z-P.z,dd=hyp(dx,dz)||1;
+   const off=(dx*lookX+dz*lookZ)/dd;
+   const sc=dd*(1.55-clamp(off,-1,1)*1.05)-60;        // воздушную цель берём охотнее
+   if(dd<300&&sc<bd){bd=sc;best=q}
+  }
+  if(best){airTg=best;tg={x:best.p.x,z:best.p.z};autoTg=2}
+ }
+ if(!tg&&aimP)tg=aimP;
+ if(!tg){msg('Нет целей для Шахеда — наведи прицел на землю или подожди противника',2);return}
  addCr(-SHAHED_COST);P.shC=10;F=0;
  const q=spawnPlayerShahed(tg,1);
  if(!q){addCr(SHAHED_COST);P.shC=0;return}
+ if(airTg){q.airTg=airTg;if(!airTg.side)q.tg={x:airTg.p.x,z:airTg.p.z}}
  SND.launch();SND.radio();
  try{say('Шахед запущен! Идёт на цель.',1)}catch(e){}
  const dist=hyp(tg.x-P.x,tg.z-P.z)|0;
- msg('Шахед запущен (−500 кр.) · цель '+dist+' м · осталось '+fmtCr(ECO.cr)+' кр.',3);
+ msg('Шахед запущен (−500 кр.) · '+(autoTg==2?'сам взял цель в воздухе':autoTg==1?'сам выбрал цель':'цель по прицелу')+' '+dist+' м · осталось '+fmtCr(ECO.cr)+' кр.',3);
  if(NET.on)netSend({t:'sh',s:[r2(q.p.x),r2(q.p.y),r2(q.p.z)],g:[r2(tg.x),r2(tg.z)]})}
 function killDrone(m){if(!D||D.dead)return;D.dead=1;D.deadT=.35;msg(m,2);if(D.voice){D.voice.stop();D.voice=null}drCamSnap()}
 // 0.22.3: после гибели/столкновения дрона камера больше не остаётся на месте падения.
@@ -7918,10 +7987,61 @@ function lightsStep(dt){const cx=D?D.p.x:P.x,cz=D?D.p.z:P.z,yw=cam.rotation.y,sx
   if(!d.own.parent){if((d.gone=(d.gone||0)+1)>90)DPROPS.splice(i,1);continue}
   d.gone=0;d.r=(d.r==null?24:d.r)+dt*46*d.dir;if(d.ax=='z')d.g.rotation.z=d.r;else d.g.rotation.y=d.r}
  if(sky)sky.position.copy(cam.position)}
+
+// ================= 0.34.0: ЖИВОЙ ЗВУК МЕНЮ =================
+// Пока открыто меню — ветер, треск костра, далёкий бой и тихая минорная «подложка».
+// Всё синтезом на WebAudio (как остальные звуки), поэтому новых файлов и загрузки нет.
+const MAMB={on:0,nodes:null,t:0,nextBoom:5,nextMg:11,nextCrk:0,chord:-1,chT:99,last:0};
+const MAMB_CH=[[110,164.81,220],[98,146.83,196],[87.31,130.81,174.61],[123.47,185,246.94]];
+function mambBuild(){
+ const c=A.c;if(!c)return null;
+ if(MAMB.nodes)return MAMB.nodes;
+ const g=c.createGain();g.gain.value=0;g.connect(A.bus);
+ const wn=c.createBufferSource();wn.buffer=A.nb;wn.loop=true;
+ const wf=c.createBiquadFilter();wf.type='lowpass';wf.frequency.value=430;wf.Q.value=.6;
+ const wg=c.createGain();wg.gain.value=.5;
+ wn.connect(wf);wf.connect(wg);wg.connect(g);wn.start(0,rn());
+ const wl=c.createOscillator();wl.type='sine';wl.frequency.value=.085;
+ const wlg=c.createGain();wlg.gain.value=.2;wl.connect(wlg);wlg.connect(wg.gain);wl.start();
+ const plp=c.createBiquadFilter();plp.type='lowpass';plp.frequency.value=520;plp.Q.value=.7;
+ const pg=c.createGain();pg.gain.value=.55;
+ const po1=c.createOscillator(),po2=c.createOscillator(),po3=c.createOscillator();
+ po1.type='triangle';po2.type='triangle';po3.type='sine';
+ const p1=c.createGain(),p2=c.createGain(),p3=c.createGain();
+ p1.gain.value=.05;p2.gain.value=.035;p3.gain.value=.02;
+ po1.connect(p1);po2.connect(p2);po3.connect(p3);p1.connect(plp);p2.connect(plp);p3.connect(plp);plp.connect(pg);pg.connect(g);
+ [po1,po2,po3].forEach(o=>o.start());
+ MAMB.nodes={g,wf,wg,po:[po1,po2,po3]};
+ return MAMB.nodes}
+function mambChord(){const n=MAMB.nodes;if(!n||!A.c)return;const ch=MAMB_CH[MAMB.chord=(MAMB.chord+1)%MAMB_CH.length],t=A.c.currentTime;
+ n.po.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],t,1.6))}
+function mambTick(dt){
+ if(!A.c||!MAMB.nodes||!MAMB.on)return;
+ if((MAMB.nextCrk-=dt)<0){MAMB.nextCrk=(MOB?.13:.05)+rn()*(MOB?.34:.2);
+  nz({d:.02+rn()*.05,f0:1700+rn()*2700,ty:'bandpass',q:2.6,v:.016+rn()*.045})}
+ if((MAMB.nextBoom-=dt)<0){MAMB.nextBoom=7+rn()*11;
+  os({f0:58,f1:24,d:2.4,v:.05,rv:.55});nz({d:2.2,f0:220,f1:55,v:.042,rv:.6})}
+ if((MAMB.nextMg-=dt)<0){MAMB.nextMg=9+rn()*14;const k=4+(rn()*7|0);
+  for(let i=0;i<k;i++)nz({d:.05,f0:1000+rn()*800,ty:'bandpass',q:2,v:.032,dl:i*(.07+rn()*.03),rv:.35})}
+ MAMB.chT+=dt;if(MAMB.chT>17){MAMB.chT=0;mambChord()}
+}
+function mambSet(on){
+ on=!!on;
+ if(on){if(!A.c)return;const n=mambBuild();if(!n)return;
+  MAMB.on=1;if(MAMB.chT>16){MAMB.chT=0;mambChord()}
+  n.g.gain.setTargetAtTime(clamp((CFG.amb??80)/80,0,1)*.6,A.c.currentTime,1.8)}
+ else if(MAMB.nodes){MAMB.on=0;MAMB.nodes.g.gain.setTargetAtTime(0,A.c.currentTime,1.2)}
+}
+try{addEventListener('pointerdown',()=>{try{if(!started)mambSet(1)}catch(e){}},{passive:true})}catch(e){}
+try{addEventListener('keydown',()=>{try{if(!started)mambSet(1)}catch(e){}},{passive:true})}catch(e){}
+try{setInterval(()=>{const n=performance.now(),dt=MAMB.last?clamp((n-MAMB.last)/1000,0,.25):0;MAMB.last=n;if(MAMB.on)mambTick(dt)},60)}catch(e){}
+
 function updAudio(dt){if(!A.c)return;const L=cam.position,yw=cam.rotation.y;
  for(const q of DR){if(!q.voice)continue;const dx=q.p.x-L.x,dy=q.p.y-L.y,dz=q.p.z-L.z,d=hyp(dx,dy,dz)||.1,rv=(q.vel.x*dx+q.vel.y*dy+q.vel.z*dz)/d;
-  const air=q.kind=='shahed'||q.kind=='geran5'||q.kind=='missile',refSp=q.kind=='missile'?96:q.kind=='geran5'?58:q.kind=='shahed'?38:26,refD=q.kind=='missile'?34:q.kind=='geran5'?28:q.kind=='shahed'?24:10;
-  q.voice.set(clamp(hyp(q.vel.x,q.vel.y,q.vel.z)/refSp,.25,1)*(q.jam>0?.55+rn()*.5:1),clamp((air?1.5:1.3)/(1+Math.pow(d/refD,air?1.2:1.35)),0,air?.95:.9),(dx*cos(yw)-dz*sin(yw))/d*.9,1200+9000/(1+d/(air?75:35)),clamp(340/(340+rv),.75,1.32))}
+  const air=q.kind=='shahed'||q.kind=='geran5'||q.kind=='missile',refSp=q.kind=='missile'?96:q.kind=='geran5'?58:q.kind=='shahed'?38:26,refD=air?70:10;
+  // 0.34.0: воздушные цели слышно издалека — «мопед» Шахеда тянет на полкилометра, а не на сто метров
+  const av=air?clamp(2.4/(1+d/45),0,.95):clamp(1.3/(1+Math.pow(d/refD,1.35)),0,.9);
+  q.voice.set(clamp(hyp(q.vel.x,q.vel.y,q.vel.z)/refSp,.25,1)*(q.jam>0?.55+rn()*.5:1),av,(dx*cos(yw)-dz*sin(yw))/d*.9,air?700+7200/(1+d/130):1200+9000/(1+d/35),clamp(340/(340+rv),.75,1.32))}
  if(D&&D.voice)D.voice.set(D.thr,.45,0,8500,1);
  if(AMB.stat)AMB.stat.set(0,D?(D.dead?.32:.012+(1-D.sig)*.22):(P.ewT>0?.03:0),0,12000);
  if(AMB.wind){AMB.wW=(AMB.wW||0)+dt*.25;const w=.5+.5*sin(AMB.wW)*sin(AMB.wW*.37+1);AMB.wind.set(w,(.03+w*.05)*CFG.amb/80,sin(AMB.wW*.2)*.4,1500)}
@@ -7931,7 +8051,7 @@ function updAudio(dt){if(!A.c)return;const L=cam.position,yw=cam.rotation.y;
 function step(dt){tG+=dt;U.time.value=tG;if(sky)sky.material.uniforms.uT.value=tG;if(NET.on&&NET.dead)netDeadCam(dt);else preStep(dt);if(D)stepDrone(dt);else if(P.veh)stepVehicle(dt);else if(P.br)brAir(dt);else stepPlayer(dt);stepWeapon(dt);if(NET.on)netStep(dt);
  for(const o of EN)o.t=='tank'?upTank(o,dt):o.para?paraBot(o,dt):lodSol(o,dt);for(const o of AL)lodSol(o,dt);drStep(dt);grStep(dt);casStep(dt);shellStep(dt);fxStep(dt);flareStep(dt);
  if(P.ewC>0)P.ewC-=dt;if(P.ewT>0)P.ewT-=dt;if(winT>0){winT-=dt;if(winT<=0&&!over)end(1)}featStep(dt);lightsStep(dt);updAudio(dt);hud(dt)}
-function end(win){if(over)return;over=1;F=0;if(D)endDrone();if(VEHV){VEHV.stop();VEHV=null}if(BR.wind){BR.wind.stop();BR.wind=null}if(BR.eng){BR.eng.stop();BR.eng=null}if(invOn)invClose();bigMap(0);body.classList.remove('tut','veh','tray','canuse','bleed','air');let rec='';if(MODE==3){const s0=P.score+P.kills*100;let best=0;try{best=+localStorage.getItem('minifront4R')||0}catch(e){}if(s0>best){try{localStorage.setItem('minifront4R',s0)}catch(e){}rec='<br>Волна: '+P.wave+'<br>Новый рекорд: '+s0}else rec='<br>Волна: '+P.wave+'<br>Счёт: '+s0+' · рекорд: '+best}try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}body.classList.remove('on','sco','aim','aimc');
+function end(win){try{mambSet(0)}catch(e){}if(over)return;over=1;F=0;if(D)endDrone();if(VEHV){VEHV.stop();VEHV=null}if(BR.wind){BR.wind.stop();BR.wind=null}if(BR.eng){BR.eng.stop();BR.eng=null}if(invOn)invClose();bigMap(0);body.classList.remove('tut','veh','tray','canuse','bleed','air');let rec='';if(MODE==3){const s0=P.score+P.kills*100;let best=0;try{best=+localStorage.getItem('minifront4R')||0}catch(e){}if(s0>best){try{localStorage.setItem('minifront4R',s0)}catch(e){}rec='<br>Волна: '+P.wave+'<br>Новый рекорд: '+s0}else rec='<br>Волна: '+P.wave+'<br>Счёт: '+s0+' · рекорд: '+best}try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}body.classList.remove('on','sco','aim','aimc');
  rec+=profEnd(win)+econEnd(win);if(MODE==7&&NET.on)rec+=netEndInfo();const t=Math.round(tG),acc=P.shots?Math.round(P.hits/P.shots*100):0;$('menu').innerHTML='<div class="mw" style="margin:8vh auto;padding:0 6vw"><h1>'+(MODE==7?(NET.on?netTitle(win):(win?'ПОБЕДА! ТОП-1':'МЕСТО #'+(alive+1)+' ИЗ '+(BR.n+1))):MODE==5?(win==4?'МИССИЯ ВЫПОЛНЕНА':'МИССИЯ ПРОВАЛЕНА'):win==3?'ТРИБУНАЛ: УБИТО 3 СВОИХ':win==2?'ОБУЧЕНИЕ ПРОЙДЕНО':MODE==8?((CFG.team|0)===1?(win?'ПОДЪЕЗД ОТСТОЯН':'ПОДЪЕЗД ПАЛ'):(win?'ПОДЪЕЗД ВЗЯТ':'ШТУРМ ОТБИТ')):win?'ПОБЕДА':MODE==3?'ОТРЯД ПАЛ':MODE==6?'ПОРАЖЕНИЕ':'ВЫ ПОГИБЛИ')+'</h1><div class="stats">Время: '+floor(t/60)+':'+String(t%60).padStart(2,'0')+'<br>Уничтожено: '+P.kills+'<br>Точность: '+acc+'%<br>Осталось дронов: '+P.dr+rec+'</div>'+(MODE==5&&win==4&&CI+1<CAMP.length?'<button class="hero" id="nextm">СЛЕДУЮЩАЯ МИССИЯ</button> ':'')+'<button class="big" id="again">'+(MODE==5&&win==4?'ПЕРЕИГРАТЬ':'ЗАНОВО')+'</button> <button class="big" id="tomenu">В МЕНЮ</button></div>';$('menu').style.display='block';
  const auto=()=>{try{localStorage.setItem('minifront4Auto','1')}catch(e){}location.reload()};$('again').onclick=auto;$('tomenu').onclick=()=>location.reload();if($('nextm'))$('nextm').onclick=()=>{CFG.camp=CI+1;CFG.mi=5;saveCfg();auto()};if(MODE==7&&NET.on)netEndUI()}
 
@@ -10746,7 +10866,7 @@ function melee(){if((RAID.on&&(!RAID.prepDone||!RAID.ldDone))||P.melT>0||P.sw>0|
 function meleeHit(){if(over||!cam)return;cam.updateMatrixWorld();RC.setFromCamera({x:0,y:-.05},cam);const old=RC.far;RC.far=2.6;let h=null;for(const it of RC.intersectObjects(BL,false)){const o=it.object.userData.o;if(o&&(o.dead||o.t=='veh'))continue;h=it;break}RC.far=old;if(!h)return;const o=h.object.userData.o;
  if(o&&o.t=='sol'){const fy=o.g.rotation.y,back=(sin(fy)*-sin(P.yaw)+cos(fy)*-cos(P.yaw))>.35,hd=!!h.object.userData.head;const d0=o.dead;dmg(o,back?999:hd?WP.hd:WP.bd,P);gore(h.point.clone(),V(-sin(P.yaw),0,-cos(P.yaw)),back);hm=.15;SND.tick(back||hd);os({f0:180,f1:70,d:.09,v:.5,dry:1});if(!d0&&o.dead){P.kk=(P.kk||0)+1;if(back)msg('Удар в спину!',1.2);if(typeof knifeLucky==='function')knifeLucky()}}
  else{impact(h.point,V(0,1,0),o?'metal':h.object.userData.surf||'stone');os({ty:'square',f0:2800,f1:1900,d:.04,v:.12});if(o&&o.t=='barrel')dmg(o,30,P)}}
-function inspect(){if((RAID.on&&!RAID.ldDone)||P.rl>0||P.sw>0||P.thr>0||P.melT>0||D||P.veh||P.br||P.aim)return;P.insT=2.6;SND.cloth()}
+function inspect(){if((RAID.on&&!RAID.ldDone)||P.rl>0||P.sw>0||P.thr>0||P.melT>0||D||P.veh||P.br||P.aim)return;P.insT=2.6;SND.inspect(WP)}
 function wAnim(gd,o){if(WP.melee&&kUsesClips(gd)){const kn=gd.knife,u=kn.userData;if(!u.b)u.b=[kn.position.x,kn.position.y,kn.position.z,kn.rotation.x,kn.rotation.y,kn.rotation.z];if(!(P.insT>0)){kn.position.set(u.b[0],u.b[1],u.b[2]);kn.rotation.set(u.b[3],u.b[4],u.b[5])}}
  else if(WP.melee){
  // 0.33.0: нормальная анимация ножа — замах, хлёсткий удар по дуге, проводка и возврат.
@@ -12634,7 +12754,7 @@ addEventListener('keydown',e=>{if(!started||over)return;const c=e.code;if(invOn)
 addEventListener('wheel',e=>{if(!started||over||paused||D||P.veh||P.br)return;if(abs(e.deltaY)>10)swNext()},{passive:true});
 applyXc();
 bt('bjp',brJump);bt('binv',invOpen);bt('bmap',()=>bigMap(1));bt('bband',useBand);bt('ben',useEn);bt('bins',inspect);bt('bar',autoRun);
-window.__MF.x={nearLoot,end,BR,INV,LOOT,AMMO,ECO,W,brJump,invOpen,invClose,swNext,equipGun,take,get CW(){return CW},get MODE(){return MODE},get alive(){return alive},get cam(){return cam},inspect,melee,bigMap,shopRender,useItem};
+window.__MF.x={nearLoot,end,BR,INV,LOOT,AMMO,ECO,W,brJump,invOpen,invClose,swNext,equipGun,take,get CW(){return CW},get MODE(){return MODE},get alive(){return alive},get cam(){return cam},inspect,melee,bigMap,shopRender,useItem,get ms(){return{on:MAMB.on,built:!!MAMB.nodes,gain:MAMB.nodes?+MAMB.nodes.g.gain.value.toFixed(3):0,ctx:!!A.c,state:A.c?A.c.state:'none'}}};
 async function bootGame(){
  const bl=$('bootLoad'),pctEl=$('blPct'),stEl=$('blSt'),barEl=$('blBar'),tipEl=$('blTip');
  const nowMs=()=>typeof performance!=='undefined'?performance.now():Date.now();
@@ -15532,12 +15652,12 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  document.body.appendChild(pn);$('gcX').onclick=()=>gcOpen(0);$('gcSend').onclick=gcSend;$('gcIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter')gcSend()});
  $('gcList').onclick=e=>{const b=e.target.closest('b[data-lg]');if(b)gcMenu(b.dataset.lg,b.dataset.n,b)};
  // кнопка чата видна только на главном экране меню
- setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);if(started&&GC.open)gcOpen(0);
+ setInterval(()=>{try{const h=$('home'),mn=$('menu'),on=!started&&h&&h.style.display!='none'&&mn&&mn.style.display!='none';body.classList.toggle('mhome',!!on);try{mambSet(!!on)}catch(e){}if(started&&GC.open)gcOpen(0);
   if(!started){gcConnect();frConnect()}else{if(GC.sub){GC.sub.close();GC.sub=null}}frBadge();if($('fr').style.display!='none'&&!FR.rt){FR.rt=1;setTimeout(()=>{FR.rt=0;frRender()},20000)}}catch(e){}},1500);
  // новости обновления: запуск собственного Шахеда за 500 кредитов
- const showBootNews=()=>{try{const K='mfNews0330';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
-  ntfNow(411,'Обновление 0.33.0 — НОЖ И ОРУЖИЕ','Инерция оружия как в Bodycam, новые анимации ножа с комбо, счётчик патронов и живой фон меню.',1);
-  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.33.0</small><b>НОЖ И ОРУЖИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Инерция как в Bodycam</b>: оружие отстаёт от поворота камеры и плавно догоняет — при резком развороте, приседе и беге ствол живёт отдельно от рук.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Новый нож</b>: замах → удар → проводка вместо рывка. Комбо чередует правый и левый удар, на бегу — колющий удар вперёд.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Патроны на месте</b>: в магазине снова показывается число, а не «?».<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Живое меню</b>: угольки, пыль, дым, приземный туман, прожекторы и тёплый свет костра + виньетка.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
+ const showBootNews=()=>{try{const K='mfNews0340';if(localStorage.getItem(K))return;localStorage.setItem(K,'1');
+  ntfNow(411,'Обновление 0.34.0 — ЗВУК','Живой звук в меню, осмотр оружия со звуком, настоящий «мопед» Шахеда и авто-наведение Шахеда как у перехватчика.',1);
+  const d=document.createElement('div');d.id='newsPop';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.34.0</small><b>ЗВУК</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Живое меню</b>: в главном меню теперь ветер, треск костра, далёкий бой и тихая минорная подложка — включается по первому касанию, гаснет в бою.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Осмотр оружия со звуком</b>: тряпка, ладонь по ствольной коробке, магазин, затвор, предохранитель — всё в такт анимации.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Настоящий «мопед» Шахеда</b>: двухтактный двигатель с неровными вспышками, слышно издалека, слышен заход в пикирование.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Шахед наводится сам</b>: как «Перехватчик» — прицел задаёт цель, а если под ним пусто, сам берёт ближайшую к линии взгляда пехоту, технику или вражеский дрон в воздухе.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';d.innerHTML='<div class="np"><small>НОВОЕ ОБНОВЛЕНИЕ 0.33.0</small><b>НОЖ И ОРУЖИЕ</b><div>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Инерция как в Bodycam</b>: оружие отстаёт от поворота камеры и плавно догоняет — при резком развороте, приседе и беге ствол живёт отдельно от рук.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Новый нож</b>: замах → удар → проводка вместо рывка. Комбо чередует правый и левый удар, на бегу — колющий удар вперёд.<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Патроны на месте</b>: в магазине снова показывается число, а не «?».<br>• <b style="font:inherit;color:#ffc83a;letter-spacing:0;text-shadow:none">Живое меню</b>: угольки, пыль, дым, приземный туман, прожекторы и тёплый свет костра + виньетка.</div><button data-a="x">В БОЙ</button><button class="sec" data-a="ntf">Включить СМС-уведомления</button></div>';
   document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;const a=b?b.dataset.a:'x';if(a=='ntf'){CFG.ntf=1;saveCfg();ntfPerm(true).then(ok=>{b.textContent=ok?'🔔 Уведомления включены!':'🔔 Разреши уведомления в настройках телефона';ntfPlan()});return}d.remove();try{if(typeof promoPopOpen==='function')promoPopOpen(0)}catch(er){}}}catch(e){}};
  if(window.__BOOT_DONE)setTimeout(showBootNews,700);else addEventListener('mf-boot-done',()=>setTimeout(showBootNews,700),{once:true});
  setTimeout(()=>{try{let ask=false;if(NAT.kind&&!localStorage.getItem('mfNtfAsk')){localStorage.setItem('mfNtfAsk','1');ask=ntfOn()}ntfPerm(ask).then(()=>ntfPlan())}catch(e){}},4000);
