@@ -1162,7 +1162,35 @@ body.lensd.mob #ui #bwp{display:grid!important}
   #play .scard span{font-size:11px;margin-top:2px}
 }
 
-</style></head><body>
+</style></head><body><script id="crashGuard">/* 0.36.6: игра больше никогда не оставляет чёрный экран без объяснения */
+(function(){var shown=0;
+ function box(txt,warn){
+  if(shown)return;shown=1;
+  try{var d=document.getElementById("crashBox");if(d)d.remove();d=document.createElement("div");d.id="crashBox";
+   d.setAttribute("style","position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#2a0d0acd,#160a08f2);border-top:2px solid #ff5a3a;color:#ffe6dd;font:13px/1.45 system-ui,sans-serif;box-shadow:0 -12px 40px #000c;max-height:62vh;overflow:auto");
+   d.innerHTML="<b style=\"font:700 15px system-ui;letter-spacing:.06em;color:#ffb4a0\">"+(warn?"ЗАГРУЗКА ЗАСТРЯЛА":"ОШИБКА В ИГРЕ")+"</b>"
+    +"<div style=\"margin:6px 0 10px;opacity:.85;word-break:break-word\">"+(txt||"неизвестная ошибка")+"</div>"
+    +"<div style=\"display:flex;gap:8px;flex-wrap:wrap\">"
+    +"<button id=\"cbReload\" style=\"flex:1;min-width:130px;padding:11px;border:0;border-radius:10px;background:linear-gradient(180deg,#ffd84d,#f0a414);color:#1a1100;font:700 12px system-ui;letter-spacing:.08em;cursor:pointer\">ПЕРЕЗАПУСТИТЬ</button>"
+    +"<button id=\"cbReset\" style=\"flex:1;min-width:130px;padding:11px;border:0;border-radius:10px;background:#1b231d;color:#dfe7dd;font:700 12px system-ui;letter-spacing:.08em;border:1px solid #ffffff26;cursor:pointer\">СБРОСИТЬ КЭШ</button>"
+    +"<button id=\"cbHide\" style=\"padding:11px 14px;border:0;border-radius:10px;background:#0000;color:#cbb;font:600 12px system-ui;cursor:pointer\">СКРЫТЬ</button></div>";
+   document.body.appendChild(d);
+   document.getElementById("cbReload").onclick=function(){location.reload()};
+   document.getElementById("cbHide").onclick=function(){d.remove();shown=0};
+   document.getElementById("cbReset").onclick=function(){
+    try{var b=this;b.textContent="ЧИЩУ…";var go=function(){location.reload()};
+     var jobs=[];
+     try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){}))}catch(e){}
+     try{if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).catch(function(){}))}catch(e){}
+     jobs.push(new Promise(function(res){try{var r=indexedDB.deleteDatabase("mfTex");r.onsuccess=r.onerror=r.onblocked=function(){res()};setTimeout(res,2500)}catch(e){res()}}));
+     Promise.all(jobs).then(go,go)}catch(e){location.reload()}};
+  }catch(e){}}
+ window.__mfBox=box;
+ addEventListener("error",function(e){if(e.target&&e.target!==window)return;if(!e.message&&!(e.error&&e.error.message))return;box((e.error&&e.error.message)||e.message)});
+ addEventListener("unhandledrejection",function(e){var r=e.reason;var m=(r&&(r.message||r.msg))||String(r||"");if(!m||/AbortError|NotAllowedError|play\(\)|interrupted/i.test(m))return;box(m)});
+ setTimeout(function(){if(window.__BOOT_DONE)return;var L=document.getElementById("load");if(L)L.style.display="none";var M=document.getElementById("menu"),H=document.getElementById("home");if(M)M.style.display="";if(H)H.style.display="";
+  box("Игра не смогла загрузиться за 20 секунд. Нажми «Перезапустить», а если не помогло — «Сбросить кэш».",1)},20000);
+})();</script>
 <canvas id="c"></canvas>
 <div id="dm" class="ov"></div><div id="zov" class="ov"></div><div id="fw" class="ov"></div>
 <div id="sco" class="ov"><svg viewBox="-100 -100 200 200" fill="none" stroke="#0b0b0b" stroke-width=".7">
@@ -1195,7 +1223,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.5</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.36.6</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -1377,6 +1405,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <button id="guGo" type="button">ОБНОВИТЬ ИГРУ</button>
 <button id="guWeb" type="button">ИГРАТЬ В БРАУЗЕРЕ</button>
 <button id="guRetry" type="button" class="sec">СКАЧАТЬ ЕЩЁ РАЗ</button>
+<button id="guLater" type="button" class="sec">ПОЗЖЕ (ИГРАТЬ СЕЙЧАС)</button>
 <small>Твой прогресс, кредиты и покупки сохранятся. Android: файл скачается сам и сразу откроется установка. iPhone: «ОТКРЫТЬ ВЕБ-ВЕРСИЮ» — свежая версия в браузере, сертификат не нужен, ссылку можно добавить на экран «Домой».</small></div></div>
 <div id="updAsk"><div class="uawrap"><h2 id="updAskH">ОБНОВЛЕНИЕ</h2><div id="updAskT">Скачивание не удалось</div>
 <div class="ualist" id="updAskL"></div><small class="uahelp">Открой ссылку — файл скачается в «Загрузки». На Android: разреши установку из браузера и открой APK. На iPhone: подпиши IPA (AltStore, Sideloadly, Xcode).</small>
@@ -5883,7 +5912,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.36.5';
+const APPVER='0.36.6';
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
 // 0.24.4: нож в скачанных руках (IK), модель «Танто» (CC BY), новая «Бабочка» с флипом, постобработка: резкость, свечение, тонирование.
@@ -13377,6 +13406,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.36.6','чёрный экран — фикс',['Если игра не запустилась, теперь не чёрный экран, а понятное окно с текстом ошибки и кнопками «Перезапустить» / «Сбросить кэш».','Сторож загрузки: если через 20 секунд меню так и не появилось — оно принудительно откроется, а сверху будет объяснение.','Экран «нужно обновить» больше не запирает игру навсегда: появилась кнопка «Позже (играть сейчас)», а красный баннер с версией остаётся.','Красный баннер теперь открывает экран обновлений, а не запускает скачивание сразу.']],
  ['0.36.5','обновления и рука',['Красный баннер «ВЫШЛО ОБНОВЛЕНИЕ» виден всем старым сборкам — в меню и в бою, плюс пуш и напоминание в бою.','Карточка «Включи уведомления» на главном экране — важная, с пульсацией, пока уведомления не включены.','При протирании объектива в кадре видно руку в перчатке с тряпкой: кулак, пальцы, обшлаг и рукав.','Журнал обновлений (этот экран) — вся история изменений внутри игры.']],
  ['0.36.4','планшет, колесо, руки',['Планшет ПВО наводится на дрон: захват только в кадре, пуск только кнопкой «СТАРТ».','Колесо оружия по удержанию «Смена оружия» (N+Shift, колесо мыши) — компактное, не на весь экран.','Новая анимация доставания оружия; прицеливание больше не уводит ствол в бок.','Перчатки с пальцами вместо кубиков; свой звук выстрела у каждого ствола.','Экран подготовки: пресеты, крупные карточки карт, сводка выбора.']],
  ['0.36.3','фикс джойстика',['Исправлено зависание при нажатии на джойстик (ошибка в шаге движения).','Страховка: ошибка кадра больше не морозит игру целиком.']],
@@ -14868,13 +14898,14 @@ function updGate(){
   const rt=$('guRetry');if(rt)rt.onclick=()=>{try{updGo()}catch(e){}};
   try{F=0;K.k=0}catch(e){}}
  else if(!must&&GU.on){GU.on=0;g.classList.remove('on')}
+ const lt=$('guLater');if(lt&&!lt._w){lt._w=1;lt.onclick=()=>{try{CFG.noUpdGate=APPVER;saveCfg()}catch(e){}try{GU.on=0;g.classList.remove('on');F=1;K.k=0}catch(e){}}}
 }
 function updGateProg(p,txt){const b=$('guBar'),s=$('guSt');if(b)b.style.width=clamp(p,0,1)*100+'%';if(s&&txt)s.textContent=txt}
 // 0.36.5: красный баннер сверху — виден всем старым сборкам и в меню, и в бою
 function updAlarm(){const el=$('updAlarm');if(!el)return;let show=false;try{show=updAvail()}catch(e){}
  el.style.display=show?'flex':'none';if(!show)return;
  const t=$('updAlarmT');if(t)t.textContent='ВЫШЛО ОБНОВЛЕНИЕ '+UPD.latest+' · У ТЕБЯ '+APPVER;
- const b=$('updAlarmGo');if(b&&!b._w){b._w=1;b.onclick=()=>{try{updGo()}catch(e){}}}}
+ const b=$('updAlarmGo');if(b&&!b._w){b._w=1;b.onclick=()=>{try{if(MENU_SCREENS.indexOf('upd')<0)return updGo();scr(MENU_SCREENS.indexOf('upd'));updRenderSet();updCheck(1)}catch(e){}}}}
 function updBanner(){
  try{updAlarm()}catch(e){}
  updGate();
