@@ -1,0 +1,31 @@
+name: Sync cloud accounts
+# Облачные аккаунты: раз в 10 минут переносит новые регистрации и прогресс из канала ntfy
+# (там они живут 12 часов) в постоянный accounts.json. Подписи проверяются, подделки отбрасываются.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: acc-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Merge accounts
+        run: node .github/scripts/acc-sync.mjs
+      - name: Commit
+        run: |
+          if git diff --quiet -- accounts.json; then exit 0; fi
+          git config user.name "acc-sync"
+          git config user.email "acc-sync@users.noreply.github.com"
+          git add accounts.json
+          git commit -m "accounts: sync"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

@@ -1223,7 +1223,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.41.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.42.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -1294,13 +1294,14 @@ body.lensd.mob #ui #bwp{display:grid!important}
  <div id="accBanBox"><div class="abico">⛔</div><b>УСТРОЙСТВО ЗАБАНЕНО</b><p id="accBanTxt"></p><small>Регистрация новых аккаунтов, вход и восстановление с этого устройства заблокированы владельцем игры.</small></div>
  <div class="aseg" id="accSeg"><i class="aind"></i><button id="accTabIn" class="on" type="button">ВХОД</button><button id="accTabUp" type="button">РЕГИСТРАЦИЯ</button></div>
  <form id="accFormIn" class="aform" onsubmit="return false" autocomplete="on">
-  <label class="afld"><span class="aic">👤</span><input id="accLogin" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder=" "><em>Логин</em></label>
+  <label class="afld"><span class="aic">👤</span><input id="accLogin" maxlength="80" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder=" "><em>Логин или почта</em></label>
   <label class="afld"><span class="aic">🔑</span><input id="accPassIn" type="password" maxlength="64" autocomplete="current-password" placeholder=" "><em>Пароль</em><button type="button" class="aeye" data-for="accPassIn" aria-label="Показать пароль">👁</button></label>
   <button id="accDoLogin" class="abtn" type="submit"><span>ВОЙТИ</span></button>
  </form>
  <form id="accFormUp" class="aform" onsubmit="return false" style="display:none" autocomplete="off">
   <label class="afld"><span class="aic">👤</span><input id="accLoginR" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder=" "><em>Логин (латиница, цифры, . _ -)</em><i class="achk" id="accLoginChk"></i></label>
   <label class="afld"><span class="aic">🪪</span><input id="accNick" maxlength="16" placeholder=" "><em>Имя в игре</em></label>
+  <label class="afld"><span class="aic">✉</span><input id="accMail" type="email" maxlength="80" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder=" "><em>Почта для входа (необязательно)</em></label>
   <label class="afld"><span class="aic">🔑</span><input id="accPassR" type="password" maxlength="64" autocomplete="new-password" placeholder=" "><em>Пароль (минимум 6 символов)</em><button type="button" class="aeye" data-for="accPassR" aria-label="Показать пароль">👁</button></label>
   <div class="astr" id="accStr"><i></i><i></i><i></i><i></i><span>надёжность пароля</span></div>
   <label class="afld"><span class="aic">🔁</span><input id="accPass2" type="password" maxlength="64" autocomplete="new-password" placeholder=" "><em>Пароль ещё раз</em><i class="achk" id="accPass2Chk"></i></label>
@@ -5912,7 +5913,8 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.41.0';
+const APPVER='0.42.0';
+// 0.42.0: облачный аккаунт — вход с любого устройства по логину или почте и паролю; проломы стен от взрывов в многоэтажках; оружие дальше от лица (настройка); эхо в помещениях.
 // 0.41.0: карты «Общага» и «Больница» — здания с интерьерами: этажи, коридоры, квартиры и палаты, лестницы в торцах, проломы и обрушенные перекрытия; боты ходят по графу комнат и лестниц, сидят гарнизоном, штурмуют этажи и обходят заборы по полю расстояний до входов.
 // 0.24.6: настоящий онлайн в меню — отметки «я в игре» через ntfy.sh, считаются разные игроки за последние 150 секунд.
 // 0.24.5: керамбит — обратный хват настоящей кистью (раньше кисть выворачивалась и растягивалась); при ударе нож остаётся в кулаке, плечо не вылезает в кадр.
@@ -6183,7 +6185,7 @@ try{if(!localStorage.getItem('mfPerf3')){localStorage.setItem('mfPerf3','1');
  else if(PERFD.tier===1&&MOB){CFG.q=1;CFG.shd=1;CFG.rs=88;CFG.vd=1;CFG.autoq=1}
  else CFG.autoq=1;
  saveCfg()}}catch(e){}
-const TEAMC=[0xf2c01a,0x2f6cf0],TEAMN=['жёлтой','синей'];const CFG={voice:1,camp:0,akS:0,akM:0,akU:0,ppM:0,ppU:0,svM:0,gsk:0,tps:0,team:0,q:MOB?((navigator.deviceMemory||4)<=3||(navigator.hardwareConcurrency||8)<=4?0:1):2,tod:0,sens:50,asens:100,fps:0,mi:0,lo:0,vol:80,map:0,diff:1,blood:1,inv:0,aimT:0,fov:75,rs:100,dyn:0,shd:1,post:1,grass:1,bs:100,bo:100,amb:80,mus:60,wx:0,nvc:0,vd:MOB?1:2,fcap:0,xc:0,vib:1,gyro:0,gys:100,gyd:0,aloot:1,brn:1,nb:0,na:4,bc:1,ntf:1};
+const TEAMC=[0xf2c01a,0x2f6cf0],TEAMN=['жёлтой','синей'];const CFG={voice:1,camp:0,akS:0,akM:0,akU:0,ppM:0,ppU:0,svM:0,gsk:0,tps:0,team:0,q:MOB?((navigator.deviceMemory||4)<=3||(navigator.hardwareConcurrency||8)<=4?0:1):2,tod:0,sens:50,asens:100,fps:0,mi:0,lo:0,vol:80,map:0,diff:1,blood:1,inv:0,aimT:0,fov:75,gf:60,rs:100,dyn:0,shd:1,post:1,grass:1,bs:100,bo:100,amb:80,mus:60,wx:0,nvc:0,vd:MOB?1:2,fcap:0,xc:0,vib:1,gyro:0,gys:100,gyd:0,aloot:1,brn:1,nb:0,na:4,bc:1,ntf:1};
 try{const s=JSON.parse(localStorage.getItem('minifront4')||'{}');for(const k in CFG)if(typeof s[k]=='number')CFG[k]=s[k]}catch(e){}
 // 0.22.34: «бодикам» (грудь, как в Arma) возвращаем всем: широкий объектив, инерция поворота, тряска при стрельбе
 try{if(localStorage.getItem('minifront4bcRes')!=='1'){CFG.bc=1;try{localStorage.setItem('minifront4',JSON.stringify(CFG))}catch(e){}localStorage.setItem('minifront4bcRes','1')}}catch(e){}
@@ -7702,7 +7704,7 @@ function fxStep(dt){for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;const 
  if(f.mesh){f.o.rotation.x+=f.av.x*dt;f.o.rotation.y+=f.av.y*dt;f.o.rotation.z+=f.av.z*dt;const gy=Hf(f.o.position.x,f.o.position.z)+.05;if(f.o.position.y<gy){f.o.position.y=gy;f.v.multiplyScalar(.3);f.v.y=abs(f.v.y)*.4;f.av.multiplyScalar(.4)}}
  else{f.o.scale.setScalar(f.s0+(f.s1-f.s0)*(1-(1-k)*(1-k)));f.m.opacity=f.op*(1-k)*(k<.06?k/.06:1);f.m.rotation+=f.rs*dt}}}
 function tracer(a,b,ally){const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,L=hyp(dx,dy,dz);if(L<3)return;const mat=ally?MAT.trA:MAT.trE,m=TR_P.pop()||new T.Mesh(TRG,mat);if(m.material!==mat)m.material=mat;m.scale.set(.04,.04,min(7,L*.4));m.position.copy(a);m.lookAt(b);sc.add(m);FX.push({o:m,mesh:1,tr:1,v:V(dx/L*330,dy/L*330,dz/L*330),life:L/330,t:0,g:0})}
-function blast(p,r,big=1){const q=p.clone(),gy=uH(q);try{lensBlast(q,r)}catch(e){}houseBlast(q,r);scare(q.x,q.z,r*3);q.y=max(q.y,gy+.4);const ground=q.y<gy+2.5;
+function blast(p,r,big=1){const q=p.clone(),gy=uH(q);try{lensBlast(q,r)}catch(e){}houseBlast(q,r);if(IBS.length)try{ibBreach(q,r)}catch(e){console.warn('breach',e)}scare(q.x,q.z,r*3);q.y=max(q.y,gy+.4);const ground=q.y<gy+2.5;
  fxS(TX.fire,COL_FR0,q,V(),.16,r*.6,r*1.6,1,1);
  for(let i=0;i<7;i++)fxS(TX.fire,COL_FR1,V1.set(q.x+R()*r*.3,q.y+rn()*r*.25,q.z+R()*r*.3),V(R()*5,rn()*4+1,R()*5),.45+rn()*.4,r*.25,r*.6+rn(),1,1,0,2);
  const s0=NIGHT?.03:ground?.2:.1;for(let i=0;i<12;i++)fxS(TX.smoke,_FXC.setRGB(s0*(1+R()*.4),s0*(.95+R()*.3),s0*.85),V1.set(q.x+R()*r*.4,q.y+rn()*r*.3,q.z+R()*r*.4),V(R()*3,1.2+rn()*3.5,R()*3),3.5+rn()*3.5,1.2,r*.9+2+rn()*3,.85,0,.2,.4);
@@ -8487,7 +8489,7 @@ function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b
  GA.kzv+=(-140*GA.kz-16*GA.kzv)*dt;GA.kz+=GA.kzv*dt;GA.krv+=(-120*GA.kr-14*GA.krv)*dt;GA.kr+=GA.krv*dt;GA.rpv+=(-60*GA.rp-11*GA.rpv)*dt;GA.rp+=GA.rpv*dt;GA.lx=damp(GA.lx,0,7+P.aimT*10,dt);GA.ly=damp(GA.ly,0,7+P.aimT*10,dt);{const ak=P.aimT>.5?150:70,ac=P.aimT>.5?17:9;GA.fvx+=(-ak*GA.fx-ac*GA.fvx)*dt;GA.fvy+=(-ak*GA.fy-ac*GA.fvy)*dt;GA.fx=clamp(GA.fx+GA.fvx*dt,-.16,.16);GA.fy=clamp(GA.fy+GA.fvy*dt,-.12,.12)}
  GA.hkv+=(-110*GA.hk-13*GA.hkv)*dt;GA.hk+=GA.hkv*dt;GA.ldv+=(-95*GA.ld-11*GA.ldv)*dt;GA.ld+=GA.ldv*dt;
  {const air=(P.h||0)>.05;if(GA.air&&!air)GA.ldv-=1.9;GA.air=air;const lat=(P.vx||0)*cos(P.yaw)-(P.vz||0)*sin(P.yaw);GA.st=damp(GA.st,clamp(lat/5,-1,1),7,dt)}
- const a=P.aimT,h=gd.hip,ad=gd.ads;let px=lerp(h[0],ad[0],a),py=lerp(h[1],ad[1],a),pz=lerp(h[2],ad[2],a),rx=0,ry=0,rz=0;
+ const a=P.aimT,h=gd.hip,ad=gd.ads;let px=lerp(h[0],ad[0],a),py=lerp(h[1],ad[1],a),pz=lerp(h[2],ad[2],a),rx=0,ry=0,rz=0;{const gk=(CFG.gf==null?60:CFG.gf)/100*(1-a);px+=gk*.02;py-=gk*.014;pz-=gk*.07}
  const bA=min(1,P.move)*(1-a*.85)*(1+P.spT*.8);px+=sin(GA.bob)*.026*bA;py+=-abs(cos(GA.bob))*.02*bA;rz+=sin(GA.bob)*.022*bA;
  // 0.33.0: инерция оружия как в Bodycam — ствол отстаёт от поворота камеры и «догоняет» её пружиной
  const _dt=dt||.016,_in=(1-a)*(1-a*.3),_yw=GA.pYaw==null?0:clamp(angW(P.yaw-GA.pYaw)/_dt,-14,14),_pt=GA.pPit==null?0:clamp((P.pit-GA.pPit)/_dt,-12,12);
@@ -8519,7 +8521,7 @@ function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b
  {const _o={px,py,pz,rx,ry,rz};wAnim(gd,_o);({px,py,pz,rx,ry,rz}=_o)}pz+=GA.kz;rx+=GA.kr;py+=GA.kz*.2;{const fa=1-a*.55;ry+=-GA.fx*fa;rx+=GA.fy*fa;px+=-GA.fx*.09*fa;py+=GA.fy*.07*fa;rz+=-GA.fx*.6*fa}
  if(gd.am)fpAmStep(gd,dt);hhGunStep(dt,a);px+=HH.gx;py+=HH.gy;pz+=HH.gz;rx+=HH.grx;ry+=HH.gry;rz+=HH.grz;gd.g.position.set(px,py,pz);gd.g.rotation.set(rx,ry,rz);if(WP.melee&&kUsesClips(gd)){kAnimStep(gd,dt);bflyStep(gd)}else KA.cw=-1;try{const kd=GD[KNIFE_I];if(kd)kArmsStep(kd)}catch(e){if(!window.__kaw){window.__kaw=1;console.warn('knife arms',e)}}barrelAim(gd);gd.fh.visible=fl>0&&!D;
  const scoped=!!WP.scope&&a>.93&&!D;body.classList.toggle('sco',scoped);GUN.visible=!D&&!scoped&&!P.veh&&!P.br&&!(RAID.on&&!RAID.ldDone);body.classList.toggle('aimc',a>.5||P.sprint);body.classList.toggle('aim',!!P.aim&&!D);
- cam.fov=damp(cam.fov,(D&&!D.dead)?(D.type=='scout'?(K.zoom?18:62):D.type=='bomb'?80:100):P.veh?(P.vcam?70+min(8,abs(P.veh.spd)*.3):max(78,CFG.fov+4)+min(9,abs(P.veh.spd)*.34)):lerp(CFG.fov+P.spT*6+(CFG.bc?22:0),WP.zm*CFG.fov/75,a),14,dt);cam.updateProjectionMatrix();gcam.fov=lerp(62,WP.gz,a);gcam.updateProjectionMatrix();gcam.quaternion.copy(cam.quaternion)}
+ cam.fov=damp(cam.fov,(D&&!D.dead)?(D.type=='scout'?(K.zoom?18:62):D.type=='bomb'?80:100):P.veh?(P.vcam?70+min(8,abs(P.veh.spd)*.3):max(78,CFG.fov+4)+min(9,abs(P.veh.spd)*.34)):lerp(CFG.fov+P.spT*6+(CFG.bc?22:0),WP.zm*CFG.fov/75,a),14,dt);cam.updateProjectionMatrix();gcam.fov=lerp(60+(CFG.gf==null?60:CFG.gf)*.3+(CFG.bc?6:0),WP.gz,a);gcam.updateProjectionMatrix();gcam.quaternion.copy(cam.quaternion)}
 function throwGr(tp){if(P.down||RAID.on&&!RAID.prepDone)return;const sm=tp=='smk';if(D||P.veh||P.br||(sm?P.smk:P.gr)<1||P.thr>0||P.sw>0||P.rl>0||P.healT>0||over)return;if(sm)P.smk--;else P.gr--;P.gtype=sm?1:0;P.thr=.8;P.thrDone=0;P.aim=0;SND.pin();if(TUT.on&&!sm)TUT.gr=1}
 function spawnGrenade(){if(CFG.bc&&!D&&!P.veh){BC.ywv-=1.8;BC.krv+=2.1;BC.pkv-=1.4}const m=new T.Group();(P.gtype?TPL.smk:TPL.gren).forEach(p=>{const q=new T.Mesh(p.geo,p.mat);q.castShadow=Q>0;m.add(q)});m.scale.setScalar(1.3);const fw=V1.set(0,0,-1).applyQuaternion(cam.quaternion);
  m.position.copy(cam.position).addScaledVector(fw,.5).add(V2.set(cos(P.yaw)*.22,-.12,-sin(P.yaw)*.22));sc.add(m);GRN.push({m,p:m.position,v:fw.clone().multiplyScalar(15).add(V2.set(P.vx,3.5,P.vz)),t:P.gtype?1.6:3.2,smk:P.gtype,av:V(R()*12,R()*12,R()*12)});SND.cloth()}
@@ -9136,11 +9138,6 @@ function ibBuild(x,z,ry,key){const S=IBT[key];if(!S)return;
  slab(-hl-.15,hl+.15,-hd-.15,hd+.15,ROOF,.3);
  // ---- геометрия ----
  const b=new Bld();b.base=M4(x,y0,z,0,ry,0);const box=(w,h,l,mat,px,py,pz,col,rx,ry2,rz)=>{b.col=col==null?null:col;b.box(w,h,l,mat,px,py,pz,rx||0,ry2||0,rz||0)};
- for(const w of W){if(w.nr)continue;const add=(ca,cy,sa,sy)=>w.ax?box(w.th,sy,sa,w.mat,w.off,cy,ca,w.col):box(sa,sy,w.th,w.mat,ca,cy,w.off,w.col);
-  const cols=new Map();for(const o of w.ops){const k=o.c+'|'+o.w;if(!cols.has(k))cols.set(k,{c:o.c,w:o.w,r:[]});cols.get(k).r.push([max(w.yb,o.y0),min(w.yt,o.y1)])}
-  const seg=(a0,a1,q0,q1)=>{if(a1-a0>.01&&q1-q0>.01)add((a0+a1)/2,(q0+q1)/2,a1-a0,q1-q0)};let a=w.a0;
-  for(const c of [...cols.values()].sort((p,q)=>p.c-q.c)){const l=c.c-c.w/2,r=c.c+c.w/2;seg(a,l,w.yb,w.yt);c.r.sort((p,q)=>p[0]-q[0]);let yy=w.yb;for(const[q0,q1]of c.r){seg(l,r,yy,q0);yy=max(yy,q1)}seg(l,r,yy,w.yt);a=r}
-  seg(a,w.a1,w.yb,w.yt)}
  const XW=W.slice(0,4),onX=(w,c,y,dz,ww,hh,dd,mat,col)=>{const sg=Math.sign(w.off);if(w.ax)box(dd,hh,ww,mat,w.off+sg*dz,y,c,col);else box(ww,hh,dd,mat,c,y,w.off+sg*dz,col)};
  // рамы, откосы и отливы окон, следы копоти, рваные края проломов
  for(const w of XW)for(const o of w.ops){const cy=(o.y0+o.y1)/2,hh=o.y1-o.y0;
@@ -9251,7 +9248,7 @@ function ibBuild(x,z,ry,key){const S=IBT[key];if(!S)return;
  b.base=null;const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});
  // ---- регистрация для физики ----
  const h={x,z,ry,y0,L:L+.6,Dp:D+.6,th:.3,fy:G,hh:ROOF,walls:[],W,SU,SL,v2:1,ib:1,key,roofY:ROOF,F,M,c:cos(ry),s:sin(ry),dead:0,segs:[],
-  bx:hl+.35,bz0:-hd-.35,bz1:hd+.35,br:hyp(hl,hd)+2,hl,hd,G,nF};HS.push(h);IBS.push(h);
+  bx:hl+.35,bz0:-hd-.35,bz1:hd+.35,br:hyp(hl,hd)+2,hl,hd,G,nF};HS.push(h);IBS.push(h);ibWalls(h);
  const R0=h.br,x0=floor((x-R0)/SGC),x1=floor((x+R0)/SGC),z0=floor((z-R0)/SGC),z1=floor((z+R0)/SGC);for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const k=i*1000+j;let a=HGR.get(k);if(!a)HGR.set(k,a=[]);a.push(h)}
  // ---- граф точек для ботов ----
  const N=[];const node=(lx,lz,ly,k,o)=>{const[wx,wz]=[x+lx*h.c+lz*h.s,z-lx*h.s+lz*h.c];const n=Object.assign({id:N.length,lx,lz,ly,k,wx,wz,e:[]},o||{});N.push(n);return n};
@@ -9281,6 +9278,30 @@ function ibBuild(x,z,ry,key){const S=IBT[key];if(!S)return;
  if(Q>0){const pl=new T.PointLight(C(0xffc890),.9,12,2);const[px,pz]=[x+lobby.cx*h.c+(hd-2)*h.s,z-lobby.cx*h.s+(hd-2)*h.c];pl.position.set(px,y0+F[0]+2.4,pz);sc.add(pl)}
  return h}
 function ibCrossTex(){const c=mkC(128,128),x=c.getContext('2d');x.fillStyle='#f4f4ee';x.fillRect(0,0,128,128);x.fillStyle='#c01818';x.fillRect(48,14,32,100);x.fillRect(14,48,100,32);return new T.CanvasTexture(c)}
+// 0.42.0: стены здания — отдельные меши, их можно пересобрать после пролома
+function ibWalls(h){if(h.wms)for(const m of h.wms){sc.remove(m);let i=BL.indexOf(m);if(i>=0)BL.splice(i,1);i=STATIC.indexOf(m);if(i>=0)STATIC.splice(i,1);try{m.geometry.dispose()}catch(e){}}
+ const W=h.W,b=new Bld();b.base=M4(h.x,h.y0,h.z,0,h.ry,0);const box=(w,hh,l,mat,px,py,pz,col)=>{b.col=col==null?null:col;b.box(w,hh,l,mat,px,py,pz,0,0,0)};
+ for(const w of W){if(w.nr)continue;const add=(ca,cy,sa,sy)=>w.ax?box(w.th,sy,sa,w.mat,w.off,cy,ca,w.col):box(sa,sy,w.th,w.mat,ca,cy,w.off,w.col);
+  const cols=new Map();for(const o of w.ops){const k=o.c+'|'+o.w;if(!cols.has(k))cols.set(k,{c:o.c,w:o.w,r:[]});cols.get(k).r.push([max(w.yb,o.y0),min(w.yt,o.y1)])}
+  const seg=(a0,a1,q0,q1)=>{if(a1-a0>.01&&q1-q0>.01)add((a0+a1)/2,(q0+q1)/2,a1-a0,q1-q0)};let a=w.a0;
+  for(const c of [...cols.values()].sort((p,q)=>p.c-q.c)){const l=c.c-c.w/2,r=c.c+c.w/2;seg(a,l,w.yb,w.yt);c.r.sort((p,q)=>p[0]-q[0]);let yy=w.yb;for(const[q0,q1]of c.r){seg(l,r,yy,q0);yy=max(yy,q1)}seg(l,r,yy,w.yt);a=r}
+  seg(a,w.a1,w.yb,w.yt)}
+ b.base=null;const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});h.wms=ms}
+// взрыв у стены пробивает пролом: физика (проход, стрельба, обзор) и геометрия пересобираются
+function ibBreach(q,r){if(r<2.4)return;for(const h of IBS){const[lx,lz]=hLoc(h,q.x,q.z);if(abs(lx)>h.hl+r||abs(lz)>h.hd+r)continue;const ly=q.y-h.y0;let hit=0;
+ for(const w of h.W){if(w.nr||(w.nb|0)>=3)continue;const al=w.ax?lz:lx,pe=abs((w.ax?lx:lz)-w.off),lim=max(1.2,r*.42);if(pe>lim||al<w.a0+.7||al>w.a1-.7||ly<w.yb-1||ly>w.yt+.5)continue;
+  let k=0;for(let i=0;i<h.F.length;i++)if(ly>=h.F[i]-.4)k=i;const y0=max(w.yb,h.F[k]+.02),top=k+1<h.F.length?h.F[k+1]-.35:w.yt;if(top-y0<1.2||y0<w.yb-.01)continue;
+  const ww=min(1.5+rn()*.9+(r-3)*.15,2.8),c=clamp(al+R()*.4,w.a0+ww/2+.2,w.a1-ww/2-.2);let l=c-ww/2,rr=c+ww/2,y1=min(top,y0+2.05+rn()*.5);
+  // сливаем с соседними проёмами
+  const keep=[];for(const o of w.ops){if(o.c+o.w/2>l-.25&&o.c-o.w/2<rr+.25&&o.y1>y0&&o.y0<y1){l=min(l,o.c-o.w/2);rr=max(rr,o.c+o.w/2);y1=max(y1,min(o.y1,top))}else keep.push(o)}
+  keep.push({c:(l+rr)/2,w:rr-l,y0,y1,hole:1,brk:1});w.ops=keep;w.nb=(w.nb|0)+1;hit=1;
+  // обломки и пыль
+  const wx=(a,o)=>{const lx2=w.ax?o:a,lz2=w.ax?a:o;return V(h.x+lx2*h.c+lz2*h.s,h.y0+y0+1,h.z-lx2*h.s+lz2*h.c)},pc=wx((l+rr)/2,w.off),sg=Math.sign(((w.ax?lx:lz)-w.off)||1);
+  for(let i=0;i<14;i++){const d=wx(l+rn()*(rr-l),w.off+R()*.2);fxM(DEBG,i%3?MAT.debris:MAT.chip,d,V(R()*5,2+rn()*5,R()*5).add(V((w.ax?-sg:0)*h.c*(4+rn()*6),0,0)),2+rn(),-11,.5+rn())}
+  for(let i=0;i<10;i++)fxS(TX.smoke,new T.Color(.55,.52,.47),pc.clone().add(V(R()*1.5,R()*1.2,R()*1.5)),V(R()*1.5,.4+rn()*1.2,R()*1.5),3+rn()*2.5,1.5,6+rn()*4,.8,0,.05,.3);
+  ibRubble(h,w,(l+rr)/2,rr-l,y0);if(hyp(P.x-pc.x,P.z-pc.z)<30)try{msg('Взрыв пробил стену',1.4)}catch(e){}break}
+ if(hit){ibWalls(h);if(h.ff)h.ff=null}}}
+function ibRubble(h,w,c,wd,y0){const b=new Bld();b.base=M4(h.x,h.y0,h.z,0,h.ry,0);for(const sg of[-1,1])for(let i=0;i<5;i++){const rr=.15+rn()*.3,a=c+R()*wd*.5,o=w.off+sg*(.35+rn()*.9);b.col=rn()<.5?0x8a867c:0x9a948a;const m=M4(w.ax?o:a,y0+rr*.35,w.ax?a:o,rn()*3,rn()*3,rn()*3,1,.55,1);b.add(new T.DodecahedronGeometry(rr,0),MAT.conc,m)}b.base=null;b.to(sc,Q>0,false)}
 function ibWorld(){IBS.length=0;if(MAPD.br)return;(LAY.ib||[]).forEach(a=>ibBuild(a[0],a[1],a[2],a[3]))}
 function ibZN(){if(MAPD.br)return;(LAY.ib||[]).forEach(a=>{const S=IBT[a[3]];if(S)ZN.push({x:a[0],z:a[1],r:hyp(S.L,S.D)/2+1.5})})}
 // ---- навигация ----
@@ -9585,7 +9606,7 @@ function lensStep(dt){const c=$('lens');if(!c)return;if(LW.on)lensWipeStep(dt);c
  if(WXT==2&&!P.veh&&(LDT-=dt)<=0){LDT=.25+rn()*.6;lensDrop()}
  if(LDA>0){LDA=max(0,LDA-dt*.035);c.style.opacity=min(1,LDA*1.4).toFixed(3);if(LDA<=0){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height)}}}
 const OBR=new T.Raycaster();let obsT=0;
-function obsStep(dt){if(D||P.veh||!cam||!STATIC.length){P.obs=damp(P.obs||0,0,10,dt);return}if((obsT-=dt)<=0){obsT=.09;const dir=V(0,0,-1).applyQuaternion(cam.quaternion);OBR.set(cam.position,dir);OBR.far=1.05;
+function obsStep(dt){if(A.revG&&IBS.length&&!MOB){const inn=!P.veh&&ibAt(P.x,P.z,0)?1:0;A.revG.gain.value+=((inn?1.15:.55)-A.revG.gain.value)*min(1,(dt||.016)*3)}if(D||P.veh||!cam||!STATIC.length){P.obs=damp(P.obs||0,0,10,dt);return}if((obsT-=dt)<=0){obsT=.09;const dir=V(0,0,-1).applyQuaternion(cam.quaternion);OBR.set(cam.position,dir);OBR.far=1.05;
   const h=OBR.intersectObjects(STATIC,false)[0];P.obsW=h?clamp((1.05-h.distance)/.55,0,1):0}P.obs=damp(P.obs||0,P.obsW||0,P.obsW>(P.obs||0)?14:8,dt)}
 const WIRE=[];let wireT=0;
 function wireAt(x,z){if(!WIRE.length)return 0;for(const w of WIRE){const ax=w[2]-w[0],az=w[3]-w[1],l2=ax*ax+az*az,t=clamp(((x-w[0])*ax+(z-w[1])*az)/l2,0,1),dx=w[0]+ax*t-x,dz=w[1]+az*t-z;
@@ -10938,7 +10959,7 @@ $('edrs').onclick=()=>{LAYO={};document.querySelectorAll('#ui .cust').forEach(e=
 const SETS=[['Графика',[['q','Качество графики',['Низкое','Среднее','Высокое'],1],['shd','Тени',['Выкл','Вкл'],1],['grass','Трава',['Мало','Средне','Много'],1],['rs','Масштаб рендера',[50,100,5,'%']],['dyn','Чёткость картинки',['Авто (плавнее)','Всегда максимум']],['autoq','Авто-качество',['Выкл','Вкл'],1],['grade','Киногрейд (реализм)',['Выкл','Вкл']],['@devq','Профиль устройства'],['post','Плёночные эффекты (зерно, виньетка)',['Выкл','Вкл']],['bc','Камера «бодикам»: нагрудная камера, без прицела, ствол с инерцией',['Выкл','Вкл']],['fps','Показывать FPS',['Нет','Да']],['vd','Дальность прорисовки',['Близко','Средне','Далеко'],1],['fcap','Ограничение FPS (экономит батарею)',['Нет','30','60']],['@perf','Режим производительности']]],
  ['Управление',[['sens','Чувствительность',[10,100,1,'']],['asens','Чувствительность в прицеле',[30,200,5,'%']],['inv','Инверсия по вертикали',['Нет','Да']],['aimT','Прицел мышью (ПКМ)',['Удерживать','Переключать']],['bs','Размер кнопок',[70,140,5,'%']],['bo','Непрозрачность кнопок',[30,100,5,'%']],['xc','Цвет прицела',['Белый','Зелёный','Красный','Жёлтый','Голубой']],['aimLag','Точка прицела на стволе',['Мягко','Жёстко']],['gyro','Гироскоп (наклонять телефон)',['Выкл','Вкл']],['gys','Гироскоп: чувствительность',[20,200,5,'%']],['gyd','Гироскоп: сглаживание',[20,180,5,'%']],['vib','Вибрация при попаданиях (Android)',['Выкл','Вкл']],['@edit','Расположение кнопок']]],
  ['Звук',[['vol','Общая громкость',[0,100,1,'%']],['amb','Фон боя и ветер',[0,100,1,'%']],['mus','Музыка в меню и лобби',[0,100,1,'%']],['voice','Голосовая рация союзников',['Выкл','Вкл']],['@file','Свой звук дрона (mp3, wav, ogg)']]],
- ['Игра',[['diff','Сложность',['Легко','Нормально','Сложно']],['blood','Кровь',['Выкл','Обычная','Много']],['fov','Поле зрения',[60,100,1,'°']],['wx','Погода',['По карте','Ясно','Дождь','Снег','Утренний туман'],1],['nvc','Свечение ПНВ',['Зелёное','Белое']],['aloot','Автоподбор патронов и аптечек в «Битве»',['Выкл','Вкл']],['ntf','Уведомления (СМС от бойца и события)',['Выкл','Вкл']],['@ntftest','Проверить СМС-уведомления']]]];
+ ['Игра',[['diff','Сложность',['Легко','Нормально','Сложно']],['blood','Кровь',['Выкл','Обычная','Много']],['fov','Поле зрения',[60,100,1,'°']],['gf','Дальность оружия от лица',[0,100,1,'%']],['wx','Погода',['По карте','Ясно','Дождь','Снег','Утренний туман'],1],['nvc','Свечение ПНВ',['Зелёное','Белое']],['aloot','Автоподбор патронов и аптечек в «Битве»',['Выкл','Вкл']],['ntf','Уведомления (СМС от бойца и события)',['Выкл','Вкл']],['@ntftest','Проверить СМС-уведомления']]]];
 let setTab=0,setFrom=0;
 function setLive(k){if(k=='vol'&&A.out)A.out.gain.value=CFG.vol/100;if(k=='bs'||k=='bo')applyLayout();if(k=='diff')DIF=DIFFS[CFG.diff];if(k=='xc')applyXc();if(k=='gyro')gyroSync();gyroBadge();if(k=='gys'||k=='gyd')gyroRecenter();if((k=='rs'||k=='dyn')&&rd){PRmax=maxDpr()*CFG.rs/100;PR=PRmax;resize()}if(k=='ntf'){if(CFG.ntf){ntfPerm(true).then(ok=>{ntfPlan();const st=$('ntfSt');if(st)st.textContent=ok?'Уведомления включены!':'Разреши уведомления в настройках телефона'})}else ntfPlan()}}
 function renderSet(){$('stabs').innerHTML=SETS.map((t,i)=>'<button data-t="'+i+'" class="'+(i==setTab?'on':'')+'">'+t[0]+'</button>').join('');let h='';
@@ -15915,6 +15936,13 @@ function accLive(){
  const pc=$('accPass2Chk');if(pc)pc.className='achk'+(p2?(p1===p2?' ok':' no'):'');
  const ow=$('accOwnRow');if(ow)ow.style.display=isOwnerLogin(l)?'block':'none'}
 function accRegister(){
+ const l=String(($('accLoginR')||{}).value||'').trim(),p1=String(($('accPassR')||{}).value||''),mail=String(($('accMail')||{}).value||'').trim();
+ if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){accBad('accMail');return accErr('Почта указана неверно')}
+ if(!accValidLogin(l)||!acOK()){ACL.pw=p1?{p:p1,mail}:null;return accRegister0()}
+ accErr('');accBusy('accDoReg',1);
+ acLoad(1).then(db=>{if(db.a[lcK(l)])throw new Error('Логин «'+l+'» уже занят — выбери другой или войди в него');return mail?acMail(mail).then(e=>{if(Object.values(db.a).some(q=>q.r&&q.r.e===e))throw new Error('Эта почта уже привязана к другому аккаунту')}):0},e=>{if(/Нет связи/.test(e.message))return 0;throw e})
+  .then(()=>{accBusy('accDoReg',0);ACL.pw=p1?{p:p1,mail}:null;accRegister0()}).catch(e=>{accBusy('accDoReg',0);accErr(e.message||String(e))})}
+function accRegister0(){
  const db0=typeof devBan==='function'?devBan():null;
  if(db0&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
   accPaint();try{modBanShow(db0,'на этом устройстве')}catch(e){}
@@ -15962,8 +15990,8 @@ function accRegister(){
  }).catch(e=>{accBusy('accDoReg',0);if(isOwnerLogin(l))accBad('accOwnKey');accErr(e.message||String(e))})
 }
 function accLoginGo(){
- const l=String(($('accLogin')||{}).value||'').trim(),p=String(($('accPassIn')||{}).value||'');
- if(!l){accBad('accLogin');return accErr('Введи логин')}
+ const l=String(($('accLogin')||{}).value||'').trim(),p=String(($('accPassIn')||{}).value||'');ACL.pw=p?{p,mail:''}:null;
+ if(!l){accBad('accLogin');return accErr('Введи логин или почту')}
  if(!p){accBad('accPassIn');return accErr('Введи пароль')}
  const lk0=accLockMsg(l);if(lk0){accBad('accPassIn');return accErr(lk0)}
  const m=accMeta(l)||accList().find(a=>a&&lcK(a.l)===lcK(l))||(isOwnerLogin(l)?accList().find(a=>a&&isOwnerLogin(a.l)):null);
@@ -16011,7 +16039,7 @@ function accLoginGo(){
    if(typeof devBanSave==='function')devBanSave({k:modBanOf(l)?lcK(l):(m&&modBanOf(m.l)?lcK(m.l):lcK(m.n)),at:b.at||Date.now(),r:b.r||'',d:typeof DEV!=='undefined'?DEV.id:''});
    accPaint();try{modBanShow(b,(m&&m.n)||l)}catch(e){}
    throw new Error('Аккаунт и устройство заблокированы владельцем игры'+modWhy(b))}
-  if(!m){accBad('accLogin');throw new Error('На этом устройстве нет такого аккаунта — зарегистрируйся или восстанови его по коду')}
+  if(!m)return acLogin(l,p).then(r=>{throw {acOK:r}},e=>{if(e&&e.message==='Неверный пароль')accLockFail(l);throw e});
   return passCheck(m,p)
  }).then(h=>{
   accBusy('accDoLogin',0);
@@ -16023,10 +16051,68 @@ function accLoginGo(){
   accSaveNow();accPaint();accSyncNet();accOk('С возвращением, '+ACC.nick+'!');
   const pi=$('accPassIn');if(pi)pi.value='';
   accAfterIn();
- }).catch(e=>{accBusy('accDoLogin',0);accErr(e.message||String(e))})
+ }).catch(e=>{accBusy('accDoLogin',0);if(e&&e.acOK){ACL.pw=null;accOk('С возвращением, '+ACC.nick+'! Прогресс загружен из облака ☁');const pi=$('accPassIn');if(pi)pi.value='';accAfterIn();return}accErr(e.message||String(e))})
 }
+// ================= 0.42.0: ОБЛАЧНЫЙ АККАУНТ — вход с любого устройства по логину или почте =================
+// Аккаунт = открытый ключ ECDSA + закрытый ключ, зашифрованный паролем (PBKDF2 → AES-GCM). Без пароля его не расшифровать,
+// а прогресс принимается только с подписью этого ключа — чужой аккаунт не подменить. Почта хранится только хешем.
+// Свежие записи идут в канал ntfy, раз в 10 минут GitHub Actions переносит их в accounts.json репозитория.
+const AC_TOPIC='mfacc-qweeky-v1',AC_IT=150000,AC_KEYS='minifront4AcK';
+const ACL={db:null,at:0,pw:null,last:'',lastAt:0};
+const acB=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)},acU=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const acOK=()=>!!(window.crypto&&crypto.subtle&&crypto.subtle.sign);
+function acStr(o){return JSON.stringify([o.t,o.k,o.l||'',o.n||'',o.av||'',o.c||0,o.e||'',o.sa||'',o.it||0,o.ep||'',o.iv||'',o.pub?o.pub.x+'.'+o.pub.y:'',o.at||0,o.s?JSON.stringify(o.s):''])}
+function acPub(p){return crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:p.x,y:p.y,ext:true},{name:'ECDSA',namedCurve:'P-256'},false,['verify'])}
+function acVer(o,pub){return acPub(pub).then(k=>crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,acU(o.sig),new TextEncoder().encode(acStr(o)))).catch(()=>false)}
+function acSign(o,priv){return crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},priv,new TextEncoder().encode(acStr(o))).then(b=>{o.sig=acB(b);return o})}
+function acAes(pass,sa){return crypto.subtle.importKey('raw',new TextEncoder().encode(String(pass)),{name:'PBKDF2'},false,['deriveKey']).then(k=>crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('mfc:'+sa),iterations:AC_IT,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']))}
+const acMail=m=>sha256('mf-mail:'+String(m||'').trim().toLowerCase());
+const acKeys=()=>{try{return JSON.parse(localStorage.getItem(AC_KEYS)||'{}')||{}}catch(e){return{}}};
+function acKeySave(k,jwk){const o=acKeys();o[k]=jwk;try{localStorage.setItem(AC_KEYS,JSON.stringify(o))}catch(e){}}
+function acPriv(k){const j=acKeys()[k];return j?crypto.subtle.importKey('jwk',j,{name:'ECDSA',namedCurve:'P-256'},false,['sign']):Promise.resolve(null)}
+// слияние записи в базу — те же правила, что у синхронизации в GitHub Actions
+function acMerge(db,o){if(!o||!o.k||!o.sig)return Promise.resolve();const a=db.a[o.k];
+ if(o.t==='r'){if(!o.pub||!o.ep)return Promise.resolve();if(a&&a.r&&(a.r.pub.x!==o.pub.x||a.r.pub.y!==o.pub.y))return Promise.resolve();if(a&&a.r&&a.r.at>=o.at)return Promise.resolve();
+  if(!a&&o.e&&Object.values(db.a).some(q=>q.r&&q.r.e===o.e))return Promise.resolve();
+  return acVer(o,o.pub).then(ok=>{if(ok){db.a[o.k]=Object.assign(db.a[o.k]||{},{r:o})}})}
+ if(o.t==='s'){if(!a||!a.r||(a.s&&a.s.at>=o.at))return Promise.resolve();return acVer(o,a.r.pub).then(ok=>{if(ok)a.s=o})}
+ return Promise.resolve()}
+function acPoll(){return httpReq({url:'https://ntfy.sh/'+AC_TOPIC+'/json?poll=1&since=12h',ms:12000}).then(x=>{if(x.status!=200)throw new Error('http '+x.status);const out=[];
+  for(const ln of String(x.text||'').split('\n')){if(!ln)continue;try{const m=JSON.parse(ln);if(m.event!=='message')continue;if(m.attachment&&m.attachment.url)out.push(httpReq({url:m.attachment.url,ms:12000}).then(r=>JSON.parse(r.text)).catch(()=>null));else out.push(Promise.resolve(JSON.parse(m.message)))}catch(e){}}
+  return Promise.all(out)}).catch(()=>[])}
+function acLoad(force){if(ACL.db&&!force&&Date.now()-ACL.at<20000)return Promise.resolve(ACL.db);
+ const db={a:{}};let net=0;
+ const base=httpReq({url:'https://raw.githubusercontent.com/'+REL_SLUG+'/main/accounts.json?t='+Date.now(),ms:12000}).then(r=>{if(r.status==200){net=1;const j=JSON.parse(r.text);if(j&&j.a)db.a=j.a}else if(r.status==404)net=1}).catch(()=>{});
+ return Promise.all([base,acPoll()]).then(([,msgs])=>{if(msgs.length)net=1;msgs=msgs.filter(Boolean).sort((p,q)=>(p.t==='r'?0:1)-(q.t==='r'?0:1)||(p.at||0)-(q.at||0));
+  let ch=Promise.resolve();for(const o of msgs)ch=ch.then(()=>acMerge(db,o));return ch}).then(()=>{if(!net)throw new Error('Нет связи с сервером аккаунтов — проверь интернет');ACL.db=db;ACL.at=Date.now();return db})}
+function acPub2(o){const body=JSON.stringify(o);return httpReq({url:'https://ntfy.sh/'+AC_TOPIC,method:'POST',body,headers:body.length>3800?{Filename:'acc.json'}:{},ms:15000}).then(r=>{if(r.status!=200)throw new Error('http '+r.status);if(ACL.db)return acMerge(ACL.db,o)})}
+function acFind(db,id){const k=lcK(id);if(db.a[k])return Promise.resolve(db.a[k]);if(String(id).indexOf('@')<0)return Promise.resolve(null);
+ return acMail(id).then(e=>Object.values(db.a).find(q=>q.r&&q.r.e===e)||null)}
+// регистрация в облаке (новый аккаунт или перенос локального)
+function acRegister(l,pass,nick,av,c,mail){if(!acOK())return Promise.reject(new Error('Браузер не поддерживает облачный вход'));
+ const sa=hex8(crypto.getRandomValues(new Uint8Array(16)));let kp,iv=crypto.getRandomValues(new Uint8Array(12));
+ return Promise.all([crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),acAes(pass,sa),mail?acMail(mail):Promise.resolve('')]).then(([k,aes,e])=>{kp=k;
+  return Promise.all([crypto.subtle.exportKey('jwk',k.privateKey),crypto.subtle.exportKey('jwk',k.publicKey)]).then(([pj,pu])=>crypto.subtle.encrypt({name:'AES-GCM',iv},aes,new TextEncoder().encode(JSON.stringify(pj))).then(ct=>{
+   acKeySave(lcK(l),pj);return acSign({t:'r',k:lcK(l),l,n:nick||l,av:av||'🎖',c:c||Date.now(),e,sa,it:AC_IT,ep:acB(ct),iv:acB(iv),pub:{x:pu.x,y:pu.y},at:Date.now()},kp.privateKey)}))}).then(o=>acPub2(o))}
+// вход: расшифровка ключа паролем
+function acUnlock(rec,pass){return acAes(pass,rec.r.sa).then(aes=>crypto.subtle.decrypt({name:'AES-GCM',iv:acU(rec.r.iv)},aes,acU(rec.r.ep))).then(b=>{const j=JSON.parse(new TextDecoder().decode(b));acKeySave(rec.r.k,j);return j},()=>{throw new Error('Неверный пароль')})}
+function acState(force){if(!ACC.on||!ACC.login||!acOK())return Promise.resolve();const k=lcK(ACC.login),s=JSON.stringify(ECO);if(!force&&(s===ACL.last||Date.now()-ACL.lastAt<120000))return Promise.resolve();
+ return acPriv(k).then(pk=>{if(!pk)return;const o={t:'s',k,n:ACC.nick,av:ACC.avatar,s:JSON.parse(s),at:Date.now()};return acSign(o,pk).then(o=>acPub2(o)).then(()=>{ACL.last=s;ACL.lastAt=Date.now()})}).catch(()=>{})}
+setInterval(()=>{try{acState(0)}catch(e){}},60000);addEventListener('pagehide',()=>{try{acState(1)}catch(e){}});
+// после любого входа: аккаунт есть в облаке? нет — переносим; ключа на устройстве нет — расшифровываем паролем
+function acEnsure(){const pw=ACL.pw;ACL.pw=null;if(!ACC.on||!ACC.login||!acOK())return;const k=lcK(ACC.login);
+ acLoad(1).then(db=>{const a=db.a[k];if(!a||!a.r){if(!pw)return;return acRegister(ACC.login,pw.p,ACC.nick,ACC.avatar,ACC.c,pw.mail).then(()=>acState(1)).then(()=>{try{msg('☁ Аккаунт сохранён в облаке — входи с любого устройства',3)}catch(e){}})}
+  if(!acKeys()[k]&&pw)return acUnlock(a,pw.p).then(()=>acState(1)).catch(()=>{try{msg('☁ Этот логин в облаке занят другим паролем',3)}catch(e){}});return acState(0)}).catch(()=>{})}
+// вход по логину или почте, когда аккаунта нет на этом устройстве
+function acLogin(id,pass){if(!acOK())return Promise.reject(new Error('На этом устройстве нет такого аккаунта, а браузер не поддерживает облачный вход'));
+ return acLoad(1).then(db=>acFind(db,id)).then(rec=>{if(!rec||!rec.r)throw new Error('Аккаунт не найден — проверь логин или почту, или зарегистрируйся');
+  const r=rec.r,b=modBanOf(r.l)||modBanOf(r.n);if(b)throw new Error('Аккаунт заблокирован владельцем игры'+modWhy(b));
+  return acUnlock(rec,pass).then(()=>{const salt=hex8(crypto.getRandomValues(new Uint8Array(16)));return passHash(pass,salt).then(h=>{
+   const st=rec.s&&rec.s.s&&typeof rec.s.s==='object'?rec.s.s:Object.assign({},ECO);
+   accApplyPassport({l:r.l,n:(rec.s&&rec.s.n)||r.n||r.l,av:(rec.s&&rec.s.av)||r.av||'🎖',s:st,h,sa:salt,c:r.c||0});ACL.last=JSON.stringify(ECO);ACL.lastAt=Date.now();return r})})})}
 // после входа: проверка модерации и, если игрок шёл в «По сети», — сразу туда
 function accAfterIn(){
+ try{acEnsure()}catch(e){}
  modPoll(1);if(ACC_NEXT){const f=ACC_NEXT;ACC_NEXT=null;const g=$('accGate');if(g)g.style.display='none';setTimeout(()=>{try{f()}catch(e){}},600)}
  if(ACC_GATE){ACC_GATE=0;const g=$('accGate');if(g)g.style.display='none';setTimeout(()=>{try{if(ACC.on&&netGate(1))$('playNet').onclick()}catch(e){}},700)}}
 function accLogout(silent){
