@@ -32,7 +32,8 @@ node tools/build-yandex.mjs --no-zip # только index.html
 GitHub Pages публикует эту же сборку по адресу:
 
 ```
-https://tyronik2x2v2-stack.github.io/---/yandex/
+https://tyronik2x2v2-stack.github.io/---/yandex/               — поиграть/снять скриншоты
+https://tyronik2x2v2-stack.github.io/---/yandex/minifront-yandex.zip   — архив для Консоли
 ```
 
 Публикуется автоматически из `tools/build-yandex.mjs` при каждом пуше в `main` — отдельно
