@@ -1240,7 +1240,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.47.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.48.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5930,7 +5930,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.47.0';
+const APPVER='0.48.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -7558,6 +7558,13 @@ const SND={
  crack(pan){nz({d:.025,f0:5000,ty:'highpass',v:.55,pan,dry:1});nz({d:.2,f0:3200,f1:900,ty:'bandpass',q:3,v:.1,dl:.01,pan})},
  boom(x,y,z,sz){const s=s3(x,y,z),v=clamp(3/(1+s.d/22),.03,1.3)*sz,lp=clamp(20000/(1+s.d/40),250,9000);os({f0:75,f1:20,d:1.9,v,dl:s.dl,pan:s.pan*.6});nz({d:2.6,f0:lp,f1:45,v,dl:s.dl,pan:s.pan,rv:1.1});nz({d:.35,f0:min(9000,lp*1.4),f1:800,ty:'bandpass',q:.7,v:v*.8,dl:s.dl,pan:s.pan});
   for(let i=0;i<7;i++)nz({d:.04+rn()*.06,f0:1200+rn()*3500,ty:'bandpass',q:3,v:v*.35*rn(),dl:s.dl+.12+rn()*1.1,pan:s.pan+R()*.3});nz({d:1.2,f0:4500,ty:'highpass',v:v*.06,dl:s.dl+.6,pan:s.pan,a:.3});if(s.d<22&&sz>.5)SND.muffle(1-s.d/22)},
+ // 0.48.0: отдельный тяжёлый взрыв Шахеда — низ, длинный гул и «хлопок» сверху, громче обычного
+ shBoom(x,y,z,sz=2.2){SND.boom(x,y,z,sz);const s=s3(x,y,z),dl=s.dl,pan=s.pan;
+  os({f0:58,f1:15,d:3.6,v:clamp(1.9*sz/(1+s.d/26),.06,1.6),dl:dl+.02,pan:pan*.4});
+  nz({d:4.2,f0:clamp(2800/(1+s.d/45),200,2800),f1:38,v:clamp(1.7*sz/(1+s.d/30),.06,1.3),dl:dl+.05,pan:pan,rv:2.4,a:.02});
+  nz({d:.55,f0:9000,f1:1300,ty:'bandpass',q:.6,v:clamp(1.1*sz/(1+s.d/14),.05,1.1),dl:dl,pan:pan});
+  setTimeout(()=>{try{nz({d:3.6,f0:480,f1:50,v:clamp(.8*sz/(1+s.d/34),.05,1),pan:pan,rv:2})}catch(e){}},280);
+  if(s.d<34)SND.muffle(clamp(1-s.d/34,0,.75)*1.4)},
  muffle(k){const c=A.c;if(!c)return;const t=c.currentTime;A.muf.frequency.cancelScheduledValues(t);A.muf.frequency.setValueAtTime(lerp(4000,350,k),t);A.muf.frequency.exponentialRampToValueAtTime(20000,t+1+k*3.5);os({f0:3800,f1:3700,d:1+k*3,v:.05*k,a:.05,dry:1})},
  reload(k,e,Tt){ // 0.22.33: реальные CC0-сэмплы перезарядки (starninjas, OpenGameArt) поверх механики синтезом
   const z=[1,1.15,.9,.8][k]||1,tO=Tt*.24,tI=Tt*.66,tM=Tt*.36;
@@ -7867,15 +7874,16 @@ function launchAirThreat(kind='shahed',target){if(DR.length>6)return;const tg=ta
  droneWarn(kind);
  DR.push({m,p:m.position,tg,side:0,t:0,hp,vel:V(dx/hd*sp,0,dz/hd*sp),ph:'cruise',alt,sp,seed:rn()*9,jam:0,kind,bombs:0,voice:voice(kind),smT:0,wobX:0,wobZ:0})}
 function rmDr(q){sc.remove(q.m);if(q.voice)q.voice.stop();const i=DR.indexOf(q);if(i>=0)DR.splice(i,1)}
-function kd(q){const p=q.p.clone(),k=q.kind;rmDr(q);blast(p,k=='missile'?6.5:k=='geran5'?5:k=='shahed'?4.5:2.5,k=='missile'?1.1:k=='geran5'||k=='shahed'?.85:.5);
+function kd(q){const p=q.p.clone(),k=q.kind;rmDr(q);blast(p,k=='missile'?6.5:k=='geran5'?5:k=='shahed'?5.5:2.5,k=='missile'?1.1:k=='geran5'?1.05:k=='shahed'?1.35:.5);
  if(q.side&&k=='shahed'){msg('Союзный Шахед сбит!',1.8);return}
  if(k=='shahed'){P.score+=250;kfeed('Шахед сбит! +250');msg('Шахед сбит!',2)}
  else if(k=='geran5'){P.score+=350;kfeed('Герань-5 сбита! +350');msg('Герань-5 сбита!',2)}
  else if(k=='missile'){P.score+=500;kfeed('Ракета перехвачена! +500');msg('Крылатая ракета сбита!',2.2)}}
 function drBoom(q){const p=q.p.clone(),k=q.kind;rmDr(q);
  const isSh=k=='shahed';
- const rad=k=='missile'?14:k=='geran5'?11:isSh?(q.side?14:9.5):6,bs=k=='missile'?2.2:k=='geran5'?1.7:isSh?(q.side?1.9:1.5):1;
- blast(p,rad,bs);const sh=o=>{try{return hBlock(p.x,p.y,p.z,o.x,uH(o)+1,o.z)?2.4:1}catch(e){return 1}};
+ const rad=k=='missile'?14:k=='geran5'?11:isSh?(q.side?21:12):6,bs=k=='missile'?2.2:k=='geran5'?1.7:isSh?(q.side?2.8:2.0):1;
+ blast(p,rad,bs);
+ if(isSh){try{SND.shBoom(p.x,p.y,p.z,q.side?2.2:1.7)}catch(e){}}const sh=o=>{try{return hBlock(p.x,p.y,p.z,o.x,uH(o)+1,o.z)?2.4:1}catch(e){return 1}};
  const dmgSrc=q.side?'dr':'ally',tkDmg=isSh?99999:110,shDmg=isSh?99999:999;
  for(const e of EN)if(!e.dead&&!inShelter(e)&&hyp(e.x-p.x,e.z-p.z)*(e.t=='tank'?1:sh(e))<rad&&(q.side||e.t!='tank')){if(isSh)e.noDown=1;dmg(e,e.t=='tank'?tkDmg:shDmg,dmgSrc)}
  if(isSh){
@@ -14487,6 +14495,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.48.0','шахед — мощнее',['Взрыв Шахеда стал заметно больше по радиусу: свои — 21 м вместо 14 м, вражеские — 12 м вместо 9.5 м, урон и подрыв техники/пехоты считаются по новой дистанции.','Звук взрыва Шахеда громче и тяжелее: отдельный слой низа, длинный гул и «хлопок» сверху — слышно на всей карте, вблизи закладывает уши.','Сбитый в воздухе Шахед тоже детонирует сильнее.']],
  ['0.40.0','новые карты, объектив, анимации, смерть и огонь как в Bodycam',['Все 10 карт сделаны заново: «Развилка», «Автобаза», «Балка», «Дачи зимой», «Микрорайон», «Депо», «Гаражи», «Окраина», «Разбитый квартал», «Стройка».','Скачанные фотореалистичные модели Poly Haven (CC0): бетонные блоки, машины под тентом, бочки и печки-бочки, шины, коробки, электрощиты, диваны, пластиковые стулья, столы, валуны, сухие стволы. 15 моделей упрощены для телефонов и рисуются инстансами — на FPS почти не влияют.','Новые постройки: ряды гаражей с открытыми и закрытыми боксами, бетонные каркасы-недострои с колоннами для ближнего боя.','Блокпосты из бетонных блоков на дорогах, дворы с машинами и хламом. Блоки, машины и щиты держат пули и закрывают от ботов.','Кампания, обучение, «Штурм подъезда» и сетевые бои идут на новых картах, Рейд не менялся.','Объектив бодикама переделан: честная широкоугольная (стереографическая) проекция без чёрного корпуса и оранжевого кольца, углы кадра заполнены, лица в центре не тянутся.','Оружие тяжёлое: тянется за поворотом камеры на пружинах и проскакивает, кренится при беге боком; немного живёт даже в прицеле.','Перезарядка для всех стволов: разворот к себе, рывок при выбросе магазина, шлепок при досылании, на пустом — разворот и рывок затвора; у ПКП и M249 — крышка короба. Новый осмотр оружия.','Смерть как в Bodycam: у врагов подламываются колени, тело валится с ускорением, отскакивает и вздрагивает от удара о землю, слышно глухой удар; в голову — обмякает сразу, от взрыва отбрасывает. Игрок падает вместе с камерой на груди, кадр заваливается набок и гаснет.','Выстрел видно: крупнее и разнообразнее пламя, искры из ствола, дым из дула, вспышка освещает стены и землю, отдача сильнее. У врагов — вспышка, дымок и подсветка на каждый выстрел.']],
  ['0.39.0','объектив бодикама, настоящие звуки оружия, музыка, лобби рейда, оптимизация',['Камера как на записи с бодикама: «рыбий глаз», тёмный корпус объектива по краям, оранжевый засвет и радужные края, пересвеченное небо, шире угол. Работает и в режиме производительности — раньше на телефонах его не было.','Звуки оружия — настоящие записи (The Free Firearm Sound Library, CC0): у каждого ствола свой выстрел (АК, СКС, Мосин для СВД и ПКП, Mossberg для «Сайги», M45 для «Витязя», AR-15 для M249), перезарядка (магазин, затвор), щелчок пустого магазина, далёкая стрельба врагов.','Фоновая музыка в меню и лобби (HoliznaCC0 «Tension In The Air», CC0); в поиске рейда она напряжённее. Громкость — «Музыка в меню и лобби» в настройках звука.','Лобби рейда: брифинг карты, твоя экипировка, проверка готовности с подсказками, честный таймер старта, звуки входа бойцов, отсчёт и «матч найден».','Модели чётче: анизотропная фильтрация, резкость запечена в текстуры (оружие от первого лица — ×2), без лишней обработки при загрузке.','Оптимизация: лес и кусты за спиной больше не рисуются (−25% треугольников), карта теней — через кадр, проверка чёрного экрана не тормозит раз в 2 секунды.']],
  ['0.38.0','реализм как в Bodycam',['Киногрейд: мягкость к краям объектива (как у настоящей камеры), киношный контраст, холодные тени и тёплые света, зерно по светам и теням, усиленная виньетка.','Пылинки в воздухе вокруг игрока — ловят свет, кадр перестаёт быть «стерильным».','Рельеф текстур усилен (нормали +12%) — кирпич, бетон и форма читаются объёмнее.','Отключается в настройках: «Киногрейд (реализм)».']],
