@@ -1240,7 +1240,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.53.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.54.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5930,7 +5930,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.53.0';
+const APPVER='0.54.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -6588,6 +6588,10 @@ function lights(){hemi=new T.HemisphereLight(C(TOD.hs),C(TOD.hg),TOD.hI);sc.add(
  if(Q>0){gmzL=new T.PointLight(C(0xffc070),0,3,2);gsc.add(gmzL)}
  gcam=new T.PerspectiveCamera(62,1,.01,6);gcam.rotation.order='YXZ';gsc.add(gcam)}
 // ---- static props (merged per material, chunked by z) ----
+const DESTF=[],DESTG=[];   // 0.54.0: разрушаемые многоэтажки и гаражи
+function sgDel(o){if(!o)return;const i=SO.indexOf(o);if(i>=0)SO.splice(i,1);const ci=COV.indexOf(o);if(ci>=0)COV.splice(ci,1);
+ const r=o.r,x0=floor((o.x-r)/SGC),x1=floor((o.x+r)/SGC),z0=floor((o.z-r)/SGC),z1=floor((o.z+r)/SGC);
+ for(let a=x0;a<=x1;a++)for(let c=z0;c<=z1;c++){const arr=SGR.get(a*1000+c);if(!arr)continue;const k=arr.indexOf(o);if(k>=0)arr.splice(k,1)}}
 const CHK=new Map();function SB(z){const k=floor((z+500)/50);if(!CHK.has(k))CHK.set(k,new Bld());return CHK.get(k)}
 const SGR=new Map(),SGC=8;
 function sgAdd(o){const r=o.r,x0=floor((o.x-r)/SGC),x1=floor((o.x+r)/SGC),z0=floor((o.z-r)/SGC),z1=floor((o.z+r)/SGC);for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const k=i*1000+j;let a=SGR.get(k);if(!a)SGR.set(k,a=[]);a.push(o)}}
@@ -6730,7 +6734,7 @@ function heroBlock(h,la,lza,lb,lzb,ay,by){for(const w of h.W){const pa=w.ax?la:l
 // боты не лезут на лестницу: внизу им доступны только тамбур и закуток под маршем
 function heroWellBlock(o){for(const h of HS){if(!h.hero)continue;let[lx,lz]=hLoc(h,o.x,o.z);if(abs(lx)>1.7||lz<-4.8||lz>1.6)continue;if(lx>=.2&&lz>=-.2)continue;if(lz>=-.2)lx=.2;else lz=1.62;o.x=h.x+lx*h.c+lz*h.s;o.z=h.z-lx*h.s+lz*h.c}}
 function heroL2W(lx,lz){const h=HS.find(h=>h.hero);if(!h)return[16-lz,-56+lx];return[h.x+lx*h.c+lz*h.s,h.z-lx*h.s+lz*h.c]}
-function flat(x,z,ry,len,dep,fl,hero){const y0=Hf0(x,z)-.3,L=len,D=dep,th=.3,Fh=3.02,GF=3.6,b=SB(z),H=1.1+GF+fl*Fh;
+function flat(x,z,ry,len,dep,fl,hero){const y0=Hf0(x,z)-.3,L=len,D=dep,th=.3,Fh=3.02,GF=3.6,b=hero?SB(z):new Bld(),H=1.1+GF+fl*Fh;
  const tint=[0xa9a49a,0x9298a6,0xb3aa90,0x8d939f][abs(floor(x*.7+z*.31))%4];
  b.base=M4(x,y0,z,0,ry,0);
  // цоколь и плита парапета
@@ -6767,7 +6771,8 @@ function flat(x,z,ry,len,dep,fl,hero){const y0=Hf0(x,z)-.3,L=len,D=dep,th=.3,Fh=
  if(hero){const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});const so=addSO(x,z,3,GF+1);so.hs=1;
   const walls=[[0,D/2,L,[{c:0,w:2.5,y0:.35,y1:2.97}]],[0,-D/2,L,[]],[1,L/2,D,[]],[1,-L/2,D,[]]];
   houseReg({x,z,ry,y0,fy:.35,hh:GF+fl*Fh,L,Dp:D,th,walls,ms,so,hits:0})}
- else addRect(x,z,ry,L,D,H+1)}
+ else{const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});
+  const s0=SO.length;addRect(x,z,ry,L,D,H+1);DESTF.push({x,z,ry,L,D,fl,y0,H,ms,sos:SO.slice(s0),hp:2+(fl>=8?1:0),dead:0})}}
 // поперечные улицы «Города» (3D): полосы асфальта поперёк центрального проспекта
 function cityRoads(){(LAY.roads||[]).forEach(([x,z,ry,w,l])=>{const y=Hf(x,z),g=new T.PlaneGeometry(w,l,1,2);g.rotateX(-PI/2);g.rotateY(ry);const uv=g.attributes.uv,p=g.attributes.position,c0=cos(ry),s0=sin(ry);for(let i=0;i<p.count;i++){const ox=p.getX(i),oz=p.getZ(i),wx=x+ox*c0+oz*s0,wz=z-ox*s0+oz*c0;p.setY(i,Hf(wx,wz)+.045);uv.setXY(i,ox/9,oz/7)}g.computeVertexNormals();const m=new T.Mesh(g,MAT.road);m.receiveShadow=Q>0;m.renderOrder=1;sc.add(m)})}
 
@@ -8466,7 +8471,11 @@ function botMzFx(o){if(!o.mz)return;o.mz.getWorldPosition(V1);const d=hyp(V1.x-P
 function barrelAim(gd){try{if(!gd||WP.melee){GA.ndx=GA.ndy=0;return}gd.g.updateMatrix();GUN.updateMatrix();const m=gd.g.matrix;V4.copy(gd.fh.position).applyMatrix4(m).applyMatrix4(GUN.matrix);V5.set(0,0,-1).applyQuaternion(gd.g.quaternion).applyQuaternion(GUN.quaternion).multiplyScalar(80).add(V4).applyMatrix4(gcam.projectionMatrix);if(isFinite(V5.x)&&isFinite(V5.y)){GA.ndx=clamp(V5.x,-.9,.9);GA.ndy=clamp(V5.y,-.9,.9)}}catch(e){GA.ndx=GA.ndy=0}}
 function aimNdc(){const sp=(WP.sp||.02)*(1-P.aimT*.85)*(P.cr?.8:1)*(P.move>.2?1.4:1)*.45;return{x:GA.ndx+R()*2*sp,y:GA.ndy+R()*2*sp}}
 function fire(){if(P.down||RAID.on&&!RAID.prepDone)return;if(WP.melee){if(!P.sprint&&!P.br)melee();return}if((P.obs||0)>.6||LW.on)return;if(P.rl>0||P.cd>0||P.sw>0||P.thr>0||P.sprint||D||P.veh||P.healT>0||P.br)return;if(P.mag<1){if(!P.dry){SND.dry();P.dry=1}reload();return}
- P.mag--;P.cd=WP.rt;P.shots++;P.shotT=tG;SND.shot(CW,WP.sup);heard(P,WP.sup?22:85,EN);const kk=WP.kick*(P.cr?.75:1)*(P.aimT>.5?.8:1);P.pit=min(1.4,P.pit+kk*.55);P.yaw+=(sin(P.shots*.9+CW*1.7)*.55+R()*.45)*kk*.5;GA.rpv+=kk*9;GA.kzv+=WP.kick*9.5;GA.krv+=WP.kick*18;GA.hkv+=(R()*1.6+sin(P.shots*1.3)*.4)*WP.kick*26;if(CFG.bc){BC.krv+=(R()*.7+.25)*WP.kick*38;BC.pkv-=WP.kick*28;BC.jv-=WP.kick*6.5;BC.ywv+=R()*WP.kick*16}GA.fvy+=WP.kick*(1-P.aimT*.5)*7;GA.fvx+=R()*WP.kick*6;
+ P.mag--;P.cd=WP.rt;P.shots++;P.shotT=tG;SND.shot(CW,WP.sup);heard(P,WP.sup?22:85,EN);// 0.54.0: настоящая отдача — подброс ствола, увод в сторону, возврат пружиной, сильнее на бегу и в первой очереди
+ P.bn=(tG-(P.boT||0)>.42?1:(P.bn||0)+1);P.boT=tG;
+ const kk=WP.kick*(P.cr?.75:1)*(P.aimT>.5?.72:1)*((P.spT||0)>.5?1.3:1),burst=min(1.45,.7+P.bn*.07);
+ P.rlk=min(1.4,(P.rlk||0)+kk*1.7*burst);P.pit=min(1.4,P.pit+kk*1.7*burst);P.yaw+=(sin(P.bn*.9+CW*1.7)*.55+R()*.45)*kk*.95*burst;
+ GA.rpv+=kk*15;GA.kzv+=WP.kick*15;GA.krv+=WP.kick*28;GA.hkv+=(R()*1.8+sin(P.bn*1.3)*.45)*WP.kick*36;shk=max(shk,min(.4,WP.kick*7));if(CFG.bc){BC.krv+=(R()*.7+.25)*WP.kick*38;BC.pkv-=WP.kick*28;BC.jv-=WP.kick*6.5;BC.ywv+=R()*WP.kick*16}GA.fvy+=WP.kick*(1-P.aimT*.5)*7;GA.fvx+=R()*WP.kick*6;
   const np=WP.pel||1;try{muzzle()}catch(e){frameErr(e)}
   if(np>1){const ca=(WP.sp||.05)*1.7,ts=Math.tan(cam.fov*PI/360);// 0.22.37: конус дроби — центр больше не «одна точка»
    for(let pi=0;pi<np;pi++){const an=rn()*PI*2,rr=Math.sqrt(rn())*ca;fireAt(innerWidth/2*(1+GA.ndx)+Math.cos(an)*rr/ts*innerHeight/2,innerHeight/2*(1-GA.ndy)+Math.sin(an)*rr/ts*innerHeight/2,pi)}}
@@ -8540,7 +8549,10 @@ function hhGunStep(dt,a){
  H.gryv+=((clamp(H.avy*.05,-.14,.14)*w-H.gry)*260-22*H.gryv)*dt;H.gry+=H.gryv*dt;
  H.grxv+=((clamp(H.avx*.045,-.13,.13)*w-H.grx)*260-22*H.grxv)*dt;H.grx+=H.grxv*dt;
 }
-function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b4>.6&&P.mchk<=.6)magSay()}if(P.mshow>0)P.mshow-=dt;const gd=GD[CW];obsStep(dt);P.aimT=damp(P.aimT,(P.aim&&!P.sprint&&(P.obs||0)<.5&&!LW.on&&P.rl<=0&&P.sw<=0&&P.thr<=0&&!D&&!P.veh&&P.healT<=0)?1:0,WP.scope?9:13,dt);P.spT=damp(P.spT,P.sprint?1:0,8,dt);P.cd-=dt;fl-=dt;
+function stepWeapon(dt){invTick(dt);
+ // 0.54.0: ствол сам возвращается после подброса (часть отдачи гасится, остальное доводит игрок)
+ if(P.rlk>0){const rv=min(P.rlk,dt*(3.6+9*P.rlk));P.pit-=rv*.62;P.rlk-=rv;if(P.rlk<.0015)P.rlk=0}
+ if(P.bn&&tG-(P.boT||0)>.45)P.bn=0;if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b4>.6&&P.mchk<=.6)magSay()}if(P.mshow>0)P.mshow-=dt;const gd=GD[CW];obsStep(dt);P.aimT=damp(P.aimT,(P.aim&&!P.sprint&&(P.obs||0)<.5&&!LW.on&&P.rl<=0&&P.sw<=0&&P.thr<=0&&!D&&!P.veh&&P.healT<=0)?1:0,WP.scope?9:13,dt);P.spT=damp(P.spT,P.sprint?1:0,8,dt);P.cd-=dt;fl-=dt;
  if(P.rl>0){P.rl-=dt;if(P.rl<=0){P.rl=0;magSwap();P.dry=0}}
  if(P.sw>0){const b4=P.sw>.28;P.sw-=dt;if(b4&&P.sw<=.28)doSwap();if(P.sw<0)P.sw=0}
  if(P.thr>0){P.thr-=dt;if(!P.thrDone&&P.thr<.42){P.thrDone=1;spawnGrenade()}if(P.thr<0)P.thr=0}
@@ -9047,7 +9059,7 @@ function dustStep(dt){if(!DUST||!cam||!started||over)return;const p=DUSTP;
 // ---------- build & menu ----------
 function prFloor(){if(POT.on)return min(PRmax,.55);return CFG.dyn?PRmax:min(PRmax,Q>1?max(1,PRmax*.8):Q>0?max(.9,PRmax*.7):.8)}
 function maxDpr(){const cap=MOB?(Q==2?1.9:Q==1?1.55:1.2):(Q==2?2:Q==1?1.75:1.33),f=PERFD.tier===0?.8:PERFD.tier===1?.95:1;return min(devicePixelRatio||1,cap*f)}
-function build(){ICH.length=0;try{body.classList.remove('nvcss','thcss');P.nv=0;P.th=0}catch(e){}FX_SP.length=0;_sunX=_sunZ=1e9;Q=clamp(CFG.q|0,0,2);TOD=TODS[clamp(CFG.tod|0,0,3)];NIGHT=TOD.night?1:0;MODE=CFG.mi|0;CI=clamp(CFG.camp|0,0,CAMP.length-1);if(MODE==5)TOD=TODS[CAMP[CI].tod],NIGHT=TOD.night?1:0;MAPD=(MODE==7&&(!NET.on||NET.L.raid))?BRMAP:MODE==8?MAPS[4]:MAPS[MODE==5?CAMP[CI].map:MODE==4?0:clamp(CFG.map|0,0,MAPS.length-1)];LAY=MAPD.lay;if(MAPD.br){[BX0,BX1,BZ0,BZ1]=BRBND;SUPP[0]=SUPP[1]=4000}else{BX0=-500;BX1=500;BZ0=-650;BZ1=450;SUPP[0]=5.5;SUPP[1]=47.5}WXT=CFG.wx?CFG.wx:(MAPD.snow?3:1);DIF=DIFFS[clamp(CFG.diff|0,0,2)];if(NIGHT)body.classList.add('night');
+function build(){ICH.length=0;try{DESTF.length=0;DESTG.length=0}catch(e){}try{body.classList.remove('nvcss','thcss');P.nv=0;P.th=0}catch(e){}FX_SP.length=0;_sunX=_sunZ=1e9;Q=clamp(CFG.q|0,0,2);TOD=TODS[clamp(CFG.tod|0,0,3)];NIGHT=TOD.night?1:0;MODE=CFG.mi|0;CI=clamp(CFG.camp|0,0,CAMP.length-1);if(MODE==5)TOD=TODS[CAMP[CI].tod],NIGHT=TOD.night?1:0;MAPD=(MODE==7&&(!NET.on||NET.L.raid))?BRMAP:MODE==8?MAPS[4]:MAPS[MODE==5?CAMP[CI].map:MODE==4?0:clamp(CFG.map|0,0,MAPS.length-1)];LAY=MAPD.lay;if(MAPD.br){[BX0,BX1,BZ0,BZ1]=BRBND;SUPP[0]=SUPP[1]=4000}else{BX0=-500;BX1=500;BZ0=-650;BZ1=450;SUPP[0]=5.5;SUPP[1]=47.5}WXT=CFG.wx?CFG.wx:(MAPD.snow?3:1);DIF=DIFFS[clamp(CFG.diff|0,0,2)];if(NIGHT)body.classList.add('night');
  rd=new T.WebGLRenderer({canvas:cv,antialias:!MOB,stencil:false,powerPreference:'high-performance'});rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=TOD.exp;rd.autoClear=false;rd.shadowMap.enabled=Q>0&&!!CFG.shd;rd.shadowMap.type=Q>1&&!MOB?T.PCFSoftShadowMap:T.PCFShadowMap;if(rd.shadowMap.enabled&&(MOB||Q<2)){rd.shadowMap.autoUpdate=false;rd.shadowMap.needsUpdate=true}
  ANISO=min(MOB?(Q>1?8:4):16,rd.capabilities.getMaxAnisotropy());PRmax=maxDpr()*clamp(CFG.rs,50,100)/100;PR=PRmax;
  // 0.22.25: максимум анизотропии и мип-фильтрация на всех текстурах
@@ -9104,7 +9116,7 @@ function ppLine(k,x0,z0,x1,z1,gap){const out=[],dx=x1-x0,dz=z1-z0,L=hyp(dx,dz),[
 function ppTyres(x,z,n){for(let i=0;i<n;i++)pp('tyre',x+R()*.06,z+R()*.06,rn()*3,1,{lie:1,y:i*.15,nc:1});addSO(x,z,.35,.16*n)}
 // ---- новые постройки ----
 // ряд гаражей: n боксов 3.6×6 м, ворота на «лицевой» стороне (+z локально), часть ворот открыта
-function garages(x,z,ry,n,seed){const b=SB(z),y0=Hf(x,z)-.25,W=3.6,D=6,H=2.7,L=n*W,cm=MAT.conc;b.base=M4(x,y0,z,0,ry,0);
+function garages(x,z,ry,n,seed){const b=new Bld(),y0=Hf(x,z)-.25,W=3.6,D=6,H=2.7,L=n*W,cm=MAT.conc;b.base=M4(x,y0,z,0,ry,0);
  b.col=0x9c978c;b.box(L+.3,.4,D+.3,cm,0,.2,0);b.col=0xa8a296;b.box(L,H,.25,cm,0,.4+H/2,-D/2+.12);
  for(let i=0;i<=n;i++){b.col=[0xa8a296,0x9a948a,0xb2ab9e][i%3];b.box(.25,H,D,cm,-L/2+i*W,.4+H/2,0)}
  b.col=0x5a5650;b.box(L+.5,.22,D+.6,MAT.roof,0,.4+H+.11,.15);
@@ -9112,7 +9124,8 @@ function garages(x,z,ry,n,seed){const b=SB(z),y0=Hf(x,z)-.25,W=3.6,D=6,H=2.7,L=n
  for(let i=0;i<n;i++){const cx=-L/2+W*(i+.5),op=((i*7+(seed||0))%5)===2;
   if(op){b.col=0x0e0d0c;b.box(W-.3,H-.2,.06,MAT.dark,cx,.4+(H-.2)/2,-D/2+1.2);b.col=0x3a3a36;b.box(W-.3,.12,1.1,MAT.metal,cx,.4+H-.25,D/2-.6)}
   else{b.col=DC[(i*3+(seed||0))%DC.length];b.box(W-.35,H-.25,.08,MAT.paint||MAT.metal,cx,.4+(H-.25)/2,D/2-.02);b.col=0x2a2a28;b.box(.04,H-.3,.1,MAT.metal,cx,.4+(H-.25)/2,D/2+.02)}}
- b.col=null;b.base=null;addRect(x,z,ry,L+.3,D+.3,H+.6)}
+ b.col=null;b.base=null;const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});
+ const s0=SO.length;addRect(x,z,ry,L+.3,D+.3,H+.6);DESTG.push({x,z,ry,L:L+.3,D:D+.3,H:H+.6,y0,ms,sos:SO.slice(s0),hp:1,dead:0})}
 // бетонный каркас недостроя: колонны сеткой 4 м и перекрытия, низ открыт для ближнего боя
 function frameBld(x,z,ry,w,d,fl,ru){const b=SB(z),y0=Hf(x,z)-.2,cm=MAT.conc,FH=3.1;b.base=M4(x,y0,z,0,ry,0);const nx=max(1,Math.round(w/4)),nz=max(1,Math.round(d/4)),c=cos(ry),s=sin(ry);
  b.col=0x8e8a82;b.box(w+.6,.35,d+.6,cm,0,.17,0);
@@ -10804,7 +10817,53 @@ function hBlock(ax_,ay,az,bx,by,bz){const mx=(ax_+bx)*.5,mz=(az+bz)*.5,dxB=bx-ax
   for(let wi=0;wi<h.walls.length;wi++){const w=h.walls[wi],wx=w[0],off=w[1],len=w[2],ops=w[3],ct=w[4]||0;const pa=wx?la:lza,pb=wx?lb:lzb;if((pa-off)*(pb-off)>0||pa==pb)continue;const t=(off-pa)/(pb-pa),alA=(wx?lza:la)-ct,alB=(wx?lzb:lb)-ct,al=alA+t*(alB-alA);if(abs(al)>len*.5+.12)continue;const ly=ay+t*(by-ay)-h.y0;if(ly>h.fy&&ly<top&&!hOpen(h,ops,al,ly))return true}
   if(h.LV&&abs(by-ay)>1e-4){for(let i=1;i<h.LV.length-1;i++){const sy=h.y0+h.LV[i]-.13;if((ay-sy)*(by-sy)>=0)continue;const t=(sy-ay)/(by-ay),dxp=ax_+dxB*t-h.x,dzp=az+dzB*t-h.z,lx=dxp*h.c-dzp*h.s,lz=dxp*h.s+dzp*h.c;if(abs(lx)<h.L*.5&&abs(lz)<h.Dp*.5&&!inWell(h,lx,lz))return true}}}return false}
 // explosions damage houses: two drone/shell hits bring one down
-function houseBlast(q,r){if(!HS.length)return;const w=r>=5.5?1:r>=3?.34:.2;for(const h of HS){if(h.dead||h.v2)continue;if(hyp(q.x-h.x,q.z-h.z)>8)continue;const[lx,lz]=hLoc(h,q.x,q.z);if(abs(lx)>h.L/2+1.6||abs(lz)>h.Dp/2+1.6||q.y>h.y0+h.fy+h.hh+3)continue;
+// 0.54.0: обрушение многоэтажки — рваные стены, плиты, обломки, пыль и удар по тем, кто рядом
+function flatCollapse(d){if(!d||d.dead)return;d.dead=1;
+ for(const m of d.ms){try{sc.remove(m)}catch(e){}let i=BL.indexOf(m);if(i>=0)BL.splice(i,1);i=STATIC.indexOf(m);if(i>=0)STATIC.splice(i,1)}
+ for(const o of d.sos)try{sgDel(o)}catch(e){}
+ const bL=d.L,bD=d.D,y0=d.y0-.3,H=d.H,b=new Bld();b.base=M4(d.x,y0,d.z,0,d.ry,0);
+ b.col=0x8f8b84;b.box(bL+.6,.34,bD+.6,MAT.conc,0,.17,0);
+ const seg=3.0,run=(ax,off,len)=>{for(let s=-len/2;s<len/2-1e-3;s+=seg){const w=min(seg,len/2-s);if(rn()<.24)continue;const hh=.7+rn()*1.9,c=s+w/2;
+  if(ax)b.box(.3,hh,w,MAT.panel,off,hh/2,c);else b.box(w,hh,.3,MAT.panel,c,hh/2,off)}};
+ run(1,bD/2,bL);run(1,-bD/2,bL);run(0,bL/2,bD);run(0,-bL/2,bD);
+ for(let i=0;i<5;i++){const h2=1.2+rn()*2.2;b.box(min(6,bL*.5),.28,min(4,bD*.5),MAT.conc,R()*(bL*.3),h2,R()*(bD*.3),R()*.5,R()*3,R()*.4)}
+ for(let i=0;i<14;i++)b.box(.5+rn()*1.1,.3+rn()*.5,.5+rn()*1.1,MAT.debris,R()*(bL*.5),.2+rn()*.6,R()*(bD*.5),rn()*3,rn()*3,rn()*3);
+ const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});
+ for(let i=0;i<3;i++){const a=rn()*TAU,rr=min(bL,bD)*.25;COV.push(addSO(d.x+sin(a)*rr,d.z+cos(a)*rr,1.5,1.2))}
+ const cy=y0+2;try{SND.boom(d.x,cy+2,d.z,2.4)}catch(e){}shk=max(shk,min(1,64/(hyp(P.x-d.x,P.z-d.z)+14)));try{scare(d.x,d.z,34)}catch(e){}
+ const nS=POT.on?16:46,nD=POT.on?8:24,nF=POT.on?2:4;
+ for(let i=0;i<nS;i++)fxS(TX.smoke,new T.Color(.52,.49,.44),V(d.x+R()*bL*.45,cy+rn()*H*.8,d.z+R()*bD*.45),V(R()*5,1+rn()*3,R()*5),5+rn()*4,3,10+rn()*6,.85,0,.06,.4);
+ for(let i=0;i<nD;i++)fxM(DEBG,i%3?MAT.debris:MAT.chip,V(d.x+R()*bL*.4,y0+rn()*H*.7,d.z+R()*bD*.4),V(R()*9,4+rn()*8,R()*9),2.6+rn(),-12,.5+rn()*1.4);
+ for(let i=0;i<nF;i++)fxS(TX.fire,COL_FR1,V(d.x+R()*3,y0+.6,d.z+R()*3),V(0,1,0),.8,1,2.5,1,1,-2);
+ const cr=cos(d.ry),sr=sin(d.ry),inF=(x,z)=>{const dx=x-d.x,dz=z-d.z,aa=(dx*cr+dz*sr)/(bL*.5),bb=(dz*cr-dx*sr)/(bD*.5);return aa*aa+bb*bb<1};
+ for(const o of EN.concat(AL)){if(o.dead||o.t!='sol')continue;const dd=hyp(o.x-d.x,o.z-d.z);if(dd<max(bL,bD)*.7+8){try{dmg(o,inF(o.x,o.z)?999:60+rn()*90,'fall')}catch(e){}}}
+ if(!D&&!P.veh){if(inF(P.x,P.z)){try{hurt(90,d.x,d.z)}catch(e){}try{msg('Тебя завалило обломками!',2.6)}catch(e){}}else if(hyp(P.x-d.x,P.z-d.z)<70)try{msg('Дом рухнул!',2.2)}catch(e){}}}
+// 0.54.0: гараж/ракушка складывается от взрыва — плита, рваные стены, обломки и укрытие
+function garageCollapse(g){if(!g||g.dead)return;g.dead=1;
+ for(const m of g.ms){try{sc.remove(m)}catch(e){}let i=BL.indexOf(m);if(i>=0)BL.splice(i,1);i=STATIC.indexOf(m);if(i>=0)STATIC.splice(i,1)}
+ for(const o of g.sos)try{sgDel(o)}catch(e){}
+ const gL=g.L,gD=g.D,y0=g.y0-.25,b=new Bld();b.base=M4(g.x,y0,g.z,0,g.ry,0);
+ b.box(gL*.7,.22,gD*.6,MAT.conc,0,.11,0);
+ for(let s2=-gL/2;s2<gL/2-1e-3;s2+=1.8){if(rn()<.3)continue;const w=min(1.8,gL/2-s2),c=s2+w/2,hh=.35+rn()*.85;b.box(w,hh,.22,MAT.conc,c,hh/2,gD/2-.15)}
+ for(let i=0;i<4;i++){const lx=-gL/2+gL*(i+.5)/4,hh=.5+rn()*.6;b.box(.22,hh,gD*(.5+rn()*.4),MAT.conc,lx,hh/2,-gD/2+.3+rn()*.6)}
+ for(let i=0;i<9;i++)b.box(.35+rn()*.8,.22+rn()*.35,.35+rn()*.8,MAT.debris,R()*gL*.4,.15+rn()*.4,R()*gD*.3,rn()*3,rn()*3,rn()*3);
+ const ms=b.to(sc,Q>0,true);ms.forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});
+ COV.push(addSO(g.x,g.z,1.6,.9));
+ const cy=y0+1.6;try{SND.boom(g.x,cy,g.z,1.1)}catch(e){}shk=max(shk,min(.7,30/(hyp(P.x-g.x,P.z-g.z)+12)));try{scare(g.x,g.z,18)}catch(e){}
+ const nS=POT.on?8:20,nD=POT.on?5:12;
+ for(let i=0;i<nS;i++)fxS(TX.smoke,new T.Color(.55,.52,.47),V(g.x+R()*gL*.4,cy+rn()*2,g.z+R()*gD*.4),V(R()*3,1+rn()*2,R()*3),3+rn()*3,2,6+rn()*4,.8,0,.06,.4);
+ for(let i=0;i<nD;i++)fxM(DEBG,i%3?MAT.debris:MAT.chip,V(g.x+R()*gL*.4,y0+rn()*2,g.z+R()*gD*.4),V(R()*7,3+rn()*5,R()*7),2.2+rn(),-12,.4+rn()*.9);
+ for(const o of EN.concat(AL)){if(o.dead||o.t!='sol')continue;if(hyp(o.x-g.x,o.z-g.z)<max(gL,gD)*.5+4)try{dmg(o,45+rn()*60,'fall')}catch(e){}}}
+function garageBlast(q,r){for(const g of DESTG){if(g.dead)continue;if(hyp(q.x-g.x,q.z-g.z)>max(g.L,g.D)*.5+r+1)continue;
+ g.hp-=(r>=4?1:r>=2.5?.5:.2);for(let i=0;i<4;i++)fxM(DEBG,MAT.chip,V(q.x+R()*1.5,q.y+rn(),q.z+R()*1.5),V(R()*5,3+rn()*4,R()*5),2,-11,.3+rn()*.5);
+ if(g.hp<=0)garageCollapse(g)}}
+function flatBlast(q,r){try{garageBlast(q,r)}catch(e){}for(const d of DESTF){if(d.dead)continue;const dd=hyp(q.x-d.x,q.z-d.z);if(dd>max(d.L,d.D)*.5+r+1.5)continue;
+ d.hp-=(r>=5?1:r>=3?.4:.15);
+ const nB=POT.on?4:10;
+ for(let i=0;i<nB;i++)fxS(TX.smoke,new T.Color(.5,.47,.42),V(q.x+R()*3,(q.y||0)+rn()*3,q.z+R()*3),V(R()*3,1+rn()*2,R()*3),3+rn()*2,2,6,.6,0,.08,.3);
+ for(let i=0;i<(POT.on?3:6);i++)fxM(DEBG,MAT.chip,V(q.x+R()*2,q.y+rn()*2,q.z+R()*2),V(R()*7,3+rn()*5,R()*7),2,-11,.35+rn()*.6);
+ if(d.hp<=0)flatCollapse(d)}}
+function houseBlast(q,r){try{flatBlast(q,r)}catch(e){}if(!HS.length)return;const w=r>=5.5?1:r>=3?.34:.2;for(const h of HS){if(h.dead||h.v2)continue;if(hyp(q.x-h.x,q.z-h.z)>8)continue;const[lx,lz]=hLoc(h,q.x,q.z);if(abs(lx)>h.L/2+1.6||abs(lz)>h.Dp/2+1.6||q.y>h.y0+h.fy+h.hh+3)continue;
   h.hits+=w;if(h.hits>=2){collapse(h);continue}if(w>=1){for(let i=0;i<10;i++)fxS(TX.smoke,new T.Color(.45,.42,.38),V(h.x+R()*4,h.y0+h.fy+rn()*3,h.z+R()*3),V(R()*2,.8+rn(),R()*2),3+rn()*2,2.5,6,.6,0,.08,.3);if(hyp(P.x-h.x,P.z-h.z)<25)msg('Дом повреждён — ещё одно попадание, и он рухнет',2.2)}}}
 function collapse(h){h.dead=1;for(const m of h.ms){sc.remove(m);let i=BL.indexOf(m);if(i>=0)BL.splice(i,1);i=STATIC.indexOf(m);if(i>=0)STATIC.splice(i,1)}const ci=COV.indexOf(h.so);if(ci>=0)COV.splice(ci,1);
  const b=new Bld();house(h.x,h.z,h.ry,1,b);b.to(sc,Q>0,true).forEach(m=>{m.userData.o=0;m.userData.surf=m.material.userData.surf;BL.push(m);STATIC.push(m)});const so=addSO(h.x,h.z,4.2,1.8);COV.push(so);
@@ -14573,6 +14632,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.54.0','разрушение и отдача',['Многоэтажки рушатся по-настоящему: 2–3 попадания из танка или РПГ — и дом складывается в руины. По низу — рваные стены разной высоты, рухнувшие плиты, кучи обломков, в которые можно залечь как в укрытие.','Пока дом цел, он крошится: от каждого взрыва рядом летят куски бетона и плитки, тянется пыль и гарь — видно, что здание держит удар не бесконечно.','Гаражи и ракушки сносятся с одного танкового снаряда (или пары гранат): вместо коробки остаётся плита, обломки и укрытие для бойца.','Обрушение убивает тех, кто внутри, и калечит тех, кто рядом (свои тоже попадают под обломки — не стой у стены, которую расстреливаешь). Тряска экрана и гул — по расстоянию.','Отдача переработана: ствол подбрасывает вверх и уводит в сторону по паттерну, первая очередь злее последующих, на ходу сильнее, в прицеле слабее. Часть подброса пружина гасит сама, остальное доводит игрок.','Все эффекты разрушения укладываются в лимиты: в режиме «слабый телефон» пыли и обломков втрое меньше, физика камера не страдает.']]
  ['0.53.0','тянет любой телефон',['Новый режим «слабый телефон»: пост-эффект и киногрейд выключены (минус целый полноэкранный проход), тени выключены, бодикам-линза упрощена, разрешение рендера 0.6×, дальность 300 м с плотным туманом, частиц втрое меньше, 3D-меню не крутится, кадры ограничены 30 FPS.','ИИ дальних ботов считается реже (дальше 30 м — 16–20 раз в секунду вместо 60), анимация и LOD обновляются реже — на глаз незаметно, а процессор разгружен в разы.','Авто: если даже нижняя ступень качества не держит 24 FPS — режим включается сам. На самом слабом железе (4 ядра, Mali-T/старый Adreno, мало памяти) он включён с первого запуска.','Кнопка «Производительность» в настройках теперь применяется сразу, а не со следующего боя. В счётчике FPS видно «ЭКО».']],
  ['0.52.0','прицел, боком — фикс, боты',['Починен баг «боец встал боком и ходит боком»: крен от попадания прибавлялся каждый кадр и не сбрасывался — модель заваливалась набок навсегда. Теперь крен считается от нуля и сам выравнивается.','Прицел больше не кривой: в ADS полностью гасятся инерция ствола, крен от стрейфа, качание и дыхание — мушка стоит ровно по центру экрана, пули летят туда же.','Боты умнее: под обстрелом и на перезарядке уходят в укрытие, а не стоят в открытую; если цель пропала из вида на близкой дистанции — заходят в обход с фланга; сразу после попадания не выглядывают.']],
  ['0.51.0','свои воюют сами',['Синие больше не бегают за тобой строем: по умолчанию приказ «сами» — ищут противника, заходят с фланга, занимают укрытия, штурмуют и продвигаются вперёд.','Приказы (кнопка «Отряд» или клавиша O) теперь четыре: за мной · держать позицию · в атаку · сами. Приказ выполняется сразу, бойцы не ждут.','Патруль: если врагов не видно, бойцы не стоят на месте, а осматривают сектор перед тобой и выдвигаются вперёд (но не дальше 80–110 м от тебя).','Починено зависание синих на «Микрорайоне»: у бойца без своей ячейки строя (o.off) цель считалась как NaN — он замирал навсегда. Теперь есть запасная цель и защита от пустых значений.','Кто сам открыл огонь по тебе — приказ не слушает, пока не остынет.']],
