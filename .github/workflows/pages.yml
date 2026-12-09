@@ -13,6 +13,7 @@ on:
       - 'icon-192.png'
       - 'icon-512.png'
       - 'update.json'
+      - 'tools/build-yandex.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -47,6 +48,10 @@ jobs:
           fi
           mkdir -p site
           cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png update.json site/
+          # платформенная сборка для карточки Яндекс Игр: та же игра, но без внешних запросов и с SDK.
+          # Нужна как ссылка, чтобы снимать скриншоты прямо с телефона, не собирая zip вручную.
+          node tools/build-yandex.mjs --no-zip >/dev/null
+          mkdir -p site/yandex && cp dist-yandex/index.html site/yandex/index.html
           touch site/.nojekyll
           ls -la site | head
       # enablement: true — если Pages ещё не включён в настройках репозитория, workflow включит его сам

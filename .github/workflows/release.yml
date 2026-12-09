@@ -12,6 +12,10 @@ on:
       - 'moderation.json'
       # облачные аккаунты синхронизирует бот раз в 10 минут
       - 'accounts.json'
+      # платформенная сборка и её обвязка не меняют игру — релиз не пересобираем
+      - 'tools/**'
+      - 'yandex-assets/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 jobs:
