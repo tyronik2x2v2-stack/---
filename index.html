@@ -1240,7 +1240,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.50.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.51.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5930,7 +5930,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.50.0';
+const APPVER='0.51.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -7711,7 +7711,7 @@ const W=[{n:'АК-74М',mx:30,rt:.092,sp:.028,sa:.0022,bd:40,hd:110,tk:2,rl:2.3,
 WP=W[0];
 let RC=null,TRG,DEBG,CHG,CASG,HOLEG,AMMOG,ME=null,FPVG=null;const SHL=[];
 function msg(s,t){msgS=s;msgT=t}
-function spawn(m){MODE=m;AT.t=22+rn()*16;RAID.on=m==7&&(!NET.on||!!NET.L.raid)?1:0;const S=[[20,4],[7,7],[32,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]][m];const nS=(CFG.nb|0)&&m<=2?clamp(CFG.nb|0,1,80):S[0],zs=min(m==2?7:15,330/max(1,nS));if(m==8)astInit();else{const spW=34+min(112,nS*2.6);for(let i=0;i<nS;i++){const o=mkSol((rn()-.5)*spW,-30-i*zs+(rn()-.5)*12,0);o.hp*=DIF.hp;EN.push(o)}
+function spawn(m){MODE=m;AT.t=22+rn()*16;try{P.sq=m<=2?3:0;const _bb=$('bq_b');if(_bb)_bb.textContent=['за мной','стоять','атака','сами'][P.sq]}catch(e){}RAID.on=m==7&&(!NET.on||!!NET.L.raid)?1:0;const S=[[20,4],[7,7],[32,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]][m];const nS=(CFG.nb|0)&&m<=2?clamp(CFG.nb|0,1,80):S[0],zs=min(m==2?7:15,330/max(1,nS));if(m==8)astInit();else{const spW=34+min(112,nS*2.6);for(let i=0;i<nS;i++){const o=mkSol((rn()-.5)*spW,-30-i*zs+(rn()-.5)*12,0);o.hp*=DIF.hp;EN.push(o)}
  for(let i=0;i<S[1];i++)EN.push(mkTank((i%2?1:-1)*(22+rn()*46),-80-i*30,(rn()-.5)*.8,i%3==1));
  // фланговые группы: бой идёт не в узком коридоре, а по всему фронту
  const nPF=(Q>1?9:Q>0?7:5);for(let i=0;i<nPF;i++){const sx=(i%2?1:-1)*(58+rn()*86),szf=-30-rn()*190;const o=mkSol(clamp(P.x+sx,BX0+18,BX1-18),clamp(P.z+szf,BZ0+18,BZ1-18),0);o.hp*=DIF.hp;o.flank=1;EN.push(o)}
@@ -10695,7 +10695,7 @@ function callArt(){if(over||!started||(D&&D.type!='scout')||paused)return;if(MOD
  for(let i=0;i<6;i++)fxS(TX.smoke,new T.Color(.9,.08,.05),V(p.x+R(),Hf(p.x,p.z)+.5,p.z+R()),V(R()*.4,1+rn(),R()*.4),6+rn()*2,.6,4,.9,0,.05,.1)}
 function artStep(dt){if(P.artC>0)P.artC-=dt;if(!ART.on)return;ART.t-=dt;if(ART.t>0)return;if((ART.dt-=dt)>0)return;ART.dt=.45+rn()*.4;const a=rn()*TAU,r=Math.sqrt(rn())*11,p=V(ART.x+cos(a)*r,0,ART.z+sin(a)*r);p.y=Hf(p.x,p.z)+.3;
  blast(p,6.5,1.1);areaDmg(p,7.5,'art',35,1);if(P.veh&&hyp(P.veh.x-p.x,P.veh.z-p.z)<7)dmgVeh(P.veh,150);if(--ART.n<=0)ART.on=0}
-function squad(){if(!started||over)return;P.sq=(P.sq+1)%3;AL.forEach(a=>{a.hx=a.x;a.hz=a.z});msg(['Отряд: за мной!','Отряд: держать позицию','Отряд: в атаку!'][P.sq],1.8);SND.radio();{const b=$('bq'),t=['за мной','стоять','атака'][P.sq],bb=$('bq_b');if(bb){bb.textContent=t;b.title='Отряд: '+t}else b.textContent='Отряд: '+t}}
+function squad(){if(!started||over)return;P.sq=(P.sq+1)%4;AL.forEach(a=>{a.hx=a.x;a.hz=a.z;a.cv=null;a.patT=null;a.patX=null;a.patZ=null});msg(['Отряд: за мной!','Отряд: держать позицию','Отряд: в атаку!','Отряд: действуем сами'][P.sq],1.8);SND.radio();{const b=$('bq'),t=['за мной','стоять','атака','сами'][P.sq],bb=$('bq_b');if(bb){bb.textContent=t;b.title='Отряд: '+t}else b.textContent='Отряд: '+t}}
 // ---- survival ----
 function spawnWave(n){const k=min(4+n*2,22);for(let i=0;i<k;i++){const o=mkSol(R()*50,-150-rn()*25,0);o.hp*=DIF.hp;o.op=i%4==1;EN.push(o)}if(IBS.length)try{ibGarrison(EN.slice(EN.length-k),.35)}catch(e){}let tk=0;if(n%3==0)for(let i=0;i<min(3,n/3|0);i++){EN.push(mkTank(R()*40,-165-i*8,R()*.5));tk++}if(n>=2&&n%3==2){EN.push(mkTank(R()*30,-158,R()*.5,1));tk++}alive+=k+tk;msg('Волна '+n+'!',2.5);SND.radio();say('Противник атакует!',1);
  if(n>1&&n%3==1){let need=4-AL.filter(a=>!a.dead).length;for(let i=0;i<need;i++){const a=mkSol(P.x+R()*6,P.z+5+rn()*3,1);a.op=i==0;a.off=[(i-1.5)*3,2+(i%2)*3];AL.push(a)}if(need>0)msg('Волна '+n+'! Прибыло подкрепление',2.5)}cleanup()}
@@ -11213,14 +11213,34 @@ function solSteer(o,ax,az,pdt){pdt=pdt||0;if(!solInWall(o.x+ax*1.9,o.z+az*1.9,.4
    if(!solInWall(o.x+sin(a)*1.9,o.z+cos(a)*1.9,.45)){if(off<bd){bd=off;best=a}break}}
   o.strD=best==null?base+.9:best}
  return[sin(o.strD),cos(o.strD)]}
+// ================= 0.51.0: свои думают сами — бой, фланг, штурм; приказ игрока главнее =================
+function solFoeNear(o,rr){let b=null,bd=rr||190;for(const e of EN){if(e.dead)continue;const d=hyp(e.x-o.x,e.z-o.z);if(d<bd){bd=d;b=e}}return b}
+function solLeash(x,z,L){const d=hyp(x-P.x,z-P.z),l=L||95;if(d>l){const a=atan2(x-P.x,z-P.z);return[P.x+sin(a)*l,P.z+cos(a)*l]}return[x,z]}
+function allyGoal(o,th,vis){const ord=P.sq|0;
+ if(ord==0)return[P.x+(o.off?o.off[0]:0),P.z+(o.off?o.off[1]:0)];                 // «за мной»
+ if(ord==1)return[o.hx!=null?o.hx:o.x,o.hz!=null?o.hz:o.z];                        // «держать»
+ if(ord==2){const e=solFoeNear(o,200);return e?solLeash(e.x+(rn()-.5)*8,e.z+(rn()-.5)*8,130):[P.x+(o.off?o.off[0]:0),P.z+(o.off?o.off[1]:0)]}
+ if(o.cv&&vis&&th)return null;                                                      // уже воюет из укрытия — не дёргаем
+ const e=solFoeNear(o,190);
+ if(e){const dx=e.x-o.x,dz=e.z-o.z,d=hyp(dx,dz)||1;
+  if(d>26){const a=atan2(dx,dz)+(o.flkS||(o.flkS=rn()<.5?-1:1))*.55,st=min(d-16,34);  // заходим с фланга
+   return solLeash(o.x+sin(a)*st,o.z+cos(a)*st,110)}
+  return solLeash(e.x+(rn()-.5)*6,e.z+(rn()-.5)*6,110)}
+ if(o.lkT&&tG-o.lkT<25)return solLeash(o.lkx+(rn()-.5)*6,o.lkz+(rn()-.5)*6,95);     // где видели врага
+ if(o.patT==null||tG>o.patT||hyp(o.x-(o.patX==null?1e9:o.patX),o.z-(o.patZ==null?1e9:o.patZ))<4){
+  o.patT=tG+7+rn()*6;const ang=(P.yaw||0)+(rn()-.5)*2.2,r=14+rn()*24;                 // патруль перед игроком
+  o.patX=P.x-sin(ang)*r;o.patZ=P.z-cos(ang)*r;return solLeash(o.patX,o.patZ,80)}
+ return[o.patX,o.patZ]}
 function upSol(o,dt){if(o.net)return;if(RAID.on&&!RAID.prepDone&&!o.dead){o.spd=0;o.aimP=0;pose(o,dt);return}if(o.mzT>0){o.mzT-=dt;o.mz.visible=o.mzT>0}if(o.dead){leaveCover(o);if(o.dT<2.6||(o.rg&&!o.rg.sl))death(o,dt);return}if(o.down){raidDownBot(o,dt);return}if(o.wd){woundBot(o,dt);return}if(o.dummy){o.yaw=0;o.spd=0;o.aimP=0;pose(o,dt);return}
  const px=o.x,pz=o.z;o.fl=max(0,o.fl-dt);o.sup=max(0,(o.sup||0)-dt);o.aiT=(o.aiT||0)-dt;o.st=o.st||'idle';solPre(o,dt);
  if(o.nv&&ibAI(o,dt)){solSep(o,dt*.35);collide(o,.4);ibFy(o);o.spd=damp(o.spd,hyp(o.x-px,o.z-pz)/max(dt,1e-3),8,dt);pose(o,dt);return}
  if(!react(o,dt,thr(o,o.ally))){const tg=o.hostile?tgt(o,95):(o.ally?nearE(o,95):tgt(o,95)),th=tg?tg[0]:null,d=tg?tg[1]:1e9,vis=tg?tg[2]:0,scared=o.hp<(o.ally?80:55);let gx=null,gz=null;solSee(o,th,vis,dt);
   if(th&&vis&&o.ally&&tG-(VO.c||-99)>25){VO.c=tG;say(pick(['Контакт! Противник впереди!','Вижу противника!','Огонь по противнику!']))}if(th&&!o.ally)smartDodge(o,th,d,vis,dt);if(MODE==8&&(!o.ally||P.sq==2)){const cg=astGoal(o);gx=cg.x+R()*2;gz=cg.z+R()*2;leaveCover(o);o.pro=0}else if(th){if(o.aiT<=0||!o.cv){o.aiT=3.5+rn()*4.5;const mode=scared?1:(o.ally&&P.sq==2)||(!o.ally&&d>80&&rn()<.35)?2:(!o.ally&&d<95&&rn()<flankP(o,th))?3:0,nc=pickCover(o,th,mode);leaveCover(o);o.cv=nc;if(nc)nc.c.occ=(nc.c.occ||0)+1;o.pro=!nc;o.flk=mode==3&&!!nc;if(o.flk)shout(o,['Обхожу слева!','Захожу с фланга!','Прикрой, обхожу!'])}
    if(o.cv){gx=o.cv.x;gz=o.cv.z}
-   if(o.ally&&!o.hostile&&MODE!=6&&!NET.on){const ax=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0],az=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq!=2&&(gx==null||hyp(gx-ax,gz-az)>(P.sq==1?12:28))){gx=ax;gz=az;leaveCover(o);o.pro=0}}}
-  else{leaveCover(o);o.pro=0;o.peek=0;if(solInv(o)){gx=o.lkx;gz=o.lkz}else if(MODE==7&&!o.ally&&!NET.on&&!RAID.on){const g=brGoal(o);gx=g[0];gz=g[1]}else if(MODE==8&&(!o.ally||P.sq==2)){const cg=astGoal(o);if(cg){gx=cg.x+R()*2;gz=cg.z+R()*2}}else if(MODE==6&&!(o.ally&&P.sq==1)){const cg=capGoal(o);if(cg){gx=cg.x+R()*6;gz=cg.z+R()*6}}else if(o.ally&&!o.hostile){gx=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0];gz=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq==2){const n=nearE(o,220,0,1);if(n){gx=n[0].x;gz=n[0].z}}}else{const sp=MODE==6?null:spotT(o,150,paList(),0);if(MODE==3||sp){const t=sp?sp[0]:P;o.ig=o.ig||[R()*14,R()*14];gx=t.x+o.ig[0];gz=t.z+o.ig[1]}else{o.w+=dt;o.yaw+=sin(o.w)*dt*.3}}}
+   if(o.ally&&!o.hostile&&MODE!=6&&!NET.on){const g=allyGoal(o,th,vis);
+    if(g&&(gx==null||hyp(g[0]-gx,g[1]-gz)>(P.sq==1?10:26))){gx=g[0];gz=g[1];if(P.sq!=2){leaveCover(o);o.pro=0;o.peek=0}}}}
+  else{leaveCover(o);o.pro=0;o.peek=0;if(solInv(o)){gx=o.lkx;gz=o.lkz}else if(MODE==7&&!o.ally&&!NET.on&&!RAID.on){const g=brGoal(o);gx=g[0];gz=g[1]}else if(MODE==8&&(!o.ally||P.sq==2)){const cg=astGoal(o);if(cg){gx=cg.x+R()*2;gz=cg.z+R()*2}}else if(MODE==6&&!(o.ally&&P.sq==1)){const cg=capGoal(o);if(cg){gx=cg.x+R()*6;gz=cg.z+R()*6}}else if(o.ally&&!o.hostile){const g=allyGoal(o,null,0);if(g){gx=g[0];gz=g[1]}else{gx=P.x+(o.off?o.off[0]:0);gz=P.z+(o.off?o.off[1]:0)}
+   if(P.sq==2){const n=nearE(o,220,0,1);if(n){gx=n[0].x;gz=n[0].z}}}else{const sp=MODE==6?null:spotT(o,150,paList(),0);if(MODE==3||sp){const t=sp?sp[0]:P;o.ig=o.ig||[R()*14,R()*14];gx=t.x+o.ig[0];gz=t.z+o.ig[1]}else{o.w+=dt;o.yaw+=sin(o.w)*dt*.3}}}
   if(RAID.on&&!th){const g=raidBotGoal(o,dt);gx=g?g[0]:null;gz=g?g[1]:null}
   if(IBS.length&&!o.nv){if(th&&!vis&&!o.ally&&MODE!=8&&ibAt(th.x,th.z,.2)){gx=th.x;gz=th.z}else if(o.ally&&!o.hostile&&P.sq!=2&&ibAt(P.x,P.z,.2)&&(gx==null||hyp(gx-P.x,gz-P.z)<30)){gx=P.x;gz=P.z}const _r=ibRoute(o,gx??o.x,gz??o.z);o._ibr=0;if(_r&&gx!=null){gx=_r[0];gz=_r[1];o._ibr=1}}
   let moving=0;if(gx!=null){const dx=gx-o.x,dz=gz-o.z,dd=hyp(dx,dz);if(dd>(th||o._ibr?.7:3.5)){const sp=(th?(scared?4.8:4.2):(o.ally||o.run?4.2:2.2))*(o.limp?.5:1);const wy=solSteer(o,dx/dd,dz/dd,dt);o.x+=wy[0]*sp*dt;o.z+=wy[1]*sp*dt;o.yaw=atan2(wy[0],wy[1]);moving=1}}
@@ -14527,6 +14547,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.51.0','свои воюют сами',['Синие больше не бегают за тобой строем: по умолчанию приказ «сами» — ищут противника, заходят с фланга, занимают укрытия, штурмуют и продвигаются вперёд.','Приказы (кнопка «Отряд» или клавиша O) теперь четыре: за мной · держать позицию · в атаку · сами. Приказ выполняется сразу, бойцы не ждут.','Патруль: если врагов не видно, бойцы не стоят на месте, а осматривают сектор перед тобой и выдвигаются вперёд (но не дальше 80–110 м от тебя).','Починено зависание синих на «Микрорайоне»: у бойца без своей ячейки строя (o.off) цель считалась как NaN — он замирал навсегда. Теперь есть запасная цель и защита от пустых значений.','Кто сам открыл огонь по тебе — приказ не слушает, пока не остынет.']],
  ['0.50.0','свои дают сдачи',['Попал по своему — он орёт и предупреждает: «Ты чё, свои?!». Копится 28 очков урона — и боец разворачивается и стреляет в ответ, как враг (точность обычная, не «для вида»).','За убийство своего бойца мстят соседи в радиусе 22 м — открывают огонь по тебе. Убил того, кто сам начал — это уже не штраф «убит свой боец».','Разозлённый перестаёт ходить за тобой строем и выбирает тебя целью, пока не остынет (25–40 секунд без новых попаданий).','В ленте и сообщением видно: «Свой боец открыл огонь по тебе», а когда остынет — «Свой остыл».']],
  ['0.49.0','Микрорайон — боты',['Боты больше не застревают в стенах девятиэтажек: если путь перекрыт домом или гаражом, бот обходит его по свободной стороне, а не упирается лбом в панель.','Кто заспавнился внутри дома или гаража — сразу выставляется на ближайшую свободную точку (раньше такой бот дёргался в стене всю игру).','Если бот всё же застрял (зажали в углу, отбросило взрывом) — он выбирается из геометрии и заново решает, куда идти.','Замечает такое через секунду-полторы, а не «никогда».']],
  ['0.48.0','шахед — мощнее',['Взрыв Шахеда стал заметно больше по радиусу: свои — 21 м вместо 14 м, вражеские — 12 м вместо 9.5 м, урон и подрыв техники/пехоты считаются по новой дистанции.','Звук взрыва Шахеда громче и тяжелее: отдельный слой низа, длинный гул и «хлопок» сверху — слышно на всей карте, вблизи закладывает уши.','Сбитый в воздухе Шахед тоже детонирует сильнее.']],
