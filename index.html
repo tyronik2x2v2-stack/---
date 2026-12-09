@@ -1240,7 +1240,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.48.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.49.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5930,7 +5930,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.48.0';
+const APPVER='0.49.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -6919,7 +6919,7 @@ function mkSol(x,z,ally){const fk=SOLFK||((ally?(CFG.team|0):1-(CFG.team|0))?'ru
  else{const add=(par,list,hd)=>list.forEach(p=>{const m=new T.Mesh(p.geo,p.mat);m.castShadow=Q>0;m.userData.o=o;if(hd)m.userData.head=1;par.add(m);BL.push(m);ms.push(m)});
  add(hips,tpl.hips);add(spine,tpl.spine);add(head,tpl.head,1);add(arms,tpl.arms);add(thL,tpl.th);add(thR,tpl.th);add(bn.shL,tpl.sh);add(bn.shR,tpl.sh)}
  const mz=spr(TX.flash,new T.Color(3,2.2,1.2),.55);mz.position.set(-.1,-.05,.95);mz.visible=false;arms.add(mz);if(glb&&glb.gun){mz.position.set(MOC_GUN.mz[0],MOC_GUN.mz[1],MOC_GUN.mz[2]+.05);glb.gun.add(mz)}
- g.rotation.order='YXZ';g.position.set(x,Hf(x,z),z);sc.add(g);Object.assign(o,bn,{g,ms,_hl:1,mz,mzT:0,ph:rn()*6,spd:0,hp:ally?150:100,x,z,cd:1+rn()*2,dead:0,w:rn()*6,ally:ally?1:0,yaw:0,aimP:0,fl:0,dT:0,fa:0,fv:0,fd:1,jy:0,vy:0,rc:0});return o}
+ g.rotation.order='YXZ';g.position.set(x,Hf(x,z),z);sc.add(g);Object.assign(o,bn,{g,ms,_hl:1,mz,mzT:0,ph:rn()*6,spd:0,hp:ally?150:100,x,z,cd:1+rn()*2,dead:0,w:rn()*6,ally:ally?1:0,yaw:0,aimP:0,fl:0,dT:0,fa:0,fv:0,fd:1,jy:0,vy:0,rc:0});try{if(o.fy==null)solUnstick(o,10)}catch(e){}return o}
 // 0.22.23: мёртвые и дальние (LOD) бойцы переключаются на слой 1 — камера и тени их рисуют, а RC.intersectObjects(BL) пропускает за 1 битовую проверку
 function solHitLayer(o,on){const v=on?1:0;if(!o||!o.ms||o._hl===v)return;o._hl=v;const l=v?0:1;for(let i=0;i<o.ms.length;i++)o.ms[i].layers.set(l)}
 function tankTpl(){const pm=MAT.paint,Rt={};let b=new Bld();
@@ -11186,6 +11186,23 @@ function solLook(o,th,moving){let h=0;if(th&&moving)h=clamp(angW(atan2(th.x-o.x,
 // не толпятся в одной точке
 function solSep(o,dt){if(!(dt>0))dt=0;if((o.sepT=(o.sepT||0)-dt)<=0){o.sepT=.3;let sx=0,sz=0;for(const q of(o.ally?AL:EN)){if(q===o||q.dead||q.t!='sol')continue;if((o.fy!=null||q.fy!=null)&&abs(uH(o)-uH(q))>1.5)continue;const dx=o.x-q.x,dz=o.z-q.z,dd=dx*dx+dz*dz;if(dd<4.8&&dd>1e-4){const k=(2.2-Math.sqrt(dd))/2.2;sx+=dx*k;sz+=dz*k}}o.sepx=sx;o.sepz=sz}
  if(o.sepx||o.sepz){o.x+=clamp(o.sepx,-2,2)*dt*1.4;o.z+=clamp(o.sepz,-2,2)*dt*1.4}}
+// ================= 0.49.0: боты не застревают в стенах (Микрорайон и любые крупные дома) =================
+// точка перекрыта геометрией на уровне тела бота (те же круги, что и столкновения)
+function solInWall(x,z,pad){try{const gy=Hf(x,z),p=pad||0,a=SGR.get(floor(x/SGC)*1000+floor(z/SGC));
+ if(a)for(const s of a){if(s.hs||s.h<1.3)continue;if(hyp(x-s.x,z-s.z)<s.r+p)return true}
+ return hHit(x,gy+1.0,z)}catch(e){return false}}
+// застрял внутри дома — ищем ближайшую свободную точку по расходящимся кольцам
+function solUnstick(o,lim){lim=lim||7;if(!solInWall(o.x,o.z,.18))return 0;
+ for(let r=1;r<=lim;r+=1)for(let k=0;k<14;k++){const a=k/14*TAU,x=o.x+sin(a)*r,z=o.z+cos(a)*r;
+  if(!solInWall(x,z,.18)){o.x=x;o.z=z;if(o.g)o.g.position.set(x,o.fy!=null?o.fy:Hf(x,z),z);return 1}}
+ return 0}
+// шаг с обходом стены: прямо, если свободно; иначе веером ищем сторону, где проход
+function solSteer(o,ax,az,pdt){pdt=pdt||0;if(!solInWall(o.x+ax*1.9,o.z+az*1.9,.45)){o.strD=null;o.strT=0;return[ax,az]}
+ if((o.strT=(o.strT||0)-pdt)<=0||o.strD==null){o.strT=.22;const base=atan2(ax,az);let best=null,bd=9;
+  for(const off of[.5,1.0,1.6,2.2,2.9])for(const sd of[1,-1]){const a=base+sd*off;
+   if(!solInWall(o.x+sin(a)*1.9,o.z+cos(a)*1.9,.45)){if(off<bd){bd=off;best=a}break}}
+  o.strD=best==null?base+.9:best}
+ return[sin(o.strD),cos(o.strD)]}
 function upSol(o,dt){if(o.net)return;if(RAID.on&&!RAID.prepDone&&!o.dead){o.spd=0;o.aimP=0;pose(o,dt);return}if(o.mzT>0){o.mzT-=dt;o.mz.visible=o.mzT>0}if(o.dead){leaveCover(o);if(o.dT<2.6||(o.rg&&!o.rg.sl))death(o,dt);return}if(o.down){raidDownBot(o,dt);return}if(o.wd){woundBot(o,dt);return}if(o.dummy){o.yaw=0;o.spd=0;o.aimP=0;pose(o,dt);return}
  const px=o.x,pz=o.z;o.fl=max(0,o.fl-dt);o.sup=max(0,(o.sup||0)-dt);o.aiT=(o.aiT||0)-dt;o.st=o.st||'idle';solPre(o,dt);
  if(o.nv&&ibAI(o,dt)){solSep(o,dt*.35);collide(o,.4);ibFy(o);o.spd=damp(o.spd,hyp(o.x-px,o.z-pz)/max(dt,1e-3),8,dt);pose(o,dt);return}
@@ -11196,7 +11213,7 @@ function upSol(o,dt){if(o.net)return;if(RAID.on&&!RAID.prepDone&&!o.dead){o.spd=
   else{leaveCover(o);o.pro=0;o.peek=0;if(solInv(o)){gx=o.lkx;gz=o.lkz}else if(MODE==7&&!o.ally&&!NET.on&&!RAID.on){const g=brGoal(o);gx=g[0];gz=g[1]}else if(MODE==8&&(!o.ally||P.sq==2)){const cg=astGoal(o);if(cg){gx=cg.x+R()*2;gz=cg.z+R()*2}}else if(MODE==6&&!(o.ally&&P.sq==1)){const cg=capGoal(o);if(cg){gx=cg.x+R()*6;gz=cg.z+R()*6}}else if(o.ally){gx=P.sq==1&&o.hx!=null?o.hx:P.x+o.off[0];gz=P.sq==1&&o.hz!=null?o.hz:P.z+o.off[1];if(P.sq==2){const n=nearE(o,220,0,1);if(n){gx=n[0].x;gz=n[0].z}}}else{const sp=MODE==6?null:spotT(o,150,paList(),0);if(MODE==3||sp){const t=sp?sp[0]:P;o.ig=o.ig||[R()*14,R()*14];gx=t.x+o.ig[0];gz=t.z+o.ig[1]}else{o.w+=dt;o.yaw+=sin(o.w)*dt*.3}}}
   if(RAID.on&&!th){const g=raidBotGoal(o,dt);gx=g?g[0]:null;gz=g?g[1]:null}
   if(IBS.length&&!o.nv){if(th&&!vis&&!o.ally&&MODE!=8&&ibAt(th.x,th.z,.2)){gx=th.x;gz=th.z}else if(o.ally&&P.sq!=2&&ibAt(P.x,P.z,.2)&&(gx==null||hyp(gx-P.x,gz-P.z)<30)){gx=P.x;gz=P.z}const _r=ibRoute(o,gx??o.x,gz??o.z);o._ibr=0;if(_r&&gx!=null){gx=_r[0];gz=_r[1];o._ibr=1}}
-  let moving=0;if(gx!=null){const dx=gx-o.x,dz=gz-o.z,dd=hyp(dx,dz);if(dd>(th||o._ibr?.7:3.5)){const sp=(th?(scared?4.8:4.2):(o.ally||o.run?4.2:2.2))*(o.limp?.5:1);o.x+=dx/dd*sp*dt;o.z+=dz/dd*sp*dt;o.yaw=atan2(dx,dz);moving=1}}
+  let moving=0;if(gx!=null){const dx=gx-o.x,dz=gz-o.z,dd=hyp(dx,dz);if(dd>(th||o._ibr?.7:3.5)){const sp=(th?(scared?4.8:4.2):(o.ally||o.run?4.2:2.2))*(o.limp?.5:1);const wy=solSteer(o,dx/dd,dz/dd,dt);o.x+=wy[0]*sp*dt;o.z+=wy[1]*sp*dt;o.yaw=atan2(wy[0],wy[1]);moving=1}}
   o.st=moving?'move':th?'cover':'idle';o.aimP=0;solLook(o,th,moving);
   if(th&&!moving){o.yaw=atan2(th.x-o.x,th.z-o.z);o.aimP=atan2((th===P?P.py+1.4:uH(th)+1.3)-(uH(o)+1.4),d);
    if((o.pk=(o.pk||0)-dt)<=0){if(o.peek){o.peek=0;o.pk=(scared?4.5:2.2)+rn()*3}else{o.peek=1;o.pk=1.3+rn()*1.8}}if(o.sup>0||o.rl>0)o.peek=0;solStrafe(o,th,d,vis,dt);
@@ -11204,7 +11221,12 @@ function upSol(o,dt){if(o.net)return;if(RAID.on&&!RAID.prepDone&&!o.dead){o.spd=
   else if(th&&vis&&moving&&d<40&&solCanFire(o)&&(o.cd-=dt)<0&&rn()<.3){o.cd=1+rn();esh(o,th,d,o.ally?25:7)}
   aiX(o,th,d,vis,dt,moving);
   if(o.op){const hid=o.st=='cover'&&!o.peek;o.dc=(o.dc==null?(o.ally?10:5+rn()*6):o.dc)-dt*(hid?1.4:1);if(o.dc<0){let dc0=0,dc1=0;for(let i=0;i<DR.length;i++)DR[i].side?dc1++:dc0++;if(o.ally){const n=spotT(o,170,EN,1);if(n&&dc1<2){launchDr(o,n[0],1);o.dc=28+rn()*10}else o.dc=4}else{const rr=spotT(o,170,paList(),0);if(rr&&dc0<3){launchDr(o,rr[0],0,rn()<.4?'bomb':'fpv');o.dc=18+rn()*14}else o.dc=3}}}}
- solSep(o,dt);collide(o,.4);if(IBS.length)ibFy(o);o.spd=damp(o.spd,hyp(o.x-px,o.z-pz)/max(dt,1e-3),8,dt);pose(o,dt)}
+ solSep(o,dt);collide(o,.4);
+ // 0.49.0: шёл, но не сдвинулся — значит упирается в стену: вытаскиваем и заново выбираем, куда идти
+ const _bkmv=hyp(o.x-px,o.z-pz),_bkwant=o.st=='move';
+ if(_bkwant&&_bkmv<dt*1.1)o.blkT=(o.blkT||0)+dt;else o.blkT=max(0,(o.blkT||0)-dt*2.5);
+ if(o.blkT>(o.ally?1.8:1.3)){o.blkT=0;if(!solUnstick(o,6)){o.aiT=0;o.cv=null;o.strD=null;o.strT=0}}
+ if(IBS.length)ibFy(o);o.spd=damp(o.spd,hyp(o.x-px,o.z-pz)/max(dt,1e-3),8,dt);pose(o,dt)}
 
 // ================= MENU, SETTINGS, LAYOUT EDITOR =================
 function rowSel(id,key){const el=$(id);[...el.children].forEach(b=>b.classList.toggle('on',+b.dataset.i===CFG[key]));el.onclick=e=>{const b=e.target.closest('button');if(!b)return;CFG[key]=+b.dataset.i;[...el.children].forEach(x=>x.classList.toggle('on',x===b));saveCfg()}}
@@ -14495,6 +14517,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.49.0','Микрорайон — боты',['Боты больше не застревают в стенах девятиэтажек: если путь перекрыт домом или гаражом, бот обходит его по свободной стороне, а не упирается лбом в панель.','Кто заспавнился внутри дома или гаража — сразу выставляется на ближайшую свободную точку (раньше такой бот дёргался в стене всю игру).','Если бот всё же застрял (зажали в углу, отбросило взрывом) — он выбирается из геометрии и заново решает, куда идти.','Замечает такое через секунду-полторы, а не «никогда».']],
  ['0.48.0','шахед — мощнее',['Взрыв Шахеда стал заметно больше по радиусу: свои — 21 м вместо 14 м, вражеские — 12 м вместо 9.5 м, урон и подрыв техники/пехоты считаются по новой дистанции.','Звук взрыва Шахеда громче и тяжелее: отдельный слой низа, длинный гул и «хлопок» сверху — слышно на всей карте, вблизи закладывает уши.','Сбитый в воздухе Шахед тоже детонирует сильнее.']],
  ['0.40.0','новые карты, объектив, анимации, смерть и огонь как в Bodycam',['Все 10 карт сделаны заново: «Развилка», «Автобаза», «Балка», «Дачи зимой», «Микрорайон», «Депо», «Гаражи», «Окраина», «Разбитый квартал», «Стройка».','Скачанные фотореалистичные модели Poly Haven (CC0): бетонные блоки, машины под тентом, бочки и печки-бочки, шины, коробки, электрощиты, диваны, пластиковые стулья, столы, валуны, сухие стволы. 15 моделей упрощены для телефонов и рисуются инстансами — на FPS почти не влияют.','Новые постройки: ряды гаражей с открытыми и закрытыми боксами, бетонные каркасы-недострои с колоннами для ближнего боя.','Блокпосты из бетонных блоков на дорогах, дворы с машинами и хламом. Блоки, машины и щиты держат пули и закрывают от ботов.','Кампания, обучение, «Штурм подъезда» и сетевые бои идут на новых картах, Рейд не менялся.','Объектив бодикама переделан: честная широкоугольная (стереографическая) проекция без чёрного корпуса и оранжевого кольца, углы кадра заполнены, лица в центре не тянутся.','Оружие тяжёлое: тянется за поворотом камеры на пружинах и проскакивает, кренится при беге боком; немного живёт даже в прицеле.','Перезарядка для всех стволов: разворот к себе, рывок при выбросе магазина, шлепок при досылании, на пустом — разворот и рывок затвора; у ПКП и M249 — крышка короба. Новый осмотр оружия.','Смерть как в Bodycam: у врагов подламываются колени, тело валится с ускорением, отскакивает и вздрагивает от удара о землю, слышно глухой удар; в голову — обмякает сразу, от взрыва отбрасывает. Игрок падает вместе с камерой на груди, кадр заваливается набок и гаснет.','Выстрел видно: крупнее и разнообразнее пламя, искры из ствола, дым из дула, вспышка освещает стены и землю, отдача сильнее. У врагов — вспышка, дымок и подсветка на каждый выстрел.']],
  ['0.39.0','объектив бодикама, настоящие звуки оружия, музыка, лобби рейда, оптимизация',['Камера как на записи с бодикама: «рыбий глаз», тёмный корпус объектива по краям, оранжевый засвет и радужные края, пересвеченное небо, шире угол. Работает и в режиме производительности — раньше на телефонах его не было.','Звуки оружия — настоящие записи (The Free Firearm Sound Library, CC0): у каждого ствола свой выстрел (АК, СКС, Мосин для СВД и ПКП, Mossberg для «Сайги», M45 для «Витязя», AR-15 для M249), перезарядка (магазин, затвор), щелчок пустого магазина, далёкая стрельба врагов.','Фоновая музыка в меню и лобби (HoliznaCC0 «Tension In The Air», CC0); в поиске рейда она напряжённее. Громкость — «Музыка в меню и лобби» в настройках звука.','Лобби рейда: брифинг карты, твоя экипировка, проверка готовности с подсказками, честный таймер старта, звуки входа бойцов, отсчёт и «матч найден».','Модели чётче: анизотропная фильтрация, резкость запечена в текстуры (оружие от первого лица — ×2), без лишней обработки при загрузке.','Оптимизация: лес и кусты за спиной больше не рисуются (−25% треугольников), карта теней — через кадр, проверка чёрного экрана не тормозит раз в 2 секунды.']],
