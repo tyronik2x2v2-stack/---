@@ -1,6 +1,6 @@
 /* Мини-Фронт — офлайн-кэш для iPhone (и любого браузера).
    0.22.14: версия сети кешируется целиком, обновление подтягивается при следующем запуске. */
-const CACHE = 'minifront-v111';
+const CACHE = 'minifront-v112';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './update.json'];
 
 self.addEventListener('install', e => {
