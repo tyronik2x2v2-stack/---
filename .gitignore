@@ -6,3 +6,6 @@ android/local.properties
 models-work/
 minifront-dev*.html
 cheats/
+
+# платформенные сборки (генерируются tools/build-yandex.mjs)
+dist-yandex/
