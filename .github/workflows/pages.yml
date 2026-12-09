@@ -50,8 +50,11 @@ jobs:
           cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png update.json site/
           # платформенная сборка для карточки Яндекс Игр: та же игра, но без внешних запросов и с SDK.
           # Нужна как ссылка, чтобы снимать скриншоты прямо с телефона, не собирая zip вручную.
-          node tools/build-yandex.mjs --no-zip >/dev/null
-          mkdir -p site/yandex && cp dist-yandex/index.html site/yandex/index.html
+          # архив для Консоли разработчика тоже публикуем: его удобно скачать с телефона
+          node tools/build-yandex.mjs >/dev/null
+          mkdir -p site/yandex
+          cp dist-yandex/index.html site/yandex/index.html
+          cp dist-yandex/minifront-yandex.zip site/yandex/minifront-yandex.zip
           touch site/.nojekyll
           ls -la site | head
       # enablement: true — если Pages ещё не включён в настройках репозитория, workflow включит его сам
