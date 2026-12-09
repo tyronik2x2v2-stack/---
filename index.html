@@ -1240,7 +1240,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.51.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.52.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5930,7 +5930,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.51.0';
+const APPVER='0.52.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -8556,13 +8556,14 @@ function stepWeapon(dt){invTick(dt);if(P.mchk>0){const b4=P.mchk;P.mchk-=dt;if(b
  {const _i2=1-a*.72;wSpr(GA,'iwx',clamp(-_yw*.032,-.1,.1)*_i2,105,11,_dt);wSpr(GA,'iwy',clamp(_pt*.03,-.07,.07)*_i2,105,11,_dt);wSpr(GA,'irz',clamp(_yw*.06,-.42,.42)*_i2,80,8.5,_dt);wSpr(GA,'iry',clamp(_yw*.036,-.24,.24)*_i2,90,9.5,_dt);
   const _lat=(P.vx||0)*cos(P.yaw)-(P.vz||0)*sin(P.yaw),_fw=-(P.vx||0)*sin(P.yaw)-(P.vz||0)*cos(P.yaw);wSpr(GA,'mvx',clamp(-_lat*.006,-.03,.03)*_i2,70,9,_dt);wSpr(GA,'mvz',clamp(_fw*.004,-.02,.02)*_i2,70,9,_dt)}
  const _vs=clamp((P.vy||0)/9,-1,1);GA.vyS=damp(GA.vyS,_vs*.022*_in,9,_dt);
- px+=GA.iwx+(GA.mvx||0);py+=GA.iwy+GA.vyS;pz+=(GA.mvz||0);rz+=GA.irz-(GA.mvx||0)*3.2;ry+=GA.iry;rx+=GA.iwy*.9+GA.vyS*.8-(GA.mvz||0)*1.5;
+ const aS=1-a;   // 0.52.0: в прицеле ствол стоит ровно — инерция и крен гасятся полностью
+ px+=(GA.iwx+(GA.mvx||0))*aS;py+=(GA.iwy+GA.vyS)*aS;pz+=(GA.mvz||0)*aS;rz+=(GA.irz-(GA.mvx||0)*3.2)*aS;ry+=GA.iry*aS;rx+=(GA.iwy*.9+GA.vyS*.8-(GA.mvz||0)*1.5)*aS;
  const br=sin(GA.brP),na=1-a*.75;py+=br*.005*(1+P.ex*3)*na;rx+=br*.009*(1+P.ex*3)*na;ry+=sin(GA.brP*.5)*.007*(1+P.ex*2)*na;px+=sin(GA.brP*.7)*.004*(1+P.ex*3)*na;
  if(P.cont>0){const ct2=min(1,P.cont*.7);rx+=sin(GA.brP*3.1+1.2)*.018*ct2;ry+=sin(GA.brP*2.3+.6)*.021*ct2;rz+=sin(GA.brP*4.1+.3)*.012*ct2;px+=sin(GA.brP*3.7)*.009*ct2}
- const la=1-a*.9;px+=GA.lx*.9*la;py+=GA.ly*.75*la;ry+=-GA.lx*1.1*la;rx+=GA.ly*la;rz+=-GA.lx*.6;
+ const la=1-a*.9;px+=GA.lx*.9*la;py+=GA.ly*.75*la;ry+=-GA.lx*1.1*la;rx+=GA.ly*la;rz+=-GA.lx*.6*aS;
  // 0.22.7: качание ствола усилено — точка прицела должна «жить» на экране, как в Bodycam
- if(CFG.bc){const dyBc=BC.on?clamp(angW(P.yaw-BC.y),-.16,.16):0,dpBc=BC.on?clamp(P.pit-BC.p,-.12,.12):0;px+=GA.lx*.45*la;py+=GA.ly*.35*la;ry+=-GA.lx*.9*la+BC.ry*.65*la+dyBc*.55*(1-a);rx+=dpBc*.5*(1-a);rz+=-GA.lx*.5+BC.ry*.45;py-=.014*(1-a);px-=.012*(1-a);rz+=sin(GA.bob)*.03*min(1,P.move)*(1-a)}
- rz-=GA.st*.055*la;px+=GA.st*.008*la;py+=GA.ld*.055;rx+=GA.ld*.14;ry+=GA.hk*.5;rz+=GA.hk*.9;px+=GA.hk*.012;rz+=sin(a*PI)*.028;py-=(P.crT||0)*.012*(1-a);
+ if(CFG.bc){const dyBc=BC.on?clamp(angW(P.yaw-BC.y),-.16,.16):0,dpBc=BC.on?clamp(P.pit-BC.p,-.12,.12):0;px+=GA.lx*.45*la;py+=GA.ly*.35*la;ry+=-GA.lx*.9*la+BC.ry*.65*la+dyBc*.55*(1-a);rx+=dpBc*.5*(1-a);rz+=(-GA.lx*.5+BC.ry*.45)*la;py-=.014*(1-a);px-=.012*(1-a);rz+=sin(GA.bob)*.03*min(1,P.move)*(1-a)}
+ rz-=GA.st*.055*aS;px+=GA.st*.008*aS;py+=GA.ld*.055*aS;rx+=GA.ld*.14*aS;ry+=GA.hk*.5*aS;rz+=GA.hk*.9*aS;px+=GA.hk*.012*aS;rz+=sin(a*PI)*.028;py-=(P.crT||0)*.012*(1-a);
  const sp8=P.spT*min(1,P.move);px+=sin(GA.bob)*.02*sp8;py+=sin(GA.bob*2)*.012*sp8;rz+=sin(GA.bob)*.06*sp8;ry+=cos(GA.bob)*.04*sp8;
  px=lerp(px,.07,P.spT);py=lerp(py,-.19,P.spT);pz=lerp(pz,-.27,P.spT);{const wp=LW.on?sin(min(1,LW.t/.95)*PI):0;py-=wp*.07;rx-=wp*.12;px+=wp*.03;}{const ln=P.ln||0;rz+=ln*.1;px+=ln*.015;const mc=P.mchk>0?sin(clamp(1-P.mchk/1.3,0,1)*PI):0;rz+=mc*.85;rx-=mc*.2;py+=mc*.03;px-=mc*.05;ry+=mc*.25}{const ob=P.obs||0;pz+=ob*.15;py-=ob*.02;rx+=ob*.85;rz+=ob*.25;px+=ob*.02}ry+=.8*P.spT;rx+=-.3*P.spT;rz+=.3*P.spT+P.crT*.03*(1-a);
  let rp=0,mr=0,bz=0;const hand=V4.copy(gd.hR),mo=V5.set(0,0,0);
@@ -9443,7 +9444,7 @@ function ibAI(o,dt){const nv=o.nv,h=nv.h,N=h.nav.N;if(nv.at<0||nv.at>=N.length){
  nv.pt+=dt;if(nv.pt>1.4){nv.pt=0;if(moving&&hyp(o.x-nv.px,o.z-nv.pz)<.5){const q=ibNear(h,o.x,o.z,uH(o),1);if(q>=0){nv.st=(nv.st||0)+1;const e=N[q].e;nv.at=(q===nv.at||nv.st>2)&&e.length?e[floor(rn()*e.length)][0]:q}}else nv.st=0;nv.px=o.x;nv.pz=o.z}
  o.st=moving?'move':th?'cover':'idle';o.aimP=0;solLook(o,th,moving);
  if(th&&!moving){o.yaw=atan2(th.x-o.x,th.z-o.z);o.aimP=atan2(eyeY(th)-.2-(uH(o)+1.4),d);
-  if((o.pk=(o.pk||0)-dt)<=0){if(o.peek){o.peek=0;o.pk=1.2+rn()*2.2}else{o.peek=1;o.pk=1.4+rn()*1.8}}if(o.sup>0||o.rl>0)o.peek=0;
+  if((o.pk=(o.pk||0)-dt)<=0){if(o.peek){o.peek=0;o.pk=1.2+rn()*2.2}else{o.peek=1;o.pk=1.4+rn()*1.8}}if(o.sup>0||o.rl>0||o.hitR>0)o.peek=0;
   if((o.peek||d<14)&&vis&&d<90&&solCanFire(o)&&(o.cd-=dt)<0){o.cd=.3+rn()*.5;esh(o,th,d,o.ally?25:7)}}
  else if(th&&vis&&moving&&d<30&&solCanFire(o)&&(o.cd-=dt)<0&&rn()<.4){o.cd=.8+rn()*.8;esh(o,th,d,o.ally?25:7)}
  else if(th&&!vis&&!o.ally&&o.lkT&&tG-o.lkT<1.6&&d<13&&!(o.rl>0)&&(o.cd-=dt)<0&&rn()<.45){o.cd=.22+rn()*.4;o.yaw=atan2(o.lkx-o.x,o.lkz-o.z);o.bf=1;esh(o,th,d,7);o.bf=0}
@@ -9643,8 +9644,8 @@ function charCol(o){const isP=o===P;if(isP&&(P.veh||D||(NET.on&&NET.dead)))retur
 
 // ================= 0.47.0: живая реакция на попадание и кровавый след =================
 // боец вздрагивает и отшатывается по направлению пули (корпус кренится, полшага назад), потом выравнивается
-{const _pz=pose;pose=function(o,dt){_pz(o,dt);if(o.hitR>0&&!o.dead){o.hitR-=dt;const u=1-o.hitR/.3,e=sin(clamp(u,0,1)*PI)*(1-u*.35)*(o.hitF||1),ry=o.g.rotation.y,lf=o.hitX*sin(ry)+o.hitZ*cos(ry),lr=o.hitX*cos(ry)-o.hitZ*sin(ry);
- o.g.rotation.x+=lf*.28*e;o.g.rotation.z+=-lr*.3*e;if(u<.45&&!o.wd){const sp=.55*(o.hitF||1)*dt,nx=o.x+o.hitX*sp,nz2=o.z+o.hitZ*sp;if(!hBlock(o.x,uH(o)+.8,o.z,nx,uH(o)+.8,nz2)){o.x=nx;o.z=nz2}}}}}
+{const _pz=pose;pose=function(o,dt){_pz(o,dt);if(!o.dead)o.g.rotation.z=0;if(o.hitR>0&&!o.dead){o.hitR-=dt;const u=1-o.hitR/.3,e=sin(clamp(u,0,1)*PI)*(1-u*.35)*(o.hitF||1),ry=o.g.rotation.y,lf=o.hitX*sin(ry)+o.hitZ*cos(ry),lr=o.hitX*cos(ry)-o.hitZ*sin(ry);
+ o.g.rotation.x+=lf*.28*e;o.g.rotation.z=-lr*.3*e;if(u<.45&&!o.wd){const sp=.55*(o.hitF||1)*dt,nx=o.x+o.hitX*sp,nz2=o.z+o.hitZ*sp;if(!hBlock(o.x,uH(o)+.8,o.z,nx,uH(o)+.8,nz2)){o.x=nx;o.z=nz2}}}}}
 // раненый ползёт — за ним остаётся кровь
 {const _wb=woundBot;woundBot=function(o,dt){const x0=o.x,z0=o.z;_wb(o,dt);if(!CFG.blood||o.dead)return;o.btr=(o.btr||0)+hyp(o.x-x0,o.z-z0);if(o.btr>.45){o.btr=0;try{const d=decal(MAT.bloodD,o.x+R()*.15,o.z+R()*.15,.35+rn()*.25,rn()*TAU,1);if(o.fy!=null)d.position.y=o.fy+.03}catch(e){}}}}
 // ================= MAPS =================
@@ -11235,7 +11236,9 @@ function upSol(o,dt){if(o.net)return;if(RAID.on&&!RAID.prepDone&&!o.dead){o.spd=
  const px=o.x,pz=o.z;o.fl=max(0,o.fl-dt);o.sup=max(0,(o.sup||0)-dt);o.aiT=(o.aiT||0)-dt;o.st=o.st||'idle';solPre(o,dt);
  if(o.nv&&ibAI(o,dt)){solSep(o,dt*.35);collide(o,.4);ibFy(o);o.spd=damp(o.spd,hyp(o.x-px,o.z-pz)/max(dt,1e-3),8,dt);pose(o,dt);return}
  if(!react(o,dt,thr(o,o.ally))){const tg=o.hostile?tgt(o,95):(o.ally?nearE(o,95):tgt(o,95)),th=tg?tg[0]:null,d=tg?tg[1]:1e9,vis=tg?tg[2]:0,scared=o.hp<(o.ally?80:55);let gx=null,gz=null;solSee(o,th,vis,dt);
-  if(th&&vis&&o.ally&&tG-(VO.c||-99)>25){VO.c=tG;say(pick(['Контакт! Противник впереди!','Вижу противника!','Огонь по противнику!']))}if(th&&!o.ally)smartDodge(o,th,d,vis,dt);if(MODE==8&&(!o.ally||P.sq==2)){const cg=astGoal(o);gx=cg.x+R()*2;gz=cg.z+R()*2;leaveCover(o);o.pro=0}else if(th){if(o.aiT<=0||!o.cv){o.aiT=3.5+rn()*4.5;const mode=scared?1:(o.ally&&P.sq==2)||(!o.ally&&d>80&&rn()<.35)?2:(!o.ally&&d<95&&rn()<flankP(o,th))?3:0,nc=pickCover(o,th,mode);leaveCover(o);o.cv=nc;if(nc)nc.c.occ=(nc.c.occ||0)+1;o.pro=!nc;o.flk=mode==3&&!!nc;if(o.flk)shout(o,['Обхожу слева!','Захожу с фланга!','Прикрой, обхожу!'])}
+  if(th&&vis&&o.ally&&tG-(VO.c||-99)>25){VO.c=tG;say(pick(['Контакт! Противник впереди!','Вижу противника!','Огонь по противнику!']))}if(th&&!o.ally)smartDodge(o,th,d,vis,dt);if(MODE==8&&(!o.ally||P.sq==2)){const cg=astGoal(o);gx=cg.x+R()*2;gz=cg.z+R()*2;leaveCover(o);o.pro=0}else if(th){if(o.aiT<=0||!o.cv){o.aiT=3.5+rn()*4.5;
+   // 0.52.0: под огнём и на перезарядке — сразу в укрытие; цель пропала рядом — в обход
+   const mode=(o.rl>0||(o.sup||0)>0)?1:(!vis&&d<75&&rn()<.6)?3:scared?1:(o.ally&&P.sq==2)||(!o.ally&&d>80&&rn()<.35)?2:(!o.ally&&d<95&&rn()<flankP(o,th))?3:0,nc=pickCover(o,th,mode);leaveCover(o);o.cv=nc;if(nc)nc.c.occ=(nc.c.occ||0)+1;o.pro=!nc;o.flk=mode==3&&!!nc;if(o.flk)shout(o,['Обхожу слева!','Захожу с фланга!','Прикрой, обхожу!'])}
    if(o.cv){gx=o.cv.x;gz=o.cv.z}
    if(o.ally&&!o.hostile&&MODE!=6&&!NET.on){const g=allyGoal(o,th,vis);
     if(g&&(gx==null||hyp(g[0]-gx,g[1]-gz)>(P.sq==1?10:26))){gx=g[0];gz=g[1];if(P.sq!=2){leaveCover(o);o.pro=0;o.peek=0}}}}
@@ -11246,7 +11249,7 @@ function upSol(o,dt){if(o.net)return;if(RAID.on&&!RAID.prepDone&&!o.dead){o.spd=
   let moving=0;if(gx!=null){const dx=gx-o.x,dz=gz-o.z,dd=hyp(dx,dz);if(dd>(th||o._ibr?.7:3.5)){const sp=(th?(scared?4.8:4.2):(o.ally||o.run?4.2:2.2))*(o.limp?.5:1);const wy=solSteer(o,dx/dd,dz/dd,dt);o.x+=wy[0]*sp*dt;o.z+=wy[1]*sp*dt;o.yaw=atan2(wy[0],wy[1]);moving=1}}
   o.st=moving?'move':th?'cover':'idle';o.aimP=0;solLook(o,th,moving);
   if(th&&!moving){o.yaw=atan2(th.x-o.x,th.z-o.z);o.aimP=atan2((th===P?P.py+1.4:uH(th)+1.3)-(uH(o)+1.4),d);
-   if((o.pk=(o.pk||0)-dt)<=0){if(o.peek){o.peek=0;o.pk=(scared?4.5:2.2)+rn()*3}else{o.peek=1;o.pk=1.3+rn()*1.8}}if(o.sup>0||o.rl>0)o.peek=0;solStrafe(o,th,d,vis,dt);
+   if((o.pk=(o.pk||0)-dt)<=0){if(o.peek){o.peek=0;o.pk=(scared?4.5:2.2)+rn()*3}else{o.peek=1;o.pk=1.3+rn()*1.8}}if(o.sup>0||o.rl>0||o.hitR>0)o.peek=0;solStrafe(o,th,d,vis,dt);
    if((o.peek||o.pro)&&vis&&d<90&&solCanFire(o)&&(o.cd-=dt)<0){o.cd=o.pro?.9+rn()*.9:.35+rn()*.55;esh(o,th,d,o.ally?(th.t=='tank'?2:25):7)}}
   else if(th&&vis&&moving&&d<40&&solCanFire(o)&&(o.cd-=dt)<0&&rn()<.3){o.cd=1+rn();esh(o,th,d,o.ally?25:7)}
   aiX(o,th,d,vis,dt,moving);
@@ -14547,6 +14550,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.52.0','прицел, боком — фикс, боты',['Починен баг «боец встал боком и ходит боком»: крен от попадания прибавлялся каждый кадр и не сбрасывался — модель заваливалась набок навсегда. Теперь крен считается от нуля и сам выравнивается.','Прицел больше не кривой: в ADS полностью гасятся инерция ствола, крен от стрейфа, качание и дыхание — мушка стоит ровно по центру экрана, пули летят туда же.','Боты умнее: под обстрелом и на перезарядке уходят в укрытие, а не стоят в открытую; если цель пропала из вида на близкой дистанции — заходят в обход с фланга; сразу после попадания не выглядывают.']],
  ['0.51.0','свои воюют сами',['Синие больше не бегают за тобой строем: по умолчанию приказ «сами» — ищут противника, заходят с фланга, занимают укрытия, штурмуют и продвигаются вперёд.','Приказы (кнопка «Отряд» или клавиша O) теперь четыре: за мной · держать позицию · в атаку · сами. Приказ выполняется сразу, бойцы не ждут.','Патруль: если врагов не видно, бойцы не стоят на месте, а осматривают сектор перед тобой и выдвигаются вперёд (но не дальше 80–110 м от тебя).','Починено зависание синих на «Микрорайоне»: у бойца без своей ячейки строя (o.off) цель считалась как NaN — он замирал навсегда. Теперь есть запасная цель и защита от пустых значений.','Кто сам открыл огонь по тебе — приказ не слушает, пока не остынет.']],
  ['0.50.0','свои дают сдачи',['Попал по своему — он орёт и предупреждает: «Ты чё, свои?!». Копится 28 очков урона — и боец разворачивается и стреляет в ответ, как враг (точность обычная, не «для вида»).','За убийство своего бойца мстят соседи в радиусе 22 м — открывают огонь по тебе. Убил того, кто сам начал — это уже не штраф «убит свой боец».','Разозлённый перестаёт ходить за тобой строем и выбирает тебя целью, пока не остынет (25–40 секунд без новых попаданий).','В ленте и сообщением видно: «Свой боец открыл огонь по тебе», а когда остынет — «Свой остыл».']],
  ['0.49.0','Микрорайон — боты',['Боты больше не застревают в стенах девятиэтажек: если путь перекрыт домом или гаражом, бот обходит его по свободной стороне, а не упирается лбом в панель.','Кто заспавнился внутри дома или гаража — сразу выставляется на ближайшую свободную точку (раньше такой бот дёргался в стене всю игру).','Если бот всё же застрял (зажали в углу, отбросило взрывом) — он выбирается из геометрии и заново решает, куда идти.','Замечает такое через секунду-полторы, а не «никогда».']],
