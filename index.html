@@ -1240,7 +1240,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.52.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.53.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -5930,7 +5930,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.52.0';
+const APPVER='0.53.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -6203,11 +6203,11 @@ const PERFD=(function(){
  return {ios,and,cores,mem,gpu,tier};
 })();
 try{if(!localStorage.getItem('mfPerf3')){localStorage.setItem('mfPerf3','1');
- if(PERFD.tier===0){CFG.q=0;CFG.shd=0;CFG.rs=75;CFG.vd=1;CFG.fcap=1;CFG.autoq=1}
+ if(PERFD.tier===0){CFG.q=0;CFG.shd=0;CFG.rs=60;CFG.vd=0;CFG.fcap=1;CFG.autoq=1;CFG.potato=1}
  else if(PERFD.tier===1&&MOB){CFG.q=1;CFG.shd=1;CFG.rs=88;CFG.vd=1;CFG.autoq=1}
  else CFG.autoq=1;
  saveCfg()}}catch(e){}
-const TEAMC=[0xf2c01a,0x2f6cf0],TEAMN=['жёлтой','синей'];const CFG={voice:1,camp:0,akS:0,akM:0,akU:0,ppM:0,ppU:0,svM:0,gsk:0,tps:0,team:0,q:MOB?((navigator.deviceMemory||4)<=3||(navigator.hardwareConcurrency||8)<=4?0:1):2,tod:0,sens:50,asens:100,fps:0,mi:0,lo:0,vol:80,map:0,diff:1,blood:1,inv:0,aimT:0,fov:75,gf:60,hc:0,rs:100,dyn:0,shd:1,post:1,grass:1,bs:100,bo:100,amb:80,mus:60,wx:0,nvc:0,vd:MOB?1:2,fcap:0,xc:0,vib:1,gyro:0,gys:100,gyd:0,aloot:1,brn:1,nb:0,na:4,bc:1,ntf:1};
+const TEAMC=[0xf2c01a,0x2f6cf0],TEAMN=['жёлтой','синей'];const CFG={voice:1,potato:0,camp:0,akS:0,akM:0,akU:0,ppM:0,ppU:0,svM:0,gsk:0,tps:0,team:0,q:MOB?((navigator.deviceMemory||4)<=3||(navigator.hardwareConcurrency||8)<=4?0:1):2,tod:0,sens:50,asens:100,fps:0,mi:0,lo:0,vol:80,map:0,diff:1,blood:1,inv:0,aimT:0,fov:75,gf:60,hc:0,rs:100,dyn:0,shd:1,post:1,grass:1,bs:100,bo:100,amb:80,mus:60,wx:0,nvc:0,vd:MOB?1:2,fcap:0,xc:0,vib:1,gyro:0,gys:100,gyd:0,aloot:1,brn:1,nb:0,na:4,bc:1,ntf:1};
 try{const s=JSON.parse(localStorage.getItem('minifront4')||'{}');for(const k in CFG)if(typeof s[k]=='number')CFG[k]=s[k]}catch(e){}
 // 0.22.34: «бодикам» (грудь, как в Arma) возвращаем всем: широкий объектив, инерция поворота, тряска при стрельбе
 try{if(localStorage.getItem('minifront4bcRes')!=='1'){CFG.bc=1;try{localStorage.setItem('minifront4',JSON.stringify(CFG))}catch(e){}localStorage.setItem('minifront4bcRes','1')}}catch(e){}
@@ -7723,7 +7723,7 @@ function spawn(m){MODE=m;AT.t=22+rn()*16;try{P.sq=m<=2?3:0;const _bb=$('bq_b');i
 function applyLoadout(){const L=LOADS[CFG.lo];P.res=W[0].r=L[0];P.dr=L[1]*(ECO.drx?3:1);P.gr=L[2];P.med=L[3];P.smk=2}
 // ---- effects (0.22.23: пул спрайтов + swap-and-pop + общие цвета без лишнего GC) ----
 const FX_SP=[],TR_P=[],HOLE_P=[],CAS_P=[],_FXC=new T.Color(),COL_SPK=new T.Color(4,2.5,1),COL_BLD1=new T.Color(.25,.02,.02),COL_BLD0=new T.Color(.3,.3,.28),COL_WD=new T.Color(.35,.27,.18),COL_STN=new T.Color(.5,.48,.44),COL_GLS=new T.Color(.6,.65,.7),COL_DRT=new T.Color(.3,.25,.18),COL_FR0=new T.Color(5,4,3),COL_FR1=new T.Color(3,1.6,.6),COL_GR1=new T.Color(.16,.004,.004),COL_GR2=new T.Color(.22,.01,.01);
-function fxS(map,col,p,v,life,s0,s1,op,add,g=0,drag=0){if(FX.length>(Q?420:200))return null;let s=FX_SP.pop(),m;const bl=add?T.AdditiveBlending:T.NormalBlending;
+function fxS(map,col,p,v,life,s0,s1,op,add,g=0,drag=0){if(FX.length>(POT.on?90:(Q?420:200)))return null;let s=FX_SP.pop(),m;const bl=add?T.AdditiveBlending:T.NormalBlending;
  if(s){m=s.material;if(m.map!==map){m.map=map;m.needsUpdate=true}m.color.copy(col);if(m.blending!==bl){m.blending=bl;m.needsUpdate=true}m.opacity=op}
  else{m=new T.SpriteMaterial({map,color:col.clone?col.clone():col,transparent:true,depthWrite:false,blending:bl,opacity:op});s=new T.Sprite(m)}
  m.rotation=rn()*TAU;s.position.copy(p);s.scale.setScalar(s0);sc.add(s);const f={o:s,m,v,life,t:0,s0,s1,op,g,drag,rs:R()*.8};FX.push(f);return f}
@@ -8771,6 +8771,25 @@ addEventListener('resize',resize);
 const PF={t:0,n:0,w:2.4};
 // 0.37.0: лестница качества — сама снижает нагрузку на слабом железе и возвращает обратно
 const OPT={lvl:0,cd:3,good:0,fcap0:0};
+// ================= 0.53.0: РЕЖИМ «СЛАБЫЙ ТЕЛЕФОН» =================
+// Всё, что можно выключить без пересборки мира, выключается сразу: пост-эффект, тени, бодикам-линза,
+// разрешение, дальность, бюджет частиц, ИИ дальних ботов — в сумме это в разы меньше нагрузки на GPU и CPU.
+const POT={on:0,save:null,fog0:0};
+function potApply(v,silent){v=v?1:0;if(v===POT.on)return;POT.on=v;
+ try{
+  if(v){POT.save={q:CFG.q,shd:CFG.shd,post:CFG.post,bc:CFG.bc,grass:CFG.grass,dyn:CFG.dyn,fcap:CFG.fcap,vd:CFG.vd,rs:CFG.rs,blood:CFG.blood,amb:CFG.amb};
+   CFG.q=0;CFG.shd=0;CFG.post=0;CFG.bc=0;CFG.grass=0;CFG.dyn=0;CFG.fcap=1;CFG.vd=0;CFG.rs=55;CFG.blood=0;CFG.amb=min(CFG.amb|0,25)}
+  else if(POT.save){for(const k in POT.save)CFG[k]=POT.save[k];POT.save=null}
+  CFG.potato=v;saveCfg();
+  if(rd)rd.shadowMap.enabled=!!CFG.shd&&Q>0;
+  if(sun){sun.castShadow=!!CFG.shd&&Q>0;if(rd)rd.shadowMap.needsUpdate=true}
+  if(cam){cam.far=v?300:[380,620,900][clamp(CFG.vd??2,0,2)];cam.updateProjectionMatrix()}
+  if(sc&&sc.fog){if(sc.fog.density&&!POT.fog0)POT.fog0=sc.fog.density;if(POT.fog0)sc.fog.density=v?POT.fog0*1.55:POT.fog0}
+  if(rd){PRmax=max(.4,maxDpr()*clamp(CFG.rs,50,100)/100);PR=v?min(PRmax,.6):PRmax;resize()}
+  try{optApply()}catch(e){}
+  if(!silent)msg(v?'РЕЖИМ «СЛАБЫЙ ТЕЛЕФОН»: минимум графики, 30 FPS':'Обычная графика вернулась',2.6);
+ }catch(e){}try{if(typeof renderSet==='function')renderSet()}catch(e){}}
+
 function optApply(){
  try{
   const base=PRmax,want=[base,max(.8,base*.86),max(.72,base*.72),max(.66,base*.62)][clamp(OPT.lvl,0,3)]||base;
@@ -8785,9 +8804,11 @@ function optStep(fps){
   if(fps<27){OPT.good=0;if(OPT.lvl<3&&(OPT.cd-=1)<=0){OPT.lvl++;OPT.cd=4;optApply()}}
   else if(fps>53){OPT.good++;if(OPT.good>=6&&OPT.lvl>0){OPT.lvl--;OPT.good=0;optApply()}}
   else OPT.good=0;
+  // 0.53.0: нижняя ступень не тянет — включаем режим «слабый телефон» сам
+  if(!POT.on&&OPT.lvl>=2&&fps<24){OPT.bad=(OPT.bad||0)+1;if(OPT.bad>=3)potApply(1)}else if(fps>34)OPT.bad=0;
  }catch(e){}
 }
-function perf(dt){if(!OPT.fcap0&&CFG.fcap)OPT.fcap0=CFG.fcap|0;PF.t+=dt;PF.n++;if(PF.t<1.2)return;const fps=PF.n/PF.t,el=PF.t;PF.t=0;PF.n=0;optStep(fps);const f=$('fps');if(HC.fpsD!==(CFG.fps?1:0)){HC.fpsD=CFG.fps?1:0;f.style.display=CFG.fps?'block':'none'}if(CFG.fps)f.textContent='FPS '+(fps|0)+' · '+PR.toFixed(2)+'x'+(CFG.autoq?' · АВТО':'')+(OPT.lvl?' Q-'+OPT.lvl:'');
+function perf(dt){if(!OPT.fcap0&&CFG.fcap)OPT.fcap0=CFG.fcap|0;PF.t+=dt;PF.n++;if(PF.t<1.2)return;const fps=PF.n/PF.t,el=PF.t;PF.t=0;PF.n=0;optStep(fps);const f=$('fps');if(HC.fpsD!==(CFG.fps?1:0)){HC.fpsD=CFG.fps?1:0;f.style.display=CFG.fps?'block':'none'}if(CFG.fps)f.textContent='FPS '+(fps|0)+' · '+PR.toFixed(2)+'x'+(CFG.autoq?' · АВТО':'')+(OPT.lvl?' Q-'+OPT.lvl:'')+(POT.on?' · ЭКО':'');
  if((PF.w-=el)<=0){const lo=CFG.fcap==1?24:34,hi=CFG.fcap==1?28.5:52,fl=prFloor();if(fps<lo&&PR>fl+.01){PR=max(fl,PR-.1);PF.w=3.5;resize()}else if(!CFG.dyn&&fps<lo*.8&&sun&&sun.castShadow){sun.castShadow=false;if(rd)rd.shadowMap.needsUpdate=true;PF.w=5}else if(fps>hi&&PR<PRmax-.01){PR=min(PRmax,PR+.15);PF.w=3.5;resize()}}}
 // 0.36.7: если какая-то система боя падает, мир всё равно рисуется — раньше любая ошибка в кадре
 // оставляла чёрный экран с живым HUD. Плюс сторож «чёрной картинки» с самовосстановлением.
@@ -9024,7 +9045,7 @@ function dustStep(dt){if(!DUST||!cam||!started||over)return;const p=DUSTP;
   if(p[i+1]>5.2){p[i+1]=0;p[i]=(Math.random()-.5)*15;p[i+2]=(Math.random()-.5)*15}}
  DUST.geometry.attributes.position.needsUpdate=true}
 // ---------- build & menu ----------
-function prFloor(){return CFG.dyn?PRmax:min(PRmax,Q>1?max(1,PRmax*.8):Q>0?max(.9,PRmax*.7):.8)}
+function prFloor(){if(POT.on)return min(PRmax,.55);return CFG.dyn?PRmax:min(PRmax,Q>1?max(1,PRmax*.8):Q>0?max(.9,PRmax*.7):.8)}
 function maxDpr(){const cap=MOB?(Q==2?1.9:Q==1?1.55:1.2):(Q==2?2:Q==1?1.75:1.33),f=PERFD.tier===0?.8:PERFD.tier===1?.95:1;return min(devicePixelRatio||1,cap*f)}
 function build(){ICH.length=0;try{body.classList.remove('nvcss','thcss');P.nv=0;P.th=0}catch(e){}FX_SP.length=0;_sunX=_sunZ=1e9;Q=clamp(CFG.q|0,0,2);TOD=TODS[clamp(CFG.tod|0,0,3)];NIGHT=TOD.night?1:0;MODE=CFG.mi|0;CI=clamp(CFG.camp|0,0,CAMP.length-1);if(MODE==5)TOD=TODS[CAMP[CI].tod],NIGHT=TOD.night?1:0;MAPD=(MODE==7&&(!NET.on||NET.L.raid))?BRMAP:MODE==8?MAPS[4]:MAPS[MODE==5?CAMP[CI].map:MODE==4?0:clamp(CFG.map|0,0,MAPS.length-1)];LAY=MAPD.lay;if(MAPD.br){[BX0,BX1,BZ0,BZ1]=BRBND;SUPP[0]=SUPP[1]=4000}else{BX0=-500;BX1=500;BZ0=-650;BZ1=450;SUPP[0]=5.5;SUPP[1]=47.5}WXT=CFG.wx?CFG.wx:(MAPD.snow?3:1);DIF=DIFFS[clamp(CFG.diff|0,0,2)];if(NIGHT)body.classList.add('night');
  rd=new T.WebGLRenderer({canvas:cv,antialias:!MOB,stencil:false,powerPreference:'high-performance'});rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=TOD.exp;rd.autoClear=false;rd.shadowMap.enabled=Q>0&&!!CFG.shd;rd.shadowMap.type=Q>1&&!MOB?T.PCFSoftShadowMap:T.PCFShadowMap;if(rd.shadowMap.enabled&&(MOB||Q<2)){rd.shadowMap.autoUpdate=false;rd.shadowMap.needsUpdate=true}
@@ -9039,7 +9060,7 @@ function build(){ICH.length=0;try{body.classList.remove('nvcss','thcss');P.nv=0;
  rd.toneMappingExposure=expo();P.yaw=0;cam.position.set(P.x,Hf(P.x,P.z)+1.68,P.z);resize();try{rd.compile(sc,cam);rd.compile(gsc,gcam)}catch(e){console.warn(e)}}
 function start(){if(typeof acBanGate==='function'&&acBanGate())return;if(started||!T)return;if(!ACC.on){accNeed(()=>start());return}aInit();if(!MOB&&cv.requestPointerLock){try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
  $('go').disabled=true;$('ld').textContent='Генерация местности и текстур…';loadShow();menu3dOff();try{if(typeof thDispose==='function')thDispose()}catch(e){}
- setTimeout(()=>{try{if(NET.on&&NET.L.raid)RNG=srand(NET.seed);build();RNG=Math.random;spawn(CFG.mi);try{accelStatic()}catch(e){console.warn('accel',e)}applyLoadout();arsApply();P.mag=W[0].mx;postStart();ambStart();loadHide();started=1;body.classList.add('on');$('menu').style.display='none';last=performance.now();requestAnimationFrame(loop)}catch(err){console.error(err);$('ld').textContent='Ошибка: '+err.message;$('go').disabled=false;loadHide()}},40)}
+ setTimeout(()=>{try{if(NET.on&&NET.L.raid)RNG=srand(NET.seed);build();RNG=Math.random;spawn(CFG.mi);try{potApply(!!CFG.potato,1)}catch(e){}try{accelStatic()}catch(e){console.warn('accel',e)}applyLoadout();arsApply();P.mag=W[0].mx;postStart();ambStart();loadHide();started=1;body.classList.add('on');$('menu').style.display='none';last=performance.now();requestAnimationFrame(loop)}catch(err){console.error(err);$('ld').textContent='Ошибка: '+err.message;$('go').disabled=false;loadHide()}},40)}
 
 // 0.39.0: крупные статичные инстанс-блоки (лес, кусты, мусор — сотни тысяч треугольников) рисовались всегда, даже за спиной.
 // Их границы уже посчитаны по всем экземплярам — включаем отсечение по видимости, с запасом на высоту дерева.
@@ -11297,12 +11318,12 @@ $('edS').oninput=e=>edSize(+e.target.value);$('edmv').onclick=()=>body.classList
 function editLayout(){$('set').style.display='none';body.classList.add('edit');$('mm').style.pointerEvents='auto'}
 $('edok').onclick=()=>{edSel(null);try{localStorage.setItem('minifront4L',JSON.stringify(LAYO))}catch(e){}body.classList.remove('edit');$('mm').style.pointerEvents='';$('set').style.display='flex'};
 $('edrs').onclick=()=>{LAYO={};document.querySelectorAll('#ui .cust').forEach(e=>{e.classList.remove('cust');e.style.left=e.style.top=''});document.querySelectorAll('#ui [style*="--ps"]').forEach(e=>e.style.removeProperty('--ps'));edSel(null);try{localStorage.removeItem('minifront4L')}catch(e){}};
-const SETS=[['Графика',[['q','Качество графики',['Низкое','Среднее','Высокое'],1],['shd','Тени',['Выкл','Вкл'],1],['grass','Трава',['Мало','Средне','Много'],1],['rs','Масштаб рендера',[50,100,5,'%']],['dyn','Чёткость картинки',['Авто (плавнее)','Всегда максимум']],['autoq','Авто-качество',['Выкл','Вкл'],1],['grade','Киногрейд (реализм)',['Выкл','Вкл']],['@devq','Профиль устройства'],['post','Плёночные эффекты (зерно, виньетка)',['Выкл','Вкл']],['bc','Камера «бодикам»: нагрудная камера, без прицела, ствол с инерцией',['Выкл','Вкл']],['fps','Показывать FPS',['Нет','Да']],['vd','Дальность прорисовки',['Близко','Средне','Далеко'],1],['fcap','Ограничение FPS (экономит батарею)',['Нет','30','60']],['@perf','Режим производительности']]],
+const SETS=[['Графика',[['q','Качество графики',['Низкое','Среднее','Высокое'],1],['shd','Тени',['Выкл','Вкл'],1],['grass','Трава',['Мало','Средне','Много'],1],['rs','Масштаб рендера',[50,100,5,'%']],['dyn','Чёткость картинки',['Авто (плавнее)','Всегда максимум']],['autoq','Авто-качество',['Выкл','Вкл'],1],['potato','Режим «слабый телефон»',['Выкл','Вкл'],1],['grade','Киногрейд (реализм)',['Выкл','Вкл']],['@devq','Профиль устройства'],['post','Плёночные эффекты (зерно, виньетка)',['Выкл','Вкл']],['bc','Камера «бодикам»: нагрудная камера, без прицела, ствол с инерцией',['Выкл','Вкл']],['fps','Показывать FPS',['Нет','Да']],['vd','Дальность прорисовки',['Близко','Средне','Далеко'],1],['fcap','Ограничение FPS (экономит батарею)',['Нет','30','60']],['@perf','Режим производительности']]],
  ['Управление',[['sens','Чувствительность',[10,100,1,'']],['asens','Чувствительность в прицеле',[30,200,5,'%']],['inv','Инверсия по вертикали',['Нет','Да']],['aimT','Прицел мышью (ПКМ)',['Удерживать','Переключать']],['bs','Размер кнопок',[70,140,5,'%']],['bo','Непрозрачность кнопок',[30,100,5,'%']],['xc','Цвет прицела',['Белый','Зелёный','Красный','Жёлтый','Голубой']],['aimLag','Точка прицела на стволе',['Мягко','Жёстко']],['gyro','Гироскоп (наклонять телефон)',['Выкл','Вкл']],['gys','Гироскоп: чувствительность',[20,200,5,'%']],['gyd','Гироскоп: сглаживание',[20,180,5,'%']],['vib','Вибрация при попаданиях (Android)',['Выкл','Вкл']],['@edit','Расположение кнопок']]],
  ['Звук',[['vol','Общая громкость',[0,100,1,'%']],['amb','Фон боя и ветер',[0,100,1,'%']],['mus','Музыка в меню и лобби',[0,100,1,'%']],['voice','Голосовая рация союзников',['Выкл','Вкл']],['@file','Свой звук дрона (mp3, wav, ogg)']]],
  ['Игра',[['diff','Сложность',['Легко','Нормально','Сложно']],['blood','Кровь',['Выкл','Обычная','Много']],['fov','Поле зрения',[60,100,1,'°']],['gf','Дальность оружия от лица',[0,100,1,'%']],['hc','Хардкор-интерфейс: без прицела, патронов, карты и компаса',['Выкл','Вкл']],['wx','Погода',['По карте','Ясно','Дождь','Снег','Утренний туман'],1],['nvc','Свечение ПНВ',['Зелёное','Белое']],['aloot','Автоподбор патронов и аптечек в «Битве»',['Выкл','Вкл']],['ntf','Уведомления (СМС от бойца и события)',['Выкл','Вкл']],['@ntftest','Проверить СМС-уведомления']]]];
 let setTab=0,setFrom=0;
-function setLive(k){if(k=='vol'&&A.out)A.out.gain.value=CFG.vol/100;if(k=='bs'||k=='bo')applyLayout();if(k=='diff')DIF=DIFFS[CFG.diff];if(k=='xc')applyXc();if(k=='gyro')gyroSync();gyroBadge();if(k=='gys'||k=='gyd')gyroRecenter();if((k=='rs'||k=='dyn')&&rd){PRmax=maxDpr()*CFG.rs/100;PR=PRmax;resize()}if(k=='ntf'){if(CFG.ntf){ntfPerm(true).then(ok=>{ntfPlan();const st=$('ntfSt');if(st)st.textContent=ok?'Уведомления включены!':'Разреши уведомления в настройках телефона'})}else ntfPlan()}}
+function setLive(k){if(k=='potato'){try{potApply(CFG.potato)}catch(e){}}if(k=='vol'&&A.out)A.out.gain.value=CFG.vol/100;if(k=='bs'||k=='bo')applyLayout();if(k=='diff')DIF=DIFFS[CFG.diff];if(k=='xc')applyXc();if(k=='gyro')gyroSync();gyroBadge();if(k=='gys'||k=='gyd')gyroRecenter();if((k=='rs'||k=='dyn')&&rd){PRmax=maxDpr()*CFG.rs/100;PR=PRmax;resize()}if(k=='ntf'){if(CFG.ntf){ntfPerm(true).then(ok=>{ntfPlan();const st=$('ntfSt');if(st)st.textContent=ok?'Уведомления включены!':'Разреши уведомления в настройках телефона'})}else ntfPlan()}}
 function renderSet(){$('stabs').innerHTML=SETS.map((t,i)=>'<button data-t="'+i+'" class="'+(i==setTab?'on':'')+'">'+t[0]+'</button>').join('');let h='';
  for(const[k,lab,opt,rs]of SETS[setTab][1]){h+='<div class="srow"><span>'+lab+(rs&&started?' <small>— применится при следующем запуске</small>':'')+'</span>';
   if(k=='@devq')h+='<div class="row"><button data-a="devq">Пересчитать</button></div><small id="devqS">'+devqText()+'</small>';else if(k=='@perf')h+='<div class="row"><button data-a="perf">Включить</button></div><small>Низкая графика, без теней и эффектов, 30 FPS, ближняя дальность — для слабых телефонов</small>';else if(k=='@edit')h+='<div class="row"><button data-a="edit">Изменить раскладку</button></div><small>Перетаскивай кнопки, стик и миникарту пальцем. Размер и прозрачность — ползунками выше.</small>';
@@ -14411,9 +14432,11 @@ function airThreatStep(dt){if(over||!started||NET.on||MODE==4||MODE==5||MODE==7|
  launchAirThreat(k,P)}
 function extStep(dt){warAmb(dt);airThreatStep(dt);brStep(dt);if(P.shC>0)P.shC=max(0,P.shC-dt);body.classList.toggle('air',!!P.br);if(P.br){const t=P.br=='plane'?'ПРЫЖОК':P.br=='fall'?'ПАРАШЮТ':'';const e=$('bjp');if(e.textContent!=t)e.textContent=t;e.style.visibility=t?'':'hidden'}ksStep(dt);if((HC.fs=(HC.fs||0)-dt)<0){HC.fs=.12;stepsStep()}if(MODE!=7&&P.boost>0)P.boost=max(0,P.boost-dt*1.6);soldierLod()}
 // ---- AI level-of-detail: far soldiers think less often, are not drawn, and skip raycasts ----
-function soldierLod(){if((HC.lod=(HC.lod||0)-1)>0)return;HC.lod=10;const cx=cam.position.x,cz=cam.position.z,far=[160,240,320][Q]*[.7,.9,1][CFG.vd??2],far2=far*far;
+function soldierLod(){if((HC.lod=(HC.lod||0)-1)>0)return;HC.lod=POT.on?18:10;const cx=cam.position.x,cz=cam.position.z,far=[160,240,320][Q]*[.7,.9,1][CFG.vd??2],far2=far*far;
  for(let q=0;q<2;q++){const L=q?AL:EN;for(let i=0;i<L.length;i++){const o=L[i];if(o.t!='sol'||o.para)continue;const dx=o.x-cx,dz=o.z-cz;o.far=dx*dx+dz*dz>far2;o.g.visible=!o.far||!!o.mk;solHitLayer(o,!o.dead&&!o.far)}}}
-function lodSol(o,dt){if(o.far&&!o.dead){o.la=(o.la||0)+dt;if(o.la<.25)return;const t=o.la;o.la=0;upSol(o,min(t,.3));return}upSol(o,dt)}
+function lodSol(o,dt){if(o.far&&!o.dead){o.la=(o.la||0)+dt;if(o.la<(POT.on?.34:.25))return;const t=o.la;o.la=0;upSol(o,min(t,.34));return}
+ if(POT.on&&cam&&o.t=='sol'){const dx=o.x-cam.position.x,dz=o.z-cam.position.z;if(dx*dx+dz*dz>900){o.pq=(o.pq||0)+dt;if(o.pq<.06)return;const q=o.pq;o.pq=0;upSol(o,min(q,.12));return}}
+ upSol(o,dt)}
 // ---- loading screen tips ----
 const TIPS=['В «Рейде» выходы открываются после смерти босса и на 18-й минуте — сразу два, в разных концах карты.','Красная зона на карте — артобстрел. Уходи из круга!','Подкат: беги и нажми «Присед» (C).','Удар ножом в спину убивает сразу.','Кредиты дают за убийства, победы и задания. Трать их в «Магазине».','Шлем снижает весь входящий урон, бронежилет поглощает часть пуль.','Энергетик ускоряет и понемногу лечит.','Бинт быстро лечит до 75 HP, аптечка — полностью и останавливает кровь.','Жёлтые точки на миникарте — выстрелы противника рядом.','Красные метки у прицела — шаги врагов поблизости.','Тормозит? Настройки → Графика → «Режим производительности».','Осмотр оружия — клавиша Y или кнопка «Осмотр».','Карта — клавиша J или кнопка «Карта». Рюкзак — I или Tab.','Сброс снабжения падает с красным дымом — там лучшее снаряжение.','Шахед можно запустить самому за 1500 кредитов и вести его руками — клавиша Ё (~) или кнопка «Шахед».',
 'Перехватчик (U) теперь пилотируется вручную: мышь — курс, ЛКМ — форсаж, Q — вернуть.','В «Горелом городе» и «Пепелище» стоят свои Т-72 — подойди и нажми «Действие» (F), чтобы сесть за рычаги.','В танке ЛКМ — выстрел из 125-мм, башня идёт за мышью, а на месте можно разворачиваться гусеницами.','Ботов на карту можно поставить до 80: Настройки → Противники-боты.'];
@@ -14445,11 +14468,11 @@ function devqApply(force){try{
  if(rd){PRmax=maxDpr()*clamp(CFG.rs,50,100)/100;PR=PRmax;resize();renderSet()}
  if(force)msg('Качество подстроено под устройство: '+devqText(),4)
  }catch(e){}}
-function perfPreset(){Object.assign(CFG,{q:0,shd:0,post:0,grass:0,rs:80,fcap:1,vd:0});saveCfg();renderSet();if(started)msg('Режим производительности включён (полностью — со следующего боя)',3)}
+function perfPreset(){Object.assign(CFG,{q:0,shd:0,post:0,grass:0,rs:80,fcap:1,vd:0});saveCfg();renderSet();try{potApply(1,1);if(started)msg('Максимальная производительность включена — ниже графика, зато тянет любой телефон',3)}catch(e){}if(started)msg('Режим производительности включён (текстуры — со следующего боя)',2.6)}
 function applyXc(){document.documentElement.style.setProperty('--xc',['#fff','#5dff6a','#ff4a3a','#ffe14a','#4ad8ff'][CFG.xc|0])}
 // ================= MENU: 3D SOLDIERS =================
 const M3={on:0};
-function menu3d(){if(!T)return;try{if(!GLBR){M3._r=(M3._r||0)+1;if(M3._r<60){setTimeout(menu3d,150);return}}
+function menu3d(){if(!T)return;if(POT.on){try{$('m3d').style.display='none'}catch(e){}return}try{if(!GLBR){M3._r=(M3._r||0)+1;if(M3._r<60){setTimeout(menu3d,150);return}}
  const cv3=$('m3d'),r3=new T.WebGLRenderer({canvas:cv3,alpha:true,antialias:!MOB,powerPreference:'low-power'});r3.outputEncoding=T.sRGBEncoding;r3.toneMapping=T.ACESFilmicToneMapping;r3.toneMappingExposure=1.22;r3.setClearColor(0,0);
  const s3=new T.Scene(),c3=new T.PerspectiveCamera(30,1,.1,60);c3.position.set(0,1.35,8);s3.fog=new T.FogExp2(0x0b100d,.028);
  MAT.plain=MS({vc:1,r:.72,surf:'flesh'});const t1=patTex(pat('f',1),128),t2=patTex(pat('f',2),128);const cmA=MS({map:t1.map,vc:1,r:.92}),cmB=MS({map:t2.map,vc:1,r:.92});t1.map.repeat.set(2,2);t2.map.repeat.set(2,2);
@@ -14550,6 +14573,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.53.0','тянет любой телефон',['Новый режим «слабый телефон»: пост-эффект и киногрейд выключены (минус целый полноэкранный проход), тени выключены, бодикам-линза упрощена, разрешение рендера 0.6×, дальность 300 м с плотным туманом, частиц втрое меньше, 3D-меню не крутится, кадры ограничены 30 FPS.','ИИ дальних ботов считается реже (дальше 30 м — 16–20 раз в секунду вместо 60), анимация и LOD обновляются реже — на глаз незаметно, а процессор разгружен в разы.','Авто: если даже нижняя ступень качества не держит 24 FPS — режим включается сам. На самом слабом железе (4 ядра, Mali-T/старый Adreno, мало памяти) он включён с первого запуска.','Кнопка «Производительность» в настройках теперь применяется сразу, а не со следующего боя. В счётчике FPS видно «ЭКО».']],
  ['0.52.0','прицел, боком — фикс, боты',['Починен баг «боец встал боком и ходит боком»: крен от попадания прибавлялся каждый кадр и не сбрасывался — модель заваливалась набок навсегда. Теперь крен считается от нуля и сам выравнивается.','Прицел больше не кривой: в ADS полностью гасятся инерция ствола, крен от стрейфа, качание и дыхание — мушка стоит ровно по центру экрана, пули летят туда же.','Боты умнее: под обстрелом и на перезарядке уходят в укрытие, а не стоят в открытую; если цель пропала из вида на близкой дистанции — заходят в обход с фланга; сразу после попадания не выглядывают.']],
  ['0.51.0','свои воюют сами',['Синие больше не бегают за тобой строем: по умолчанию приказ «сами» — ищут противника, заходят с фланга, занимают укрытия, штурмуют и продвигаются вперёд.','Приказы (кнопка «Отряд» или клавиша O) теперь четыре: за мной · держать позицию · в атаку · сами. Приказ выполняется сразу, бойцы не ждут.','Патруль: если врагов не видно, бойцы не стоят на месте, а осматривают сектор перед тобой и выдвигаются вперёд (но не дальше 80–110 м от тебя).','Починено зависание синих на «Микрорайоне»: у бойца без своей ячейки строя (o.off) цель считалась как NaN — он замирал навсегда. Теперь есть запасная цель и защита от пустых значений.','Кто сам открыл огонь по тебе — приказ не слушает, пока не остынет.']],
  ['0.50.0','свои дают сдачи',['Попал по своему — он орёт и предупреждает: «Ты чё, свои?!». Копится 28 очков урона — и боец разворачивается и стреляет в ответ, как враг (точность обычная, не «для вида»).','За убийство своего бойца мстят соседи в радиусе 22 м — открывают огонь по тебе. Убил того, кто сам начал — это уже не штраф «убит свой боец».','Разозлённый перестаёт ходить за тобой строем и выбирает тебя целью, пока не остынет (25–40 секунд без новых попаданий).','В ленте и сообщением видно: «Свой боец открыл огонь по тебе», а когда остынет — «Свой остыл».']],
