@@ -654,6 +654,15 @@ body.lensd.mob #ui #bwp{display:grid!important}
 .bclog{display:flex;flex-direction:column;gap:4px;font:12px system-ui,sans-serif;margin-top:4px}
 .bclog div{background:#0005;border-radius:8px;padding:6px 9px}
 .bclog small{opacity:.6}
+/* 0.56.1: панель владельца — закладки, чтобы рассылка и префиксы были на виду */
+.opill{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.opill button{flex:1;min-width:110px;border:1.5px solid #f0b84055!important;background:#0006!important;color:#ffd36a!important;font:700 12px "Russo One",sans-serif!important;letter-spacing:.06em;min-height:42px!important;padding:8px 10px!important}
+.opill button.on{background:linear-gradient(180deg,#ffd36a,#f0b840)!important;color:#241a05!important;border-color:#ffe08a!important}
+.ogrp.obc{border-color:#ff5ad066!important;background:linear-gradient(160deg,#3a1030aa,#1a0d16cc)!important;box-shadow:0 0 0 1px #ff8ae022,0 10px 26px #0006}
+.ogrp.obc>b{color:#ffb4f0}
+.ogrp.opfx{border-color:#b98cff66!important;background:linear-gradient(160deg,#261544aa,#150d24cc)!important}
+.ogrp.opfx>b{color:#c9b0ff}
+.ogrp.obc textarea{min-height:96px}
 .pfxbar{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0}
 .pfxbar .pfxi{display:flex;align-items:center;gap:10px;background:#0005;border:1px solid #ffffff14;border-radius:12px;padding:8px 12px;flex:1;min-width:190px}
 .pfxbar .pfxi .pfxc{flex:1;min-width:0}
@@ -1315,7 +1324,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.56.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.56.1</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -1417,8 +1426,10 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
  <p class="help">Вышел из аккаунта — прогресс остался на устройстве. Вернёшься по логину и паролю.</p>
  <div class="pcard"><b>✏️ Ник и логин <span class="pfree" id="accRenameTag">1 раз бесплатно</span></b><small>Первый раз ник и логин меняются бесплатно. Дальше каждая смена стоит 3000 кр.</small><div class="pbtnrow"><button class="pbtn gn" id="accRenameBtn" type="button">ИЗМЕНИТЬ НИК И ЛОГИН</button></div><small>Аватарку меняешь бесплатно — нажми на свой значок сверху или открой «Профиль».</small></div>
 </div>
+ <div class="pfxbar" id="accPfx"></div>
 <div id="ownPanel" class="acard own" style="display:none">
  <div class="ohead"><b>👑 ПАНЕЛЬ ВЛАДЕЛЬЦА</b><button id="ownSync" type="button">ОБНОВИТЬ</button></div>
+ <div class="opill"><button type="button" data-ojump="bcGo">📢 РАССЫЛКА ВСЕМ</button><button type="button" data-ojump="ownPfx">🏷 ПРЕФИКСЫ</button></div>
  <small class="osub">Действия сохраняются в список модерации на GitHub и доходят до игроков при следующей проверке (вход в игру, «По сети», каждые 3 минуты в меню).</small>
  <label class="afld"><span class="aic">🎯</span><input id="ownWho" maxlength="36" autocapitalize="off" spellcheck="false" placeholder=" "><em>Ник, логин или ID устройства</em></label>
  <label class="afld"><span class="aic">📝</span><input id="ownWhy" maxlength="80" placeholder=" "><em>Причина / комментарий (необязательно)</em></label>
@@ -1431,12 +1442,11 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
  <div id="ownMsg" class="omsg"></div>
  <div id="ownList" class="olist"></div>
  <div class="okey" id="ownKeyRow"><small id="ownKeyInfo">Статус владельца активен</small><button id="ownForget" type="button">ЗАБЫТЬ КЛЮЧ</button></div><div id="ownGhBox" class="arbody" style="display:none;margin-top:6px"><input id="ownGhIn" type="password" placeholder="github_pat_… (ключ GitHub для выдачи другим игрокам)" autocomplete="off"><button id="ownGhSave" type="button">ПОДКЛЮЧИТЬ</button></div>
+ <div class="ogrp opfx"><b>🏷 Префиксы игроков</b><small>Впиши игрока в поле выше и нажми префикс — он сам придёт игроку в игру и в профиль.</small><div class="pfxgrid" id="ownPfx"></div><div class="orow" style="margin-top:6px"><input id="ownPfxCustom" maxlength="16" placeholder="свой префикс" style="flex:1;min-width:120px"><button id="ownPfxAdd" type="button" class="og">ВЫДАТЬ</button><button id="ownPfxClear" type="button">СНЯТЬ ПРЕФИКС</button></div></div>
+ <div class="ogrp obc"><b>📢 Рассылка всем игрокам (СМС)</b><small>Напиши текст ниже и нажми «ОТПРАВИТЬ ВСЕМ». Сообщение сразу приходит всем: в игре всплывает уведомление, а если игра свёрнута — приходит СМС-уведомление на телефон (нужно разрешённые уведомления). Можно отправлять сколько угодно раз без обновления игры.</small><textarea id="bcIn" maxlength="400" placeholder="Например: сегодня в 20:00 турнир, вход всем — приз 50 000 кр.!"></textarea><div class="bcrow"><button id="bcGo" type="button" class="og">📢 ОТПРАВИТЬ ВСЕМ</button><button id="bcTest" type="button">📱 ПРОВЕРИТЬ СЕБЕ</button></div><div class="bclog" id="bcLog"></div></div>
 </div>
 </div></div>
 
- <div class="pfxbar" id="accPfx"></div>
- <div class="ogrp"><b>🏷 Префиксы игроков</b><small>Впиши игрока в поле выше и нажми префикс — он сам придёт игроку в игру и в профиль.</small><div class="pfxgrid" id="ownPfx"></div><div class="orow" style="margin-top:6px"><input id="ownPfxCustom" maxlength="16" placeholder="свой префикс" style="flex:1;min-width:120px"><button id="ownPfxAdd" type="button" class="og">ВЫДАТЬ</button><button id="ownPfxClear" type="button">СНЯТЬ ПРЕФИКС</button></div></div>
- <div class="ogrp obc"><b>📢 Рассылка всем игрокам (СМС)</b><small>Текст ниже сразу приходит всем: в игре всплывает уведомление, а если игра свёрнута — приходит СМС-уведомление на телефон (нужно разрешённые уведомления). Можно отправлять сколько угодно раз без обновления игры.</small><textarea id="bcIn" maxlength="400" placeholder="Например: сегодня в 20:00 турнир, вход всем — приз 50 000 кр.!"></textarea><div class="bcrow"><button id="bcGo" type="button" class="og">📢 ОТПРАВИТЬ ВСЕМ</button><button id="bcTest" type="button">📱 ПРОВЕРИТЬ СЕБЕ</button></div><div class="bclog" id="bcLog"></div></div>
 <div id="avModal" class="pmod"><div class="pmbox">
  <div class="ph"><b>🖼 Аватарка</b><small>Своё фото или эмодзи — бесплатно</small><button type="button" class="px" data-avc="1" aria-label="Закрыть">✕</button></div>
  <div class="ptabs"><button type="button" data-avt="photo">📷 ФОТО</button><button type="button" data-avt="emoji">🙂 ЭМОДЗИ</button></div>
@@ -6037,7 +6047,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.56.0';
+const APPVER='0.56.1';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -14740,6 +14750,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.56.1','панель на месте, отправка честная',['Починено главное: блоки «Префиксы игроков» и «Рассылка всем (СМС)» были нарисованы вне экрана аккаунта и висели поверх фона меню. Теперь они внутри панели владельца — открой «Аккаунт», и панель на месте.','В шапке панели появились закладки «📢 РАССЫЛКА ВСЕМ» и «🏷 ПРЕФИКСЫ» — сразу прокручивают к нужному блоку и ставят курсор в поле текста.','Рассылка и префиксы подсвечены цветом, чтобы их не приходилось искать среди банов.','Отправка стала честной: если сообщение не ушло ни по одному каналу, игра так и пишет и предлагает повторить; если ушло только частично — предупреждает, когда именно дойдёт до всех.','Префикс можно выдать и самому себе без ключа GitHub — он сразу появляется рядом с ником.']],
  ['0.56.0','рассылка, префиксы и защита владельца',['Рассылка всем сразу из панели владельца: пишешь текст — он приходит всем игрокам в игру всплывающим сообщением, а если игра свёрнута — СМС-уведомлением на телефон. Обновление выпускать не нужно, количество рассылок не ограничено.','Над меню висит плашка «📢 СООБЩЕНИЕ» с последней рассылкой — по ней открывается полный текст, история отправленного видна в панели.','В игре можно включать и выключать СМС-уведомления: кнопка «СМС ВКЛ / ВЫКЛ» прямо в окне рассылки и переключатель в настройках.','Префиксы как VIP, но свои: МЕДИА ПАРТНЁР, АДМИН, МОДЕРАТОР, ХЕЛПЕР, СТРИМЕР и другие. Владелец выдаёт их игроку из панели — префикс появляется рядом с ником в аккаунте, профиле и общем чате. Можно вписать и свой префикс до 16 символов.','Владельца нельзя забанить, заморозить или замутить — ни панелью, ни авто-мутом, ни античитом. Бан устройства владельца тоже не действует.']],
  ['0.55.1','обновление видно и ставится',['Обновление больше не «пропадает»: игра проверяет его сразу после запуска и на экране аккаунта, а не только на главном экране.','Кнопка «ОБНОВЛЕНИЯ» в меню сразу показывает состояние: текущая версия, «проверяю», «доступна версия X — нажми» или «последняя версия · проверено в 12:34».','Манифест обновления читается мимо кэша, поэтому старый ответ service worker больше не убеждает игру, что она свежая.','Описание обновления в манифесте больше не затирается на «Обновление X.Y.Z»: в игре видно, что именно изменилось.','В релизной сборке починен шаг с манифестом: при уже правильной версии job падал и сборка обрывалась.','SW-кэш minifront-v118.']],
  ['0.55.0','свой ник, логин и аватарка',['Ник и логин теперь можно поменять: первый раз — бесплатно (один раз на аккаунт), дальше каждая смена стоит 3000 кр. Пароль и почта не меняются, прогресс остаётся.','Своя аватарка — бесплатно и сколько угодно раз: фото из галереи (обрезается кругом, можно пододвинуть и приблизить) или эмодзи из набора.','Смена ника и аватарки сразу появляется в Профиле, аккаунте, рейде, чате и в облаке — на другом устройстве ник и значок подтянутся при входе.','Профиль: новый блок «Аватарка · Ник и логин» — кнопки «Своё фото», «Эмодзи» и «Сменить ник» с подсказкой, сколько это стоит.','SW-кэш minifront-v117.']],
@@ -17614,6 +17625,8 @@ function bcPull(){
     out.push(bcNormMsg(JSON.parse(j.message||'{}')||{}))}catch(e){}}
   bcMerge(out)}).catch(()=>{__bcS.busy=0})
 }
+// 0.56.1: честный результат — сколько каналов реально приняло сообщение.
+// Возвращает {m, chan:1|0, cloud:1|0, partial:bool}; ошибка — только если не ушло никуда.
 function bcSend(x){
  if(!isOwner())return Promise.reject(new Error('Только владелец может отправлять рассылку'));
  const m=bcNormMsg({id:'b'+Date.now().toString(36)+devRand(4),x,at:Date.now(),from:ACC.nick||ACC.login});
@@ -17626,10 +17639,14 @@ function bcSend(x){
  const toChan=httpReq({url:'https://ntfy.sh/'+BC_TOPIC,method:'POST',body:JSON.stringify(m),ms:12000})
   .then(r=>{if(r.status!=200)throw new Error('ntfy '+r.status);return m}).catch(e=>{throw e});
  bcSeenAdd(m.id);bcLocalAdd(m);
- return toChan.then(mm=>{__bcS.log.push({x:mm.x,at:mm.at});toCloud.then(()=>bcRender(),()=>bcRender());bcRender();return mm},
-  e=>{toCloud.then(()=>bcRender(),()=>bcRender());bcRender();
-   if(!MOD.d.bc||!MOD.d.bc.some(b=>b.id===m.id))throw new Error('Нет связи с сервером сообщений — попробуй ещё раз');
-   return m})}
+ // считаем каналы: облако (список модерации, его тянет каждый игрок) и прямой ntfy (мгновенно)
+ const okCloud=toCloud.then(()=>1,()=>0);
+ const okChan=toChan.then(()=>1,()=>0);
+ return Promise.all([okCloud,okChan]).then(([c1,c2])=>{
+  bcRender();
+  if(!c1&&!c2)throw new Error('Нет связи — сообщение не ушло. Проверь интернет и попробуй ещё раз');
+  __bcS.log.push({x:m.x,at:m.at});
+  return Object.assign({},m,{chan:c2,cloud:c1,partial:!(c1&&c2)})})}
 function ownBcLog(){
  const el=$('bcLog');if(!el)return;
  let a=[];try{a=bcRecent().slice(-6).reverse()}catch(e){}
@@ -17666,7 +17683,7 @@ function pfxClear(w){ownRun(null,d=>{if(d.pfx&&d.pfx[lcK(w)])delete d.pfx[lcK(w)
 function ownPfxRender(){
  const el=$('ownPfx');if(!el)return;
  if(!el._w){el._w=1;el.onclick=e=>{const b=e.target.closest('button[data-pk]');if(!b)return;
-  const w=ownTarget();if(!w)return;const k=b.dataset.pk;
+  const w=ownTarget(1);if(!w)return;const k=b.dataset.pk;
   if(k==='')pfxClear(w);else pfxGrant(w,k,ownWhyTxt())}}
  const cur='';
  el.innerHTML=PFX_LIST.map(([k,lab])=>
@@ -17713,7 +17730,13 @@ function modWrite(mut,label){
   const added=tmp.gift.slice(beforeLen);
   // рассылка всем — не выдача другому игроку, для неё ключ GitHub не нужен
   const onlyBc=!added.length&&!!(tmp.bc&&tmp.bc.length&&tmp.bc[tmp.bc.length-1].id!==((MOD.d.bc&&MOD.d.bc.length)?MOD.d.bc[MOD.d.bc.length-1].id:''));
-  if(onlyBc||(added.length&&added.every(g=>isOwnerLogin(g.to)||lcK(g.to)===lcK(ACC.nick)||lcK(g.to)===lcK(ACC.login)))){
+  // префикс себе (владельцу) тоже сохраняем без ключа — он виден только на этом устройстве до синхронизации
+  const selfKeys=[lcK(ACC.login),lcK(ACC.nick)].filter(Boolean);
+  const pfxMeOnly=!added.length&&!onlyBc&&(()=>{
+   const a=(tmp.pfx||{}),b=(MOD.d.pfx||{});
+   const changed=Object.keys(a).filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k])).concat(Object.keys(b).filter(k=>!a[k]));
+   return changed.length>0&&changed.every(k=>selfKeys.includes(lcK(k))||isOwnerLogin(k))})();
+  if(onlyBc||pfxMeOnly||(added.length&&added.every(g=>isOwnerLogin(g.to)||lcK(g.to)===lcK(ACC.nick)||lcK(g.to)===lcK(ACC.login)))){
    MOD.d=tmp;try{localStorage.setItem(MOD_CACHE,JSON.stringify({d:MOD.d,at:Date.now()}))}catch(e){}
    modApply();return Promise.resolve(MOD.d)}
   return Promise.reject(new Error('Чтобы отправить выдачу или бан другому игроку, подключи ключ GitHub внизу панели владельца'))
@@ -17796,7 +17819,9 @@ function ownInit(){
   if(!x)return ownMsg('Напиши текст сообщения для всех','err');
   const b=$('bcGo');if(b&&b.classList.contains('busy'))return;if(b)b.classList.add('busy');
   ownMsg('Отправляю всем игрокам…','wait');
-  bcSend(x).then(m=>{if(b)b.classList.remove('busy');if(t)t.value='';ownMsg('Сообщение отправлено всем игрокам','ok');
+  bcSend(x).then(m=>{if(b)b.classList.remove('busy');if(t)t.value='';
+   if(m.partial)ownMsg(m.chan?'Отправлено мгновенным каналом — до остальных дойдёт при следующей проверке':'Сохранилось в списке модерации — игроки получат при следующей проверке (мгновенный канал сейчас молчит)','wait');
+   else ownMsg('Сообщение отправлено всем игрокам','ok');
    bcPopup(Object.assign({},m,{from:'ты'}))}).catch(e=>{if(b)b.classList.remove('busy');ownMsg(e.message||String(e),'err')});
  });
  bind('bcTest',()=>{
@@ -17804,11 +17829,11 @@ function ownInit(){
   bcShow({id:'test'+Date.now(),x,at:Date.now(),from:'проверка'});
   ownMsg('Проверка: показал сообщение себе. Так увидят все.','ok');
  });
- bind('ownPfxAdd',()=>{const w=ownTarget();if(!w)return;
+ bind('ownPfxAdd',()=>{const w=ownTarget(1);if(!w)return;
   const v=String(($('ownPfxCustom')||{}).value||'').trim().replace(/[<>]/g,'').slice(0,16);
   if(!v)return ownMsg('Впиши свой префикс (до 16 символов)','err');
   pfxGrant(w,v,ownWhyTxt());const e=$('ownPfxCustom');if(e)e.value=''});
- bind('ownPfxClear',()=>{const w=ownTarget();if(!w)return;pfxClear(w)});
+ bind('ownPfxClear',()=>{const w=ownTarget(1);if(!w)return;pfxClear(w)});
  bind('ownBan',()=>{const w=ownTarget();if(!w)return;
   if(modIsOwnerKey(w)){ownMsg('Владельца нельзя забанить','err');return}const devs=ownDevsOf(w),isDev=/^(and|ios|web)-[a-z0-9]{6,}$/i.test(w);
   if(typeof NET!=='undefined'&&NET.host&&NET.peers)for(const p of NET.peers.values())if(lcK(p.lg)===lcK(w)||lcK(p.n)===lcK(w)||devs.includes(p.di)||devs.includes(p.pi))try{netSend({t:'kick',to:p.id,dev:1});NET.peers.delete(p.id);netLB();netUI()}catch(e){}
@@ -17821,6 +17846,13 @@ function ownInit(){
  bind('ownMute',()=>{const w=ownTarget();if(!w)return;
   if(modIsOwnerKey(w)){ownMsg('Владельца нельзя замутить','err');return}const hrs=+(($('ownMuteT')||{}).value)||0;ownRun('ownMute',d=>{d.mute=d.mute||{};d.mute[lcK(w)]={at:Date.now(),until:hrs?Date.now()+hrs*3600e3:0,r:ownWhyTxt()}},'mute '+w,'Игрок '+w+' замучен в общем чате '+(hrs?'на '+(hrs>=24?(hrs/24)+' дн.':hrs+' ч'):'навсегда'))});
  bind('ownUnmute',()=>{const w=ownTarget();if(!w)return;const k=lcK(w),hasMod=!!(MOD.d.mute&&MOD.d.mute[k]),hasLoc=!!(typeof GC!=='undefined'&&GC.mu&&GC.mu.u&&GC.mu.u[k]);if(!hasMod&&!hasLoc)return ownMsg('Игрок '+w+' не в муте','err');if(hasLoc){delete GC.mu.u[k];if(typeof gcMuSave==='function')gcMuSave();if(typeof gcBadge==='function')gcBadge();if(typeof gcRender==='function'&&GC.open)gcRender()}if(hasMod)ownRun('ownUnmute',d=>{if(d.mute)delete d.mute[k]},'unmute '+w,'Мут чата с '+w+' снят');else ownMsg('Локальный мут чата с '+w+' снят','ok')});
+ // 0.56.1: закладки панели — сразу к рассылке / префиксам (блоки длинные, их приходилось искать)
+ const opill=document.querySelector('.opill');
+ if(opill)opill.onclick=e=>{const b=e.target.closest('button[data-ojump]');if(!b)return;
+  const t=$(b.dataset.ojump);if(!t)return;
+  try{t.scrollIntoView({behavior:'smooth',block:'center'})}catch(er){}
+  if(b.dataset.ojump==='bcGo'){const i=$('bcIn');if(i)setTimeout(()=>{try{i.focus()}catch(er){}},350)}
+  opill.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
  bind('ownSync',()=>{ownMsg('Обновляю список…','wait');modPoll(1).then(()=>{ownMsg(MOD.ok?'Список модерации обновлён':'Нет связи с GitHub',MOD.ok?'ok':'err');ownList()})});
  bind('ownPrGo',()=>{
   const title=String(($('ownPrTitle')||{}).value||'').trim().slice(0,60);
