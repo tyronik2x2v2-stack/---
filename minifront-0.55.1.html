@@ -1289,10 +1289,10 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.55.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.55.1</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
-<nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
+<nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
 <div class="hlcol">
 <div id="promoBar" role="button" tabindex="0" aria-label="Акция в игре"><div class="pbh"><i>🔥 АКЦИЯ</i><span id="promoBarTmr"></span></div><b id="promoBarT"></b><small id="promoBarD"></small></div>
@@ -6007,7 +6007,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.55.0';
+const APPVER='0.55.1';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -14710,6 +14710,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.55.1','обновление видно и ставится',['Обновление больше не «пропадает»: игра проверяет его сразу после запуска и на экране аккаунта, а не только на главном экране.','Кнопка «ОБНОВЛЕНИЯ» в меню сразу показывает состояние: текущая версия, «проверяю», «доступна версия X — нажми» или «последняя версия · проверено в 12:34».','Манифест обновления читается мимо кэша, поэтому старый ответ service worker больше не убеждает игру, что она свежая.','Описание обновления в манифесте больше не затирается на «Обновление X.Y.Z»: в игре видно, что именно изменилось.','В релизной сборке починен шаг с манифестом: при уже правильной версии job падал и сборка обрывалась.','SW-кэш minifront-v118.']],
  ['0.55.0','свой ник, логин и аватарка',['Ник и логин теперь можно поменять: первый раз — бесплатно (один раз на аккаунт), дальше каждая смена стоит 3000 кр. Пароль и почта не меняются, прогресс остаётся.','Своя аватарка — бесплатно и сколько угодно раз: фото из галереи (обрезается кругом, можно пододвинуть и приблизить) или эмодзи из набора.','Смена ника и аватарки сразу появляется в Профиле, аккаунте, рейде, чате и в облаке — на другом устройстве ник и значок подтянутся при входе.','Профиль: новый блок «Аватарка · Ник и логин» — кнопки «Своё фото», «Эмодзи» и «Сменить ник» с подсказкой, сколько это стоит.','SW-кэш minifront-v117.']],
  ['0.54.0','разрушение и отдача',['Многоэтажки рушатся по-настоящему: 2–3 попадания из танка или РПГ — и дом складывается в руины. По низу — рваные стены разной высоты, рухнувшие плиты, кучи обломков, в которые можно залечь как в укрытие.','Пока дом цел, он крошится: от каждого взрыва рядом летят куски бетона и плитки, тянется пыль и гарь — видно, что здание держит удар не бесконечно.','Гаражи и ракушки сносятся с одного танкового снаряда (или пары гранат): вместо коробки остаётся плита, обломки и укрытие для бойца.','Обрушение убивает тех, кто внутри, и калечит тех, кто рядом (свои тоже попадают под обломки — не стой у стены, которую расстреливаешь). Тряска экрана и гул — по расстоянию.','Отдача переработана: ствол подбрасывает вверх и уводит в сторону по паттерну, первая очередь злее последующих, на ходу сильнее, в прицеле слабее. Часть подброса пружина гасит сама, остальное доводит игрок.','Все эффекты разрушения укладываются в лимиты: в режиме «слабый телефон» пыли и обломков втрое меньше, физика камера не страдает.']]
  ['0.53.0','тянет любой телефон',['Новый режим «слабый телефон»: пост-эффект и киногрейд выключены (минус целый полноэкранный проход), тени выключены, бодикам-линза упрощена, разрешение рендера 0.6×, дальность 300 м с плотным туманом, частиц втрое меньше, 3D-меню не крутится, кадры ограничены 30 FPS.','ИИ дальних ботов считается реже (дальше 30 м — 16–20 раз в секунду вместо 60), анимация и LOD обновляются реже — на глаз незаметно, а процессор разгружен в разы.','Авто: если даже нижняя ступень качества не держит 24 FPS — режим включается сам. На самом слабом железе (4 ядра, Mali-T/старый Adreno, мало памяти) он включён с первого запуска.','Кнопка «Производительность» в настройках теперь применяется сразу, а не со следующего боя. В счётчике FPS видно «ЭКО».']],
@@ -16175,6 +16176,8 @@ function updCheck(manual){
  UPD.busy=Date.now();
  // сначала манифест update.json в репозитории с cache-buster (не упирается в лимиты GitHub API),
  // если его нет или при ручной проверке — обычный API последнего релиза
+ // 0.55.1: манифест всегда идёт мимо кэша (__updFetch зовёт fetch с cache:'no-store'),
+ // поэтому старый ответ service worker больше не держит игру на «у тебя последняя версия»
  const ts=Date.now(),rawMan=REL_API+'?t='+ts;
  const webMan=(()=>{try{return natKind()===''&&/^https?:$/.test(location.protocol)&&/github\.io$/.test(location.hostname)?new URL('update.json',location.href).href+'?t='+ts:''}catch(e){return ''}})();
  const altFetch=()=>updTry(REL_ALT+'?t='+Date.now(),9000).then(txt=>{
@@ -16194,6 +16197,16 @@ function updCheck(manual){
   if(manual&&verCmp(d.version,APPVER)<=0)return altFetch().then(r=>verCmp(r.version,d.version)>0?r:d).catch(()=>d);
   return d;
  }).then(d=>uWaitFor(d)).catch(()=>altFetch().then(d=>uWaitFor(d))).catch(()=>{UPD.busy=0;UPD.checked=Date.now();updRenderSet()})}
+function updMenuHint(){
+ const e=$('updBtnVer');if(!e)return;
+ let t='версия '+APPVER+' · проверить';
+ if(UPD.busy)t='проверяю обновления…';
+ else if(updAvail())t='ДОСТУПНА ВЕРСИЯ '+UPD.latest+' — нажми';
+ else if(UPD.pending)t='версия '+UPD.pending+' ещё выкладывается';
+ else if(UPD.checked)t='последняя версия · проверено '+new Date(UPD.checked).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+ e.textContent=t;
+ const b=$('updBtn');if(b)b.classList.toggle('hot',!!updAvail());
+}
 function updBtnLabel(){
  const k=natKind();
 
@@ -16236,7 +16249,9 @@ function updBanner(){
   const d=$('updBnD');if(d)d.textContent=natKind()==='android'?'Нажми — сначала попробую скачать и поставить, если не выйдет — дам ссылку.':natKind()==='ios'?'Нажми — открою свежую версию в браузере, сертификат не нужен.':'Нажми — откроется страница с файлами обновления.';
   const b=$('updBnGo');if(b)b.textContent=updBtnLabel();
  } else e.style.display='none';
- const lb=$('updBtn');if(lb){lb.style.display='';lb.textContent=show?'ОБНОВИТЬ ИГРУ · '+UPD.latest:'ОБНОВЛЕНИЯ · ВЕРСИЯ '+APPVER;lb.classList.toggle('hot',!!show)}
+ const lb=$('updBtn');if(lb)lb.style.display='';
+ const lm=$('updBtnMain');if(lm)lm.textContent=show?'ОБНОВИТЬ ИГРУ · '+UPD.latest:'ОБНОВЛЕНИЯ';
+ try{updMenuHint()}catch(e){}
 }
 // ---- экран «Проверить обновления» в настройках ----
 function updRenderSet(){
@@ -16250,6 +16265,7 @@ function updRenderSet(){
    UPD.pending?'<p class="help">Версия '+UPD.pending+' ещё выкладывается (собираются файлы приложения). Кнопка «обновить» появится, когда всё будет готово — проверю сам.</p>':
    UPD.checked?'<p class="help">У тебя последняя версия'+(updOlder()?' (сборка новее релиза)':'')+'.</p>':'<p class="help">Нажми «ПРОВЕРИТЬ».</p>');
  const b=$('updGoBtn');if(b){b.style.display=updAvail()?'':'none';b.textContent=updBtnLabel()}
+ try{updMenuHint()}catch(e){}
  const h=$('updHow');if(h)h.textContent=k==='android'?'В приложении Android файл скачается сам и сразу откроется установка — нужно только подтвердить.':k==='ios'?'В приложении iPhone файл скачается в «Файлы» (папка «Загрузки»). Дальше устанавливаешь его тем, чем подписываешь (AltStore, Sideloadly, Xcode).':'На компьютере или в браузере откроется страница релиза — оттуда скачивается APK или IPA.';
 }
 function updProgress(p,txt){
@@ -16717,6 +16733,9 @@ function accPaint(){
  const ab=$('accBtn');if(ab)ab.classList.toggle('own',own);
  const onb=$('ownNavBtn');if(onb)onb.style.display=own?'':'none';
  const ic=$('crbWho');if(ic)ic.textContent=ACC.on?ACC.nick:'';
+ try{updMenuHint()}catch(e){}
+ // 0.55.1: если проверка обновлений ещё не сделана (или прошла больше 10 минут назад) — запускаем её отсюда
+ try{if(!UPD.busy&&(!UPD.checked||Date.now()-UPD.checked>600000))setTimeout(()=>{try{updCheck(0)}catch(e){}},1200)}catch(e){}
 }
 function updMini(){if(typeof crBadge==='function')crBadge();if(typeof profRender==='function'){try{profRender()}catch(e){}}}
 function accSyncNet(){
@@ -17792,6 +17811,9 @@ function onlineInit(){
 }
 window.addEventListener('pagehide',()=>{try{if(started&&NET.on)olGame(0)}catch(e){}});
 accInit();try{mkBootLocal()}catch(e){}updMenuInit();try{chatInit()}catch(e){console.warn(e)}
+// 0.55.1: проверяем обновления сразу после запуска, а не только когда открыт главный экран, —
+// из-за этого «нету обновления» и появлялось: экран «Аккаунт» проверку не запускал
+setTimeout(()=>{try{if(!UPD.checked)updCheck(0)}catch(e){}},3500);
 try{gyroBadge()}catch(e){}
 try{if(CFG.gyro)setTimeout(gyroSync,1200)}catch(e){}   // 0.22.6: гироскоп был включён — поднимаем сразу
 // плашка «бодикам»: дата и время записи, номер камеры от ника

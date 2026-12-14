@@ -189,8 +189,16 @@ jobs:
           # latest/download: не зависит от порядка загрузки файлов в релиз (иначе update.json
           # дописывается раньше, чем создан релиз, и в манифесте не остаётся ссылок на файлы)
           base = "https://github.com/%s/releases/latest/download/" % os.environ["REPO"]
+          # 0.55.1: описание обновления берём из update.json, который лежит в репозитории рядом со сборкой
+          # (раньше манифест всегда затирал его на «Обновление X.Y.Z» — игроки не видели, что изменилось)
+          try:
+              old = json.load(open("update.json", encoding="utf-8")) or {}
+          except Exception:
+              old = {}
           d = {"version": ver, "page": "https://github.com/%s/releases/latest" % os.environ["REPO"],
-               "notes": "Обновление " + ver}
+               "notes": str(old.get("notes") or ("Обновление " + ver))}
+          if old.get("web"):
+              d["web"] = old["web"]
           if os.path.exists("dist/MiniFront.apk"): d["apk"] = base + "MiniFront.apk"
           if os.path.exists("dist/MiniFront.ipa"): d["ipa"] = base + "MiniFront.ipa"
           json.dump(d, open("dist/update.json", "w"), ensure_ascii=False, indent=2)
@@ -247,8 +255,14 @@ jobs:
         run: |
           set -e
           ls -la ipa
-          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
-          echo "GAMEVER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)" >> "$GITHUB_ENV"
+          # 0.55.1: версию берём из манифеста (его пишет publish), а не угадываем по файлам
+          if [ -f update.json ]; then
+            echo "GAMEVER=$(sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' update.json | head -1)" >> "$GITHUB_ENV"
+          fi
+          if [ -z "$GAMEVER" ]; then
+            SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+            echo "GAMEVER=$(grep -o 'class="ver">[0-9.]*' "$SRC" | grep -o '[0-9][0-9.]*' | head -1)" >> "$GITHUB_ENV"
+          fi
       - name: Upload IPA
         uses: softprops/action-gh-release@v2
         with:
