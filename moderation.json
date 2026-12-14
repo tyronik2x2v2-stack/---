@@ -906,17 +906,17 @@
  ],
  "promo": {
   "on": 1,
-  "id": "prmxmz4kjb",
-  "title": "Скидка на кейсы",
-  "desc": "В честь нового обновления спустя долгое время",
-  "at": 1797234682871,
-  "until": 1797256282871,
-  "caseDisc": 25,
+  "id": "prmxnf24tv",
+  "title": "Акция на 1500 кредитов",
+  "desc": "",
+  "at": 1797261443059,
+  "until": 1797283043059,
+  "caseDisc": 0,
   "raidDisc": 0,
   "donDisc": 0,
   "crMul": 1,
   "luckMul": 1,
-  "giftCr": 600,
+  "giftCr": 1500,
   "giftCase": 0,
   "hrs": 6
  },
@@ -967,7 +967,9 @@
    "id": "bmxnf19p17dd5",
    "x": "Акция 1500 кредитов! Заходи в сеть и забирай!",
    "at": 1797261402709,
-   "by": "Qweeky_Create"
+   "by": "Qweeky_Create",
+   "from": "",
+   "to": 0
   }
  ]
 }
