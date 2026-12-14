@@ -1257,6 +1257,102 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 #pdFade .slK{position:absolute;right:4vw;bottom:5vh;font-size:clamp(10px,1.2vw,12px);letter-spacing:.14em;color:#4f544c;text-transform:uppercase}
 @keyframes slBl{50%{opacity:0}}@keyframes slFl{0%{opacity:1}37%{opacity:.7}38%{opacity:1}81%{opacity:.85}}
 @keyframes slJ{0%,92%,100%{transform:none}93%{transform:translateX(-6px) skewX(8deg)}95%{transform:translateX(5px)}97%{transform:translateX(-2px)}}
+
+/* ===== 0.57.0: новое главное меню — плоский «штабной» стиль вместо стеклянных карточек =====
+   Без размытия, без градиентных плашек и иконок на каждой кнопке: список пунктов слева,
+   сводка (акция, магазин, чат, онлайн) справа. Блок идёт последним и перекрывает старые правила. */
+#menu #home{--k:#e9b949;--kd:#e9b94926;--ln:#ffffff14;--pn:#0a0d0bd9;--tx:#e6e3d6;--mut:#8f9488;
+ background:linear-gradient(90deg,#070908f2 0,#070908c4 34%,#07090800 62%)!important}
+@media (min-width:760px){
+ #menu #home{grid-template-columns:minmax(300px,360px) 1fr!important;grid-template-areas:'brand brand' 'nav left' 'rate left' 'rec left'!important;column-gap:28px!important;row-gap:14px!important;align-content:start}
+ #menu #home .hlcol{justify-self:end;grid-area:left!important}
+ #menu #home #mRate{grid-area:rate;align-self:start}
+}
+/* заголовок */
+#menu #home .brand .kick{font:11px 'PT Mono',monospace!important;letter-spacing:.32em!important;color:var(--k)!important;opacity:.85}
+#menu #home .brand .kick::before,#menu #home .brand .kick::after,#menu #home .brand::after{display:none!important}
+#menu #home .brand h1{background:none!important;-webkit-text-fill-color:var(--tx)!important;color:var(--tx)!important;text-shadow:0 3px 0 #0008!important;letter-spacing:.04em!important;filter:none!important}
+/* меню — простой вертикальный список */
+#menu #home .mnav{display:flex!important;flex-direction:column!important;gap:2px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:100%!important;max-width:360px}
+#menu #home .mnav button{all:unset;box-sizing:border-box;display:flex!important;align-items:baseline!important;gap:12px!important;width:100%;min-height:0!important;padding:9px 14px 9px 16px!important;border-radius:0!important;border:0!important;border-left:3px solid transparent!important;background:transparent!important;box-shadow:none!important;color:var(--tx)!important;font:400 17px/1.2 'Russo One',sans-serif!important;letter-spacing:.07em!important;text-transform:uppercase;cursor:pointer;transform:none!important;transition:background .12s,border-color .12s,color .12s,padding .12s;-webkit-tap-highlight-color:transparent}
+#menu #home .mnav button::before,#menu #home .mnav button::after{display:none!important;content:none!important}
+#menu #home .mnav button:hover,#menu #home .mnav button:focus-visible{background:linear-gradient(90deg,#ffffff12,#ffffff00)!important;border-left-color:var(--k)!important;color:#fff!important;padding-left:20px!important}
+#menu #home .mnav button:active{background:#ffffff1c!important}
+#menu #home .mnav button small{margin-left:auto!important;font:11px/1.2 'PT Mono',monospace!important;letter-spacing:.02em!important;color:var(--mut)!important;opacity:1!important;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+#menu #home .mnav button.hero{justify-content:flex-start!important;margin:0 0 10px!important;padding:15px 18px!important;background:var(--k)!important;color:#141006!important;border-left:0!important;font-size:22px!important;letter-spacing:.09em!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+#menu #home .mnav button.hero:hover,#menu #home .mnav button.hero:focus-visible{background:#f4c95e!important;color:#000!important;padding-left:24px!important}
+#menu #home .mnav button.hero::after{display:block!important;content:'▶'!important;margin-left:auto;font-size:14px;align-self:center}
+#menu #home .mnav button.accb,#menu #home .mnav button.accb.own{background:transparent!important;color:var(--tx)!important;border:0!important;border-left:3px solid transparent!important}
+#menu #home .mnav button.accb:hover,#menu #home .mnav button.accb.own:hover{border-left-color:var(--k)!important}
+#menu #home .mnav button.accb.own{color:#f3d58c!important}
+#menu #home .mnav button#updBtn,#menu #home .mnav button#chlogBtn{font:400 13px/1.2 'Russo One',sans-serif!important;color:var(--mut)!important;padding-top:7px!important;padding-bottom:7px!important;background:transparent!important;border-left:3px solid transparent!important}
+#menu #home .mnav button#updBtn{margin-top:10px!important;border-top:1px solid var(--ln)!important;padding-top:12px!important}
+#menu #home .mnav button#updBtn.hot{color:var(--k)!important}
+#menu #home .mnav button#updBtn:hover,#menu #home .mnav button#chlogBtn:hover{color:var(--tx)!important;border-left-color:var(--k)!important}
+#menu #home .mnav button span{display:inline!important}
+/* рейтинг — строка под меню */
+#menu #home #mRate.ratebtn{all:unset;box-sizing:border-box;display:flex!important;align-items:baseline;gap:12px;width:100%;max-width:360px;padding:10px 14px 10px 16px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);cursor:pointer;color:var(--tx);transition:background .12s}
+#menu #home #mRate.ratebtn::before,#menu #home #mRate.ratebtn::after{display:none!important}
+#menu #home #mRate.ratebtn b{font:400 15px 'Russo One',sans-serif!important;letter-spacing:.08em;color:var(--k)!important}
+#menu #home #mRate.ratebtn small{display:block!important;margin-left:auto;font:11px 'PT Mono',monospace!important;color:var(--mut)!important;opacity:1!important}
+#menu #home #mRate.ratebtn:hover{background:#ffffff0d}
+/* правая колонка — сводка */
+#menu #home .hlcol{gap:8px!important;width:248px!important;max-width:248px!important}
+#menu #home .hlcol>*{border-radius:2px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#menu #home #hShopSig,#menu #home #gcFab,#menu #home #hOnBox,#menu #home #promoBar{background:var(--pn)!important;border:1px solid var(--ln)!important;border-left:3px solid #ffffff30!important;color:var(--tx)!important;transform:none!important}
+#menu #home #hShopSig{border-left-color:var(--k)!important;padding:11px 14px!important}
+#menu #home #hShopSig::before,#menu #home #hShopSig::after,#menu #home #gcFab::after{display:none!important}
+#menu #home #hShopSig b{font:400 16px 'Russo One',sans-serif!important;letter-spacing:.08em;color:var(--k)!important}
+#menu #home #hShopSig span{font:11px 'PT Mono',monospace!important;color:var(--mut)!important;opacity:1!important}
+#menu #home #hShopSig small{background:none!important;border:0!important;padding:0!important;margin-top:6px!important;font:13px 'PT Mono',monospace!important;color:var(--tx)!important;border-radius:0!important}
+#menu #home #promoBar{border-left-color:#e2662f!important}
+#menu #home #gcFab{padding:10px 14px!important;grid-template-columns:1fr!important}
+#menu #home #gcFab::before{display:none!important}
+#menu #home #gcFab span{font:400 14px 'Russo One',sans-serif!important;letter-spacing:.08em}
+#menu #home #gcFab small{font:11px 'PT Mono',monospace!important;color:var(--mut)!important;opacity:1!important}
+#menu #home #hShopSig:hover,#menu #home #gcFab:hover,#menu #home #promoBar:hover{background:#121612e6!important}
+/* онлайн + сегодня заходили */
+#menu #home #hOnBox{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:10px 14px!important;border-left-color:#4ec46e!important}
+#menu #home #hOnBox .onRow{display:flex;align-items:center;gap:8px}
+#menu #home #hOnBox .onRow span{flex:1;font:11px 'PT Mono',monospace!important;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+#menu #home #hOnBox .onRow b{font:400 17px 'Russo One',sans-serif!important;color:#7ee39a!important;letter-spacing:.03em}
+#menu #home #hOnBox .onDay{margin-top:7px;padding-top:7px;border-top:1px solid var(--ln)}
+#menu #home #hOnBox .onDay b{color:var(--tx)!important}
+html body #menu #home #hOnBox #hOnD{display:inline!important;padding:0!important;margin:0!important;border:0!important;opacity:1!important}
+#menu #home #gcFab{min-height:0!important}
+#menu #home #hOnBox .pulse{flex:0 0 7px;width:7px;height:7px}
+#menu #home #hOnBox small{display:block!important;flex-basis:auto!important;border:0!important;margin:2px 0 0 15px!important;padding:0!important;font:10px 'PT Mono',monospace!important;color:var(--mut)!important;opacity:.8!important}
+#menu #home #hOnBox small.onNote{margin-left:0!important;opacity:.6!important}
+#menu #home #rec{font:11px/1.6 'PT Mono',monospace!important;color:var(--mut)!important;opacity:1!important}
+#crb{border-radius:2px!important;background:var(--pn,#0a0d0bd9)!important;border:1px solid #ffffff14!important;box-shadow:none!important}
+#menu #home .mnav button[style*="none"]{display:none!important}
+#menu #home .mnav button{white-space:nowrap}
+html body #menu #home .mnav button#updBtn:not(.hot),html body #menu #home .mnav button#updBtn{background:transparent!important;border:0!important;border-left:3px solid transparent!important;border-top:1px solid var(--ln)!important;color:var(--mut)!important;font:400 13px/1.2 'Russo One',sans-serif!important;letter-spacing:.07em!important}
+html body #menu #home .mnav button#updBtn.hot{color:var(--k)!important}
+html body #menu #home .mnav button#updBtn:hover{color:var(--tx)!important;border-left-color:var(--k)!important}
+html body #menu #home #mRate.ratebtn{border-radius:0!important;background:transparent!important;border:0!important;border-top:1px solid var(--ln)!important;border-bottom:1px solid var(--ln)!important;box-shadow:none!important;padding:10px 14px 10px 16px!important;margin:0!important}
+html body #menu #home #mRate.ratebtn:hover{background:#ffffff0d!important}
+/* телефон: одна колонка */
+@media (max-width:759px){
+ #menu #home .mnav,#menu #home #mRate.ratebtn{max-width:none}
+ #menu #home .hlcol{width:100%!important;max-width:none!important}
+}
+/* телефон боком: компактнее, но «сегодня заходили» видно всегда */
+@media (max-height:470px){
+ #menu #home .mnav button{font-size:14px!important;padding:6px 12px 6px 14px!important}
+ #menu #home .mnav button.hero{font-size:17px!important;padding:10px 14px!important;margin-bottom:6px!important}
+ #menu #home .mnav button#updBtn,#menu #home .mnav button#chlogBtn{font-size:11.5px!important;padding-top:5px!important;padding-bottom:5px!important}
+ #menu #home .mnav button#updBtn{margin-top:4px!important}
+ #menu #home .hlcol{width:210px!important;max-width:210px!important;gap:6px!important}
+ #menu #home #hOnBox{padding:7px 11px!important}
+ #menu #home #hOnBox small{display:none!important}
+ #menu #home #hOnBox .onDay{display:flex!important;margin-top:4px;padding-top:4px}
+ #menu #home #hOnBox .onRow b{font-size:14px!important}
+ #menu #home #promoBar{padding:6px 10px!important}#menu #home #promoBar small{display:none!important}#menu #home #promoBar b{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #menu #home #hShopSig{padding:7px 11px!important;display:flex!important;flex-wrap:wrap;align-items:baseline;gap:0 8px}#menu #home #hShopSig b{font-size:14px!important}#menu #home #hShopSig span{display:none!important}#menu #home #hShopSig small{margin:0 0 0 auto!important;font-size:12px!important}
+ #menu #home #gcFab{padding:7px 11px!important}#menu #home #gcFab small{display:none!important}#menu #home #gcFab span{font-size:13px!important}
+}
+@media (max-width:759px){#menu #home{background:linear-gradient(180deg,#070908e6 0,#070908b3 60%,#070908e6 100%)!important}}
 </style></head><body><script id="crashGuard">/* 0.36.6: игра больше никогда не оставляет чёрный экран без объяснения.
    0.56.3: вместо сырого «Script error.» (браузер скрывает подробности чужих/кросс-доменных ошибок)
    показываем понятный текст, версию игры и подсказку «Сбросить кэш». */
@@ -1336,7 +1432,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.56.3</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.57.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -1344,7 +1440,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div class="hlcol">
 <div id="promoBar" role="button" tabindex="0" aria-label="Акция в игре"><div class="pbh"><i>🔥 АКЦИЯ</i><span id="promoBarTmr"></span></div><b id="promoBarT"></b><small id="promoBarD"></small></div>
 <div id="hShopSig" role="button" tabindex="0" aria-label="Магазин кейсов"><b>МАГАЗИН</b><span>кейсы · инвентарь</span><small id="hShopCr">0 кр.</small></div>
-<div id="hOnBox"><i class="pulse"></i><span>Общий онлайн: <b id="hOnN">—</b></span><small id="hOnS">считаю…</small><small id="hOnD">сегодня заходили: —</small></div>
+<div id="hOnBox"><div class="onRow"><i class="pulse"></i><span>Общий онлайн</span><b id="hOnN">—</b></div><small id="hOnS">считаю…</small><div class="onRow onDay"><span>Сегодня заходили</span><b id="hOnD">—</b></div><small class="onNote">сброс в 00:00 по МСК</small></div>
 </div>
 <button id="mRate" class="ratebtn"><b>РЕЙТИНГ</b><small>лучшие игроки по убийствам и K/D</small></button>
 <p id="rec"></p></div><div id="play" class="scr" style="display:none"><div class="shead"><button class="back" id="playBack">← Назад</button><h2>Играть</h2></div>
@@ -6061,7 +6157,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.56.3';
+const APPVER='0.57.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -14764,6 +14860,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.57.0','новое меню и «сегодня заходили»',['Главное меню переделано: вместо стеклянных карточек с иконками — простой список пунктов слева и сводка справа (акция, магазин, чат, онлайн).','Под общим онлайном — «Сегодня заходили»: сколько игроков открыли игру за текущие сутки. Счётчик обнуляется каждый день в 00:00 по московскому времени.','Каждое устройство считается один раз за сутки, число обновляется раз в 5 минут.','На телефоне боком строка «Сегодня заходили» теперь тоже видна.']],
  ['0.56.3','ошибка в игре — теперь без «Script error.»',['Убран внешний CDN PeerJS (unpkg). Именно кросс-доменный скрипт давал в отчётах голое «Script error.» без подробностей; peerjs и так встроен в файл игры, интернет ему не нужен.','Плашка ошибки crashGuard: вместо «Script error.» показывается понятный текст на русском, версия игры и подсказка «Перезапустить / Сбросить кэш»; последние ошибки сохраняются в localStorage (mfErrLog).','Кнопка «ПЕРЕЗАПУСТИТЬ» в плашке ошибки сначала обновляет service worker, потом перезагружает страницу — так старая версия из кэша больше не залипает.','Service worker 0.56.3: большая игра (15+ МБ) больше не копируется в CacheStorage — кэш занимал 15 МБ и мог отдавать старую версию; игра всегда берётся из сети, офлайн — из кэша, если он есть.','bootGame() вызывается с .catch: ошибка загрузки больше не пролетает молча, а показывается в той же плашке.']],
  ['0.56.2','фото в чате и рассылка как СМС',['Фото-аватарка снова видна: в общем чате и у друзей она показывается картинкой в кружке, а не текстом «data». Раньше длинная строка картинки обрезалась до четырёх букв.','В чат и друзьям уходит уменьшенная копия фото, поэтому сообщение с фото больше не теряется из-за лимита канала, а старое «data» у уже сохранённых сообщений заменяется на значок.','Рассылка владельца больше не висит плашкой в главном меню — она приходит как СМС-уведомление на телефон (Android, iPhone и сайт), складывается в шторке уведомлений и не пропадает, даже если игра свёрнута или закрыта.','Если разрешение на уведомления ещё не выдано, при первой рассылке игра сама его попросит и сразу покажет сообщение. В игре по-прежнему всплывает окно с текстом.','SW-кэш minifront-v121.']],
  ['0.56.1','панель на месте, отправка честная',['Починено главное: блоки «Префиксы игроков» и «Рассылка всем (СМС)» были нарисованы вне экрана аккаунта и висели поверх фона меню. Теперь они внутри панели владельца — открой «Аккаунт», и панель на месте.','В шапке панели появились закладки «📢 РАССЫЛКА ВСЕМ» и «🏷 ПРЕФИКСЫ» — сразу прокручивают к нужному блоку и ставят курсор в поле текста.','Рассылка и префиксы подсвечены цветом, чтобы их не приходилось искать среди банов.','Отправка стала честной: если сообщение не ушло ни по одному каналу, игра так и пишет и предлагает повторить; если ушло только частично — предупреждает, когда именно дойдёт до всех.','Префикс можно выдать и самому себе без ключа GitHub — он сразу появляется рядом с ником.']],
@@ -18063,13 +18160,26 @@ function olCount(now){now=now||Date.now();
  // в сети = свежий счёт из канала (не старше 5 минут) и живые игроки сетевых боёв; минимум 1 — ты сам
  if(ONL.liveAt&&now-ONL.liveAt<300000)return max(ONL.live|0,net,1);
  return max(net,1)}
-// отметка «я зашёл в игру» — публичный счётчик, раз в сессию
+// 0.57.0: «сегодня заходили» — отдельный счётчик на каждые сутки по Москве (UTC+3).
+// Ключ счётчика содержит московскую дату, поэтому в 00:00 МСК он сам начинается с нуля.
+// Одно устройство отмечается один раз за московские сутки, дальше счёт только перечитывается.
+function mskDay(t){return new Date((t||Date.now())+10800000).toISOString().slice(0,10)}
+function olDayUrl(d){return 'https://api.counterapi.dev/v1/minifront-qweeky/day-'+d.replace(/-/g,'')+'/'}
 function olLaunch(){
  if(navigator.onLine===false)return;
- httpReq({url:CNT_U,ms:8000}).then(r=>{if(r.status!=200)throw new Error('x');
-  const j=JSON.parse(r.text);ONL.launch=+j.count||0;
-  try{localStorage.setItem('minifront4Ln',JSON.stringify({d:today(),n:ONL.launch}))}catch(e){}olPaint()}).catch(()=>{})
+ ONL.dayAt=Date.now();const d=mskDay();let mine=0;try{mine=localStorage.getItem('minifront4LnMy')===d}catch(e){}
+ httpReq({url:olDayUrl(d)+(mine?'':'up'),ms:8000}).then(r=>{
+  if(r.status!=200){if(mine&&r.status==400){try{localStorage.removeItem('minifront4LnMy')}catch(e){}}throw new Error('x')}
+  const j=JSON.parse(r.text);if(mskDay()!==d)return;
+  ONL.day=+j.count||0;ONL.dayD=d;
+  try{if(!mine)localStorage.setItem('minifront4LnMy',d);localStorage.setItem('minifront4Ln',JSON.stringify({d:d,n:ONL.day}))}catch(e){}olPaint()}).catch(()=>{})
+ // общий счётчик запусков за всё время — как раньше, раз в сессию
+ if(!ONL.launchSent){ONL.launchSent=1;httpReq({url:CNT_U,ms:8000}).then(r=>{if(r.status==200)ONL.launch=+JSON.parse(r.text).count||0}).catch(()=>{})}
 }
+function olDayN(){
+ const d=mskDay();if(ONL.dayD===d)return ONL.day|0;
+ try{const c=JSON.parse(localStorage.getItem('minifront4Ln')||'null');if(c&&c.d===d)return c.n|0}catch(e){}
+ return 0}
 function presNames(list){
  const now=Date.now();if(ONL.namesAt&&now-ONL.namesAt<600000&&ONL.names&&ONL.names.length)return;
  ONL.namesAt=now;
@@ -18122,11 +18232,10 @@ function olPaint(){
  const n=olCount(),e=$('hOnN'),s=$('hOnS'),dd=$('hOnD');
  if(e)e.textContent=String(n);
  if(s)s.textContent=ONL.src=='off'?'нет интернета':ONL.src=='live'?((ONL.liveG|0)>0?'в бою: '+(ONL.liveG|0)+' · ':'')+'обновлено '+new Date(ONL.liveAt).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'считаю…';
- if(dd){let t=0;try{const c=JSON.parse(localStorage.getItem('minifront4Ln')||'null');if(c&&c.d==today())t=c.n|0}catch(e){}
-  dd.textContent='сегодня заходили: '+(t?fmtCr(t):'—')}
+ if(dd){const t=olDayN();dd.textContent=t?fmtCr(t):'—'}
  const sc=$('hShopCr');if(sc)sc.textContent=fmtCr(ECO.cr)+' кр.'
 }
-function olTick(){olSyncLocal();try{if(RT.pend&&!started)brPub()}catch(e){}try{presBeat()}catch(e){}try{if(!(ONL.beatOff>Date.now()))olBeat()}catch(e){}olLive()}
+function olTick(){olSyncLocal();try{if(ONL.dayD!==mskDay()||Date.now()-(ONL.dayAt||0)>300000)olLaunch()}catch(e){}try{if(RT.pend&&!started)brPub()}catch(e){}try{presBeat()}catch(e){}try{if(!(ONL.beatOff>Date.now()))olBeat()}catch(e){}olLive()}
 function olBoot(){try{brBoot()}catch(e){}olSyncLocal();try{olLaunch()}catch(e){}try{olBeat()}catch(e){}setTimeout(()=>{try{olNtfy()}catch(e){}},1500);olLive()}
 function olGame(up){
  if(up){try{localStorage.setItem('minifront4In','1')}catch(e){}}
