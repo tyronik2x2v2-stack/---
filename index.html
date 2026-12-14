@@ -1353,6 +1353,175 @@ html body #menu #home #mRate.ratebtn:hover{background:#ffffff0d!important}
  #menu #home #gcFab{padding:7px 11px!important}#menu #home #gcFab small{display:none!important}#menu #home #gcFab span{font-size:13px!important}
 }
 @media (max-width:759px){#menu #home{background:linear-gradient(180deg,#070908e6 0,#070908b3 60%,#070908e6 100%)!important}}
+
+/* ===== 0.58.0: настройки — как в настоящих шутерах: вкладки с подчёркиванием,
+   строки «название слева — переключатель справа», сегментные кнопки, жёлтый акцент ===== */
+html body #set.ovl{z-index:40!important;background:#080a09!important}
+#set.ovl{--k:#e9b949;--ln:#ffffff14;--tx:#e6e3d6;--mut:#8f9488;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;justify-content:flex-start!important;align-items:center!important;padding:22px 20px 0!important;overflow:hidden!important}
+#set.ovl>h2{flex:0 0 auto;width:min(900px,100%);margin:0 0 14px!important;text-align:left!important;font:400 26px 'Russo One',sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--tx)!important;text-shadow:none!important;display:flex;align-items:baseline;gap:14px}
+@media (hover:hover) and (pointer:fine){#set.ovl>h2::after{content:'ESC — закрыть'}}
+#set.ovl>h2::after{margin-left:auto;font:11px 'PT Mono',monospace;letter-spacing:.06em;text-transform:none;color:var(--mut)}
+#set #stabs{flex:0 0 auto!important;width:min(900px,100%);display:flex!important;gap:0!important;flex-wrap:nowrap!important;overflow-x:auto;border-bottom:1px solid var(--ln);margin:0!important;padding:0!important;justify-content:flex-start!important;scrollbar-width:none}
+#set #stabs button{all:unset;cursor:pointer;padding:10px 18px 11px!important;font:400 14px 'Russo One',sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)!important;border-bottom:3px solid transparent!important;margin-bottom:-1px;white-space:nowrap;transition:color .12s,border-color .12s}
+#set #stabs button:hover{color:var(--tx)!important}
+#set #stabs button.on{color:#fff!important;border-bottom-color:var(--k)!important}
+#set #spane{width:min(900px,100%);flex:1 1 auto;min-height:0;overflow-y:auto!important;max-height:none!important;padding:6px 4px 90px!important;margin:0!important;background:none!important;border:0!important}
+#set #spane .srow{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:24px;row-gap:4px;margin:0!important;padding:11px 12px!important;border-bottom:1px solid #ffffff0b;background:none!important;border-radius:0!important}
+#set #spane .srow:hover{background:#ffffff07!important}
+#set #spane .srow>span{grid-column:1;font:500 14px/1.35 system-ui,sans-serif!important;color:var(--tx)!important;margin:0!important}
+#set #spane .srow>span small{display:block;color:#e2a04a;font-size:11px}
+#set #spane .srow>.row{grid-column:2/4;justify-self:end}#set #spane .srow>input{grid-column:2;justify-self:end}
+#set #spane .srow>small{grid-column:1/-1;font:11px/1.4 'PT Mono',monospace!important;color:var(--mut)!important;opacity:1!important;margin:0!important}
+#set #spane .srow>small[id^="sv_"]{grid-column:3;grid-row:1;min-width:46px;text-align:right;justify-self:end;color:var(--k)!important;font-size:12px!important}
+#set #spane .row{display:inline-flex!important;flex-wrap:wrap;gap:0!important;margin:0!important;border:1px solid #ffffff22;background:#0000004d}
+#set #spane .row button{all:unset;cursor:pointer;box-sizing:border-box;min-width:64px;text-align:center;padding:7px 14px!important;font:600 12.5px system-ui,sans-serif!important;letter-spacing:.02em;color:#b9bdb1!important;background:transparent!important;border:0!important;border-left:1px solid #ffffff1a!important;border-radius:0!important;transition:background .12s,color .12s}
+#set #spane .row button:first-child{border-left:0!important}
+#set #spane .row button:hover{background:#ffffff10!important;color:#fff!important}
+#set #spane .row button.on{background:var(--k)!important;color:#141006!important}
+#set #spane .row button[data-a]{color:var(--k)!important;padding:7px 18px!important}
+#set #spane .row button[data-a]:hover{background:var(--k)!important;color:#141006!important}
+#set #spane input[type=range]{width:min(300px,42vw)!important;accent-color:var(--k);margin:0!important;height:22px}
+#set #spane input[type=file]{grid-column:2;font:12px system-ui,sans-serif;color:var(--mut)}
+#set .foot{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;z-index:41;margin:0!important;padding:12px 20px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;background:linear-gradient(0deg,#080a09 45%,#080a0900);pointer-events:none}
+#set .foot>*{pointer-events:auto}
+#set #sback{all:unset;cursor:pointer;box-sizing:border-box;width:min(900px,100%);max-width:260px;text-align:center;padding:12px 18px!important;background:var(--k)!important;color:#141006!important;font:400 16px 'Russo One',sans-serif!important;letter-spacing:.12em;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+#set #sback:hover{background:#f4c95e!important}
+@media (max-width:620px){
+ #set #spane .srow{grid-template-columns:1fr}
+ #set #spane .srow{grid-template-columns:minmax(0,1fr) auto}
+ #set #spane .srow>.row{grid-column:1/-1;justify-self:start}#set #spane .srow>input{grid-column:1;justify-self:stretch;width:100%!important}#set #spane .srow>small[id^="sv_"]{grid-column:2;grid-row:2}
+ #set.ovl>h2::after{display:none}
+}
+@media (max-height:470px){
+ #set.ovl{padding-top:10px!important}
+ #set.ovl>h2{font-size:19px!important;margin-bottom:6px!important}
+ #set #stabs button{padding:7px 14px 8px!important;font-size:12.5px!important}
+ #set #spane .srow{padding:7px 10px!important}
+ #set #spane .row button{padding:5px 11px!important}
+ #set .foot{padding:6px 20px!important}#set #sback{padding:8px 16px!important;font-size:14px!important}
+}
+
+/* ===== 0.58.0: магазин, инвентарь, рынок и донат — в одном стиле с меню =====
+   Плоские карточки с полосой редкости сверху, подъём и свечение цвета редкости при наведении,
+   блик по легендарным, вкладки с подчёркиванием, кнопки со срезанным углом. */
+#menu #shop{--k:#e9b949;--ln:#ffffff14;--tx:#e6e3d6;--mut:#8f9488;--pn:#0d110ee6;background:linear-gradient(180deg,#080a09f7,#0b0e0cf2)!important}
+#menu #shop>*{max-width:1080px!important}
+#menu #shop .shead{gap:16px;padding-bottom:12px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+#menu #shop .shead .back{all:unset;cursor:pointer;padding:8px 14px!important;font:400 13px 'Russo One',sans-serif!important;letter-spacing:.06em;color:var(--mut)!important;border:1px solid #ffffff24!important;background:transparent!important;border-radius:0!important}
+#menu #shop .shead .back:hover{color:#fff!important;border-color:var(--k)!important}
+#menu #shop .shead h2{font:400 24px 'Russo One',sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--tx)!important;text-shadow:none!important}
+#menu #shop .crb2{padding:7px 12px;border:1px solid #e9b94955;background:#e9b9490f;color:var(--k)!important;font:15px 'PT Mono',monospace!important;display:flex;align-items:center;gap:8px}
+#menu #shop .crb2::before{content:'';width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e0a32e 70%)}
+/* акция */
+#menu #shop .promoBan{border-radius:0!important;border:1px solid #e2662f44!important;border-left:3px solid #e2662f!important;background:linear-gradient(90deg,#2a140bcc,#140d09cc)!important;box-shadow:none!important}
+/* вкладки */
+#menu #shop .tabs2{gap:0!important;border-bottom:1px solid var(--ln);margin:4px 0 14px!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+#menu #shop .tabs2 button,#menu #shop .tabs2 button.don,#menu #shop .tabs2 button.don.on{all:unset;cursor:pointer;padding:10px 18px 11px!important;font:400 14px 'Russo One',sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)!important;background:transparent!important;border-bottom:3px solid transparent!important;margin-bottom:-1px;white-space:nowrap;transition:color .12s,border-color .12s}
+#menu #shop .tabs2 button:hover{color:var(--tx)!important}
+#menu #shop .tabs2 button.on{color:#fff!important;border-bottom-color:var(--k)!important}
+#menu #shop .tabs2 button.don{color:#e9c46a!important;margin-left:auto!important}
+#menu #shop .tabs2 button.don.on{color:#ffd36a!important;border-bottom-color:#ffd36a!important}
+/* карточки (кейсы, инвентарь, рынок) */
+#menu #shop .sgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;gap:12px!important}
+#menu #shop .invgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+#menu #shop .card,#menu #shop .mkcard{position:relative;overflow:hidden;border-radius:2px!important;border:1px solid var(--ln)!important;background:var(--pn)!important;box-shadow:none!important;padding:0 0 12px!important;gap:6px!important;transition:transform .16s cubic-bezier(.2,.9,.3,1),border-color .16s,box-shadow .2s!important}
+#menu #shop .card::before,#menu #shop .mkcard::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--rc,#6b7368);z-index:3}
+#menu #shop .card:hover,#menu #shop .mkcard:hover{transform:translateY(-3px)!important;border-color:color-mix(in srgb,var(--rc,#6b7368) 60%,transparent)!important;box-shadow:0 12px 28px #000a,0 0 22px color-mix(in srgb,var(--rc,#6b7368) 22%,transparent)!important}
+#menu #shop .card .cimg,#menu #shop .mkcard .cimg{border-radius:0!important;aspect-ratio:16/9!important;background:radial-gradient(90% 80% at 50% 55%,var(--rc2,#263026),#070908 80%)!important}
+#menu #shop .card .cimg::after{display:none!important}
+#menu #shop .card .cimg img,#menu #shop .mkcard .cimg img{transition:opacity .35s,transform .3s cubic-bezier(.2,.9,.3,1)}
+#menu #shop .card:hover .cimg img.on,#menu #shop .mkcard:hover .cimg img.on{transform:scale(1.07) rotate(-1.5deg)}
+#menu #shop .cimg .rar{top:9px!important;left:10px!important;border-radius:0!important;background:#000000b3!important;border-left:2px solid var(--rc,#8a9a80);font:10px 'PT Mono',monospace!important;letter-spacing:.12em!important}
+#menu #shop .cimg .eqm{border-radius:0!important;top:9px!important;right:10px!important;background:#4ec46e!important;color:#06140a!important;font:700 10px 'PT Mono',monospace!important;letter-spacing:.06em;text-transform:uppercase}
+#menu #shop .card>b,#menu #shop .mkcard>b{padding:4px 12px 0;font:400 15px 'Russo One',sans-serif!important;letter-spacing:.04em;color:var(--tx)}
+#menu #shop .card>small,#menu #shop .mkcard>small{padding:0 12px;font:12px/1.4 system-ui,sans-serif!important;color:var(--mut)!important;opacity:1!important}
+#menu #shop .card>button,#menu #shop .mkcard>button{margin:auto 12px 0!important;border:0!important;border-radius:0!important;min-height:38px;padding:9px 10px!important;font:400 12.5px 'Russo One',sans-serif!important;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);box-shadow:none!important;transition:background .12s,filter .12s}
+#menu #shop .card>button.buy,#menu #shop .mkcard>.mkbuy{background:var(--k)!important;color:#141006!important}
+#menu #shop .card>button.buy:hover:not([disabled]),#menu #shop .mkcard>.mkbuy:hover{background:#f4c95e!important}
+#menu #shop .card>button[disabled]{background:#ffffff0d!important;color:#6f756b!important;opacity:1!important;clip-path:none}
+#menu #shop .card>button.eq{background:transparent!important;color:#7ee39a!important;outline:1px solid #4ec46e88;outline-offset:-1px;clip-path:none}
+#menu #shop .card>button.eq:hover{background:#4ec46e22!important}
+#menu #shop .card.eqd{border-color:#4ec46e66!important}
+#menu #shop .card.nope .cimg{filter:grayscale(.85) brightness(.6)}
+#menu #shop .card.nope:hover .cimg{filter:grayscale(.3) brightness(.85)}
+/* цвета редкости для рынка (как у карточек) */
+#menu #shop .mkcard.q1{--rc:#9aa49a;--rc2:#29322a}#menu #shop .mkcard.q2{--rc:#5aa0ff;--rc2:#1a2c4a}
+#menu #shop .mkcard.q3{--rc:#c070ff;--rc2:#331a4a}#menu #shop .mkcard.q4,#menu #shop .mkcard.q5{--rc:#ffc24a;--rc2:#4a3210}
+/* блик по легендарным */
+#menu #shop .card.r4::after,#menu #shop .mkcard.q4::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(105deg,#fff0 40%,#ffe7a826 50%,#fff0 60%);background-size:250% 100%;animation:shopShine 3.6s ease-in-out infinite}
+@keyframes shopShine{0%,55%{background-position:120% 0}100%{background-position:-120% 0}}
+/* кейсы: крупнее картинка и цена отдельной строкой */
+#menu #shop .sgrid:not(.invg):not(.dong)>.card .cimg{aspect-ratio:16/10!important}
+#menu #shop .sgrid:not(.invg):not(.dong)>.card>small{min-height:3.9em}
+/* фильтры инвентаря и рынка — квадратные чипы */
+#menu #shop .invbar,#menu #shop .mktabs{gap:6px!important;margin:0 0 12px!important}
+#menu #shop .invbar button,#menu #shop .mktabs button{all:unset;cursor:pointer;padding:6px 12px!important;font:400 12px 'Russo One',sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)!important;border:1px solid #ffffff1f!important;background:transparent!important;border-radius:0!important;opacity:1!important;transition:color .12s,border-color .12s,background .12s}
+#menu #shop .invbar button:hover,#menu #shop .mktabs button:hover{color:var(--tx)!important;border-color:#ffffff44!important}
+#menu #shop .invbar button.on,#menu #shop .mktabs button.on{color:#141006!important;background:var(--k)!important;border-color:var(--k)!important}
+#menu #shop .invbar .invc{font:11px 'PT Mono',monospace!important;color:var(--mut)}
+#menu #shop .help,#menu #shop #shopHelp{font:12px/1.5 system-ui,sans-serif;color:var(--mut);opacity:1}
+/* ===== рынок ===== */
+#menu #shop .mkbar{display:grid!important;grid-template-columns:auto 1fr auto auto;align-items:center;gap:6px 12px!important;padding:12px 14px;margin:0 0 12px!important;background:var(--pn);border:1px solid var(--ln);border-left:3px solid #4ec46e}
+#menu #shop .mkbar.err{border-left-color:#d9534f}
+#menu #shop .mkbar b{display:flex;align-items:center;gap:9px;font:400 16px 'Russo One',sans-serif!important;letter-spacing:.1em;color:var(--tx)!important}
+#menu #shop .mkbar b::before{content:'';width:8px;height:8px;border-radius:50%;background:#4ec46e;box-shadow:0 0 0 0 #4ec46e88;animation:hpulse 2s infinite}
+#menu #shop .mkbar.err b::before{background:#d9534f;animation:none}
+#menu #shop .mkbar span{font:11px 'PT Mono',monospace!important;color:var(--mut)!important;opacity:1!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#menu #shop .mkbar button{all:unset;cursor:pointer;margin:0!important;padding:7px 12px!important;font:400 12px 'Russo One',sans-serif!important;letter-spacing:.06em;color:var(--tx)!important;border:1px solid #ffffff2a!important;background:transparent!important;border-radius:0!important}
+#menu #shop .mkbar button:hover{border-color:var(--k)!important;color:var(--k)!important}
+#menu #shop .mkbar #mkDiag{color:var(--mut)!important}
+#menu #shop .mkfil{gap:8px!important;margin:0 0 12px!important}
+#menu #shop .mkfil input,#menu #shop .mkfil select{border-radius:0!important;background:#060807!important;border:1px solid #ffffff22!important;color:var(--tx)!important;padding:9px 12px!important;font:13px system-ui,sans-serif!important;outline:none}
+#menu #shop .mkfil input:focus,#menu #shop .mkfil select:focus{border-color:var(--k)!important}
+#menu #shop .mkfil select{flex:0 0 190px!important}
+#menu #shop .mkfil small{flex-basis:100%;font:11px 'PT Mono',monospace!important;color:var(--mut)!important;opacity:1!important}
+#menu #shop .mknew{display:flex;align-items:center;gap:12px;padding:0 0 12px;margin:0 0 12px!important;border-bottom:1px solid var(--ln)}
+#menu #shop .mknew button{all:unset;cursor:pointer;padding:10px 18px!important;background:var(--k)!important;color:#141006!important;font:400 13px 'Russo One',sans-serif!important;letter-spacing:.08em;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+#menu #shop .mknew button:hover{background:#f4c95e!important}
+#menu #shop .mknew button#mkBack{background:transparent!important;color:var(--tx)!important;outline:1px solid #ffffff2a;outline-offset:-1px;clip-path:none}
+#menu #shop .mknew span{font:11px 'PT Mono',monospace!important;color:var(--mut)!important;opacity:1!important}
+#menu #shop .mkgrid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important;gap:10px!important;align-items:stretch!important}
+#menu #shop .shead .back,#menu #shop .crb2{white-space:nowrap;flex:0 0 auto}
+#menu #shop .mkcard{animation:cardIn .3s cubic-bezier(.2,.9,.3,1) both!important}
+#menu #shop .mkcard .mkp{padding:2px 12px 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;font:400 18px 'PT Mono',monospace!important;color:var(--k)!important}
+#menu #shop .mkcard .mkcheap{font:700 9.5px 'PT Mono',monospace!important;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#06140a!important;background:#7ee39a;padding:2px 6px}
+#menu #shop .mkcard .mkwho{padding:0 12px;font:11px 'PT Mono',monospace!important;color:var(--mut);display:flex;justify-content:space-between;gap:8px;min-width:0}
+#menu #shop .mkcard .mkwho em{font-style:normal;color:#b9bdb1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#menu #shop .mkcard .mkwho em::before{content:'👤 ';opacity:.6}
+#menu #shop .mkcard .mkwho span{flex:0 0 auto;white-space:nowrap}
+#menu #shop .mkcard>.mkoff{background:transparent!important;color:#ff9a8e!important;outline:1px solid #d9534f88;outline-offset:-1px;clip-path:none}
+#menu #shop .mkcard>.mkoff:hover{background:#d9534f22!important}
+#menu #shop .mkcard.mine{border-color:#e9b94966!important}
+#menu #shop .mkcard.mine::after{content:'ТВОЙ ЛОТ';position:absolute;inset:auto;right:10px;top:9px;animation:none;background-size:auto;z-index:3;font:700 9.5px 'PT Mono',monospace;letter-spacing:.08em;color:#141006;background:var(--k);padding:2px 6px}
+#menu #shop #mkList .sbe{padding:28px 16px;text-align:center;border:1px dashed #ffffff1f;color:var(--mut);font:13px system-ui,sans-serif}
+#menu #shop .mkprice{border-radius:0!important;background:var(--pn)!important;border:1px solid var(--ln)!important}
+#menu #shop .mkprice input{border-radius:0!important}
+/* донат */
+#menu #shop .dhead{border-radius:0!important;border:1px solid #e9b94944!important;border-left:3px solid var(--k)!important;background:linear-gradient(90deg,#241b08e6,#0d110ee6)!important}
+#menu #shop .don h3{font:400 13px 'Russo One',sans-serif!important;letter-spacing:.14em;color:var(--mut);border-bottom:1px solid var(--ln);padding-bottom:6px}
+#menu #shop .dcard{border-radius:2px!important;border:1px solid var(--ln)!important;background:var(--pn)!important;box-shadow:none!important}
+#menu #shop .dcard:hover{border-color:#e9b94988!important}
+#menu #shop .dcard .cimg{border-radius:0!important}
+#menu #shop .dcard .dpr{border-radius:0!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+#menu #shop .dcard .dtag{border-radius:0!important}
+@media (max-width:560px){
+ #menu #shop .sgrid,#menu #shop .invgrid,#menu #shop .mkgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #menu #shop .mkbar{grid-template-columns:1fr 1fr}
+ #menu #shop .card>button,#menu #shop .mkcard>button{white-space:normal;font-size:11.5px!important;line-height:1.25;padding:8px 6px!important}
+ #menu #shop .mkbar b,#menu #shop .mkbar span{grid-column:1/-1}
+ #menu #shop .mkbar button{text-align:center}
+ #menu #shop .shead{gap:10px}#menu #shop .shead h2{font-size:18px!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ #menu #shop .crb2{font-size:13px!important;padding:6px 9px}
+ #menu #shop .mkfil select{flex:1 1 100%!important}
+ #menu #shop .tabs2 button,#menu #shop .tabs2 button.don{padding:9px 12px 10px!important;font-size:12.5px!important}
+}
+@media (max-height:470px){
+ #menu #shop .shead{padding-bottom:8px;margin-bottom:8px}
+ #menu #shop .shead h2{font-size:19px!important}
+ #menu #shop .tabs2{margin-bottom:10px!important}
+ #menu #shop .tabs2 button,#menu #shop .tabs2 button.don{padding:7px 14px 8px!important;font-size:12.5px!important}
+ #menu #shop .sgrid:not(.invg):not(.dong)>.card>small{min-height:0}
+}
 </style></head><body><script id="crashGuard">/* 0.36.6: игра больше никогда не оставляет чёрный экран без объяснения.
    0.56.3: вместо сырого «Script error.» (браузер скрывает подробности чужих/кросс-доменных ошибок)
    показываем понятный текст, версию игры и подсказку «Сбросить кэш». */
@@ -1432,7 +1601,7 @@ html body #menu #home #mRate.ratebtn:hover{background:#ffffff0d!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.57.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.58.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -6157,7 +6326,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.57.0';
+const APPVER='0.58.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -11623,6 +11792,8 @@ $('stabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;setTab=+b
 $('spane').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a=='perf'){perfPreset();return}if(b.dataset.a=='devq'){devqApply(1);return}if(b.dataset.a=='edit'){editLayout();return}if(b.dataset.a=='ntftest'){if(typeof ntfTest==='function')ntfTest($('ntfSt'));return}const k=b.dataset.k;if(!k)return;CFG[k]=+b.dataset.v;saveCfg();setLive(k);renderSet()};
 function openSet(from){setFrom=from;renderSet();$('set').style.display='flex';$('pause').style.display='none';try{gyroBadge()}catch(e){}}
 $('sback').onclick=()=>{$('set').style.display='none';if(setFrom&&paused)$('pause').style.display='flex'};
+// 0.58.0: Esc закрывает настройки (как кнопка «ГОТОВО»)
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const st=$('set');if(!st||st.style.display!=='flex')return;e.preventDefault();e.stopImmediatePropagation();$('sback').click()},true);
 $('st').onclick=()=>openSet(0);$('pset').onclick=()=>openSet(1);$('pres').onclick=()=>pause(0);$('pexit').onclick=()=>location.reload();$('tsk').onclick=()=>{if(TUT.on)tutNext()};
 rowSel('mi','mi');rowSel('nbS','nb');rowSel('naS','na');rowSel('lo','lo');rowSel('td','tod');rowSel('tm','team');mapCards();try{setupInit()}catch(e){}applyLayout();$('go').onclick=start;
 // 0.22.11: экран магазина/рейтинга менял display у #crb/#by (они лежат прямо в #menu и сбивали
@@ -12235,11 +12406,13 @@ function mkMineAvail(){
   if(MK.rows.some(r=>mkIsMe(r.code)&&r.id===o.id))continue;out.push(o)}}catch(e){}
  return out}
 function mkMyRows(){return MK.rows.filter(r=>mkIsMe(r.code))}
+// 0.58.0: «5 мин назад» у лота на рынке
+function mkAgo(t){const m=Math.max(0,Math.round((Date.now()-(+t||0))/60000));if(m<1)return 'только что';if(m<60)return m+' мин назад';const h=Math.round(m/60);if(h<24)return h+' ч назад';const d=Math.round(h/24);return d+' дн назад'}
 function mkCard(r){
  const it=mkItem(r.id),mine=mkIsMe(r.code),ra=rarOf(r.p||(it?it.p:1)||1);
  return '<div class="mkcard q'+(ra+1)+(mine?' mine':'')+'">'+
   '<div class="cimg"><img data-th="'+esc(r.th||(it?it.th:''))+'" alt=""><i class="rar">'+(RAR[ra]||RAR[0])[1]+'</i></div>'+
-  '<b>'+esc(r.n||(it?it.n:'Вещь'))+'</b><small>'+esc(r.sell||'Боец')+'</small>'+
+  '<b>'+esc(r.n||(it?it.n:'Вещь'))+'</b><small class="mkwho"><em>'+esc(r.sell||'Боец')+'</em>'+(r.at?'<span>'+mkAgo(r.at)+'</span>':'')+'</small>'+
   '<span class="mkp">'+fmtCr(r.price)+' кр.'+((MK.min&&MK.min[r.id]===(+r.price||0)&&MK.rows.filter(x=>x.id===r.id).length>1)?' <i class="mkcheap">дешевле всех</i>':'')+'</span>'+
   (mine?'<button class="mkoff" data-mkoff="'+esc(r.id)+'">СНЯТЬ</button>'
        :'<button class="mkbuy" data-mkbuy="'+esc(r.id)+'">КУПИТЬ</button>')+'</div>'}
@@ -12249,6 +12422,7 @@ function mkDraw(){
  const tabs=[['all','Всё'],['knife','Ножи'],['ksk','Отделка'],['wsk','Скины'],['fit','Форма'],['gun','Оружие'],['mine','МОИ ('+own.length+')']];
  const tb=$('mkTabs');if(tb)tb.innerHTML=tabs.map(t=>'<button data-mk="'+t[0]+'" class="'+(MK.tab===t[0]?'on':'')+'">'+t[1]+'</button>').join('');
  const at=$('mkAt');
+ {const bar=document.querySelector('#mkWrap .mkbar');if(bar)bar.classList.toggle('err',!!MK.err)}
  if(at)at.textContent=(MK.err?('нет связи ('+MK.err+') · '):(MK.chan?('канал: '+MK.chan+' · '):''))+
    (MK.at?('обновлено '+new Date(MK.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})):'загружаю…');
  {const q=$('mkQ'),so=$('mkSort');if(q&&!q.__b){q.__b=1;q.oninput=()=>{MK.q=q.value.trim().toLowerCase();mkDraw()}}if(so&&!so.__b){so.__b=1;so.onchange=()=>{MK.sort=so.value;mkDraw()}}}
@@ -12423,6 +12597,8 @@ function shopRender(){questsFresh();if(shopTab!==TAB_DON)DON_NEED=0;
  try{if(typeof promoRenderBans==='function')promoRenderBans()}catch(e){}
  $('stab2').innerHTML=SHT.map((t,i)=>'<button data-t="'+i+'" class="'+(i==shopTab?'on':'')+(i==TAB_DON?' don':'')+'">'+t+'</button>').join('');
  const g=$('sgrid');g.classList.toggle('dong',shopTab==TAB_DON);g.classList.toggle('invg',shopTab==TAB_INV);
+ // 0.58.0: заголовок экрана совпадает с открытой вкладкой (раньше на «Инвентаре» и «Донате» было «Кейсы»)
+ {const hd=$('shopHd');if(hd&&SHT[shopTab])hd.textContent=String(SHT[shopTab]).replace(/^[^А-Яа-яЁёA-Za-z]+/,'')}
  // 0.22.17: рынок — отдельная вкладка, открывается только с интернетом
  {const mw=$('mkWrap');if(mw){
    if(shopTab==TAB_MKT){g.style.display='none';mkOpen();}else{ if(mw.style.display!=='none')mkClose(); g.style.display=''; }}}
@@ -14860,6 +15036,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.58.0','настройки, магазин и рынок',['Настройки переделаны: вкладки с подчёркиванием, слева название, справа переключатель; ползунки с числом рядом; кнопка «ГОТОВО» всегда внизу; на ПК закрываются клавишей Esc.','Магазин в стиле нового меню: полоса редкости над каждой карточкой, при наведении карточка приподнимается и светится цветом редкости, по легендарным пробегает блик.','Заголовок магазина теперь совпадает с вкладкой: «Инвентарь», «Рынок», «Донат».','Рынок: в карточке лота виден продавец и когда вещь выставлена («5 мин назад»), свой лот помечен «ТВОЙ ЛОТ», метка «дешевле всех», зелёная точка — рынок на связи, красная — нет связи.']],
  ['0.57.0','новое меню и «сегодня заходили»',['Главное меню переделано: вместо стеклянных карточек с иконками — простой список пунктов слева и сводка справа (акция, магазин, чат, онлайн).','Под общим онлайном — «Сегодня заходили»: сколько игроков открыли игру за текущие сутки. Счётчик обнуляется каждый день в 00:00 по московскому времени.','Каждое устройство считается один раз за сутки, число обновляется раз в 5 минут.','На телефоне боком строка «Сегодня заходили» теперь тоже видна.']],
  ['0.56.3','ошибка в игре — теперь без «Script error.»',['Убран внешний CDN PeerJS (unpkg). Именно кросс-доменный скрипт давал в отчётах голое «Script error.» без подробностей; peerjs и так встроен в файл игры, интернет ему не нужен.','Плашка ошибки crashGuard: вместо «Script error.» показывается понятный текст на русском, версия игры и подсказка «Перезапустить / Сбросить кэш»; последние ошибки сохраняются в localStorage (mfErrLog).','Кнопка «ПЕРЕЗАПУСТИТЬ» в плашке ошибки сначала обновляет service worker, потом перезагружает страницу — так старая версия из кэша больше не залипает.','Service worker 0.56.3: большая игра (15+ МБ) больше не копируется в CacheStorage — кэш занимал 15 МБ и мог отдавать старую версию; игра всегда берётся из сети, офлайн — из кэша, если он есть.','bootGame() вызывается с .catch: ошибка загрузки больше не пролетает молча, а показывается в той же плашке.']],
  ['0.56.2','фото в чате и рассылка как СМС',['Фото-аватарка снова видна: в общем чате и у друзей она показывается картинкой в кружке, а не текстом «data». Раньше длинная строка картинки обрезалась до четырёх букв.','В чат и друзьям уходит уменьшенная копия фото, поэтому сообщение с фото больше не теряется из-за лимита канала, а старое «data» у уже сохранённых сообщений заменяется на значок.','Рассылка владельца больше не висит плашкой в главном меню — она приходит как СМС-уведомление на телефон (Android, iPhone и сайт), складывается в шторке уведомлений и не пропадает, даже если игра свёрнута или закрыта.','Если разрешение на уведомления ещё не выдано, при первой рассылке игра сама его попросит и сразу покажет сообщение. В игре по-прежнему всплывает окно с текстом.','SW-кэш minifront-v121.']],
