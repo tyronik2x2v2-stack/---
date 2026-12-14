@@ -647,9 +647,35 @@ body.lensd.mob #ui #bwp{display:grid!important}
 .aava{width:64px;height:64px;flex:none;display:grid;place-items:center;font-size:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2f4a28,#101710);border:2px solid #a9c35e88;box-shadow:0 0 0 4px #a9c35e18,0 8px 24px #0008}
 .aava{cursor:pointer;overflow:hidden;background-size:cover!important;background-position:center;position:relative}
 .aava img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#bcIn{width:100%;box-sizing:border-box;min-height:92px;resize:vertical;font:15px/1.4 system-ui,sans-serif;color:#fff;background:#0009;border:1.5px solid #ffffff22;border-radius:11px;padding:10px 12px;outline:none;user-select:text;-webkit-user-select:text}
+#bcIn:focus{border-color:#ffd36a;box-shadow:0 0 0 3px #f0b84033}
+.bcrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bcrow button{flex:1;min-width:130px}
+.bclog{display:flex;flex-direction:column;gap:4px;font:12px system-ui,sans-serif;margin-top:4px}
+.bclog div{background:#0005;border-radius:8px;padding:6px 9px}
+.bclog small{opacity:.6}
+.pfxbar{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0}
+.pfxbar .pfxi{display:flex;align-items:center;gap:10px;background:#0005;border:1px solid #ffffff14;border-radius:12px;padding:8px 12px;flex:1;min-width:190px}
+.pfxbar .pfxi .pfxc{flex:1;min-width:0}
+.pfxbar .pfxi small{display:block;opacity:.6;font:11px system-ui,sans-serif}
+.pfxgrid{display:flex;flex-wrap:wrap;gap:6px}
+#menu .pfxgrid button{border:1.5px solid #ffffff1c;border-radius:20px;background:#0007;color:#e9ead8;padding:8px 13px;min-height:38px;font:700 12px system-ui,sans-serif;letter-spacing:.02em;transition:transform .12s,border-color .15s,background .15s}
+#menu .pfxgrid button.on{border-color:#ffd36a;background:#f0b84022;transform:scale(1.04)}
+#menu .pfxgrid button.none{opacity:.75}
+.pfxb{display:inline-flex;align-items:center;gap:4px;font:10px "Russo One",sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:20px;white-space:nowrap;vertical-align:middle;margin-right:5px;box-shadow:0 0 10px #0006}
+.awho .pfxb{font-size:11px;padding:4px 9px}
+.gcM b .pfxb{font-size:9px;padding:2px 6px}
+.pfxfree{opacity:.7}
 .profgrid{display:flex;flex-direction:column;gap:10px}
 .profcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.profcards{grid-template-columns:1fr}}
+#bcBar{display:none;cursor:pointer;background:linear-gradient(120deg,#3a1040ee,#1a1024ee);border:1px solid #ff8ae088;border-radius:14px;padding:10px 13px;margin:0 0 8px;box-shadow:0 0 0 1px #ff8ae022,0 10px 26px #0008}
+#bcBar.on{display:block}
+#bcBar .pbh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#bcBar .pbh i{font:10px "Russo One",sans-serif;letter-spacing:.14em;color:#ffb4f0;font-style:normal}
+#bcBar .pbh span{font:10px ui-monospace,monospace;color:#ffb4f0;opacity:.8}
+#bcBar b{display:block;font:15px "Russo One",sans-serif;margin:3px 0 2px;color:#fff}
+#bcBar small{font:11.5px/1.35 system-ui,sans-serif;opacity:.8;color:#f3e6ff}
 .pcard{display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#0e1612cc,#080d0bdd);border:1px solid #ffffff14;border-radius:14px;padding:12px}
 .pcard>b{font:13px "Russo One",sans-serif;letter-spacing:.06em;color:#ffd36a;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .pcard>small{font:11.5px/1.4 system-ui,sans-serif;opacity:.72}
@@ -1289,12 +1315,13 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.55.1</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.56.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
 <div class="hlcol">
+<div id="bcBar" role="button" tabindex="0" aria-label="Сообщение от владельца"><div class="pbh"><i>📢 СООБЩЕНИЕ</i><span id="bcBarTmr"></span></div><b id="bcBarT"></b><small id="bcBarD"></small></div>
 <div id="promoBar" role="button" tabindex="0" aria-label="Акция в игре"><div class="pbh"><i>🔥 АКЦИЯ</i><span id="promoBarTmr"></span></div><b id="promoBarT"></b><small id="promoBarD"></small></div>
 <div id="hShopSig" role="button" tabindex="0" aria-label="Магазин кейсов"><b>МАГАЗИН</b><span>кейсы · инвентарь</span><small id="hShopCr">0 кр.</small></div>
 <div id="hOnBox"><i class="pulse"></i><span>Общий онлайн: <b id="hOnN">—</b></span><small id="hOnS">считаю…</small><small id="hOnD">сегодня заходили: —</small></div>
@@ -1407,6 +1434,9 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 </div>
 </div></div>
 
+ <div class="pfxbar" id="accPfx"></div>
+ <div class="ogrp"><b>🏷 Префиксы игроков</b><small>Впиши игрока в поле выше и нажми префикс — он сам придёт игроку в игру и в профиль.</small><div class="pfxgrid" id="ownPfx"></div><div class="orow" style="margin-top:6px"><input id="ownPfxCustom" maxlength="16" placeholder="свой префикс" style="flex:1;min-width:120px"><button id="ownPfxAdd" type="button" class="og">ВЫДАТЬ</button><button id="ownPfxClear" type="button">СНЯТЬ ПРЕФИКС</button></div></div>
+ <div class="ogrp obc"><b>📢 Рассылка всем игрокам (СМС)</b><small>Текст ниже сразу приходит всем: в игре всплывает уведомление, а если игра свёрнута — приходит СМС-уведомление на телефон (нужно разрешённые уведомления). Можно отправлять сколько угодно раз без обновления игры.</small><textarea id="bcIn" maxlength="400" placeholder="Например: сегодня в 20:00 турнир, вход всем — приз 50 000 кр.!"></textarea><div class="bcrow"><button id="bcGo" type="button" class="og">📢 ОТПРАВИТЬ ВСЕМ</button><button id="bcTest" type="button">📱 ПРОВЕРИТЬ СЕБЕ</button></div><div class="bclog" id="bcLog"></div></div>
 <div id="avModal" class="pmod"><div class="pmbox">
  <div class="ph"><b>🖼 Аватарка</b><small>Своё фото или эмодзи — бесплатно</small><button type="button" class="px" data-avc="1" aria-label="Закрыть">✕</button></div>
  <div class="ptabs"><button type="button" data-avt="photo">📷 ФОТО</button><button type="button" data-avt="emoji">🙂 ЭМОДЗИ</button></div>
@@ -6007,7 +6037,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.55.1';
+const APPVER='0.56.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -14710,6 +14740,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.56.0','рассылка, префиксы и защита владельца',['Рассылка всем сразу из панели владельца: пишешь текст — он приходит всем игрокам в игру всплывающим сообщением, а если игра свёрнута — СМС-уведомлением на телефон. Обновление выпускать не нужно, количество рассылок не ограничено.','Над меню висит плашка «📢 СООБЩЕНИЕ» с последней рассылкой — по ней открывается полный текст, история отправленного видна в панели.','В игре можно включать и выключать СМС-уведомления: кнопка «СМС ВКЛ / ВЫКЛ» прямо в окне рассылки и переключатель в настройках.','Префиксы как VIP, но свои: МЕДИА ПАРТНЁР, АДМИН, МОДЕРАТОР, ХЕЛПЕР, СТРИМЕР и другие. Владелец выдаёт их игроку из панели — префикс появляется рядом с ником в аккаунте, профиле и общем чате. Можно вписать и свой префикс до 16 символов.','Владельца нельзя забанить, заморозить или замутить — ни панелью, ни авто-мутом, ни античитом. Бан устройства владельца тоже не действует.']],
  ['0.55.1','обновление видно и ставится',['Обновление больше не «пропадает»: игра проверяет его сразу после запуска и на экране аккаунта, а не только на главном экране.','Кнопка «ОБНОВЛЕНИЯ» в меню сразу показывает состояние: текущая версия, «проверяю», «доступна версия X — нажми» или «последняя версия · проверено в 12:34».','Манифест обновления читается мимо кэша, поэтому старый ответ service worker больше не убеждает игру, что она свежая.','Описание обновления в манифесте больше не затирается на «Обновление X.Y.Z»: в игре видно, что именно изменилось.','В релизной сборке починен шаг с манифестом: при уже правильной версии job падал и сборка обрывалась.','SW-кэш minifront-v118.']],
  ['0.55.0','свой ник, логин и аватарка',['Ник и логин теперь можно поменять: первый раз — бесплатно (один раз на аккаунт), дальше каждая смена стоит 3000 кр. Пароль и почта не меняются, прогресс остаётся.','Своя аватарка — бесплатно и сколько угодно раз: фото из галереи (обрезается кругом, можно пододвинуть и приблизить) или эмодзи из набора.','Смена ника и аватарки сразу появляется в Профиле, аккаунте, рейде, чате и в облаке — на другом устройстве ник и значок подтянутся при входе.','Профиль: новый блок «Аватарка · Ник и логин» — кнопки «Своё фото», «Эмодзи» и «Сменить ник» с подсказкой, сколько это стоит.','SW-кэш minifront-v117.']],
  ['0.54.0','разрушение и отдача',['Многоэтажки рушатся по-настоящему: 2–3 попадания из танка или РПГ — и дом складывается в руины. По низу — рваные стены разной высоты, рухнувшие плиты, кучи обломков, в которые можно залечь как в укрытие.','Пока дом цел, он крошится: от каждого взрыва рядом летят куски бетона и плитки, тянется пыль и гарь — видно, что здание держит удар не бесконечно.','Гаражи и ракушки сносятся с одного танкового снаряда (или пары гранат): вместо коробки остаётся плита, обломки и укрытие для бойца.','Обрушение убивает тех, кто внутри, и калечит тех, кто рядом (свои тоже попадают под обломки — не стой у стены, которую расстреливаешь). Тряска экрана и гул — по расстоянию.','Отдача переработана: ствол подбрасывает вверх и уводит в сторону по паттерну, первая очередь злее последующих, на ходу сильнее, в прицеле слабее. Часть подброса пружина гасит сама, остальное доводит игрок.','Все эффекты разрушения укладываются в лимиты: в режиме «слабый телефон» пыли и обломков втрое меньше, физика камера не страдает.']]
@@ -14745,7 +14776,10 @@ $('brgo').onclick=()=>{CFG.mi=7;saveCfg();start()};
 $('mShop').onclick=()=>{try{modPoll()}catch(e){}DON_NEED=0;shopRender();scr(4)};$('mProf').onclick=()=>{profRender();scr(5)};$('rate')&&($('rate').querySelector('.mback').onclick=()=>scr(0));
  // 0.22.10: магазин-кредитка слева и кнопка «Рейтинг»
  {const hs=$('hShopSig');const openShop=()=>{try{modPoll()}catch(e){}DON_NEED=0;shopRender();scr(4)};
-  if(hs){hs.onclick=openShop;hs.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openShop()}}}
+  if(hs){hs.onclick=openShop;hs.onkeydown=e=>{if(e.key==='Enter'||e.key==' '){e.preventDefault();openShop()}}}
+  // 0.56.0: плашка сообщения от владельца — клик открывает текст (и досматривает канал)
+  const bb=$('bcBar');if(bb){bb.onclick=()=>{const c=bcCur();if(c)bcPopup(Object.assign({},c,{id:c.id,from:c.by||''}));else bcPull()};
+   bb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bb.onclick()}}}
   const pb=$('promoBar');if(pb){pb.onclick=()=>typeof promoPopOpen==='function'&&promoPopOpen(1);pb.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();typeof promoPopOpen==='function'&&promoPopOpen(1)}}}
   const mr=$('mRate');if(mr)mr.onclick=()=>{if(typeof rateOpen==='function')rateOpen()};
   // 0.22.14: iPhone — играть без сертификата в браузере
@@ -15002,6 +15036,8 @@ function acBanListAdd(o){
 // «навсегда» на этом устройстве: localStorage + cookie + IndexedDB + нативный слой
 function acBanSelf(reason){
  if(typeof hasOwnerCred==='function'&&hasOwnerCred())return null;
+ if(typeof isOwnerAcct==='function'&&isOwnerAcct())return null;   // 0.56.0: владельца античит не банит
+ if(typeof modIsOwnerKey==='function'&&((typeof ACC!=='undefined'&&ACC.on&&(modIsOwnerKey(ACC.login)||modIsOwnerKey(ACC.nick)))))return null;
  const rec={r:String(reason||'читы').slice(0,90),at:Date.now(),
   dev:(typeof DEV!=='undefined'&&DEV.id)||'',
   nicks:[(typeof ACC!=='undefined'&&ACC.on&&ACC.login)||'',(typeof ACC!=='undefined'&&ACC.on&&ACC.nick)||'',(typeof NET!=='undefined'&&NET.name)||''].map(x=>String(x||'')).filter(Boolean)};
@@ -16631,7 +16667,10 @@ function acRegister(l,pass,nick,av,c,mail){if(!acOK())return Promise.reject(new 
 function acUnlock(rec,pass){return acAes(pass,rec.r.sa).then(aes=>crypto.subtle.decrypt({name:'AES-GCM',iv:acU(rec.r.iv)},aes,acU(rec.r.ep))).then(b=>{const j=JSON.parse(new TextDecoder().decode(b));acKeySave(rec.r.k,j);return j},()=>{throw new Error('Неверный пароль')})}
 function acState(force){if(!ACC.on||!ACC.login||!acOK())return Promise.resolve();const k=lcK(ACC.login),s=JSON.stringify(ECO);if(!force&&(s===ACL.last||Date.now()-ACL.lastAt<120000))return Promise.resolve();
  return acPriv(k).then(pk=>{if(!pk)return;const o={t:'s',k,n:ACC.nick,av:ACC.avatar,s:JSON.parse(s),at:Date.now()};return acSign(o,pk).then(o=>acPub2(o)).then(()=>{ACL.last=s;ACL.lastAt=Date.now()})}).catch(()=>{})}
-setInterval(()=>{try{acState(0)}catch(e){}},60000);addEventListener('pagehide',()=>{try{acState(1)}catch(e){}});
+setInterval(()=>{try{acState(0)}catch(e){}},60000);
+// 0.56.0: рассылки — подписка (мгновенно) держится всё время, а «догоняющий» опрос канала редкий:
+// у ntfy суточный лимит на IP, поэтому опрос раз в 10 минут и только когда игра открыта
+setInterval(()=>{try{bcConnect();if(!document.hidden)bcPull()}catch(e){}},600000);addEventListener('pagehide',()=>{try{acState(1)}catch(e){}});
 // после любого входа: аккаунт есть в облаке? нет — переносим; ключа на устройстве нет — расшифровываем паролем
 function acEnsure(){const pw=ACL.pw;ACL.pw=null;if(!ACC.on||!ACC.login||!acOK())return;const k=lcK(ACC.login);
  acLoad(1).then(db=>{const a=db.a[k];if(!a||!a.r){if(!pw)return;return acRegister(ACC.login,pw.p,ACC.nick,ACC.avatar,ACC.c,pw.mail).then(()=>acState(1)).then(()=>{try{msg('☁ Аккаунт сохранён в облаке — входи с любого устройства',3)}catch(e){}})}
@@ -16647,6 +16686,7 @@ function acLogin(id,pass){if(!acOK())return Promise.reject(new Error('На эт�
 // после входа: проверка модерации и, если игрок шёл в «По сети», — сразу туда
 function accAfterIn(){
  try{acEnsure()}catch(e){}
+ try{bcPull()}catch(e){}try{bcConnect()}catch(e){}
  modPoll(1);if(ACC_NEXT){const f=ACC_NEXT;ACC_NEXT=null;const g=$('accGate');if(g)g.style.display='none';setTimeout(()=>{try{f()}catch(e){}},600)}
  if(ACC_GATE){ACC_GATE=0;const g=$('accGate');if(g)g.style.display='none';setTimeout(()=>{try{if(ACC.on&&netGate(1))$('playNet').onclick()}catch(e){}},700)}}
 function accLogout(silent){
@@ -16719,10 +16759,11 @@ function accPaint(){
  if(ACC.on){
   const av=$('accAva');if(av){avApplyEl(av,ACC.avatar);av.setAttribute('data-ava','1');av.classList.toggle('own',own)}
   const p=$('accWho');
-  if(p)p.innerHTML='<b>'+esc(ACC.nick)+'</b>'+(own?OWN_BADGE:'')+(isVip()?'<span class="vipb">⭐ VIP до '+fmtDT(ECO.vip)+'</span>':'')+'<small>логин: '+esc(ACC.login)+'</small>'+(donMineTxt()?'<small>'+donMineTxt()+'</small>':'');
+  if(p)p.innerHTML=pfxMeHtml()+'<b>'+esc(ACC.nick)+'</b>'+(own?OWN_BADGE:'')+(isVip()?'<span class="vipb">⭐ VIP до '+fmtDT(ECO.vip)+'</span>':'')+'<small>логин: '+esc(ACC.login)+'</small>'+(donMineTxt()?'<small>'+donMineTxt()+'</small>':'');
   const r=$('accRank');if(r)try{r.innerHTML=rankHtml()}catch(e){}
   const st=$('accStat');if(st){st.className=frz?'frz':'';st.innerHTML=frz?('❄ <b>Аккаунт заморожен</b> '+(frz.until?'до '+new Date(frz.until).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'до решения владельца')+modWhy(frz)+'.<br>Игра по сети и покупки в магазине недоступны.'):''}
   const ov=$('accOwnVer');if(ov)ov.style.display=isOwnerAcct()&&!own?'flex':'none';
+  try{pfxBarRender()}catch(e){}
   const rt=$('accRenameTag');if(rt)rt.textContent=renameCanFree()?'1 раз бесплатно':'дальше '+fmtCr(AV_RENAME_COST)+' кр.';
   accPassShow();
  }
@@ -17002,6 +17043,8 @@ function profMainBuild(){
   +'<button class="pbtn gn" data-pa="photo" type="button">📷 СВОЁ ФОТО</button>'
   +'<button class="pbtn" data-pa="emoji" type="button">🙂 ЭМОДЗИ</button></div>'
   +'<small>Фото обрезается кругом — можно пододвинуть и приблизить.</small></div></div></div>'
+  +'<div class="pcard"><b>🏷 Префикс</b>'+(pfxMeHtml()?'<small>Сейчас: '+pfxMeHtml()+'</small>':'<small>Пока без префикса — его выдаёт владелец игры.</small>')
+  +'<small>Префикс стоит рядом с ником в профиле, аккаунте и чате: МЕДИА ПАРТНЁР, АДМИН, МОДЕРАТОР и другие.</small></div>'
   +'<div class="pcard"><b>✏️ Ник и логин '+(free?'<span class="pfree">1 раз бесплатно</span>':'<span class="pcost">'+fmtCr(AV_RENAME_COST)+' кр.</span>')+'</b>'
   +'<small>Сейчас: <b>'+esc(ACC.nick)+'</b> · логин '+esc(ACC.login)+'</small>'
   +'<small>'+(free?'Первая смена ника и логина — бесплатно. Дальше '+fmtCr(AV_RENAME_COST)+' кр. за смену.':'Бесплатная смена уже использована — новая стоит '+fmtCr(AV_RENAME_COST)+' кр.')+'</small>'
@@ -17222,9 +17265,17 @@ function promoNorm(p){
   luckMul:clamp(Math.round((+p.luckMul||1)*10)/10,1,5),giftCr:clamp(Math.round(+p.giftCr||0),0,100000),
   giftCase:clamp(Math.round(+p.giftCase||0),0,20),hrs}
 }
-const MOD={d:{v:1,ban:{},dban:{},frz:{},mute:{},gift:[],promo:promoNorm(null)},sha:'',at:0,ok:0,busy:0};
+const MOD={d:{v:1,ban:{},dban:{},frz:{},mute:{},gift:[],promo:promoNorm(null),pfx:{},bc:[]},sha:'',at:0,ok:0,busy:0};
+function pfxNorm(e){e=e&&typeof e=='object'?e:{};let t=String(e.t||'').trim().slice(0,16);
+ const c=/^#[0-9a-f]{3,6}$/i.test(String(e.c||''))?String(e.c):'';const i=String(e.i||'').slice(0,4);
+ return{p:t?String(e.p||'').slice(0,20):'',t,c,i,at:+e.at||0,r:String(e.r||'').slice(0,60)}}
+function bcNorm(e){e=e&&typeof e=='object'?e:{};return{id:String(e.id||'').slice(0,40),x:String(e.x||'').slice(0,400),
+ at:+e.at||0,by:String(e.by||'').slice(0,24),from:String(e.from||'').slice(0,24),to:+e.to||0}}
 function modNorm(d){d=d&&typeof d=='object'?d:{};const o=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{};
- return{v:1,ban:o(d.ban),dban:o(d.dban),frz:o(d.frz),mute:o(d.mute),gift:Array.isArray(d.gift)?d.gift.filter(g=>g&&g.id&&g.to):[],promo:promoNorm(d.promo)}}
+ const pf={};for(const k in o(d.pfx))pf[lcK(k)]=pfxNorm(d.pfx[k]);
+ return{v:1,ban:o(d.ban),dban:o(d.dban),frz:o(d.frz),mute:o(d.mute),
+  gift:Array.isArray(d.gift)?d.gift.filter(g=>g&&g.id&&g.to):[],promo:promoNorm(d.promo),
+  pfx:pf,bc:Array.isArray(d.bc)?d.bc.map(bcNorm).filter(b=>b.id&&b.x).slice(-BC_KEEP):[]}}
 try{const c=JSON.parse(localStorage.getItem(MOD_CACHE)||'null');if(c&&c.d){MOD.d=modNorm(c.d);MOD.at=c.at||0}}catch(e){}
 function promoCur(){
  const p=MOD.d&&MOD.d.promo;if(!p||!p.on)return null;
@@ -17346,10 +17397,20 @@ function promoApply(){
 }
 addEventListener('mf-boot-done',()=>setTimeout(()=>promoPopOpen(0),1100),{once:true});
 setInterval(()=>{try{if(promoCur()){promoRenderBans();promoOwnSync();const pop=$('promoPop');if(pop&&pop.style.display!='none'){const p=promoCur();if(p&&p.until)$('ppTime').textContent='До конца акции: '+fmtLeft(p.until-Date.now())}}}catch(e){}},1000);
-function modBanOf(name){const k=lcK(name);return k?MOD.d.ban[k]||null:null}
-function modDevBanOf(id){id=String(id||'').trim();return id&&MOD.d.dban?MOD.d.dban[id]||null:null}
-function modFrzOf(name){const k=lcK(name);if(!k)return null;const f=MOD.d.frz[k];if(!f)return null;if(f.until&&f.until<Date.now())return null;return f}
-function modMuteOf(name){const k=lcK(name);if(!k||!MOD.d.mute)return null;const m=MOD.d.mute[k];if(!m)return null;if(m.until&&m.until<Date.now())return null;return m}
+// 0.56.0: владельца нельзя забанить, заморозить или замутить — и сам себя он тоже не зацепит
+function modIsOwnerKey(name){
+ const k=lcK(name);if(!k)return false;
+ if(typeof isOwnerLogin==='function'&&isOwnerLogin(k))return true;
+ if(typeof ACC!=='undefined'&&ACC.on&&(lcK(ACC.login)===k||lcK(ACC.nick)===k)&&typeof isOwnerAcct==='function'&&isOwnerAcct())return true;
+ try{for(const a of accList())if(a&&lcK(a.l)===k&&typeof isOwnerLogin==='function'&&isOwnerLogin(a.l))return true}catch(e){}
+ return false}
+function modBanOf(name){const k=lcK(name);if(!k||modIsOwnerKey(k))return null;return MOD.d.ban[k]||null}
+function modDevBanOf(id){id=String(id||'').trim();
+ if(hasOwnerCred())return null;                                  // у владельца бан устройства не действует
+ if(id&&MOD.d.dban&&MOD.d.dban[id]&&modIsOwnerKey(MOD.d.dban[id].u))return null;
+ return id&&MOD.d.dban?MOD.d.dban[id]||null:null}
+function modFrzOf(name){const k=lcK(name);if(!k||modIsOwnerKey(k))return null;const f=MOD.d.frz[k];if(!f)return null;if(f.until&&f.until<Date.now())return null;return f}
+function modMuteOf(name){const k=lcK(name);if(!k||modIsOwnerKey(k)||!MOD.d.mute)return null;const m=MOD.d.mute[k];if(!m)return null;if(m.until&&m.until<Date.now())return null;return m}
 const modWhy=e=>e&&e.r?' — «'+esc(String(e.r).slice(0,80))+'»':'';
 function modBan(){if(!ACC.on||isOwner())return null;return modBanOf(ACC.login)||modBanOf(ACC.nick)}
 function modFrz(){if(!ACC.on||isOwner())return null;return modFrzOf(ACC.login)||modFrzOf(ACC.nick)}
@@ -17446,7 +17507,7 @@ function modApply(){
    if(DEV.shown!==sig){DEV.shown=sig;modBanShow(cur,'на этом устройстве')}
    return}
  }
- if(!ACC.on){accPaint();try{promoApply()}catch(e){}return}
+ if(!ACC.on){accPaint();try{promoApply()}catch(e){}try{bcRender()}catch(e){}return}
  // подарки (и списания) кредитов от владельца — каждый один раз
  const me=[lcK(ACC.login),lcK(ACC.nick)];ECO.gifts=Array.isArray(ECO.gifts)?ECO.gifts:[];let sum=0,got=0;
  const items=[];for(const g of MOD.d.gift){if(!me.includes(lcK(g.to))||ECO.gifts.includes(g.id))continue;if(ACC.c&&g.at&&g.at<ACC.c-60000)continue;
@@ -17455,9 +17516,171 @@ function modApply(){
  if(items.length)modToast('Покупка доставлена',items.join(', '));
  if(got){if(ECO.gifts.length>400)ECO.gifts=ECO.gifts.slice(-400);ECO.cr=max(0,(ECO.cr|0)+sum);ecoSave();crBadge();updMini();
   if(sum>=0)modToast('Подарок от владельца','+'+fmtCr(sum)+' кредитов зачислено на счёт');else modToast('Владелец списал кредиты',fmtCr(-sum)+' кредитов списано со счёта')}
+ try{bcRender()}catch(e){}
+ try{if(typeof pfxBarRender==='function')pfxBarRender()}catch(e){}
  if(typeof gcBadge==='function')try{gcBadge()}catch(e){}
  if(typeof gcRender==='function'&&typeof GC!=='undefined'&&GC.open)try{gcRender()}catch(e){}
  accPaint()}
+// ================= 0.56.0: РАССЫЛКА ВСЕМ ОТ ВЛАДЕЛЬЦА =================
+// Владелец пишет текст в панели — сообщение уходит в открытый канал ntfy (BC_TOPIC) и мгновенно
+// приходит всем: в игре всплывает окно, на телефоне — СМС-уведомление (если уведомления разрешены).
+// Канал живёт 12 часов, поэтому щиплем его при запуске, входе в «По сети» и дальше раз в 2 минуты.
+var __bcS={sub:null,seen:null,busy:0,last:0,log:[]};
+function bcSeen(){if(__bcS.seen)return __bcS.seen;try{__bcS.seen=JSON.parse(localStorage.getItem(BC_SEEN)||'[]')}catch(e){__bcS.seen=[]}
+ if(!Array.isArray(__bcS.seen))__bcS.seen=[];return __bcS.seen}
+function bcSeenAdd(id){const a=bcSeen();if(a.indexOf(id)<0){a.push(id);if(a.length>200)a=a.slice(-200);__bcS.seen=a;
+ try{localStorage.setItem(BC_SEEN,JSON.stringify(a))}catch(e){}}}
+function bcNormMsg(o){
+ o=o&&typeof o==='object'?o:{};
+ const x=String(o.x||'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').trim().slice(0,400);
+ if(!x)return null;
+ return{id:String(o.id||'').slice(0,40)||('b'+Date.now().toString(36)),x,at:+o.at||Date.now(),from:String(o.from||'').slice(0,24)}}
+// сколько сообщений из панели ещё действует (не старше 12 ч — столько живёт канал)
+// локальная копия пришедших сообщений: живёт без облака, чтобы плашка показалась сразу
+function bcLocal(){if(__bcS.msgs)return __bcS.msgs;let a=[];try{a=JSON.parse(localStorage.getItem(BC_LOG)||'[]')}catch(e){a=[]}
+ if(!Array.isArray(a))a=[];__bcS.msgs=a;return a}
+function bcLocalAdd(m){const a=bcLocal();if(!a.some(b=>b.id===m.id))a.push(m);if(a.length>BC_KEEP)a.splice(0,a.length-BC_KEEP);
+ __bcS.msgs=a;try{localStorage.setItem(BC_LOG,JSON.stringify(a))}catch(e){}}
+function bcAll(){const out=[],ids={};const push=b=>{if(!b||!b.x||!b.id||ids[b.id])return;ids[b.id]=1;out.push(b)};
+ for(const b of (MOD.d.bc||[]))push(b);for(const b of bcLocal())push(b);return out}
+function bcRecent(ms){const t=Date.now()-(ms||12*3600e3);return bcAll().filter(b=>b&&b.x&&(b.to?b.to>Date.now():b.at>t))}
+function bcCur(){const a=bcRecent().filter(b=>!b.to);return a.length?a[a.length-1]:null}
+function bcRender(){
+ let cur=null;try{cur=bcCur()}catch(e){}
+ const bar=$('bcBar');
+ if(bar){
+  if(cur){const t=$('bcBarT'),d=$('bcBarD'),tm=$('bcBarTmr');
+   if(t)t.textContent=cur.by?('От '+cur.by):'Сообщение от владельца';
+   if(d)d.textContent=cur.x.slice(0,120);
+   if(tm)tm.textContent=hhmm(cur.at);
+   bar.classList.add('on')}
+  else bar.classList.remove('on');
+ }
+ try{ownBcLog()}catch(e){}
+}
+function bcShow(m){
+ if(!m||!m.x)return;
+ const o={body:m.x,icon:'icon-192.png',badge:'icon-192.png',tag:'mfbc'+m.id,renotify:true};
+ const on=(typeof ntfOn!=='function')||ntfOn();
+ try{if(on&&NAT.kind)NAT.call('notify',{id:9001,title:'📢 Сообщение от владельца',body:m.x}).catch(()=>{})}catch(e){}
+ try{if(on&&!NAT.kind&&'Notification' in window&&Notification.permission==='granted'){
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+   navigator.serviceWorker.getRegistration().then(r=>{if(r&&r.active)r.active.postMessage({type:'MF_NOTIFY',id:9001,title:'📢 Сообщение от владельца',body:m.x,tag:'mfbc'+m.id});else new Notification('📢 Сообщение от владельца',o)}).catch(()=>{});
+  else new Notification('📢 Сообщение от владельца',o)}}catch(e){}
+ bcPopup(m);
+ try{os({f0:660,f1:990,d:.22,v:.18});os({f0:990,f1:1320,d:.26,v:.16,dl:.14})}catch(e){}
+}
+function bcPopup(m){
+ let el=$('bcPopup');
+ if(!el){el=document.createElement('div');el.id='bcPopup';el.className='pmod';document.body.appendChild(el);
+  el.onclick=e=>{
+   const n=e.target.closest('[data-bcn]');
+   if(n){try{CFG.ntf=ntfOn()?0:1;saveCfg();if(CFG.ntf)ntfPerm(true).then(ok=>{try{msg(ok?'🔔 СМС-уведомления включены':'Разреши уведомления в настройках телефона')}catch(er){}});else try{msg('🔕 СМС-уведомления выключены')}catch(er){}}catch(er){}
+    n.textContent=(ntfOn()?'🔔 СМС ВКЛ':'🔕 СМС ВЫКЛ');return}
+   if(e.target===el||e.target.closest('[data-bcc]'))el.classList.remove('on')}}
+ el.innerHTML='<div class="pmbox"><div class="ph"><b>📢 Сообщение от владельца</b>'
+  +'<small>'+hhmm(m.at)+(m.from?' · '+esc(m.from):'')+'</small>'
+  +'<button type="button" class="px" data-bcc="1" aria-label="Закрыть">✕</button></div>'
+  +'<div class="pstate" style="font-size:14px;line-height:1.5">'+esc(m.x)+'</div>'
+  +'<div class="pbtnrow"><button type="button" class="pbtn og" data-bcc="1">ПОНЯТНО</button>'
+  +'<button type="button" class="pbtn sec2" data-bcn="1">'+((typeof ntfOn!=='function'||ntfOn())?'🔔 СМС ВКЛ':'🔕 СМС ВЫКЛ')+'</button></div></div>';
+ el.classList.add('on');
+ try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
+}
+function bcMerge(list){
+ const seen=bcSeen();let fresh=null;
+ for(const m of (list||[])){
+  if(!m||!m.x||!m.id)continue;
+  if(!seen.includes(m.id)){bcSeenAdd(m.id);bcLocalAdd(m);if(!fresh||(m.at||0)>(fresh.at||0))fresh=m}
+  else if(!fresh&&m.at&&Date.now()-m.at<60000)fresh=null;
+ }
+ if(fresh&&fresh.x)setTimeout(()=>bcShow(fresh),120);
+ bcRender();
+}
+function bcHandle(o){const m=bcNormMsg(o);if(!m)return null;bcMerge([m]);return m}
+function bcConnect(){
+ if(__bcS.sub)return;
+ try{if(navigator.onLine===false)return}catch(e){}
+ try{__bcS.sub=ntfySub(BC_TOPIC,'12h',d=>bcHandle(d))}catch(e){}
+}
+function bcPull(){
+ if(__bcS.busy||Date.now()-__bcS.last<20000)return Promise.resolve();
+ __bcS.busy=1;__bcS.last=Date.now();
+ return httpReq({url:'https://ntfy.sh/'+BC_TOPIC+'/json?poll=1&since=12h',ms:12000}).then(r=>{
+  __bcS.busy=0;if(r.status!=200)return;
+  const out=[];
+  for(const ln of String(r.text||'').split('\n')){if(!ln)continue;
+   try{const j=JSON.parse(ln);if(j.event!=='message')continue;
+    out.push(bcNormMsg(JSON.parse(j.message||'{}')||{}))}catch(e){}}
+  bcMerge(out)}).catch(()=>{__bcS.busy=0})
+}
+function bcSend(x){
+ if(!isOwner())return Promise.reject(new Error('Только владелец может отправлять рассылку'));
+ const m=bcNormMsg({id:'b'+Date.now().toString(36)+devRand(4),x,at:Date.now(),from:ACC.nick||ACC.login});
+ if(!m)return Promise.reject(new Error('Напиши текст сообщения'));
+ // 1) в облако модерации (придёт тем, кто в игре, и останется в списке на панели)
+ const toCloud=modWrite(d=>{d.bc=(d.bc||[]).concat([{id:m.id,x:m.x,at:m.at,by:m.from}]).slice(-BC_KEEP)},'broadcast').catch(e=>{
+  // без ключа GitHub всё равно попробуем канал ниже — сообщение важнее записи в файл
+  return e&&/только владельцу/i.test(e.message||'')?Promise.reject(e):null});
+ // 2) в прямой канал — мгновенно у всех
+ const toChan=httpReq({url:'https://ntfy.sh/'+BC_TOPIC,method:'POST',body:JSON.stringify(m),ms:12000})
+  .then(r=>{if(r.status!=200)throw new Error('ntfy '+r.status);return m}).catch(e=>{throw e});
+ bcSeenAdd(m.id);bcLocalAdd(m);
+ return toChan.then(mm=>{__bcS.log.push({x:mm.x,at:mm.at});toCloud.then(()=>bcRender(),()=>bcRender());bcRender();return mm},
+  e=>{toCloud.then(()=>bcRender(),()=>bcRender());bcRender();
+   if(!MOD.d.bc||!MOD.d.bc.some(b=>b.id===m.id))throw new Error('Нет связи с сервером сообщений — попробуй ещё раз');
+   return m})}
+function ownBcLog(){
+ const el=$('bcLog');if(!el)return;
+ let a=[];try{a=bcRecent().slice(-6).reverse()}catch(e){}
+ if(__bcS.log.length)a=a.concat(__bcS.log.slice(-3));
+ el.innerHTML=a.length?a.map(b=>'<div>📢 '+esc(b.x.slice(0,90))+(b.x.length>90?'…':'')+' <small>'+hhmm(b.at)+(b.by?' · '+esc(b.by):'')+'</small></div>').join(''):
+  '<div style="opacity:.6">Пока ничего не отправлял — сообщений на панели нет.</div>';
+}
+// ================= 0.56.0: ПРЕФИКСЫ (как VIP, но свои) =================
+// Префикс — плашка рядом с ником: МЕДИА ПАРТНЁР, АДМИН, МОДЕРАТОР и т.д. Выдаёт владелец из панели,
+// запись уходит в список модерации и приходит игроку так же, как баны и подарки.
+function pfxOf(k){k=lcK(k);const m=(MOD.d&&MOD.d.pfx)||{};const e=m[k];if(!e||!e.t)return null;return e}
+function pfxMe(){
+ if(!(typeof ACC!=='undefined'&&ACC.on))return null;
+ return pfxOf(ACC.login)||pfxOf(ACC.nick)||(isOwnerAcct()?(PFX_MAP.owner?Object.assign({p:'owner'},PFX_MAP.owner):null):null)}
+function pfxName(t){t=String(t||'').trim();if(!t)return '';
+ for(const k in PFX_MAP)if(PFX_MAP[k].t.toLowerCase()===t.toLowerCase())return PFX_MAP[k];
+ return null}
+function pfxColors(t,c){const p=pfxName(t);return{fg:(c||(p&&p.c)||'#ffd36a'),i:(p&&p.i)||'🏷'}}
+function pfxStyle(t,c){const k=pfxColors(t,c);return 'background:linear-gradient(100deg,'+k.fg+'33,'+k.fg+'18);border:1px solid '+k.fg+'88;color:'+k.fg}
+function pfxHtml(k,cls){
+ const e=pfxOf(k);if(!e||!e.t)return '';
+ const c=pfxColors(e.t,e.c);
+ return '<span class="pfxb '+(cls||'')+'" style="'+pfxStyle(e.t,e.c)+'">'+esc(c.i)+' '+esc(e.t)+'</span>'}
+function pfxMeHtml(cls){const e=pfxMe();return e&&e.t?'<span class="pfxb '+(cls||'')+'" style="'+pfxStyle(e.t,e.c)+'">'+esc(pfxColors(e.t,e.c).i)+' '+esc(e.t)+'</span>':''}
+function pfxGrant(w,key,why){
+ const custom=key.length>20||!PFX_MAP[key];
+ const p=custom?null:(PFX_MAP[key]||null);
+ const rec=custom?{p:'custom',t:String(key).slice(0,16),c:'#ffa63a',i:'🏷',at:Date.now(),r:why||''}
+  :{p:key,t:p.t,c:p.c,i:p.i,at:Date.now(),r:why||''};
+ ownRun(null,d=>{if(!d.pfx)d.pfx={};d.pfx[lcK(w)]=rec},'prefix '+key+' '+w,
+  'Игроку '+w+' выдан префикс «'+(rec.i?rec.i+' ':'')+rec.t+'»')
+}
+function pfxClear(w){ownRun(null,d=>{if(d.pfx&&d.pfx[lcK(w)])delete d.pfx[lcK(w)]},'prefix- '+w,'С игрока '+w+' снят префикс')}
+function ownPfxRender(){
+ const el=$('ownPfx');if(!el)return;
+ if(!el._w){el._w=1;el.onclick=e=>{const b=e.target.closest('button[data-pk]');if(!b)return;
+  const w=ownTarget();if(!w)return;const k=b.dataset.pk;
+  if(k==='')pfxClear(w);else pfxGrant(w,k,ownWhyTxt())}}
+ const cur='';
+ el.innerHTML=PFX_LIST.map(([k,lab])=>
+  '<button type="button" data-pk="'+k+'" class="'+(k===''?'none':'')+'">'+(k?(PFX_MAP[k].i+' '):'')+esc(lab)+'</button>').join('');
+}
+function pfxBarRender(){
+ const el=$('accPfx');if(!el)return;
+ if(!(typeof ACC!=='undefined'&&ACC.on)){el.innerHTML='';return}
+ const me=pfxMe();
+ if(!me||!me.t){el.innerHTML='<div class="pfxi"><b style="opacity:.7">🏷 Без префикса</b><div class="pfxc"><small>Префикс выдаёт владелец игры — он появится рядом с ником.</small></div></div>';return}
+ const c=pfxColors(me.t,me.c);
+ el.innerHTML='<div class="pfxi"><b style="font:13px "Russo One",sans-serif;'+pfxStyle(me.t,me.c)+';padding:5px 10px;border-radius:20px">'+esc(c.i)+' '+esc(me.t)+'</b>'
+  +'<div class="pfxc"><small>Твой префикс — виден рядом с ником в профиле, аккаунте и чате.</small></div></div>';
+}
 // замороженный аккаунт не покупает в магазине
 function modShopBlock(){const f=modFrz();if(!f)return false;try{shopMsg('❄ Аккаунт заморожен — магазин недоступен')}catch(e){}return true}
 // 0.22.21: вход в «По сети» на «Скилловый Сервер» открыт ВСЕМ без бана и заморозки
@@ -17488,7 +17711,9 @@ function modWrite(mut,label){
   // Если выдаёт себе (Qweeky / Qweeky_Create) без ключа GitHub — начисляем локально сразу
   const tmp=modNorm(MOD.d),beforeLen=tmp.gift.length;mut(tmp);
   const added=tmp.gift.slice(beforeLen);
-  if(added.length&&added.every(g=>isOwnerLogin(g.to)||lcK(g.to)===lcK(ACC.nick)||lcK(g.to)===lcK(ACC.login))){
+  // рассылка всем — не выдача другому игроку, для неё ключ GitHub не нужен
+  const onlyBc=!added.length&&!!(tmp.bc&&tmp.bc.length&&tmp.bc[tmp.bc.length-1].id!==((MOD.d.bc&&MOD.d.bc.length)?MOD.d.bc[MOD.d.bc.length-1].id:''));
+  if(onlyBc||(added.length&&added.every(g=>isOwnerLogin(g.to)||lcK(g.to)===lcK(ACC.nick)||lcK(g.to)===lcK(ACC.login)))){
    MOD.d=tmp;try{localStorage.setItem(MOD_CACHE,JSON.stringify({d:MOD.d,at:Date.now()}))}catch(e){}
    modApply();return Promise.resolve(MOD.d)}
   return Promise.reject(new Error('Чтобы отправить выдачу или бан другому игроку, подключи ключ GitHub внизу панели владельца'))
@@ -17505,7 +17730,9 @@ function modWrite(mut,label){
    modSet({d,sha:(j.content&&j.content.sha)||''});modApply();return d})});
  return go(0)}
 function ownTarget(allowSelf){const w=String(($('ownWho')||{}).value||'').trim().replace(/👑/g,'');if(!w){accBad('ownWho');ownMsg('Впиши ник, логин или ID устройства','err');return ''}
- if(!allowSelf&&isOwnerLogin(w)){ownMsg('Себя наказывать не нужно 🙂','err');return ''}return w}
+ if(!allowSelf&&isOwnerLogin(w)){ownMsg('Себя наказывать не нужно 🙂','err');return ''}
+ if(modIsOwnerKey(w)&&!allowSelf){ownMsg('Владельца нельзя забанить, заморозить или замутить','err');return ''}
+ return w}
 function ownRun(btn,mut,label,okText){
  const b=$(btn);if(b&&b.classList.contains('busy'))return;if(b)b.classList.add('busy');ownMsg('Сохраняю на GitHub…','wait');
  modWrite(mut,label).then(()=>{if(b)b.classList.remove('busy');ownMsg(okText,'ok');ownList()}).catch(e=>{if(b)b.classList.remove('busy');ownMsg(e.message||String(e),'err')})}
@@ -17526,12 +17753,18 @@ function ownList(){const el=$('ownList');if(!el)return;const d=MOD.d,now=Date.no
  }
  if(frz.length){h+='<div class="oh">ЗАМОРОЖЕНЫ · '+frz.length+'</div>'+frz.map(k=>'<div class="oi"><span>❄ '+esc(k)+' <small>'+(d.frz[k].until?'до '+new Date(d.frz[k].until).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'навсегда')+'</small></span><button type="button" data-a="unfrz" data-k="'+esc(k)+'">СНЯТЬ</button></div>').join('')}
  if(mutes.length){h+='<div class="oh">МУТ В ЧАТЕ · '+mutes.length+'</div>'+mutes.map(k=>'<div class="oi"><span>🔇 '+esc(k)+' <small>'+(d.mute[k].until?'до '+new Date(d.mute[k].until).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'навсегда')+(d.mute[k].r?' · '+esc(d.mute[k].r):'')+'</small></span><button type="button" data-a="unmute" data-k="'+esc(k)+'">РАЗМУТИТЬ</button></div>').join('')}
+ const pfxs=Object.keys(d.pfx||{}).filter(k=>d.pfx[k]&&d.pfx[k].t);
+ if(pfxs.length){h+='<div class="oh">ПРЕФИКСЫ · '+pfxs.length+'</div>'+pfxs.map(k=>{
+  const p=d.pfx[k];const c=pfxColors(p.t,p.c);
+  return '<div class="oi"><span>'+esc(c.i)+' <b style="'+pfxStyle(p.t,p.c)+';padding:2px 8px;border-radius:20px;font-size:11px">'+esc(p.t)+'</b> '+esc(k)+' <small>'+hhmm(p.at)+'</small></span>'
+   +'<button type="button" data-a="unpfx" data-k="'+esc(k)+'">СНЯТЬ</button></div>'}).join('')}
  if(gifts.length){h+='<div class="oh">ПОСЛЕДНИЕ ВЫДАЧИ</div>'+gifts.map(g=>'<div class="oi"><span>'+(g.it?'🛒 '+esc(OWN_IT[g.it]||g.it)+(g.q>1?' ×'+g.q:''):((g.n|0)>=0?'🎁 +':'➖ ')+fmtCr(Math.abs(g.n|0)))+' → '+esc(g.to)+' <small>'+new Date(g.at||0).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</small></span></div>').join('')}
  el.innerHTML=h;
  el.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
   if(b.dataset.a=='unban')ownRun(null,d=>ownUnbanMut(d,k),'unban '+k,'Игрок '+k+' и его устройство разбанены');
   else if(b.dataset.a=='undban')ownRun(null,d=>{delete d.dban[k]},'unban-dev '+k,'Устройство '+k+' разбанено');
   else if(b.dataset.a=='unmute')ownRun(null,d=>{if(d.mute)delete d.mute[k]},'unmute '+k,'Мут чата с '+k+' снят');
+  else if(b.dataset.a=='unpfx')ownRun(null,d=>{if(d.pfx&&d.pfx[k])delete d.pfx[k]},'prefix- '+k,'С '+k+' снят префикс');
   else ownRun(null,d=>{delete d.frz[k]},'unfreeze '+k,'Заморозка с '+k+' снята')})}
 const OWN_IT={inv:'Невидимость 5 мин',drx:'Дрон-отсек ×3',x2:'×2 кредиты на сутки',vip:'VIP 30 дней',pack:'Набор «Штурмовик»',cs5:'5 элитных кейсов'};
 function ownInit(){
@@ -17557,13 +17790,36 @@ function ownInit(){
    setTimeout(()=>b.classList.remove('busy'),1500);if(dq!==1){dq=1;qv()}}}
  bind('ownItGo',()=>{const w=ownTarget(1);if(!w)return;const it=($('ownIt')||{}).value||'inv',q=clamp(Math.round(+(($('ownItN')||{}).value)||1),1,99);
   ownRun('ownItGo',d=>d.gift.push({id:'g'+Date.now().toString(36)+floor(rn()*1e6).toString(36),to:lcK(w),it,q,n:0,at:Date.now(),r:ownWhyTxt()}),'item '+it+' '+w,'Игроку '+w+' выдано: '+OWN_IT[it]+(q>1?' ×'+q:''))});
- bind('ownBan',()=>{const w=ownTarget();if(!w)return;const devs=ownDevsOf(w),isDev=/^(and|ios|web)-[a-z0-9]{6,}$/i.test(w);
+ // 0.56.0: владельца нельзя банить/мутить/замораживать — ни из панели, ни авто-мутом
+ bind('bcGo',()=>{
+  const t=$('bcIn');const x=String((t&&t.value)||'').trim();
+  if(!x)return ownMsg('Напиши текст сообщения для всех','err');
+  const b=$('bcGo');if(b&&b.classList.contains('busy'))return;if(b)b.classList.add('busy');
+  ownMsg('Отправляю всем игрокам…','wait');
+  bcSend(x).then(m=>{if(b)b.classList.remove('busy');if(t)t.value='';ownMsg('Сообщение отправлено всем игрокам','ok');
+   bcPopup(Object.assign({},m,{from:'ты'}))}).catch(e=>{if(b)b.classList.remove('busy');ownMsg(e.message||String(e),'err')});
+ });
+ bind('bcTest',()=>{
+  const t=$('bcIn');const x=String((t&&t.value)||'').trim()||'Так выглядит сообщение от владельца — его увидят все игроки.';
+  bcShow({id:'test'+Date.now(),x,at:Date.now(),from:'проверка'});
+  ownMsg('Проверка: показал сообщение себе. Так увидят все.','ok');
+ });
+ bind('ownPfxAdd',()=>{const w=ownTarget();if(!w)return;
+  const v=String(($('ownPfxCustom')||{}).value||'').trim().replace(/[<>]/g,'').slice(0,16);
+  if(!v)return ownMsg('Впиши свой префикс (до 16 символов)','err');
+  pfxGrant(w,v,ownWhyTxt());const e=$('ownPfxCustom');if(e)e.value=''});
+ bind('ownPfxClear',()=>{const w=ownTarget();if(!w)return;pfxClear(w)});
+ bind('ownBan',()=>{const w=ownTarget();if(!w)return;
+  if(modIsOwnerKey(w)){ownMsg('Владельца нельзя забанить','err');return}const devs=ownDevsOf(w),isDev=/^(and|ios|web)-[a-z0-9]{6,}$/i.test(w);
   if(typeof NET!=='undefined'&&NET.host&&NET.peers)for(const p of NET.peers.values())if(lcK(p.lg)===lcK(w)||lcK(p.n)===lcK(w)||devs.includes(p.di)||devs.includes(p.pi))try{netSend({t:'kick',to:p.id,dev:1});NET.peers.delete(p.id);netLB();netUI()}catch(e){}
   ownRun('ownBan',d=>{const r=ownWhyTxt(),at=Date.now();if(isDev){d.dban[w]={at,r,u:''}}else{const rec={at,r};if(devs.length)rec.d=devs;d.ban[lcK(w)]=rec;for(const dv of devs)d.dban[dv]={at,r,u:lcK(w)};delete d.frz[lcK(w)]}},'ban '+w,isDev?('Устройство '+w+' забанено'):('Игрок '+w+' забанен'+(devs.length?' (и устройств: '+devs.length+')':' — устройство забанится автоматически')))});
+ ownPfxRender();try{bcRender()}catch(e){}
  bind('ownUnban',()=>{const w=ownTarget();if(!w)return;const k=lcK(w),has=!!(MOD.d.ban[k]||MOD.d.dban[w]||MOD.d.dban[k]||Object.values(MOD.d.dban||{}).some(x=>x&&lcK(x.u)===k));if(!has)return ownMsg('Игрок '+w+' не в бане','err');ownRun('ownUnban',d=>ownUnbanMut(d,w),'unban '+w,'Игрок '+w+' и его устройство разбанены')});
- bind('ownFrz',()=>{const w=ownTarget();if(!w)return;const hrs=+(($('ownFrzT')||{}).value)||0;ownRun('ownFrz',d=>{d.frz[lcK(w)]={at:Date.now(),until:hrs?Date.now()+hrs*3600e3:0,r:ownWhyTxt()}},'freeze '+w,'Аккаунт '+w+' заморожен '+(hrs?'на '+(hrs>=24?(hrs/24)+' дн.':hrs+' ч'):'навсегда'))});
+ bind('ownFrz',()=>{const w=ownTarget();if(!w)return;
+  if(modIsOwnerKey(w)){ownMsg('Владельца нельзя заморозить','err');return}const hrs=+(($('ownFrzT')||{}).value)||0;ownRun('ownFrz',d=>{d.frz[lcK(w)]={at:Date.now(),until:hrs?Date.now()+hrs*3600e3:0,r:ownWhyTxt()}},'freeze '+w,'Аккаунт '+w+' заморожен '+(hrs?'на '+(hrs>=24?(hrs/24)+' дн.':hrs+' ч'):'навсегда'))});
  bind('ownUnfrz',()=>{const w=ownTarget();if(!w)return;if(!MOD.d.frz[lcK(w)])return ownMsg('Аккаунт '+w+' не заморожен','err');ownRun('ownUnfrz',d=>{delete d.frz[lcK(w)]},'unfreeze '+w,'Заморозка с '+w+' снята')});
- bind('ownMute',()=>{const w=ownTarget();if(!w)return;const hrs=+(($('ownMuteT')||{}).value)||0;ownRun('ownMute',d=>{d.mute=d.mute||{};d.mute[lcK(w)]={at:Date.now(),until:hrs?Date.now()+hrs*3600e3:0,r:ownWhyTxt()}},'mute '+w,'Игрок '+w+' замучен в общем чате '+(hrs?'на '+(hrs>=24?(hrs/24)+' дн.':hrs+' ч'):'навсегда'))});
+ bind('ownMute',()=>{const w=ownTarget();if(!w)return;
+  if(modIsOwnerKey(w)){ownMsg('Владельца нельзя замутить','err');return}const hrs=+(($('ownMuteT')||{}).value)||0;ownRun('ownMute',d=>{d.mute=d.mute||{};d.mute[lcK(w)]={at:Date.now(),until:hrs?Date.now()+hrs*3600e3:0,r:ownWhyTxt()}},'mute '+w,'Игрок '+w+' замучен в общем чате '+(hrs?'на '+(hrs>=24?(hrs/24)+' дн.':hrs+' ч'):'навсегда'))});
  bind('ownUnmute',()=>{const w=ownTarget();if(!w)return;const k=lcK(w),hasMod=!!(MOD.d.mute&&MOD.d.mute[k]),hasLoc=!!(typeof GC!=='undefined'&&GC.mu&&GC.mu.u&&GC.mu.u[k]);if(!hasMod&&!hasLoc)return ownMsg('Игрок '+w+' не в муте','err');if(hasLoc){delete GC.mu.u[k];if(typeof gcMuSave==='function')gcMuSave();if(typeof gcBadge==='function')gcBadge();if(typeof gcRender==='function'&&GC.open)gcRender()}if(hasMod)ownRun('ownUnmute',d=>{if(d.mute)delete d.mute[k]},'unmute '+w,'Мут чата с '+w+' снят');else ownMsg('Локальный мут чата с '+w+' снят','ok')});
  bind('ownSync',()=>{ownMsg('Обновляю список…','wait');modPoll(1).then(()=>{ownMsg(MOD.ok?'Список модерации обновлён':'Нет связи с GitHub',MOD.ok?'ok':'err');ownList()})});
  bind('ownPrGo',()=>{
@@ -17692,6 +17948,10 @@ try{ONL.own=JSON.parse(localStorage.getItem('minifront4Pown')||'{}')||{}}catch(e
 // Раньше считались все файлы-отметки в репозитории, в том числе давно старые, — число было не настоящим.
 // 0.24.8: отметки съедали суточный лимит ntfy.sh на IP (у мобильных операторов один IP на многих) — а через ntfy же
 // идёт вход на сервер. Теперь отметка раз в 5 минут, только в меню, не во время входа/сетевого боя и не больше 40 в сутки.
+// 0.56.0: канал рассылок и префиксы
+var BC_TOPIC='mfbcast-qweeky-1',BC_SEEN='minifront4BcSeen',BC_LOG='minifront4BcLog',BC_KEEP=80;
+var PFX_LIST=[['','Без префикса'],['media','МЕДИА ПАРТНЁР'],['admin','АДМИН'],['moder','МОДЕРАТОР'],['helper','ХЕЛПЕР'],['owner','ВЛАДЕЛЕЦ'],['vip','VIP'],['pro','PRO'],['streamer','СТРИМЕР'],['friend','ДРУГ ИГРЫ'],['legend','ЛЕГЕНДА']];
+var PFX_MAP={media:{t:'МЕДИА ПАРТНЁР',c:'#e64bd0',i:'📺'},admin:{t:'АДМИН',c:'#4aa8ff',i:'🛠'},moder:{t:'МОДЕРАТОР',c:'#57d48a',i:'🛡'},helper:{t:'ХЕЛПЕР',c:'#7bc4ff',i:'🤝'},owner:{t:'ВЛАДЕЛЕЦ',c:'#ffd36a',i:'👑'},vip:{t:'VIP',c:'#f0b840',i:'⭐'},pro:{t:'PRO',c:'#8a7bff',i:'💎'},streamer:{t:'СТРИМЕР',c:'#ff7a6a',i:'🎥'},friend:{t:'ДРУГ ИГРЫ',c:'#9be05c',i:'💚'},legend:{t:'ЛЕГЕНДА',c:'#ffa63a',i:'🔥'}};
 const OL_TOPIC='mfonline-qweeky-1',OL_WIN=390;
 function olBeatOk(bye){try{if(typeof NET!=='undefined'&&(NET.id||NET.starting||(typeof SKILL!=='undefined'&&SKILL.joining)||(typeof P2P!=='undefined'&&P2P.peer)))return false}catch(e){}
  const now=Date.now();if(bye)return ONL.beatAt&&now-ONL.beatAt<OL_WIN*1000;if(ONL.beatAt&&now-ONL.beatAt<290000)return false;
@@ -17799,7 +18059,7 @@ function onlineInit(){
  setInterval(()=>{try{if(!document.hidden)olTick()}catch(e){}},60000);
  // 0.24.6: живой онлайн из канала — каждые 20 секунд; при возврате в игру — сразу отметка и пересчёт; при закрытии — «ушёл»
  setInterval(()=>{try{if(!document.hidden)olNtfy()}catch(e){}},60000);
- document.addEventListener('visibilitychange',()=>{try{if(document.hidden)olBeat(1);else{olBeat();setTimeout(olNtfy,1200);if(!started)modPoll()}}catch(e){}
+ document.addEventListener('visibilitychange',()=>{try{if(document.hidden)olBeat(1);else{olBeat();setTimeout(olNtfy,1200);if(!started)modPoll();try{bcConnect();bcPull()}catch(e){}}}catch(e){}
   // хост «Скиллового сервера» свернул игру — отпускаем адрес, чтобы новые игроки не стучались в замёрзший хост; текущие соединения живут
   try{const pr=P2P.peer;if(NET.skill&&NET.host&&pr&&!pr.destroyed){if(document.hidden){if(!pr.disconnected){NET.relId=1;pr.disconnect()}}else if(NET.relId){NET.relId=0;if(pr.disconnected)pr.reconnect()}}}catch(e){}});
  addEventListener('pagehide',()=>{try{olBeat(1)}catch(e){}});
@@ -17814,6 +18074,8 @@ accInit();try{mkBootLocal()}catch(e){}updMenuInit();try{chatInit()}catch(e){cons
 // 0.55.1: проверяем обновления сразу после запуска, а не только когда открыт главный экран, —
 // из-за этого «нету обновления» и появлялось: экран «Аккаунт» проверку не запускал
 setTimeout(()=>{try{if(!UPD.checked)updCheck(0)}catch(e){}},3500);
+// 0.56.0: сообщения от владельца — при запуске и при входе в «По сети»
+setTimeout(()=>{try{bcConnect();bcPull()}catch(e){}},2600);
 try{gyroBadge()}catch(e){}
 try{if(CFG.gyro)setTimeout(gyroSync,1200)}catch(e){}   // 0.22.6: гироскоп был включён — поднимаем сразу
 // плашка «бодикам»: дата и время записи, номер камеры от ника
@@ -17938,7 +18200,8 @@ const AD_PHR_RE=/((?:подписыв[а-яё]*|подпиш[а-яё]*|подп�
 function hasAd(t){const s=String(t||''),n=adNorm(s),m=adMatNorm(n);if(AD_URL_RE.test(n)||AD_URL_RE.test(s))return true;if(AD_AT_RE.test(s)&&AD_MSG_CTX.test(n))return true;return AD_PHR_RE.test(n)||AD_PHR_RE.test(m)}
 const gcLeft=u=>{const m=Math.max(1,Math.ceil((u-Date.now())/60000));return m>=60?(m/60|0)+' ч'+(m%60?' '+(m%60)+' мин':''):m+' мин'};
 const meLg=()=>(typeof ACC!='undefined'&&ACC.on&&ACC.login)?String(ACC.login).toLowerCase().slice(0,24):'';
-const meNk=()=>(typeof ACC!='undefined'&&ACC.on&&ACC.nick)?String(ACC.nick).slice(0,16):'Боец';
+// 0.56.0: префикс перед ником (в чате, друзьях и т.д.)
+const meNk=()=>{if(typeof ACC!='undefined'&&ACC.on&&ACC.nick)return String(ACC.nick).slice(0,16);return 'Боец'};
 const meAv=()=>(typeof ACC!='undefined'&&ACC.on&&ACC.avatar)||'🎖';
 function lsj(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
 function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -17960,7 +18223,7 @@ GC.hist=Array.isArray(GC.hist)?GC.hist.filter(m=>m&&m.id&&m.x):[];for(const m of
 const gcSave=()=>{GC.hist=GC.hist.slice(-GC_MAX);lss('mfGC',GC.hist)},gcMuSave=()=>lss('mfGCmu',GC.mu);
 function gcMuted(lg){const u=GC.mu.u[lg];if(!u)return 0;if(u.until&&u.until<Date.now()){delete GC.mu.u[lg];gcMuSave();return 0}return u}
 function gcSelfMute(){const s=GC.mu.self;if(!s)return null;if(s.until<Date.now()){GC.mu.self=null;gcMuSave();return null}return s}
-function gcMute(lg,n,ms,r){if(!lg||lg===meLg())return;GC.mu.u[lg]={until:ms?Date.now()+ms:0,r:r||'',n:n||lg};gcMuSave();gcRender()}
+function gcMute(lg,n,ms,r){if(!lg||lg===meLg()||modIsOwnerKey(lg)||modIsOwnerKey(n))return;GC.mu.u[lg]={until:ms?Date.now()+ms:0,r:r||'',n:n||lg};gcMuSave();gcRender()}
 function gcSys(x){GC.hist.push({id:'s'+Date.now()+Math.random(),sys:1,x,t:Date.now()});gcSave();gcRender()}
 function gcAdd(d,live){if(!d||d.k!=='m'||!d.id||GC.ids.has(d.id))return;const m={id:String(d.id).slice(0,24),lg:String(d.lg||'').toLowerCase().slice(0,24),n:String(d.n||'Боец').slice(0,16),av:String(d.av||'🎖').slice(0,4),di:String(d.di||'').slice(0,36),pi:String(d.pi||'').slice(0,36),x:String(d.x||'').slice(0,200),t:+d.t||Date.now()};
  if(!m.x.trim())return;GC.ids.add(m.id);
@@ -17988,7 +18251,7 @@ const gcIsMuted=(lg,n)=>!!(gcMuted(lg)||(typeof modMuteOf==='function'&&(modMute
 function gcBadge(){const b=$('gcFab');if(!b)return;{const pv=$('gcPrev'),l=GC.hist.slice().reverse().find(m=>!m.sys&&!gcIsMuted(m.lg,m.n));if(pv)pv.textContent=l?l.n+': '+l.x:'всем игрокам'}const n=b.querySelector('em');if(n){n.textContent=GC.unread>99?'99+':GC.unread;n.style.display=GC.unread?'':'none'}}
 function gcRender(){const box=$('gcList');if(!box||!GC.open)return;const me=meLg();let h='';
  for(const m of GC.hist){if(m.sys){h+='<div class="gcS">'+esc(m.x)+'</div>';continue}if(gcIsMuted(m.lg,m.n))continue;const mine=m.lg&&m.lg===me,fr=FR.list[m.lg];
-  h+='<div class="gcM'+(mine?' me':'')+'"><span class="gcAv">'+(avIsPhoto(m.av)?'<img class="gcp" src="'+esc(m.av)+'" alt="">':esc(m.av))+'</span><div><b data-lg="'+esc(m.lg)+'" data-n="'+esc(m.n)+'">'+esc(m.n)+(fr?' <i>друг</i>':'')+'</b><small>'+hhmm(m.t)+'</small><p>'+esc(m.x)+'</p></div></div>'}
+  h+='<div class="gcM'+(mine?' me':'')+'"><span class="gcAv">'+(avIsPhoto(m.av)?'<img class="gcp" src="'+esc(m.av)+'" alt="">':esc(m.av))+'</span><div><b data-lg="'+esc(m.lg)+'" data-n="'+esc(m.n)+'">'+pfxHtml(m.lg)+esc(m.n)+(fr?' <i>друг</i>':'')+'</b><small>'+hhmm(m.t)+'</small><p>'+esc(m.x)+'</p></div></div>'}
  box.innerHTML=h||'<div class="gcS">Сообщений пока нет — напиши первым!</div>';box.scrollTop=box.scrollHeight;
  const mm=typeof modMute==='function'?modMute():null,sm=gcSelfMute(),am=mm||sm,st=$('gcMuteSt');if(st){st.style.display=am?'':'none';if(am)st.textContent='🔇 Мут чата '+(am.until?'ещё '+gcLeft(am.until):'навсегда')+(am.r?'. Причина: '+am.r:'')}}
 function gcOpen(on){if(on&&typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){accNeed(()=>gcOpen(1));return}GC.open=on?1:0;const p=$('gcPanel');if(!p)return;p.classList.toggle('on',!!on);if(on){GC.unread=0;gcBadge();gcConnect();gcRender();setTimeout(()=>{const i=$('gcIn');if(i&&!MOB)i.focus()},60)}else gcMenuClose()}
