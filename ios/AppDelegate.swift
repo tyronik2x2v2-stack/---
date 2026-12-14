@@ -23,6 +23,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         if #available(iOS 14.0, *) { completionHandler([.banner, .sound]) } else { completionHandler([.alert, .sound]) }
     }
+    func applicationDidEnterBackground(_ application: UIApplication) {
+        // 0.56.2: игра свёрнута — следим за рассылкой владельца в фоне (СМС)
+        let on = UserDefaults.standard.object(forKey: "mfBcastOn") == nil ? true : UserDefaults.standard.bool(forKey: "mfBcastOn")
+        BcastBG.shared.set(on: on, hidden: true)
+    }
+    func applicationWillEnterForeground(_ application: UIApplication) {
+        BcastBG.shared.set(on: true, hidden: false)
+    }
     func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask { return .landscape }
 }
 
@@ -147,7 +155,14 @@ class GameViewController: UIViewController, WKScriptMessageHandlerWithReply, WKU
                 let dt = max(1.0, at / 1000.0 - Date().timeIntervalSince1970)
                 trig = UNTimeIntervalNotificationTrigger(timeInterval: dt, repeats: false)
             }
-            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "mf\(id)", content: ct, trigger: trig), withCompletionHandler: nil)
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "mf\(id)", content: ct, trigger: trig)) { err in
+                DispatchQueue.main.async { replyHandler(["ok": err == nil], nil) }
+            }
+        case "bwatch":
+            // 0.56.2: пока игра свёрнута, рассылку владельца ловит BcastBG и шлёт как СМС
+            let on = (b["on"] as? NSNumber)?.boolValue ?? true
+            let hidden = (b["hidden"] as? NSNumber)?.boolValue ?? false
+            DispatchQueue.main.async { BcastBG.shared.set(on: on, hidden: hidden) }
             replyHandler(["ok": true], nil)
         case "ncancel":
             let id = (b["id"] as? NSNumber)?.intValue ?? 1
