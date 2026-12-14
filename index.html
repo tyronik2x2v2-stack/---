@@ -645,6 +645,55 @@ body.lensd.mob #ui #bwp{display:grid!important}
 #accCodeOut{font:11px "PT Mono",monospace!important;height:86px;resize:none;line-height:1.35;word-break:break-all;background:#0009;color:#cfe3b4;border:1px solid #ffffff1c;border-radius:10px;padding:8px;box-sizing:border-box;width:100%;user-select:text;-webkit-user-select:text}
 .aprof{display:flex;align-items:center;gap:14px}
 .aava{width:64px;height:64px;flex:none;display:grid;place-items:center;font-size:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2f4a28,#101710);border:2px solid #a9c35e88;box-shadow:0 0 0 4px #a9c35e18,0 8px 24px #0008}
+.aava{cursor:pointer;overflow:hidden;background-size:cover!important;background-position:center;position:relative}
+.aava img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.profgrid{display:flex;flex-direction:column;gap:10px}
+.profcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.profcards{grid-template-columns:1fr}}
+.pcard{display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#0e1612cc,#080d0bdd);border:1px solid #ffffff14;border-radius:14px;padding:12px}
+.pcard>b{font:13px "Russo One",sans-serif;letter-spacing:.06em;color:#ffd36a;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pcard>small{font:11.5px/1.4 system-ui,sans-serif;opacity:.72}
+.pcard .pfree{font:10px "Russo One",sans-serif;letter-spacing:.1em;color:#10200c;background:linear-gradient(180deg,#9be05c,#6fae3a);border-radius:20px;padding:3px 8px}
+.pcard .pcost{font:10px "Russo One",sans-serif;letter-spacing:.1em;color:#2a1a00;background:linear-gradient(180deg,#ffd36a,#e0a32e);border-radius:20px;padding:3px 8px}
+.pavrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pavcur{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:34px;overflow:hidden;background:radial-gradient(circle at 35% 30%,#2f4a28,#101710);border:2px solid #a9c35e88;box-shadow:0 0 0 4px #a9c35e14}
+.pavcur img{width:100%;height:100%;object-fit:cover}
+.pavrow .pcol{display:flex;flex-direction:column;gap:6px;flex:1;min-width:150px}
+.pbtnrow{display:flex;gap:8px;flex-wrap:wrap}
+#menu .pbtn{border:0;border-radius:10px;min-height:44px;padding:10px 14px;font:700 13px "Russo One",sans-serif;letter-spacing:.06em;background:#ffffff16;color:#fff;text-align:center;flex:1;min-width:118px}
+#menu .pbtn.og{background:linear-gradient(180deg,#9be05c,#6fae3a);color:#0d1a06}
+#menu .pbtn.gn{background:linear-gradient(180deg,#ffd36a,#e0a32e);color:#1a1404}
+#menu .pbtn.off{filter:saturate(.35) brightness(.8);pointer-events:none}
+#menu .pbtn.busy{filter:saturate(.4) brightness(.8);pointer-events:none}
+.pemoji{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#menu .pemoji button{border:1.5px solid #ffffff1c;border-radius:10px;background:#0007;padding:0;min-height:40px;font-size:20px;text-align:center}
+#menu .pemoji button.on{border-color:var(--wr);background:#f0b8401f;transform:scale(1.06)}
+.pday{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pday label{display:flex;align-items:center;gap:6px;font:12px system-ui,sans-serif;opacity:.85}
+#pavFrame{width:132px;height:132px;border-radius:50%;overflow:hidden;background:#0b120c;border:2px solid #a9c35e66;display:grid;place-items:center;flex:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#pavFrame:active{cursor:grabbing}
+#pavFrame canvas,#pavFrame img{width:100%;height:100%;object-fit:cover;display:block}
+.pavframeRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pavframeRow .psl{display:flex;flex-direction:column;gap:6px;flex:1;min-width:160px}
+.psl input[type=range]{width:100%}
+.pavzoom{display:flex;align-items:center;gap:8px;font:11px system-ui,sans-serif;opacity:.8}
+.pmod{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:#000d;padding:12px;overflow:auto}
+.pmod.on{display:flex;animation:scrIn .22s both}
+.pmbox{width:min(460px,96vw);max-height:94vh;overflow:auto;display:flex;flex-direction:column;gap:10px;background:linear-gradient(170deg,#1d261b,#10150f);border:1px solid #f0b84066;border-radius:16px;padding:14px;box-shadow:0 20px 60px #000c}
+.pmbox .ph{display:flex;align-items:center;gap:10px}
+.pmbox .ph b{font:15px "Russo One",sans-serif;letter-spacing:.06em;color:#ffd36a;flex:1;min-width:0}
+.pmbox .ph small{font:10.5px system-ui,sans-serif;opacity:.65}
+.pmbox .ph .px{flex:none;width:36px;height:36px;border:0;border-radius:9px;background:#ffffff16;color:#fff;font-size:15px;text-align:center}
+.pmbox .ptabs{display:flex;gap:6px}
+.pmbox .ptabs button{flex:1;border:0;border-radius:10px;background:#ffffff12;color:#e9ead8;min-height:40px;font:700 12px "Russo One",sans-serif;letter-spacing:.06em}
+.pmbox .ptabs button.on{background:linear-gradient(180deg,#ffd36a,#e0a32e);color:#1a1404}
+.pmbox .pf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #ffffff12;padding-top:10px}
+.pmbox .pn{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 35% 30%,#2f4a28,#101710);border:2px solid #a9c35e88}
+.pmbox .pn img{width:100%;height:100%;object-fit:cover}
+.pmbox .pstate{font:12px/1.45 system-ui,sans-serif;color:#cfe3b4;background:#0006;border:1px solid #ffffff16;border-radius:10px;padding:9px 11px}
+#rnErr{display:none;font:12.5px/1.45 system-ui,sans-serif;color:#ffb4a8;background:#ff3a2a1a;border:1px solid #ff5a4a44;border-radius:10px;padding:8px 11px}
+#menu .pmbox .afld input{display:block;width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;color:#fff;background:#0009;border:1.5px solid #ffffff22;border-radius:11px;padding:22px 16px 8px 44px;min-height:54px;outline:none}
+#menu .pmbox .afld input:focus{border-color:var(--ac);box-shadow:0 0 0 3px #a9c35e33;background:#000b}
 .aava.own{border-color:#ffd36a;box-shadow:0 0 0 4px #f0b84026,0 0 26px #f0b84066;animation:oGlow 2.4s ease-in-out infinite}
 @keyframes oGlow{50%{box-shadow:0 0 0 6px #f0b84030,0 0 38px #f0b84099}}
 .awho{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -1240,7 +1289,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.54.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.55.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn">ОБНОВЛЕНИЯ</button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -1331,7 +1380,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
  <p id="accHelpIn" class="help">Аккаунт хранится на этом устройстве: логин, пароль (только в виде хеша) и весь прогресс. Чтобы перенести прогресс на другое устройство, скопируй код аккаунта и вставь его там.</p>
 </div>
 <div id="accOut" class="acard" style="display:none">
- <div class="aprof"><div class="aava" id="accAva">🎖</div><div class="awho" id="accWho"></div></div>
+ <div class="aprof"><div class="aava" id="accAva" role="button" tabindex="0" title="Сменить аватарку" aria-label="Сменить аватарку">🎖</div><div class="awho" id="accWho"></div></div>
  <div id="accStat"></div>
  <div id="accRank"></div>
  <div id="accOwnVer" class="aownv" style="display:none"><b>👑 Подтверди вход владельца</b><small>Введи пароль от своего аккаунта Qweeky (или ключ GitHub) — статус владельца включится сразу, а все кредиты и вещи останутся на месте.</small><div class="arbody"><input id="accOwnKey2" type="password" placeholder="Пароль владельца или github_pat_…" autocomplete="off"><button id="accOwnGo" type="button">ПОДТВЕРДИТЬ</button></div></div>
@@ -1339,6 +1388,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
  <div id="accOk2" class="aok2"></div>
  <button id="accLogoutBtn" class="abtn sec" type="button"><span>ВЫЙТИ ИЗ АККАУНТА</span></button>
  <p class="help">Вышел из аккаунта — прогресс остался на устройстве. Вернёшься по логину и паролю.</p>
+ <div class="pcard"><b>✏️ Ник и логин <span class="pfree" id="accRenameTag">1 раз бесплатно</span></b><small>Первый раз ник и логин меняются бесплатно. Дальше каждая смена стоит 3000 кр.</small><div class="pbtnrow"><button class="pbtn gn" id="accRenameBtn" type="button">ИЗМЕНИТЬ НИК И ЛОГИН</button></div><small>Аватарку меняешь бесплатно — нажми на свой значок сверху или открой «Профиль».</small></div>
 </div>
 <div id="ownPanel" class="acard own" style="display:none">
  <div class="ohead"><b>👑 ПАНЕЛЬ ВЛАДЕЛЬЦА</b><button id="ownSync" type="button">ОБНОВИТЬ</button></div>
@@ -1356,6 +1406,33 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
  <div class="okey" id="ownKeyRow"><small id="ownKeyInfo">Статус владельца активен</small><button id="ownForget" type="button">ЗАБЫТЬ КЛЮЧ</button></div><div id="ownGhBox" class="arbody" style="display:none;margin-top:6px"><input id="ownGhIn" type="password" placeholder="github_pat_… (ключ GitHub для выдачи другим игрокам)" autocomplete="off"><button id="ownGhSave" type="button">ПОДКЛЮЧИТЬ</button></div>
 </div>
 </div></div>
+
+<div id="avModal" class="pmod"><div class="pmbox">
+ <div class="ph"><b>🖼 Аватарка</b><small>Своё фото или эмодзи — бесплатно</small><button type="button" class="px" data-avc="1" aria-label="Закрыть">✕</button></div>
+ <div class="ptabs"><button type="button" data-avt="photo">📷 ФОТО</button><button type="button" data-avt="emoji">🙂 ЭМОДЗИ</button></div>
+ <div id="avPhotoBox">
+  <div class="pavframeRow"><div id="pavFrame"></div><div class="psl">
+   <div class="pbtnrow"><button type="button" class="pbtn gn" id="pavPickBtn">ВЫБРАТЬ ФОТО</button><button type="button" class="pbtn" id="pavClearBtn">СБРОС</button></div>
+   <div class="pavzoom"><span>Масштаб</span><input type="range" id="pavZoom" min="1" max="3" step="0.01" value="1"><b id="pavZoomLbl">100%</b></div>
+   <small style="opacity:.7">Подвигай фото: перетаскивай его в круге, масштаб — ползунком или колесом мыши. Файл выбирается из галереи.</small>
+  </div></div>
+  <input type="file" id="pavFile" accept="image/*" style="display:none">
+ </div>
+ <div id="avEmojiBox" style="display:none"><div class="pemoji" id="pavEmoji"></div>
+  <small style="opacity:.7">Набор значков. Нужен свой рисунок — вкладка «Фото».</small></div>
+ <div class="pf"><div class="pn" id="pavPickPrev"></div>
+  <div class="pbtnrow" style="flex:1"><button type="button" class="pbtn" data-avc="1">ОТМЕНА</button><button type="button" class="pbtn og" id="pavSave">СОХРАНИТЬ</button></div></div>
+</div></div>
+<div id="renameModal" class="pmod"><div class="pmbox">
+ <div class="ph"><b>✏️ Ник и логин</b><small>один раз бесплатно, дальше 3000 кр.</small><button type="button" class="px" data-rnc="1" aria-label="Закрыть">✕</button></div>
+ <div id="rnState" class="pstate"></div>
+ <label class="afld"><span class="aic">🪪</span><input id="rnNick" maxlength="16" autocomplete="off" spellcheck="false" placeholder=" "><em>Новый ник (имя в игре)</em></label>
+ <label class="afld"><span class="aic">👤</span><input id="rnLogin" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=" "><em>Новый логин для входа</em></label>
+ <div id="rnErr"></div><div id="rnOk" class="aok2"></div>
+ <div class="pbtnrow"><button type="button" class="pbtn" data-rnc="1">ОТМЕНА</button><button type="button" class="pbtn gn" id="rnGo">СМЕНИТЬ</button></div>
+ <small style="opacity:.65">Ник и логин меняются вместе. Пароль и почта остаются прежними — на другом устройстве входи новым логином.</small>
+</div></div>
+
 <div id="chlog" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>ЖУРНАЛ</h2></div><div id="chlogBody" class="chlogB"></div></div>
 <div id="upd" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Обновление игры</h2></div>
 <div id="updInfo"></div>
@@ -1394,7 +1471,7 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <p class="help" id="rateAt">не загружено</p><p class="help" id="rateCnt"></p>
 <button id="rateSync" class="btn" style="display:none">ОТПРАВИТЬ МОЮ СТАТИСТИКУ В ТАБЛИЦУ</button>
 <p class="help">Таблица общая: у кого больше убийств, матчей и K/D. Свои цифры видны сразу, остальные подтягиваются из интернета.</p></div>
-<div id="prof" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Профиль</h2><span class="crb2"><span class="crv">0</span> кр.</span></div><div id="pstat" style="font:14px/1.6 system-ui,sans-serif"></div><div id="pq"></div></div>
+<div id="prof" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Профиль</h2><span class="crb2"><span class="crv">0</span> кр.</span></div><div id="pstat" style="font:14px/1.6 system-ui,sans-serif"></div><div id="pq"></div><div id="profMain"></div></div>
 <div id="brs" class="scr" style="display:none"><div class="shead"><button class="back mback">← Назад</button><h2>Королевская битва</h2></div>
 <div class="brief">Транспортник пролетает над полигоном «Рубеж». Выбери момент — прыгай, раскрой парашют, найди оружие, броню и аптечки. Зона сужается: держись внутри синей стены, уходи из красной зоны артобстрела. Побеждает последний выживший.</div>
 <div class="maps"><button class="on" style="pointer-events:none"><canvas id="brmap" width="320" height="367" style="aspect-ratio:320/367"></canvas><span>Полигон «Рубеж»</span><small>540 × 620 м · 12 локаций · аэродром, база, деревни</small></button></div>
@@ -5930,7 +6007,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.54.0';
+const APPVER='0.55.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -12418,6 +12495,7 @@ function shopMsg(s){const e=$('smsg');e.textContent=s;e.style.opacity=1;clearTim
 // ---- profile ----
 function profRender(){questsFresh();const s=ECO.st,kd=(s.k/max(1,s.d)).toFixed(2),acc=s.sh?Math.round(s.hi/s.sh*100):0;
  $('pstat').innerHTML=rankHtml()+'<div class="sgrid2"><div><b>'+s.m+'</b>матчей</div><div><b>'+s.w+'</b>побед</div><div><b>'+s.k+'</b>убийств</div><div><b>'+kd+'</b>K/D</div><div><b>'+s.hs+'</b>в голову</div><div><b>'+acc+'%</b>точность</div><div><b>'+s.br+'</b>«Битв»</div><div><b>'+s.top+'</b>ТОП-1</div><div><b>'+(s.best?'#'+s.best:'—')+'</b>лучшее место</div><div><b>'+s.kk+'</b>ножом</div></div>';
+ profMainBuild();
  $('pq').innerHTML='<h3>Задания на сегодня</h3>'+ECO.q.l.map(q=>{const Q0=QPOOL[q.i];return'<div class="qrow'+(q.done?' qd':'')+'"><span>'+Q0[1]+'</span><span class="xpb"><i style="width:'+(q.p/Q0[2]*100|0)+'%"></i></span><small>'+q.p+'/'+Q0[2]+' · награда '+Q0[3]+(NET.on?' кр.':' XP')+(q.done?' · ✔':'')+'</small></div>'}).join('')+'<p class="help">Серия входов: '+ECO.streak+' дн. Ежедневная награда растёт до 7-го дня.</p>'}
 
 // ================= 0.10: NEW WEAPONS, KNIVES, SKINS, MELEE =================
@@ -13220,14 +13298,14 @@ function rdShopHtml(){const B=[['a545',60],['a9',60],['a762r',40],['a12',24],['a
  for(const k of own){const n=rsvN(k),one=k[0]=='a'?min(n,30):1;h+='<div class="irow"><span>'+rItN(k,0)+' <b>×'+n+'</b></span><span><small>'+fmtCr(rSell(k,one))+' ₽</small> <button data-a="sell" data-v="'+k+':'+one+'">Продать'+(one>1?' '+one:'')+'</button>'+(n>one?'<button data-a="sell" data-v="'+k+':'+n+'">Все · '+fmtCr(rSell(k,n))+'</button>':'')+'</span></div>'}
  return h+'</div>'}
 let RDM=0;
-function rdMeHtml(){const n=(typeof ACC!='undefined'&&ACC.on&&ACC.nick)?ACC.nick:rmmName(),a=(typeof ACC!='undefined'&&ACC.on&&ACC.avatar)||'🎖';return '<i>'+esc(a)+'</i><span>'+esc(String(n).slice(0,16))+'</span>'}
+function rdMeHtml(){const n=(typeof ACC!='undefined'&&ACC.on&&ACC.nick)?ACC.nick:rmmName(),a=(typeof ACC!='undefined'&&ACC.on&&ACC.avatar)||'🎖';return avHtml(a,'',(typeof ACC!=='undefined'&&ACC.on)?' data-ava="1"':'')+'<span>'+esc(String(n).slice(0,16))+'</span>'}
 function rdGearHtml(){const ld=RSV.ld;let h='<div class="rdGear">';
  for(let i=0;i<2;i++){const g=ld.s[i],ok=g>=0&&rsvN('g'+g)>0;h+='<div class="rdGun'+(ok?'':' empty')+'"><small>'+RSL[i]+'</small>'+(ok?'<img data-th="g'+g+'" alt=""><b>'+RGN(g)+'</b><span>'+AMN[W[g].am]+' · '+rsvN('a'+W[g].am)+' шт.</span>':'<b>— пусто —</b>')+'</div>'}
  h+='<div class="rdChips">'+[['v','Броня'],['h','Шлем'],['b','Рюкзак']].map(([t,l])=>{const lv=ld[t]&&rsvN(t+ld[t])?ld[t]:0;return '<span class="'+(lv?'on':'')+'">'+l+(lv?' <b>'+lv+'</b>':' —')+'</span>'}).join('')+'</div>';
  return h+'<button class="rdLink" data-a="ars">ИЗМЕНИТЬ СНАРЯЖЕНИЕ ›</button></div>'}
 function rdPlayHtml(){if(RMM.on)return rmmHtml()+rdHowHtml();
  const me=(typeof ACC!='undefined'&&ACC.on&&ACC.nick)?ACC.nick:rmmName();
- let h='<div class="rdL"><div class="rdCol rdLeft"><div class="rdCard rdPl"><div class="rdAv">'+esc((typeof ACC!='undefined'&&ACC.avatar)||'🎖')+'</div><div><b>'+esc(String(me).slice(0,16))+'</b><small>Отряд из 3 бойцов</small></div></div>';
+ let h='<div class="rdL"><div class="rdCol rdLeft"><div class="rdCard rdPl">'+avHtml((typeof ACC!='undefined'&&ACC.avatar)||'🎖','rdAv',' data-ava="1"')+'<div><b>'+esc(String(me).slice(0,16))+'</b><small>Отряд из 3 бойцов</small></div></div>';
  h+='<div class="rdCard rdStats"><div><b>'+(RSV.runs|0)+'</b><small>рейдов</small></div><div><b>'+(RSV.ex|0)+'</b><small>эвакуаций</small></div><div><b class="ok">'+fmtCr(RSV.earn|0)+'</b><small>заработано ₽</small></div><div><b class="bad">'+fmtCr(RSV.lost|0)+'</b><small>потеряно ₽</small></div></div>';
  h+='<div class="rdCard"><h4>СНАРЯЖЕНИЕ В РЕЙД</h4>'+rdGearHtml()+'</div>';
  if(!RGUNS.some(g=>rsvN('g'+g)>0)&&RSV.rub<3000)h+='<button class="rdKit" data-a="kit">🎁 БЕСПЛАТНЫЙ НАБОР: СКС + патроны + бинты</button>';
@@ -13373,7 +13451,7 @@ button.off{opacity:.4}.rdnet{background:#2f6cf0!important;color:#fff!important}.
 #menu #raid .rdNav{margin:0 auto;gap:2px}#menu #raid .rdNav button{background:none;border:0;border-bottom:3px solid transparent;font:15px "Russo One",sans-serif;letter-spacing:.12em;opacity:.6;padding:8px 16px;min-height:0;color:#fff}
 #menu #raid .rdNav button.on{opacity:1;border-bottom-color:#ffc83a;background:linear-gradient(0deg,#ffc83a22,transparent);color:#fff}
 .rdWal{display:flex;align-items:center;gap:6px;background:#000a;border:1px solid #ffc83a44;padding:5px 14px 5px 5px;border-radius:20px;font:16px "PT Mono",monospace;color:#ffc83a}.rdWal i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#ffc83a;color:#1a1100;display:grid;place-items:center;font:bold 14px system-ui}
-.rdMe{display:flex;align-items:center;gap:8px;background:#000a;border:1px solid #ffffff22;padding:3px 14px 3px 3px;border-radius:22px;font-size:13px;font-weight:600}.rdMe i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#ffffff18;display:grid;place-items:center;font-size:17px}
+.rdMe{display:flex;align-items:center;gap:8px;background:#000a;border:1px solid #ffffff22;padding:3px 14px 3px 3px;border-radius:22px;font-size:13px;font-weight:600}.rdMe i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#ffffff18;display:grid;place-items:center;font-size:17px;overflow:hidden}.rdMe i img,.rdAv img,.rdPl i img,.mrPl i img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}.rdAv{overflow:hidden}.mrPl i img{border-radius:50%}.rdPl i{overflow:hidden}
 #rdPane.rdp0{display:flex;flex-direction:column;gap:10px;flex:1}
 .rdL{display:grid;grid-template-columns:minmax(210px,1fr) minmax(280px,1.55fr) minmax(230px,1fr);gap:14px;align-items:stretch}
 .rdCol{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -14048,7 +14126,7 @@ rdPlayHtml=function(){
  let h='<div class="mrLobby">';
  // ---- Левая колонка: Профиль + Быстрые плитки лобби + Снаряжение ----
  h+='<div class="rdCol mrLeftRail">';
- h+='<div class="rdCard rdPl mrPl"><div class="rdAv">'+esc((typeof ACC!='undefined'&&ACC.on&&ACC.avatar)||'🎖')+'</div><div class="mrPlI"><b>'+esc(String(me).slice(0,16))+'</b><small class="mrRank">🏅 Ур.'+fm.cur.lv+' · '+fm.cur.nm+'</small><div class="mrXp"><i style="width:'+(fm.p*100).toFixed(0)+'%"></i></div></div></div>';
+ h+='<div class="rdCard rdPl mrPl">'+avHtml((typeof ACC!='undefined'&&ACC.on&&ACC.avatar)||'🎖','rdAv',' data-ava="1"')+'<div class="mrPlI"><b>'+esc(String(me).slice(0,16))+'</b><small class="mrRank">🏅 Ур.'+fm.cur.lv+' · '+fm.cur.nm+'</small><div class="mrXp"><i style="width:'+(fm.p*100).toFixed(0)+'%"></i></div></div></div>';
  h+='<div class="rdCard rdStats"><div><b>'+(RSV.runs|0)+'</b><small>рейдов</small></div><div><b>'+(RSV.ex|0)+'</b><small>выходов</small></div><div><b class="ok">'+fmtCr(RSV.earn|0)+'</b><small>доход ₽</small></div><div><b class="bad">'+fmtCr(RSV.lost|0)+'</b><small>потери ₽</small></div></div>';
  h+='<div class="mrTiles">'+
   '<button class="mrTile" style="--tc:#ff9f3a" data-a="tab" data-v="2"><i>🛒</i><div><b>ЧЁРНЫЙ РЫНОК</b><small>'+(hotLeft?'🔥 '+hotLeft+' лота со скидкой':'Каталог и продажа')+'</small></div></button>'+
@@ -14632,6 +14710,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.55.0','свой ник, логин и аватарка',['Ник и логин теперь можно поменять: первый раз — бесплатно (один раз на аккаунт), дальше каждая смена стоит 3000 кр. Пароль и почта не меняются, прогресс остаётся.','Своя аватарка — бесплатно и сколько угодно раз: фото из галереи (обрезается кругом, можно пододвинуть и приблизить) или эмодзи из набора.','Смена ника и аватарки сразу появляется в Профиле, аккаунте, рейде, чате и в облаке — на другом устройстве ник и значок подтянутся при входе.','Профиль: новый блок «Аватарка · Ник и логин» — кнопки «Своё фото», «Эмодзи» и «Сменить ник» с подсказкой, сколько это стоит.','SW-кэш minifront-v117.']],
  ['0.54.0','разрушение и отдача',['Многоэтажки рушатся по-настоящему: 2–3 попадания из танка или РПГ — и дом складывается в руины. По низу — рваные стены разной высоты, рухнувшие плиты, кучи обломков, в которые можно залечь как в укрытие.','Пока дом цел, он крошится: от каждого взрыва рядом летят куски бетона и плитки, тянется пыль и гарь — видно, что здание держит удар не бесконечно.','Гаражи и ракушки сносятся с одного танкового снаряда (или пары гранат): вместо коробки остаётся плита, обломки и укрытие для бойца.','Обрушение убивает тех, кто внутри, и калечит тех, кто рядом (свои тоже попадают под обломки — не стой у стены, которую расстреливаешь). Тряска экрана и гул — по расстоянию.','Отдача переработана: ствол подбрасывает вверх и уводит в сторону по паттерну, первая очередь злее последующих, на ходу сильнее, в прицеле слабее. Часть подброса пружина гасит сама, остальное доводит игрок.','Все эффекты разрушения укладываются в лимиты: в режиме «слабый телефон» пыли и обломков втрое меньше, физика камера не страдает.']]
  ['0.53.0','тянет любой телефон',['Новый режим «слабый телефон»: пост-эффект и киногрейд выключены (минус целый полноэкранный проход), тени выключены, бодикам-линза упрощена, разрешение рендера 0.6×, дальность 300 м с плотным туманом, частиц втрое меньше, 3D-меню не крутится, кадры ограничены 30 FPS.','ИИ дальних ботов считается реже (дальше 30 м — 16–20 раз в секунду вместо 60), анимация и LOD обновляются реже — на глаз незаметно, а процессор разгружен в разы.','Авто: если даже нижняя ступень качества не держит 24 FPS — режим включается сам. На самом слабом железе (4 ядра, Mali-T/старый Adreno, мало памяти) он включён с первого запуска.','Кнопка «Производительность» в настройках теперь применяется сразу, а не со следующего боя. В счётчике FPS видно «ЭКО».']],
  ['0.52.0','прицел, боком — фикс, боты',['Починен баг «боец встал боком и ходит боком»: крен от попадания прибавлялся каждый кадр и не сбрасывался — модель заваливалась набок навсегда. Теперь крен считается от нуля и сам выравнивается.','Прицел больше не кривой: в ADS полностью гасятся инерция ствола, крен от стрейфа, качание и дыхание — мушка стоит ровно по центру экрана, пули летят туда же.','Боты умнее: под обстрелом и на перезарядке уходят в укрытие, а не стоят в открытую; если цель пропала из вида на близкой дистанции — заходят в обход с фланга; сразу после попадания не выглядывают.']],
@@ -16251,6 +16330,7 @@ function updLater(){UPD.skip=UPD.latest;updBanner()}
 // а между устройствами передаётся «кодом аккаунта» — из него восстанавливаются профиль,
 // кредиты, покупки, задания и статистика. В сети ник берётся из аккаунта.
 const ACC_KEY='minifront4Acc',ACC_LIST='minifront4Accs';
+const RN_KEY='minifront4Ren';  // 0.55.0: сколько раз менял ник/логин
 const ACC={login:'',nick:'',avatar:'🎖',on:0,tries:0,c:0};
 const hex8=a=>Array.from(new Uint8Array(a)).map(b=>b.toString(16).padStart(2,'0')).join('');
 // SHA-256 через WebCrypto; если его нет (старый WebView по file://) — своя реализация
@@ -16546,7 +16626,8 @@ function acLogin(id,pass){if(!acOK())return Promise.reject(new Error('На эт�
   const r=rec.r,b=modBanOf(r.l)||modBanOf(r.n);if(b)throw new Error('Аккаунт заблокирован владельцем игры'+modWhy(b));
   return acUnlock(rec,pass).then(()=>{const salt=hex8(crypto.getRandomValues(new Uint8Array(16)));return passHash(pass,salt).then(h=>{
    const st=rec.s&&rec.s.s&&typeof rec.s.s==='object'?rec.s.s:Object.assign({},ECO);
-   accApplyPassport({l:r.l,n:(rec.s&&rec.s.n)||r.n||r.l,av:(rec.s&&rec.s.av)||r.av||'🎖',s:st,h,sa:salt,c:r.c||0});ACL.last=JSON.stringify(ECO);ACL.lastAt=Date.now();return r})})})}
+   const av0=(rec.s&&rec.s.av)||r.av||'🎖';
+   accApplyPassport({l:r.l,n:(rec.s&&rec.s.n)||r.n||r.l,av:av0,s:st,h,sa:salt,c:r.c||0});ACL.last=JSON.stringify(ECO);ACL.lastAt=Date.now();return r})})})}
 // после входа: проверка модерации и, если игрок шёл в «По сети», — сразу туда
 function accAfterIn(){
  try{acEnsure()}catch(e){}
@@ -16620,12 +16701,13 @@ function accPaint(){
   for(const id of['accDoLogin','accDoReg','accRestoreGo']){const el=$(id);if(el)el.disabled=!!db}
  }
  if(ACC.on){
-  const av=$('accAva');if(av){av.textContent=ACC.avatar;av.classList.toggle('own',own)}
+  const av=$('accAva');if(av){avApplyEl(av,ACC.avatar);av.setAttribute('data-ava','1');av.classList.toggle('own',own)}
   const p=$('accWho');
   if(p)p.innerHTML='<b>'+esc(ACC.nick)+'</b>'+(own?OWN_BADGE:'')+(isVip()?'<span class="vipb">⭐ VIP до '+fmtDT(ECO.vip)+'</span>':'')+'<small>логин: '+esc(ACC.login)+'</small>'+(donMineTxt()?'<small>'+donMineTxt()+'</small>':'');
   const r=$('accRank');if(r)try{r.innerHTML=rankHtml()}catch(e){}
   const st=$('accStat');if(st){st.className=frz?'frz':'';st.innerHTML=frz?('❄ <b>Аккаунт заморожен</b> '+(frz.until?'до '+new Date(frz.until).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'до решения владельца')+modWhy(frz)+'.<br>Игра по сети и покупки в магазине недоступны.'):''}
   const ov=$('accOwnVer');if(ov)ov.style.display=isOwnerAcct()&&!own?'flex':'none';
+  const rt=$('accRenameTag');if(rt)rt.textContent=renameCanFree()?'1 раз бесплатно':'дальше '+fmtCr(AV_RENAME_COST)+' кр.';
   accPassShow();
  }
  const op=$('ownPanel');if(op){op.style.display=own?'flex':'none';if(own){ownList();const hasGh=!!ownTok(),ki=$('ownKeyInfo'),fg=$('ownForget'),gb=$('ownGhBox');
@@ -16643,6 +16725,278 @@ function accSyncNet(){
  try{localStorage.setItem('minifront4Nm',NET.name)}catch(e){}
  const e=$('nName');if(e)e.value=NET.name}
 let ACC_GATE=0;
+
+// ================= 0.55.0: СВОЯ АВАТАРКА + СМЕНА НИКА И ЛОГИНА =================
+// Своя аватарка бесплатна: фото из галереи (можно обрезать кругом и повернуть) или эмодзи из набора.
+// Ник и логин: одному изменению в жизни — бесплатно, дальше 3000 кр. за каждую смену.
+// Для аккаунтов из облака смена подписывается ключом аккаунта и уезжает в прогресс (t:'s'),
+// поэтому ник и значок приходят на любое устройство; логин закрепляется первым в аккаунтах (t:'r').
+const AV_MAX=144,AV_RENAME_COST=3000,AV_CH_LIMIT=200,AV_COUNT_LIMIT=60000;
+const AV_CHIPS=['🎖','🪖','🎯','🦅','🐺','⚡','💀','🔥','👑','⭐','🛡','🗡','💣','🎮','🧨','🚁','🐻','🦊','😎','🥷','👻','🤖','💎','🚀','🎸','🥇','🌵','🌊','🍀','☠️','🦁','🐯','🎭','🧢','🕶','🧊','💥','⚔️','🪂','🛰'];
+function avResize(img,cx,cy,zoom){
+ try{
+ const cn=document.createElement('canvas');cn.width=AV_MAX;cn.height=AV_MAX;
+ const g=cn.getContext('2d');if(!g)return '';
+ const CW=img.naturalWidth||img.width||AV_MAX,CH=img.naturalHeight||img.height||AV_MAX;
+ const side=Math.max(1,Math.min(CW,CH)/clamp(zoom||1,1,3));
+ g.fillStyle='#0b120c';g.fillRect(0,0,AV_MAX,AV_MAX);
+ if(g.imageSmoothingQuality)g.imageSmoothingQuality='high';
+ try{g.drawImage(img,cx*CW-side/2,cy*CH-side/2,side,side,0,0,AV_MAX,AV_MAX)}catch(e){return ''}
+ let out='';
+ try{out=cn.toDataURL('image/jpeg',0.8)}catch(e){out=''}
+ if(!out||out.length>AV_COUNT_LIMIT){try{out=cn.toDataURL('image/jpeg',0.6)}catch(e){out=''}}
+ return out}catch(e){return ''}}
+function avIsPhoto(v){return /^data:image\//.test(String(v||''))}
+function avBad(v){
+ const t=String(v||'').trim();
+ if(!t)return true;
+ if(avIsPhoto(t))return t.length>AV_COUNT_LIMIT;         // своё фото — только data:, без внешних ссылок
+ if(t.length>AV_CH_LIMIT)return true;
+ if(/[\u0000-\u001f\u007f<>]/.test(t))return true;
+ if(/(https?|www\.|t\.me|@)/i.test(t))return true;      // значок — это значок, а не реклама и не ссылка
+ return false}
+function avHtml(v,cls,extra){
+ const t=String(v||'')||'🎖';
+ if(avIsPhoto(t))return '<i'+(cls?' class="'+cls+'"':'')+(extra||'')+'><img src="'+esc(t)+'" alt=""></i>';
+ return '<i'+(cls?' class="'+cls+'"':'')+(extra||'')+'>'+esc(t.slice(0,8))+'</i>'}
+function avFill(v){
+ let t=String(v||'')||'🎖';
+ if(avIsPhoto(t)){
+  if(t.length>AV_COUNT_LIMIT)t='🎖';
+  return{img:'<img src="'+esc(t)+'" alt="">',style:''}}
+ t=t.slice(0,8);
+ if(/^[0-9A-Za-zА-Яа-яЁё _.\-!?+#&]{1,8}$/.test(t)){const p=[...t];
+  return{img:esc(t),style:"font:700 "+(p.length>2?26:p.length>1?32:38)+'px system-ui,sans-serif;color:#eef3e0;letter-spacing:-.02em'}}
+ return{img:esc(t),style:'font-size:34px'}}
+function avApplyEl(el,v){
+ if(!el)return;const f=avFill(v);
+ el.innerHTML=f.img;el.style.cssText=f.style;
+ el.classList.toggle('avph',avIsPhoto(v));}
+function avRefreshAll(){
+ try{avApplyEl($('accAva'),ACC.avatar)}catch(e){}
+ for(const h of document.querySelectorAll('[data-ava]'))try{avApplyEl(h,ACC.avatar)}catch(e){}
+ try{accPaint()}catch(e){}
+ try{if(typeof rdRender==='function'&&$('rdMe'))rdRender()}catch(e){}
+ try{if(typeof profRender==='function'&&$('profMain'))profRender()}catch(e){}
+}
+// прогресс в облако — сразу после смены ника/логина/значка
+function avSyncCloud(){
+ if(!(typeof ACC!=='undefined'&&ACC.on&&ACC.login))return Promise.resolve();
+ try{if(typeof acState==='function')acState(1)}catch(e){}
+ return Promise.resolve()}
+// ---- окно аватарки: своё фото / эмодзи ----
+let AVL={img:null,cx:.5,cy:.5,z:1,kind:'',emoji:'🎖'};
+function avOpen(kind){
+ if(!(typeof ACC!=='undefined'&&ACC.on)){try{accNeed(()=>avOpen(kind))}catch(e){}return}
+ AVL={img:null,cx:.5,cy:.5,z:1,kind:kind||(avIsPhoto(ACC.avatar)?'photo':'emoji'),emoji:avIsPhoto(ACC.avatar)?'🎖':(ACC.avatar||'🎖')};
+ const w=$('avModal');if(!w)return;
+ w.classList.add('on');
+ if(kind==='photo'||avIsPhoto(ACC.avatar))avLoadPhoto(ACC.avatar);
+ else{AVL.img=null;avPaintModal()}
+}
+function avClose(){const w=$('avModal');if(w)w.classList.remove('on')}
+function avLoadPhoto(src){
+ if(!src)return;
+ const im=new Image();
+ im.onload=()=>{AVL.img=im;AVL.kind='photo';AVL.z=1;AVL.cx=.5;AVL.cy=.5;avPaintModal()};
+ im.onerror=()=>{AVL.img=null;AVL.kind='emoji';avPaintModal()};
+ try{im.crossOrigin='anonymous'}catch(e){}
+ im.src=src}
+function avPaintModal(){
+ const w=$('avModal');if(!w)return;
+ const tabs=w.querySelectorAll('[data-avt]');
+ tabs.forEach(b=>b.classList.toggle('on',b.dataset.avt===AVL.kind));
+ const ph=w.querySelector('#avPhotoBox'),em=w.querySelector('#avEmojiBox');
+ if(ph)ph.style.display=AVL.kind==='photo'?'':'none';
+ if(em)em.style.display=AVL.kind==='emoji'?'':'none';
+ const fr=w.querySelector('#pavFrame');
+ if(fr){
+  if(AVL.img){
+   const cn=document.createElement('canvas');cn.width=AV_MAX;cn.height=AV_MAX;
+   const g=cn.getContext('2d'),CW=AVL.img.naturalWidth||AV_MAX,CH=AVL.img.naturalHeight||AV_MAX;
+   const side=Math.max(1,Math.min(CW,CH)/AVL.z);
+   g.fillStyle='#0b120c';g.fillRect(0,0,AV_MAX,AV_MAX);
+   try{g.drawImage(AVL.img,AVL.cx*CW-side/2,AVL.cy*CH-side/2,side,side,0,0,AV_MAX,AV_MAX)}catch(e){}
+   fr.innerHTML='';fr.appendChild(cn)}
+  else fr.innerHTML='<span style="font-size:40px;line-height:1">'+esc((AVL.emoji||'🎖').slice(0,8))+'</span>'}
+ const pv=w.querySelector('#pavPickPrev');
+ if(pv){const f=avFill(AVL.img?avResize(AVL.img,AVL.cx,AVL.cy,AVL.z):AVL.emoji);
+  pv.innerHTML=f.img;pv.setAttribute('style',f.style)}
+ const zr=w.querySelector('#pavZoom');if(zr)zr.value=String(AVL.z)
+ const lb=w.querySelector('#pavZoomLbl');if(lb)lb.textContent=Math.round(AVL.z*100)+'%';
+ const save=w.querySelector('#pavSave');if(save)save.disabled=!AVL.img&&AVL.kind==='photo';
+ const emo=w.querySelector('#pavEmoji');
+ if(emo&&!emo.children.length){emo.innerHTML=AV_CHIPS.map(c=>'<button type="button" data-em="'+esc(c)+'">'+esc(c)+'</button>').join('');
+  emo.onclick=e=>{const b=e.target.closest('[data-em]');if(!b)return;AVL.emoji=b.dataset.em;AVL.kind='emoji';avPaintModal()}}
+ if(emo)[...emo.children].forEach(b=>b.classList.toggle('on',b.dataset.em===AVL.emoji));
+}
+function avPickFile(file){
+ if(!file)return;
+ if(!/^image\//.test(file.type||'')){try{msg('Это не картинка — выбери фото',3)}catch(e){}return}
+ if(file.size>12*1024*1024){try{msg('Фото больше 12 МБ — возьми поменьше',3)}catch(e){}return}
+ const fr=new FileReader();
+ fr.onload=()=>avLoadPhoto(String(fr.result||''));
+ fr.onerror=()=>{try{msg('Не удалось прочитать файл',3)}catch(e){}};
+ try{fr.readAsDataURL(file)}catch(e){}
+}
+function avSave(){
+ if(!(typeof ACC!=='undefined'&&ACC.on))return;
+ let v='🎖';
+ if(AVL.kind==='photo'){
+  if(!AVL.img)return;
+  v=avResize(AVL.img,AVL.cx,AVL.cy,AVL.z);
+  if(!v){try{msg('Не получилось обработать фото — попробуй другое',3)}catch(e){}return}
+ }else{
+  v=String(AVL.emoji||'🎖').slice(0,8);
+  if(avBad(v))v='🎖'}
+ if(avBad(v)){try{msg('Такая аватарка не подойдёт',3)}catch(e){}return}
+ ACC.avatar=v;
+ avSaveEverywhere();
+ avRefreshAll();
+ avSyncCloud();
+ avClose();
+ try{msg('Аватарка обновлена',2.6)}catch(e){}
+}
+function avSaveEverywhere(){
+ if(ACC.on&&ACC.login){
+  const list=accList(),idx=list.findIndex(a=>a&&lcK(a.l)===lcK(ACC.login));
+  if(idx>=0){list[idx]=Object.assign({},list[idx],{av:ACC.avatar});accListSave(list)}
+ }
+ try{accSaveNow()}catch(e){}
+ try{NET.name=(ACC.nick||ACC.login).replace(/👑|⭐/g,'').slice(0,14)}catch(e){}
+}
+// ---- смена ника и логина ----
+function renameStateFor(l){
+ const key=lcK(l),loc=(accRenameMeta()||{})[key]||{},clo=(ECO&&ECO.rn&&typeof ECO.rn==='object')?ECO.rn[key]:null;
+ const used=!!(loc.used||(clo&&clo.used));
+ return{free:!used,used,at:(loc.at||(clo&&clo.at)||0),nick:loc.nick||(clo&&clo.nick)||'',login:loc.login||(clo&&clo.login)||''}}
+// отметка хранится и в прогрессе аккаунта (уезжает в облако), и на устройстве —
+// поэтому «один раз бесплатно» не обнуляется переустановкой и действует на всех устройствах
+function renameMark(key,rec){
+ accRenameSave(key,rec);
+ try{if(!ECO.rn||typeof ECO.rn!=='object')ECO.rn={};
+  ECO.rn[key]=Object.assign({},ECO.rn[key]||{},rec,{at:Date.now()});ecoSave()}catch(e){}}
+function accRenameMeta(){try{return JSON.parse(localStorage.getItem(RN_KEY)||'{}')||{}}catch(e){return{}}}
+function accRenameSave(key,rec){const o=accRenameMeta();o[key]=Object.assign({},o[key]||{},rec,{at:Date.now()});try{localStorage.setItem(RN_KEY,JSON.stringify(o))}catch(e){}}
+function renameNormNick(v){return String(v||'').replace(/[👑⭐<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16)}
+function renameNickOk(v){return /^[0-9A-Za-zА-Яа-яЁё_.\- ]{2,16}$/.test(String(v||'').trim())}
+function renameLoginOk(v){return /^[a-zA-Z0-9_.-]{3,16}$/.test(String(v||''))}
+function renameCanFree(){
+ if(!(typeof ACC!=='undefined'&&ACC.on&&ACC.login))return false;
+ try{if(typeof isOwnerAcct==='function'&&isOwnerAcct())return false}catch(e){}
+ return !renameStateFor(ACC.login).used}
+function renameOpen(){
+ if(!(typeof ACC!=='undefined'&&ACC.on)){try{accNeed(()=>renameOpen())}catch(e){}return}
+ const w=$('renameModal');if(!w)return;
+ const n=$('rnNick'),l=$('rnLogin'),st=$('rnState'),btn=$('rnGo');
+ if(n)n.value=ACC.nick||'';
+ if(l)l.value=ACC.login||'';
+ const free=renameCanFree();
+ if(st)st.innerHTML=free
+  ?'<b style="color:#9be05c">Бесплатная смена</b> — она у тебя ещё не потрачена. Ник и логин меняются вместе, один раз на аккаунт.'
+  :'<b style="color:#ffd36a">'+fmtCr(AV_RENAME_COST)+' кр.</b> за смену ника и логина. Бесплатная смена уже использована. Сейчас на счету '+fmtCr(ECO.cr)+' кр.';
+ if(btn)btn.textContent=free?'СМЕНИТЬ БЕСПЛАТНО':'СМЕНИТЬ ЗА '+fmtCr(AV_RENAME_COST)+' КР.';
+ if(btn)btn.classList.toggle('off',!free&&(ECO.cr|0)<AV_RENAME_COST);
+ w.classList.add('on');
+ if(n&&!MOB)setTimeout(()=>{try{n.focus();n.select()}catch(e){}},60);
+}
+function renameClose(){const w=$('renameModal');if(w)w.classList.remove('on')}
+function renameGo(){
+ if(!(typeof ACC!=='undefined'&&ACC.on&&ACC.login))return;
+ const btn=$('rnGo'),busy=on=>{if(btn)btn.classList.toggle('busy',!!on)};
+ if(btn&&btn.classList.contains('busy'))return;
+ const nick=renameNormNick(($('rnNick')||{}).value),login=String(($('rnLogin')||{}).value||'').trim();
+ const free=renameCanFree(),cost=free?0:AV_RENAME_COST;
+ if(!renameNickOk(nick)){accBad('rnNick');return renameErr('Ник: 2–16 символов — буквы, цифры, пробел, точка, дефис, подчёркивание')}
+ if(!renameLoginOk(login)){accBad('rnLogin');return renameErr('Логин: 3–16 символов — латиница, цифры, точка, дефис, подчёркивание')}
+ if(nick===ACC.nick&&login===ACC.login)return renameErr('Это твои текущие ник и логин — менять нечего');
+ const own=(typeof isOwner==='function')&&isOwner();
+ try{const b=typeof modBanOf==='function'?(modBanOf(nick)||modBanOf(login)):null;
+  if(b&&!own){accBad('rnNick');return renameErr('Этот ник или логин заблокирован владельцем игры'+(typeof modWhy==='function'?modWhy(b):''))}}catch(e){}
+ try{if(typeof isOwnerLogin==='function'&&!isOwnerLogin(login)&&(isOwnerLogin(nick)||/владел/i.test(nick))){
+  accBad('rnNick');return renameErr('Это имя занято владельцем игры — выбери другое')}}catch(e){}
+ if(cost>0&&(ECO.cr|0)<cost){try{crShort(cost,'смена ника и логина')}catch(e){renameErr('Не хватает '+fmtCr(cost)+' кр.')}return}
+ const oldL=ACC.login,key=lcK(oldL),same=lcK(login)===key;
+ const oldRec=accList().find(a=>a&&a.l===oldL)||null;
+ if(!same&&accList().some(a=>a&&a.l!==oldL&&lcK(a.l)===lcK(login))){accBad('rnLogin');return renameErr('Логин «'+login+'» уже занят на этом устройстве — выбери другой')}
+ busy(1);renameErr('');
+ try{
+  if(cost>0){ECO.cr=max(0,(ECO.cr|0)-cost);ecoSave();crBadge()}
+  if(!same){
+   const list=accList().filter(a=>a&&a.l!==oldL&&lcK(a.l)!==lcK(login));
+   list.push(Object.assign({},oldRec||{},{l:login,n:nick,av:ACC.avatar,h:(oldRec&&oldRec.h)||'',salt:(oldRec&&oldRec.salt)||'',c:ACC.c||Date.now()}));
+   accListSave(list);
+   ACC.login=login;
+  }
+  ACC.nick=nick;
+  avSaveEverywhere();
+  renameMark(key,{used:1,nick,login,free:free?1:0,cost});
+  if(!same)renameMark(lcK(login),{used:1,nick,login,free:free?1:0,cost});
+  try{accSaveNow()}catch(e){}
+  try{accPaint()}catch(e){}
+  try{accSyncNet()}catch(e){}
+ }finally{busy(0)}
+ if(!same)renameCloud(login,nick).catch(()=>{}); else renameCloudNick(nick).catch(()=>{});
+ avRefreshAll();avSyncCloud();
+ renameClose();
+ try{msg(free?'Ник и логин изменены — бесплатная смена использована':'Ник и логин изменены (−'+fmtCr(cost)+' кр.)',3)}catch(e){}
+ try{brPub()}catch(e){}
+}
+function renameErr(t){const e=$('rnErr');if(e){e.textContent=t;e.style.display=t?'block':'none'}
+ const s=$('rnOk');if(s){s.style.display='none'}}
+function renameCloud(login,nick){
+ if(typeof ACC==='undefined'||!ACC.on||typeof acOK!=='function'||!acOK())return Promise.resolve();
+ const k=lcK(login);
+ if(avBad(ACC.avatar))ACC.avatar='🎖';
+ // Запись аккаунта переопубликовывается тем же ключом (подпись ECDSA), но под новым логином:
+ // pub/ep/iv/sa берём из действующей записи, иначе слияние в облаке её отбросит.
+ // Так на любом устройстве вход идёт уже новым логином, а ник и значок приходят вместе с прогрессом.
+ return acLoad(1).then(db=>{
+  const a=db&&db.a?db.a[k]:null,r0=a&&a.r?a.r:null;
+  if(!r0||!r0.pub||!r0.ep)return renameCloudNick(nick);      // ключа в облаке нет — синхронизируем хотя бы ник
+  return acPriv(k).then(pk=>{
+   if(!pk)return;
+   const reg={t:'r',k,l:login,n:nick,av:ACC.avatar,c:ACC.c||r0.c||Date.now(),e:r0.e||'',sa:r0.sa||'',
+    it:r0.it||0,ep:r0.ep||'',iv:r0.iv||'',pub:r0.pub,at:Date.now()};
+   return acSign(reg,pk).then(o=>acPub2(o));
+  });
+ }).catch(()=>{})}
+function renameCloudNick(nick){
+ if(typeof ACC==='undefined'||!ACC.on||typeof acOK!=='function'||!acOK())return Promise.resolve();
+ const k=lcK(ACC.login);return acPriv(k).then(pk=>{
+  if(!pk)return;const o={t:'s',k,n:nick,av:ACC.avatar,s:JSON.parse(JSON.stringify(ECO)),at:Date.now()};
+  return acSign(o,pk).then(o=>acPub2(o))}).catch(()=>{})}
+// ---- блок «аватарка + ник» в профиле ----
+function profMainBuild(){
+ const el=$('profMain');if(!el)return;
+ if(!(typeof ACC!=='undefined'&&ACC.on)){
+  el.innerHTML='<div class="pcard"><b>Аккаунт</b><small>Войди или зарегистрируйся — и сможешь поставить свою аватарку, а ник и логин первый раз поменять бесплатно.</small>'
+   +'<div class="pbtnrow"><button class="pbtn gn" data-pa="acc" type="button">ВОЙТИ ИЛИ РЕГИСТРАЦИЯ</button></div></div>';
+  return}
+ const free=renameCanFree();
+ const f=avFill(ACC.avatar);
+ el.innerHTML='<div class="profgrid">'
+  +'<div class="profcards">'
+  +'<div class="pcard"><b>🖼 Аватарка <span class="pfree">бесплатно</span></b><small>Своё фото из галереи или эмодзи — сколько хочешь раз, без кредитов.</small>'
+  +'<div class="pavrow"><div class="pavcur" id="profAva" data-ava="1" role="button" tabindex="0" title="Сменить аватарку">'+f.img+'</div>'
+  +'<div class="pcol"><div class="pbtnrow">'
+  +'<button class="pbtn gn" data-pa="photo" type="button">📷 СВОЁ ФОТО</button>'
+  +'<button class="pbtn" data-pa="emoji" type="button">🙂 ЭМОДЗИ</button></div>'
+  +'<small>Фото обрезается кругом — можно пододвинуть и приблизить.</small></div></div></div>'
+  +'<div class="pcard"><b>✏️ Ник и логин '+(free?'<span class="pfree">1 раз бесплатно</span>':'<span class="pcost">'+fmtCr(AV_RENAME_COST)+' кр.</span>')+'</b>'
+  +'<small>Сейчас: <b>'+esc(ACC.nick)+'</b> · логин '+esc(ACC.login)+'</small>'
+  +'<small>'+(free?'Первая смена ника и логина — бесплатно. Дальше '+fmtCr(AV_RENAME_COST)+' кр. за смену.':'Бесплатная смена уже использована — новая стоит '+fmtCr(AV_RENAME_COST)+' кр.')+'</small>'
+  +'<div class="pbtnrow"><button class="pbtn '+(free?'og':'gn')+'" data-pa="rename" type="button">'+(free?'СМЕНИТЬ БЕСПЛАТНО':'СМЕНИТЬ ЗА '+fmtCr(AV_RENAME_COST)+' КР.')+'</button></div></div>'
+  +'</div></div>';
+ const av=el.querySelector('#profAva');
+ if(av){av.setAttribute('style',f.style);av.onclick=()=>avOpen();av.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();avOpen()}}}
+ el.onclick=e=>{const b=e.target.closest('[data-pa]');if(!b)return;
+  if(b.dataset.pa==='photo')avOpen('photo');
+  else if(b.dataset.pa==='emoji')avOpen('emoji');
+  else if(b.dataset.pa==='rename')renameOpen();
+  else if(b.dataset.pa==='acc'){try{scr(0);$('accBtn').onclick()}catch(e){}}};
+}
+
 function accTab(t){
  const a=$('accTabIn'),b=$('accTabUp'),sg=$('accSeg');
  if(a)a.classList.toggle('on',t==0);if(b)b.classList.toggle('on',t==1);if(sg)sg.classList.toggle('up',t==1);
@@ -16671,8 +17025,41 @@ function accInit(){
  for(const id of['accLoginR','accPassR','accPass2'])if($(id))$(id).addEventListener('input',accLive);
  const ni=$('accNick');if(ni&&!ni.value&&ACC.nick)ni.value=ACC.nick;
  const av=$('accAv');if(av)av.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...av.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');ACC.avatar=b.dataset.i};
+ // 0.55.0: аватарка и смена ника/логина
+ bind('accRenameBtn',()=>renameOpen());
+ bind('pavSave',()=>avSave());
+ bind('pavPickBtn',()=>{const f=$('pavFile');if(f)f.click()});
+ bind('pavClearBtn',()=>{AVL.img=null;AVL.kind='emoji';avPaintModal()});
+ bind('rnGo',()=>renameGo());
+ {const av=$('accAva');if(av){av.onclick=()=>avOpen();av.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();avOpen()}}}}
+ {const m=$('avModal');if(m){
+   m.onclick=e=>{if(e.target.closest('[data-avc]')){avClose();return}
+    const tb=e.target.closest('[data-avt]');if(tb){if(tb.dataset.avt==='photo'){AVL.kind='photo';avPaintModal();if(!AVL.img){const f=$('pavFile');if(f)f.click()}}else{AVL.kind='emoji';avPaintModal()}return}
+    if(e.target===m)avClose()};
+   const f=$('pavFile');if(f)f.onchange=()=>{const fl=f.files&&f.files[0];f.value='';avPickFile(fl)};
+   const frame=m.querySelector('#pavFrame');
+   if(frame){
+    let drag=null;
+    const setFromEvt=ev=>{
+     if(!AVL.img)return;const r=frame.getBoundingClientRect();
+     const t=ev.touches&&ev.touches[0]?ev.touches[0]:ev;
+     const x=clamp((t.clientX-r.left)/max(1,r.width),0,1),y=clamp((t.clientY-r.top)/max(1,r.height),0,1);
+     const CW=AVL.img.naturalWidth||AV_MAX,CH=AVL.img.naturalHeight||AV_MAX,side=Math.min(CW,CH)/AVL.z;
+     const halfX=side/CW/2,halfY=side/CH/2;
+     AVL.cx=clamp(x,halfX,1-halfX);AVL.cy=clamp(y,halfY,1-halfY);avPaintModal()};
+    frame.addEventListener('pointerdown',e=>{if(!AVL.img)return;drag=1;try{frame.setPointerCapture(e.pointerId)}catch(er){};setFromEvt(e)});
+    frame.addEventListener('pointermove',e=>{if(drag)setFromEvt(e)});
+    frame.addEventListener('pointerup',()=>{drag=null});
+    frame.addEventListener('pointercancel',()=>{drag=null});
+    frame.addEventListener('wheel',e=>{if(!AVL.img)return;e.preventDefault();AVL.z=clamp(AVL.z+(e.deltaY<0?.06:-.06),1,3);avPaintModal()},{passive:false});
+   }
+   const zr=m.querySelector('#pavZoom');
+   if(zr)zr.oninput=()=>{AVL.z=clamp(+zr.value||1,1,3);avPaintModal()};
+ }}
+ {const m=$('renameModal');if(m)m.onclick=e=>{if(e.target.closest('[data-rnc]')||e.target===m)renameClose()}}
  ownInit();
  accPaint();
+ profMainBuild();
 }
 
 // ================= 0.17: ВЛАДЕЛЕЦ И МОДЕРАЦИЯ =================
@@ -17579,7 +17966,7 @@ const gcIsMuted=(lg,n)=>!!(gcMuted(lg)||(typeof modMuteOf==='function'&&(modMute
 function gcBadge(){const b=$('gcFab');if(!b)return;{const pv=$('gcPrev'),l=GC.hist.slice().reverse().find(m=>!m.sys&&!gcIsMuted(m.lg,m.n));if(pv)pv.textContent=l?l.n+': '+l.x:'всем игрокам'}const n=b.querySelector('em');if(n){n.textContent=GC.unread>99?'99+':GC.unread;n.style.display=GC.unread?'':'none'}}
 function gcRender(){const box=$('gcList');if(!box||!GC.open)return;const me=meLg();let h='';
  for(const m of GC.hist){if(m.sys){h+='<div class="gcS">'+esc(m.x)+'</div>';continue}if(gcIsMuted(m.lg,m.n))continue;const mine=m.lg&&m.lg===me,fr=FR.list[m.lg];
-  h+='<div class="gcM'+(mine?' me':'')+'"><span class="gcAv">'+esc(m.av)+'</span><div><b data-lg="'+esc(m.lg)+'" data-n="'+esc(m.n)+'">'+esc(m.n)+(fr?' <i>друг</i>':'')+'</b><small>'+hhmm(m.t)+'</small><p>'+esc(m.x)+'</p></div></div>'}
+  h+='<div class="gcM'+(mine?' me':'')+'"><span class="gcAv">'+(avIsPhoto(m.av)?'<img class="gcp" src="'+esc(m.av)+'" alt="">':esc(m.av))+'</span><div><b data-lg="'+esc(m.lg)+'" data-n="'+esc(m.n)+'">'+esc(m.n)+(fr?' <i>друг</i>':'')+'</b><small>'+hhmm(m.t)+'</small><p>'+esc(m.x)+'</p></div></div>'}
  box.innerHTML=h||'<div class="gcS">Сообщений пока нет — напиши первым!</div>';box.scrollTop=box.scrollHeight;
  const mm=typeof modMute==='function'?modMute():null,sm=gcSelfMute(),am=mm||sm,st=$('gcMuteSt');if(st){st.style.display=am?'':'none';if(am)st.textContent='🔇 Мут чата '+(am.until?'ещё '+gcLeft(am.until):'навсегда')+(am.r?'. Причина: '+am.r:'')}}
 function gcOpen(on){if(on&&typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){accNeed(()=>gcOpen(1));return}GC.open=on?1:0;const p=$('gcPanel');if(!p)return;p.classList.toggle('on',!!on);if(on){GC.unread=0;gcBadge();gcConnect();gcRender();setTimeout(()=>{const i=$('gcIn');if(i&&!MOB)i.focus()},60)}else gcMenuClose()}
@@ -17644,7 +18031,7 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
 #gcPanel.on{transform:none}#gcPanel header{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #ffffff1a}#gcPanel header b{font:17px "Russo One",sans-serif;letter-spacing:.08em;flex:1}#gcPanel header small{opacity:.6;font-size:11px}
 #gcPanel header button,#gcSend{border:0;background:#ffffff14;color:#fff;border-radius:8px;padding:8px 12px;font:600 13px system-ui;cursor:pointer}
 #gcList{flex:1;overflow:auto;padding:8px 2px;display:flex;flex-direction:column;gap:6px}
-.gcM{display:flex;gap:8px;align-items:flex-start}.gcM .gcAv{width:30px;height:30px;flex:none;border-radius:50%;background:#ffffff12;display:grid;place-items:center;font-size:16px}
+.gcM{display:flex;gap:8px;align-items:flex-start}.gcM .gcAv img.gcp{width:100%;height:100%;object-fit:cover;border-radius:inherit}.gcAv{width:30px;height:30px;flex:none;border-radius:50%;background:#ffffff12;display:grid;place-items:center;font-size:16px}
 .gcM div{min-width:0;background:#ffffff0c;border-radius:4px 12px 12px 12px;padding:5px 10px;max-width:85%}.gcM.me{flex-direction:row-reverse}.gcM.me div{background:#a9c35e26;border-radius:12px 4px 12px 12px}
 .gcM b{font-size:12px;color:#ffc83a;cursor:pointer}.gcM b i{font-style:normal;font-size:9px;background:#4ade8033;color:#4ade80;padding:1px 4px;border-radius:4px}.gcM small{font-size:10px;opacity:.5;margin-left:6px}.gcM p{margin:2px 0 0;word-wrap:break-word;line-height:1.35}
 .gcS{align-self:center;font-size:11px;opacity:.7;background:#ffffff0a;border-radius:10px;padding:3px 10px;text-align:center}
