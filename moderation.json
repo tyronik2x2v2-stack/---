@@ -905,19 +905,19 @@
   }
  ],
  "promo": {
-  "on": 1,
-  "id": "prmxmz3vbj",
-  "title": "Скидка на кейсы",
-  "desc": "В честь первой зимы выдаем скидку на кейсы.",
-  "at": 1797234650191,
-  "until": 1797256250191,
-  "caseDisc": 25,
+  "on": 0,
+  "id": "",
+  "title": "",
+  "desc": "",
+  "at": 0,
+  "until": 0,
+  "caseDisc": 0,
   "raidDisc": 0,
   "donDisc": 0,
   "crMul": 1,
   "luckMul": 1,
-  "giftCr": 600,
+  "giftCr": 0,
   "giftCase": 0,
-  "hrs": 6
+  "hrs": 0
  }
 }
