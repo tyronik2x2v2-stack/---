@@ -905,19 +905,19 @@
   }
  ],
  "promo": {
-  "on": 0,
-  "id": "",
-  "title": "",
-  "desc": "",
-  "at": 0,
-  "until": 0,
-  "caseDisc": 0,
+  "on": 1,
+  "id": "prmxmz4e69",
+  "title": "Скидка на кейсы",
+  "desc": "В честь нового обновления спустя долгое время",
+  "at": 1797234674625,
+  "until": 1797256274625,
+  "caseDisc": 25,
   "raidDisc": 0,
   "donDisc": 0,
   "crMul": 1,
   "luckMul": 1,
-  "giftCr": 0,
+  "giftCr": 600,
   "giftCase": 0,
-  "hrs": 0
+  "hrs": 6
  }
 }
