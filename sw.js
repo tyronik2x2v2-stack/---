@@ -1,11 +1,16 @@
 /* Мини-Фронт — офлайн-кэш для iPhone (и любого браузера).
-   0.22.14: версия сети кешируется целиком, обновление подтягивается при следующем запуске. */
-const CACHE = 'minifront-v121';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './update.json'];
+   0.56.3: сеть важнее кэша, а сам файл игры (15+ МБ) больше не копируется в CacheStorage —
+   копия в кэше занимала на телефоне лишние 15 МБ и могла «залипать» старой версией.
+   В кэше лежат только мелкие файлы оболочки; игра всегда берётся из сети, а без сети —
+   из кэша, если он есть. */
+const CACHE = 'minifront-v122';
+const OLD = ['minifront-v121','minifront-v120','minifront-v119','minifront-v118'];
+const SMALL = ['./manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const GAME = ['./', './index.html'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES).catch(() => {})));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SMALL).catch(() => {})));
 });
 
 self.addEventListener('activate', e => {
@@ -48,23 +53,38 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;                 // чужие хосты (github api) не трогаем
-  // стратегия: сначала сеть, при обрыве — кэш (чтобы обновления игры приезжали сразу)
-  const noStore = url.pathname.endsWith('/update.json') || url.pathname.endsWith('/sw.js');
+  const isGame = req.mode === 'navigate' || GAME.some(p => url.pathname.endsWith(p));
+  if (isGame) {
+    // 0.56.3: игру всегда тянем из сети мимо любых кэшей. Упало — пробуем то, что есть в кэше.
+    e.respondWith((async () => {
+      try {
+        const r = await fetch(req, { cache: 'no-store' });
+        if (r && r.ok) return r;
+        throw new Error('http ' + (r ? r.status : 0));
+      } catch (err) {
+        const hit = await caches.match(req, { ignoreSearch: true });
+        if (hit) return hit;
+        const idx = await caches.match('./index.html');
+        if (idx) return idx;
+        throw err;
+      }
+    })());
+    return;
+  }
+  // мелкие файлы оболочки: из сети с обновлением кэша, без сети — из кэша
   e.respondWith((async () => {
     try {
-      const r = await fetch(req, { cache: noStore ? 'no-store' : 'no-cache' });
-      if (r && r.ok && !noStore) {
-        const c = await caches.open(CACHE);
-        c.put(req, r.clone()).catch(() => {});
+      const r = await fetch(req, { cache: 'no-cache' });
+      if (r && r.ok) {
+        const key = new URL(req.url).pathname;
+        if (SMALL.some(p => key.endsWith(p))) {
+          caches.open(CACHE).then(c => c.put(req, r.clone())).catch(() => {});
+        }
       }
       return r;
     } catch (err) {
       const hit = await caches.match(req, { ignoreSearch: true });
       if (hit) return hit;
-      if (req.mode === 'navigate') {
-        const idx = await caches.match('./index.html');
-        if (idx) return idx;
-      }
       throw err;
     }
   })());
