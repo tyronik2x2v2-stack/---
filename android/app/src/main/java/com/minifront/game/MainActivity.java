@@ -92,6 +92,8 @@ public class MainActivity extends Activity {
         super.onPause();
         if (web != null) {
             try { web.evaluateJavascript("try{if(typeof ntfPlan==='function')ntfPlan()}catch(e){}", null); } catch (Exception ignored) { }
+            // 0.56.2: пока игра свёрнута, рассылку владельца ловит будильник Bcast и шлёт как СМС
+            try { Bcast.set(this, Bcast.wasOn(this), true); } catch (Exception ignored) { }
             web.onPause();
         }
     }
@@ -101,6 +103,7 @@ public class MainActivity extends Activity {
         super.onResume();
         if (web != null) {
             web.onResume();
+            try { Bcast.set(this, Bcast.wasOn(this), false); } catch (Exception ignored) { }
             try { web.evaluateJavascript("try{if(typeof ntfClearForeground==='function')ntfClearForeground()}catch(e){}", null); } catch (Exception ignored) { }
         }
     }
@@ -249,10 +252,19 @@ public class MainActivity extends Activity {
                         r.put("pending", pending);
                         break;
                     }
-                    case "notify":
-                        Notifier.show(MainActivity.this, a.optInt("id", 1), a.optString("title", ""), a.optString("body", ""));
+                    case "notify": {
+                        boolean ok = Notifier.allowed(MainActivity.this);
+                        if (ok) Notifier.show(MainActivity.this, a.optInt("id", 1), a.optString("title", ""), a.optString("body", ""));
+                        r.put("ok", ok);
+                        break;
+                    }
+                    case "bwatch": {
+                        // 0.56.1: следить за рассылкой владельца, пока игра свёрнута
+                        boolean on = a.optInt("on", 1) != 0;
+                        Bcast.set(MainActivity.this, on, a.optInt("hidden", 0) != 0);
                         r.put("ok", true);
                         break;
+                    }
                     case "nsched":
                         Notifier.schedule(MainActivity.this, a.optInt("id", 1), a.optLong("at", 0L), a.optString("title", ""), a.optString("body", ""));
                         r.put("ok", true);

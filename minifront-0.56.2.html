@@ -678,13 +678,7 @@ body.lensd.mob #ui #bwp{display:grid!important}
 .profgrid{display:flex;flex-direction:column;gap:10px}
 .profcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.profcards{grid-template-columns:1fr}}
-#bcBar{display:none;cursor:pointer;background:linear-gradient(120deg,#3a1040ee,#1a1024ee);border:1px solid #ff8ae088;border-radius:14px;padding:10px 13px;margin:0 0 8px;box-shadow:0 0 0 1px #ff8ae022,0 10px 26px #0008}
-#bcBar.on{display:block}
-#bcBar .pbh{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#bcBar .pbh i{font:10px "Russo One",sans-serif;letter-spacing:.14em;color:#ffb4f0;font-style:normal}
-#bcBar .pbh span{font:10px ui-monospace,monospace;color:#ffb4f0;opacity:.8}
-#bcBar b{display:block;font:15px "Russo One",sans-serif;margin:3px 0 2px;color:#fff}
-#bcBar small{font:11.5px/1.35 system-ui,sans-serif;opacity:.8;color:#f3e6ff}
+/* 0.56.2: плашки рассылки в главном меню больше нет — сообщение владельца приходит как СМС-уведомление */
 .pcard{display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#0e1612cc,#080d0bdd);border:1px solid #ffffff14;border-radius:14px;padding:12px}
 .pcard>b{font:13px "Russo One",sans-serif;letter-spacing:.06em;color:#ffd36a;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .pcard>small{font:11.5px/1.4 system-ui,sans-serif;opacity:.72}
@@ -1324,13 +1318,12 @@ body.hc #xh,body.hc #mag,body.hc #res,body.hc #mm,body.hc #cmp,body.hc #ms,body.
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.56.1</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.56.2</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
 <div class="hlcol">
-<div id="bcBar" role="button" tabindex="0" aria-label="Сообщение от владельца"><div class="pbh"><i>📢 СООБЩЕНИЕ</i><span id="bcBarTmr"></span></div><b id="bcBarT"></b><small id="bcBarD"></small></div>
 <div id="promoBar" role="button" tabindex="0" aria-label="Акция в игре"><div class="pbh"><i>🔥 АКЦИЯ</i><span id="promoBarTmr"></span></div><b id="promoBarT"></b><small id="promoBarD"></small></div>
 <div id="hShopSig" role="button" tabindex="0" aria-label="Магазин кейсов"><b>МАГАЗИН</b><span>кейсы · инвентарь</span><small id="hShopCr">0 кр.</small></div>
 <div id="hOnBox"><i class="pulse"></i><span>Общий онлайн: <b id="hOnN">—</b></span><small id="hOnS">считаю…</small><small id="hOnD">сегодня заходили: —</small></div>
@@ -6047,7 +6040,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.56.1';
+const APPVER='0.56.2';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -14750,6 +14743,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.56.2','фото в чате и рассылка как СМС',['Фото-аватарка снова видна: в общем чате и у друзей она показывается картинкой в кружке, а не текстом «data». Раньше длинная строка картинки обрезалась до четырёх букв.','В чат и друзьям уходит уменьшенная копия фото, поэтому сообщение с фото больше не теряется из-за лимита канала, а старое «data» у уже сохранённых сообщений заменяется на значок.','Рассылка владельца больше не висит плашкой в главном меню — она приходит как СМС-уведомление на телефон (Android, iPhone и сайт), складывается в шторке уведомлений и не пропадает, даже если игра свёрнута или закрыта.','Если разрешение на уведомления ещё не выдано, при первой рассылке игра сама его попросит и сразу покажет сообщение. В игре по-прежнему всплывает окно с текстом.','SW-кэш minifront-v121.']],
  ['0.56.1','панель на месте, отправка честная',['Починено главное: блоки «Префиксы игроков» и «Рассылка всем (СМС)» были нарисованы вне экрана аккаунта и висели поверх фона меню. Теперь они внутри панели владельца — открой «Аккаунт», и панель на месте.','В шапке панели появились закладки «📢 РАССЫЛКА ВСЕМ» и «🏷 ПРЕФИКСЫ» — сразу прокручивают к нужному блоку и ставят курсор в поле текста.','Рассылка и префиксы подсвечены цветом, чтобы их не приходилось искать среди банов.','Отправка стала честной: если сообщение не ушло ни по одному каналу, игра так и пишет и предлагает повторить; если ушло только частично — предупреждает, когда именно дойдёт до всех.','Префикс можно выдать и самому себе без ключа GitHub — он сразу появляется рядом с ником.']],
  ['0.56.0','рассылка, префиксы и защита владельца',['Рассылка всем сразу из панели владельца: пишешь текст — он приходит всем игрокам в игру всплывающим сообщением, а если игра свёрнута — СМС-уведомлением на телефон. Обновление выпускать не нужно, количество рассылок не ограничено.','Над меню висит плашка «📢 СООБЩЕНИЕ» с последней рассылкой — по ней открывается полный текст, история отправленного видна в панели.','В игре можно включать и выключать СМС-уведомления: кнопка «СМС ВКЛ / ВЫКЛ» прямо в окне рассылки и переключатель в настройках.','Префиксы как VIP, но свои: МЕДИА ПАРТНЁР, АДМИН, МОДЕРАТОР, ХЕЛПЕР, СТРИМЕР и другие. Владелец выдаёт их игроку из панели — префикс появляется рядом с ником в аккаунте, профиле и общем чате. Можно вписать и свой префикс до 16 символов.','Владельца нельзя забанить, заморозить или замутить — ни панелью, ни авто-мутом, ни античитом. Бан устройства владельца тоже не действует.']],
  ['0.55.1','обновление видно и ставится',['Обновление больше не «пропадает»: игра проверяет его сразу после запуска и на экране аккаунта, а не только на главном экране.','Кнопка «ОБНОВЛЕНИЯ» в меню сразу показывает состояние: текущая версия, «проверяю», «доступна версия X — нажми» или «последняя версия · проверено в 12:34».','Манифест обновления читается мимо кэша, поэтому старый ответ service worker больше не убеждает игру, что она свежая.','Описание обновления в манифесте больше не затирается на «Обновление X.Y.Z»: в игре видно, что именно изменилось.','В релизной сборке починен шаг с манифестом: при уже правильной версии job падал и сборка обрывалась.','SW-кэш minifront-v118.']],
@@ -14788,9 +14782,6 @@ $('mShop').onclick=()=>{try{modPoll()}catch(e){}DON_NEED=0;shopRender();scr(4)};
  // 0.22.10: магазин-кредитка слева и кнопка «Рейтинг»
  {const hs=$('hShopSig');const openShop=()=>{try{modPoll()}catch(e){}DON_NEED=0;shopRender();scr(4)};
   if(hs){hs.onclick=openShop;hs.onkeydown=e=>{if(e.key==='Enter'||e.key==' '){e.preventDefault();openShop()}}}
-  // 0.56.0: плашка сообщения от владельца — клик открывает текст (и досматривает канал)
-  const bb=$('bcBar');if(bb){bb.onclick=()=>{const c=bcCur();if(c)bcPopup(Object.assign({},c,{id:c.id,from:c.by||''}));else bcPull()};
-   bb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bb.onclick()}}}
   const pb=$('promoBar');if(pb){pb.onclick=()=>typeof promoPopOpen==='function'&&promoPopOpen(1);pb.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();typeof promoPopOpen==='function'&&promoPopOpen(1)}}}
   const mr=$('mRate');if(mr)mr.onclick=()=>{if(typeof rateOpen==='function')rateOpen()};
   // 0.22.14: iPhone — играть без сертификата в браузере
@@ -16394,7 +16385,7 @@ function updLater(){UPD.skip=UPD.latest;updBanner()}
 // кредиты, покупки, задания и статистика. В сети ник берётся из аккаунта.
 const ACC_KEY='minifront4Acc',ACC_LIST='minifront4Accs';
 const RN_KEY='minifront4Ren';  // 0.55.0: сколько раз менял ник/логин
-const ACC={login:'',nick:'',avatar:'🎖',on:0,tries:0,c:0};
+const ACC={login:'',nick:'',avatar:'🎖',avatarChat:'',on:0,tries:0,c:0};
 const hex8=a=>Array.from(new Uint8Array(a)).map(b=>b.toString(16).padStart(2,'0')).join('');
 // SHA-256 через WebCrypto; если его нет (старый WebView по file://) — своя реализация
 function sha256(txt){
@@ -16459,24 +16450,25 @@ function accList(){let a=[];try{a=JSON.parse(localStorage.getItem(ACC_LIST)||'[]
 function accListSave(a){try{localStorage.setItem(ACC_LIST,JSON.stringify(a))}catch(e){}}
 function accMeta(login){return accList().find(a=>a&&a.l===login)||null}
 function accNow(){try{return JSON.parse(localStorage.getItem(ACC_KEY)||'null')}catch(e){return null}}
-function accSaveNow(){try{if(ACC.on&&ACC.login)localStorage.setItem(ACC_KEY,JSON.stringify({login:ACC.login,nick:ACC.nick,avatar:ACC.avatar,at:Date.now(),d:(typeof DEV!=='undefined'&&DEV.id)||'',exp:Date.now()+ACC_SESS_MS}))}catch(e){}}
+function accSaveNow(){try{if(ACC.on&&ACC.login)localStorage.setItem(ACC_KEY,JSON.stringify({login:ACC.login,nick:ACC.nick,avatar:ACC.avatar,avatarChat:ACC.avatarChat||'',at:Date.now(),d:(typeof DEV!=='undefined'&&DEV.id)||'',exp:Date.now()+ACC_SESS_MS}))}catch(e){}}
 // 0.29.0: сессия живёт 120 дней и привязана к устройству — скопированный localStorage не даёт войти под чужим ником
 function accSessCheck(){
  if(!ACC.on)return 0;const cur=accNow();if(!cur)return 0;let why='';
  if(cur.exp&&cur.exp<Date.now())why='Сессия истекла';
  else if(cur.d&&typeof DEV!=='undefined'&&DEV.id&&cur.d!==DEV.id)why='Сессия открыта на другом устройстве';
- if(!why)return 0;ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.c=0;
+ if(!why)return 0;ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.avatarChat='';ACC.c=0;
  try{localStorage.removeItem(ACC_KEY)}catch(e){}accPaint();
  try{msg('🔒 '+why+' — войди паролем заново',4)}catch(e){}return 1}
 function accLoad(){
  const cur=accNow();
- if(cur&&cur.login){ACC.on=1;ACC.login=cur.login;ACC.nick=cur.nick||cur.login;ACC.avatar=cur.avatar||'🎖';ACC.c=(accMeta(cur.login)||{}).c||0}
- else{ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.c=0}
+ if(cur&&cur.login){ACC.on=1;ACC.login=cur.login;ACC.nick=cur.nick||cur.login;ACC.avatar=cur.avatar||'🎖';ACC.avatarChat=cur.avatarChat||'';ACC.c=(accMeta(cur.login)||{}).c||0}
+ else{ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.avatarChat='';ACC.c=0}
  if(typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){
-  ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.c=0;
+  ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.avatarChat='';ACC.c=0;
   try{localStorage.removeItem(ACC_KEY)}catch(e){}
  }
  accPaint();
+ try{avChatRepair()}catch(e){}
 }
 // ---- паспорт аккаунта: переносит весь прогресс на другое устройство ----
 function accPassport(){
@@ -16681,7 +16673,7 @@ function acState(force){if(!ACC.on||!ACC.login||!acOK())return Promise.resolve()
 setInterval(()=>{try{acState(0)}catch(e){}},60000);
 // 0.56.0: рассылки — подписка (мгновенно) держится всё время, а «догоняющий» опрос канала редкий:
 // у ntfy суточный лимит на IP, поэтому опрос раз в 10 минут и только когда игра открыта
-setInterval(()=>{try{bcConnect();if(!document.hidden)bcPull()}catch(e){}},600000);addEventListener('pagehide',()=>{try{acState(1)}catch(e){}});
+setInterval(()=>{try{bcConnect();bcPull()}catch(e){}},600000);addEventListener('pagehide',()=>{try{acState(1)}catch(e){}});
 // после любого входа: аккаунт есть в облаке? нет — переносим; ключа на устройстве нет — расшифровываем паролем
 function acEnsure(){const pw=ACL.pw;ACL.pw=null;if(!ACC.on||!ACC.login||!acOK())return;const k=lcK(ACC.login);
  acLoad(1).then(db=>{const a=db.a[k];if(!a||!a.r){if(!pw)return;return acRegister(ACC.login,pw.p,ACC.nick,ACC.avatar,ACC.c,pw.mail).then(()=>acState(1)).then(()=>{try{msg('☁ Аккаунт сохранён в облаке — входи с любого устройства',3)}catch(e){}})}
@@ -16706,7 +16698,7 @@ function accLogout(silent){
   if(idx>=0){list[idx]=Object.assign({},list[idx],{n:ACC.nick||list[idx].n,av:ACC.avatar||list[idx].av});accListSave(list)}
   else{list.push({l:ACC.login,n:ACC.nick||ACC.login,av:ACC.avatar||'🎖',h:'',salt:'',c:ACC.c||Date.now()});accListSave(list)}
  }
- ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.c=0;
+ ACC.on=0;ACC.login='';ACC.nick='';ACC.avatar='🎖';ACC.avatarChat='';ACC.c=0;
  OWN.ok=0;OWN.at=0;
  try{localStorage.removeItem(ACC_KEY);localStorage.removeItem(OWN_PASS_KEY)}catch(e){}
  accPaint();if(!silent)accOk('Ты вышел из аккаунта. Прогресс остался на устройстве.')
@@ -16802,7 +16794,7 @@ let ACC_GATE=0;
 // Ник и логин: одному изменению в жизни — бесплатно, дальше 3000 кр. за каждую смену.
 // Для аккаунтов из облака смена подписывается ключом аккаунта и уезжает в прогресс (t:'s'),
 // поэтому ник и значок приходят на любое устройство; логин закрепляется первым в аккаунтах (t:'r').
-const AV_MAX=144,AV_RENAME_COST=3000,AV_CH_LIMIT=200,AV_COUNT_LIMIT=60000;
+const AV_MAX=144,AV_RENAME_COST=3000,AV_CH_LIMIT=200,AV_COUNT_LIMIT=60000,AV_CHAT_MAX=1500;
 const AV_CHIPS=['🎖','🪖','🎯','🦅','🐺','⚡','💀','🔥','👑','⭐','🛡','🗡','💣','🎮','🧨','🚁','🐻','🦊','😎','🥷','👻','🤖','💎','🚀','🎸','🥇','🌵','🌊','🍀','☠️','🦁','🐯','🎭','🧢','🕶','🧊','💥','⚔️','🪂','🛰'];
 function avResize(img,cx,cy,zoom){
  try{
@@ -16817,7 +16809,28 @@ function avResize(img,cx,cy,zoom){
  try{out=cn.toDataURL('image/jpeg',0.8)}catch(e){out=''}
  if(!out||out.length>AV_COUNT_LIMIT){try{out=cn.toDataURL('image/jpeg',0.6)}catch(e){out=''}}
  return out}catch(e){return ''}}
+function avEnc(img,cx,cy,zoom,size,q){
+ try{
+ const cn=document.createElement('canvas');cn.width=size;cn.height=size;
+ const g=cn.getContext('2d');if(!g)return '';
+ const CW=img.naturalWidth||img.width||size,CH=img.naturalHeight||img.height||size;
+ const side=Math.max(1,Math.min(CW,CH)/clamp(zoom||1,1,3));
+ g.fillStyle='#0b120c';g.fillRect(0,0,size,size);
+ if(g.imageSmoothingQuality)g.imageSmoothingQuality='high';
+ try{g.drawImage(img,cx*CW-side/2,cy*CH-side/2,side,side,0,0,size,size)}catch(e){return ''}
+ let out='';try{out=cn.toDataURL('image/jpeg',q||0.8)}catch(e){out=''}
+ return out}catch(e){return ''}}
+// 0.56.2: для чата и друзей отправляем маленькую копию фото (<= AV_CHAT_MAX байт),
+// иначе большая data-строка не влезала в сообщение ntfy (4096 байт) и чат писал «нет связи»,
+// а получатель видел обрезанное «data» вместо картинки.
+function avChatPhoto(img,cx,cy,zoom){
+ let last='';
+ for(const sz of [40,36,32,28,24]){const q=sz>=36?.55:sz>=28?.5:.4;const o=avEnc(img,cx||.5,cy||.5,zoom||1,sz,q);if(!o)continue;last=o;if(o.length<=AV_CHAT_MAX)return o}
+ return last}
 function avIsPhoto(v){return /^data:image\//.test(String(v||''))}
+// 0.56.2: аватарка из сообщения чата/друзей. Фото (data:image/...) НЕ режем — раньше slice(0,4)
+// превращал её в текст «data». Старые обрезанные «data» заменяем на значок по умолчанию.
+function avNorm(v){const t=String(v==null?'':v);if(avIsPhoto(t))return t.length<=AV_COUNT_LIMIT?t:'🎖';if(!t||t==='data')return '🎖';return t.slice(0,8)}
 function avBad(v){
  const t=String(v||'').trim();
  if(!t)return true;
@@ -16849,6 +16862,7 @@ function avRefreshAll(){
  try{accPaint()}catch(e){}
  try{if(typeof rdRender==='function'&&$('rdMe'))rdRender()}catch(e){}
  try{if(typeof profRender==='function'&&$('profMain'))profRender()}catch(e){}
+ try{avChatRepair()}catch(e){}
 }
 // прогресс в облако — сразу после смены ника/логина/значка
 function avSyncCloud(){
@@ -16912,16 +16926,18 @@ function avPickFile(file){
 }
 function avSave(){
  if(!(typeof ACC!=='undefined'&&ACC.on))return;
- let v='🎖';
+ let v='🎖',vc='';
  if(AVL.kind==='photo'){
   if(!AVL.img)return;
   v=avResize(AVL.img,AVL.cx,AVL.cy,AVL.z);
   if(!v){try{msg('Не получилось обработать фото — попробуй другое',3)}catch(e){}return}
+  vc=avChatPhoto(AVL.img,AVL.cx,AVL.cy,AVL.z);
  }else{
   v=String(AVL.emoji||'🎖').slice(0,8);
   if(avBad(v))v='🎖'}
  if(avBad(v)){try{msg('Такая аватарка не подойдёт',3)}catch(e){}return}
  ACC.avatar=v;
+ ACC.avatarChat=avIsPhoto(v)?vc:'';
  avSaveEverywhere();
  avRefreshAll();
  avSyncCloud();
@@ -17557,27 +17573,40 @@ function bcAll(){const out=[],ids={};const push=b=>{if(!b||!b.x||!b.id||ids[b.id
 function bcRecent(ms){const t=Date.now()-(ms||12*3600e3);return bcAll().filter(b=>b&&b.x&&(b.to?b.to>Date.now():b.at>t))}
 function bcCur(){const a=bcRecent().filter(b=>!b.to);return a.length?a[a.length-1]:null}
 function bcRender(){
- let cur=null;try{cur=bcCur()}catch(e){}
- const bar=$('bcBar');
- if(bar){
-  if(cur){const t=$('bcBarT'),d=$('bcBarD'),tm=$('bcBarTmr');
-   if(t)t.textContent=cur.by?('От '+cur.by):'Сообщение от владельца';
-   if(d)d.textContent=cur.x.slice(0,120);
-   if(tm)tm.textContent=hhmm(cur.at);
-   bar.classList.add('on')}
-  else bar.classList.remove('on');
- }
+ // 0.56.2: рассылка больше не рисуется плашкой в главном меню — она приходит как СМС-уведомление
  try{ownBcLog()}catch(e){}
+}
+// 0.56.2: id уведомления свой у каждой рассылки — СМС от владельца складываются в шторке, а не заменяют друг друга
+function bcNotifyId(m){let h=0;const s=String((m&&m.id)||'x');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%799;return 9100+h}
+// 0.56.2: системное уведомление «как СМС». На Android: если разрешение не выдано — спрашиваем и показываем;
+// на сайте/PWA — через service worker; если уведомления выключены игроком — молчим.
+function bcSms(m){
+ if(!m||!m.x)return Promise.resolve(false);
+ try{if(typeof ntfOn==='function'&&!ntfOn())return Promise.resolve(false)}catch(e){}
+ const title='📢 Сообщение от владельца',body=String(m.x),id=bcNotifyId(m),tag='mfbc'+m.id;
+ if(NAT.kind){
+  const send=()=>NAT.call('notify',{id,title,body}).then(r=>!!(r&&r.ok)).catch(()=>false);
+  return NAT.call('nperm',{ask:false}).then(r=>{
+   if(r&&r.ok)return send();
+   if(typeof ntfPerm==='function')return ntfPerm(true).then(()=>send()).catch(()=>send());
+   return send();
+  }).catch(()=>send());
+ }
+ try{
+  if(!('Notification' in window)||Notification.permission!=='granted')return Promise.resolve(false);
+  const o={body,icon:'icon-192.png',badge:'icon-192.png',tag,renotify:true};
+  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+   return navigator.serviceWorker.getRegistration().then(r=>{
+    if(r&&r.active){try{r.active.postMessage({type:'MF_NOTIFY',id,title,body,tag});return true}catch(e){}}
+    if(r&&r.showNotification){try{r.showNotification(title,o);return true}catch(e){}}
+    new Notification(title,o);return true
+   }).catch(()=>{try{new Notification(title,o);return true}catch(e){return false}});
+  new Notification(title,o);return Promise.resolve(true);
+ }catch(e){return Promise.resolve(false)}
 }
 function bcShow(m){
  if(!m||!m.x)return;
- const o={body:m.x,icon:'icon-192.png',badge:'icon-192.png',tag:'mfbc'+m.id,renotify:true};
- const on=(typeof ntfOn!=='function')||ntfOn();
- try{if(on&&NAT.kind)NAT.call('notify',{id:9001,title:'📢 Сообщение от владельца',body:m.x}).catch(()=>{})}catch(e){}
- try{if(on&&!NAT.kind&&'Notification' in window&&Notification.permission==='granted'){
-  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
-   navigator.serviceWorker.getRegistration().then(r=>{if(r&&r.active)r.active.postMessage({type:'MF_NOTIFY',id:9001,title:'📢 Сообщение от владельца',body:m.x,tag:'mfbc'+m.id});else new Notification('📢 Сообщение от владельца',o)}).catch(()=>{});
-  else new Notification('📢 Сообщение от владельца',o)}}catch(e){}
+ try{bcSms(m)}catch(e){}
  bcPopup(m);
  try{os({f0:660,f1:990,d:.22,v:.18});os({f0:990,f1:1320,d:.26,v:.16,dl:.14})}catch(e){}
 }
@@ -17586,7 +17615,7 @@ function bcPopup(m){
  if(!el){el=document.createElement('div');el.id='bcPopup';el.className='pmod';document.body.appendChild(el);
   el.onclick=e=>{
    const n=e.target.closest('[data-bcn]');
-   if(n){try{CFG.ntf=ntfOn()?0:1;saveCfg();if(CFG.ntf)ntfPerm(true).then(ok=>{try{msg(ok?'🔔 СМС-уведомления включены':'Разреши уведомления в настройках телефона')}catch(er){}});else try{msg('🔕 СМС-уведомления выключены')}catch(er){}}catch(er){}
+   if(n){try{CFG.ntf=ntfOn()?0:1;saveCfg();if(CFG.ntf)ntfPerm(true).then(ok=>{try{ntfPlan();msg(ok?'🔔 СМС-уведомления включены':'Разреши уведомления в настройках телефона')}catch(er){}});else try{ntfPlan();msg('🔕 СМС-уведомления выключены')}catch(er){}}catch(er){}
     n.textContent=(ntfOn()?'🔔 СМС ВКЛ':'🔕 СМС ВЫКЛ');return}
    if(e.target===el||e.target.closest('[data-bcc]'))el.classList.remove('on')}}
  el.innerHTML='<div class="pmbox"><div class="ph"><b>📢 Сообщение от владельца</b>'
@@ -17646,6 +17675,7 @@ function bcSend(x){
   bcRender();
   if(!c1&&!c2)throw new Error('Нет связи — сообщение не ушло. Проверь интернет и попробуй ещё раз');
   __bcS.log.push({x:m.x,at:m.at});
+  try{bcSms(m)}catch(e){}
   return Object.assign({},m,{chan:c2,cloud:c1,partial:!(c1&&c2)})})}
 function ownBcLog(){
  const el=$('bcLog');if(!el)return;
@@ -18173,6 +18203,7 @@ function ntfSched(id,sec,title,body){
 }
 function ntfClearForeground(){
  for(const id in NTF.timers){clearTimeout(NTF.timers[id]);delete NTF.timers[id]}
+ try{if(NAT.kind)NAT.call('bwatch',{on:ntfOn()?1:0,hidden:0}).catch(()=>{})}catch(e){}
 }
 // напоминания переставляются при каждом запуске, сворачивании и выходе: пока играешь — не приходят
 function ntfPlan(){
@@ -18188,6 +18219,7 @@ function ntfPlan(){
   [103,72*3600,'Твой боец тебя дождался! ⚠','Отряд скучает в бункере — возвращайся в строй и забери свою добычу!']
  ];
  for(const[id,sec,t,b]of list)ntfSched(id,sec,t,b);
+ try{if(NAT.kind)NAT.call('bwatch',{on:ntfOn()?1:0,hidden:(document.hidden?1:0)}).catch(()=>{})}catch(e){}
  try{localStorage.setItem('mfNtfPlanAt',String(Date.now()))}catch(e){}
 }
 function ntfTest(st){
@@ -18235,6 +18267,23 @@ const meLg=()=>(typeof ACC!='undefined'&&ACC.on&&ACC.login)?String(ACC.login).to
 // 0.56.0: префикс перед ником (в чате, друзьях и т.д.)
 const meNk=()=>{if(typeof ACC!='undefined'&&ACC.on&&ACC.nick)return String(ACC.nick).slice(0,16);return 'Боец'};
 const meAv=()=>(typeof ACC!='undefined'&&ACC.on&&ACC.avatar)||'🎖';
+// 0.56.2: что отправлять в чат/друзьям — эмодзи как есть, от фото — маленькую копию (см. avChatPhoto)
+function meAvChat(){
+ if(!(typeof ACC!='undefined'&&ACC.on))return '🎖';
+ const v=String(ACC.avatar||'');
+ if(!avIsPhoto(v))return v||'🎖';
+ const s=String(ACC.avatarChat||'');
+ return (avIsPhoto(s)&&s.length<=AV_CHAT_MAX)?s:'🎖'}
+function avChatRepair(){
+ try{
+ if(!(typeof ACC!='undefined'&&ACC.on))return;
+ if(!avIsPhoto(ACC.avatar))return;
+ if(avIsPhoto(ACC.avatarChat)&&ACC.avatarChat.length<=AV_CHAT_MAX)return;
+ const im=new Image();
+ im.onload=()=>{try{const c=avChatPhoto(im,.5,.5,1);if(c){ACC.avatarChat=c;try{accSaveNow()}catch(e){}}}catch(e){}};
+ im.onerror=()=>{};
+ im.src=ACC.avatar
+ }catch(e){}}
 function lsj(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
 function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -18257,7 +18306,7 @@ function gcMuted(lg){const u=GC.mu.u[lg];if(!u)return 0;if(u.until&&u.until<Date
 function gcSelfMute(){const s=GC.mu.self;if(!s)return null;if(s.until<Date.now()){GC.mu.self=null;gcMuSave();return null}return s}
 function gcMute(lg,n,ms,r){if(!lg||lg===meLg()||modIsOwnerKey(lg)||modIsOwnerKey(n))return;GC.mu.u[lg]={until:ms?Date.now()+ms:0,r:r||'',n:n||lg};gcMuSave();gcRender()}
 function gcSys(x){GC.hist.push({id:'s'+Date.now()+Math.random(),sys:1,x,t:Date.now()});gcSave();gcRender()}
-function gcAdd(d,live){if(!d||d.k!=='m'||!d.id||GC.ids.has(d.id))return;const m={id:String(d.id).slice(0,24),lg:String(d.lg||'').toLowerCase().slice(0,24),n:String(d.n||'Боец').slice(0,16),av:String(d.av||'🎖').slice(0,4),di:String(d.di||'').slice(0,36),pi:String(d.pi||'').slice(0,36),x:String(d.x||'').slice(0,200),t:+d.t||Date.now()};
+function gcAdd(d,live){if(!d||d.k!=='m'||!d.id||GC.ids.has(d.id))return;const m={id:String(d.id).slice(0,24),lg:String(d.lg||'').toLowerCase().slice(0,24),n:String(d.n||'Боец').slice(0,16),av:avNorm(d.av),di:String(d.di||'').slice(0,36),pi:String(d.pi||'').slice(0,36),x:String(d.x||'').slice(0,200),t:+d.t||Date.now()};
  if(!m.x.trim())return;GC.ids.add(m.id);
  if(typeof devTrack==='function')devTrack([m.lg,m.n],[m.di,m.pi]);
  if((typeof modBanOf==='function'&&(modBanOf(m.lg)||modBanOf(m.n)))||(typeof modDevBanOf==='function'&&(modDevBanOf(m.di)||modDevBanOf(m.pi)))||(typeof modMuteOf==='function'&&(modMuteOf(m.lg)||modMuteOf(m.n))))return;
@@ -18277,13 +18326,17 @@ function gcSend(){const inp=$('gcIn');if(!inp)return;
  if(Date.now()-GC.lastSend<2500){gcSys('Не так быстро — одно сообщение в 2 секунды');return}
  if(hasAd(x)){GC.mu.self={until:Date.now()+AD_MUTE_MS,r:'реклама'};gcMuSave();inp.value='';gcSys('🔇 Мут на 3 часа. Причина: реклама. Сообщение не отправлено.');return}
  if(hasMat(x)){GC.mu.self={until:Date.now()+3600e3,r:'мат'};gcMuSave();inp.value='';gcSys('🔇 Мут на 1 час. Причина: мат. Сообщение не отправлено.');return}
- GC.lastSend=Date.now();inp.value='';const d={k:'m',id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),lg:meLg(),n:meNk(),av:meAv(),di:(typeof DEV!=='undefined'?DEV.id:''),pi:(typeof ONL!=='undefined'?ONL.me:''),x,t:Date.now()};
+ GC.lastSend=Date.now();inp.value='';const d={k:'m',id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),lg:meLg(),n:meNk(),av:meAvChat(),di:(typeof DEV!=='undefined'?DEV.id:''),pi:(typeof ONL!=='undefined'?ONL.me:''),x,t:Date.now()};
  gcAdd(d,0);gcRender();ntfyPub(GC_TOP,d).then(r=>{if(r&&r.status>=400)gcSys('Сообщение не дошло (сервер чата занят) — попробуй позже')}).catch(()=>gcSys('Нет связи с чатом — сообщение сохранено только у тебя'))}
 const gcIsMuted=(lg,n)=>!!(gcMuted(lg)||(typeof modMuteOf==='function'&&(modMuteOf(lg)||modMuteOf(n))));
 function gcBadge(){const b=$('gcFab');if(!b)return;{const pv=$('gcPrev'),l=GC.hist.slice().reverse().find(m=>!m.sys&&!gcIsMuted(m.lg,m.n));if(pv)pv.textContent=l?l.n+': '+l.x:'всем игрокам'}const n=b.querySelector('em');if(n){n.textContent=GC.unread>99?'99+':GC.unread;n.style.display=GC.unread?'':'none'}}
+// 0.56.2: аватарка в строке чата. Себе показываем свою актуальную (даже у старых сообщений с «data»)
+function gcAvOf(m,mine){
+ if(mine&&avIsPhoto(ACC.avatar)&&!avIsPhoto(m.av))return String(ACC.avatar);
+ return avNorm(m.av)}
 function gcRender(){const box=$('gcList');if(!box||!GC.open)return;const me=meLg();let h='';
  for(const m of GC.hist){if(m.sys){h+='<div class="gcS">'+esc(m.x)+'</div>';continue}if(gcIsMuted(m.lg,m.n))continue;const mine=m.lg&&m.lg===me,fr=FR.list[m.lg];
-  h+='<div class="gcM'+(mine?' me':'')+'"><span class="gcAv">'+(avIsPhoto(m.av)?'<img class="gcp" src="'+esc(m.av)+'" alt="">':esc(m.av))+'</span><div><b data-lg="'+esc(m.lg)+'" data-n="'+esc(m.n)+'">'+pfxHtml(m.lg)+esc(m.n)+(fr?' <i>друг</i>':'')+'</b><small>'+hhmm(m.t)+'</small><p>'+esc(m.x)+'</p></div></div>'}
+  const ca=gcAvOf(m,mine);h+='<div class="gcM'+(mine?' me':'')+'"><span class="gcAv">'+(avIsPhoto(ca)?'<img class="gcp" src="'+esc(ca)+'" alt="">':esc(ca))+'</span><div><b data-lg="'+esc(m.lg)+'" data-n="'+esc(m.n)+'">'+pfxHtml(m.lg)+esc(m.n)+(fr?' <i>друг</i>':'')+'</b><small>'+hhmm(m.t)+'</small><p>'+esc(m.x)+'</p></div></div>'}
  box.innerHTML=h||'<div class="gcS">Сообщений пока нет — напиши первым!</div>';box.scrollTop=box.scrollHeight;
  const mm=typeof modMute==='function'?modMute():null,sm=gcSelfMute(),am=mm||sm,st=$('gcMuteSt');if(st){st.style.display=am?'':'none';if(am)st.textContent='🔇 Мут чата '+(am.until?'ещё '+gcLeft(am.until):'навсегда')+(am.r?'. Причина: '+am.r:'')}}
 function gcOpen(on){if(on&&typeof devBan==='function'&&devBan()&&!(typeof hasOwnerCred==='function'&&hasOwnerCred())){accNeed(()=>gcOpen(1));return}GC.open=on?1:0;const p=$('gcPanel');if(!p)return;p.classList.toggle('on',!!on);if(on){GC.unread=0;gcBadge();gcConnect();gcRender();setTimeout(()=>{const i=$('gcIn');if(i&&!MOB)i.focus()},60)}else gcMenuClose()}
@@ -18302,10 +18355,10 @@ const FR_PRE='mffr-qweeky-';
 const FR=Object.assign({list:{},req:{},out:{},done:[]},lsj('mfFr',{}));
 const frSave=()=>{FR.done=FR.done.slice(-300);lss('mfFr',{list:FR.list,req:FR.req,out:FR.out,done:FR.done})};
 const frTop=lg=>FR_PRE+fnv(String(lg).toLowerCase());
-function frSend(lg,k,extra){const d=Object.assign({k,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),from:meLg(),n:meNk(),av:meAv(),t:Date.now()},extra||{});return ntfyPub(frTop(lg),d)}
+function frSend(lg,k,extra){const d=Object.assign({k,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),from:meLg(),n:meNk(),av:meAvChat(),t:Date.now()},extra||{});return ntfyPub(frTop(lg),d)}
 function frToast(html,btns,ms){const old=$('frToast');if(old)old.remove();const d=document.createElement('div');d.id='frToast';d.innerHTML='<div>'+html+'</div>'+(btns||'');document.body.appendChild(d);
  const t=setTimeout(()=>d.remove(),ms||9000);d.onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(t);d.remove();const f=FR.tAct&&FR.tAct[b.dataset.a];if(f)f()};return d}
-function frRx(d){if(!d||!d.id||!d.from||FR.done.indexOf(d.id)>=0)return;FR.done.push(d.id);const lg=String(d.from).toLowerCase().slice(0,24),n=String(d.n||lg).slice(0,16),av=String(d.av||'🎖').slice(0,4);
+function frRx(d){if(!d||!d.id||!d.from||FR.done.indexOf(d.id)>=0)return;FR.done.push(d.id);const lg=String(d.from).toLowerCase().slice(0,24),n=String(d.n||lg).slice(0,16),av=avNorm(d.av);
  if(lg===meLg()){frSave();return}
  if(d.k==='req'){if(FR.list[lg]){frSend(lg,'acc')}else if(FR.out[lg]){FR.list[lg]={n,av,t:Date.now()};delete FR.out[lg];frSend(lg,'acc');frToast('👥 Вы теперь друзья с <b>'+esc(n)+'</b>')}
   else{FR.req[lg]={n,av,t:+d.t||Date.now()};FR.tAct={ok:()=>frAccept(lg),no:()=>frDecline(lg)};frToast('👥 <b>'+esc(n)+'</b> хочет добавить тебя в друзья','<button data-a="ok">ПРИНЯТЬ</button><button data-a="no">Отклонить</button>',15000);ntfNow(301,'Заявка в друзья 👥',n+' хочет добавить тебя в друзья')}}
@@ -18325,12 +18378,14 @@ function frInvite(lg){const f=FR.list[lg];if(!f)return;frSend(lg,'inv').then(()=
 function frJoinRaid(){try{raidLobby(0);if(!RMM.on)rmmStart()}catch(e){}}
 function frNote(t){const e=$('frNote');if(e){e.textContent=t;e.classList.add('on');clearTimeout(FR.nt);FR.nt=setTimeout(()=>e.classList.remove('on'),4000)}}
 function frOnline(lg){const m=ONL.lgs;if(!m)return 0;const t=m.get(lg);return t&&Date.now()/1000-t<OL_WIN?1:0}
+// 0.56.2: аватарка друга — фото картинкой (круг), эмодзи текстом
+function frAvHtml(av,dot){const v=avNorm(av);return '<span class="frAv">'+(avIsPhoto(v)?'<img alt="" src="'+esc(v)+'">':esc(v))+(dot?'<i></i>':'')+'</span>'}
 function frRender(){const e=$('frBody');if(!e||$('fr').style.display=='none')return;const me=meLg(),L=Object.entries(FR.list).sort((a,b)=>frOnline(b[0])-frOnline(a[0])||a[1].n.localeCompare(b[1].n));
  let h='<div class="frMe">'+(me?'Твой логин для друзей: <b>'+esc(me)+'</b> — скажи его другу':'Войди в аккаунт, чтобы добавлять друзей')+'</div>';
  h+='<div class="frAdd"><input id="frIn" maxlength="24" placeholder="Логин друга" autocomplete="off"><button data-a="add">ДОБАВИТЬ</button></div>';
- const rq=Object.entries(FR.req);if(rq.length){h+='<h4>ЗАЯВКИ В ДРУЗЬЯ · '+rq.length+'</h4>';for(const[lg,r]of rq)h+='<div class="frRow req"><span class="frAv">'+esc(r.av||'🎖')+'</span><div><b>'+esc(r.n)+'</b><small>'+esc(lg)+'</small></div><button data-a="ok" data-lg="'+esc(lg)+'">ПРИНЯТЬ</button><button class="sec2" data-a="no" data-lg="'+esc(lg)+'">✕</button></div>'}
+ const rq=Object.entries(FR.req);if(rq.length){h+='<h4>ЗАЯВКИ В ДРУЗЬЯ · '+rq.length+'</h4>';for(const[lg,r]of rq)h+='<div class="frRow req">'+frAvHtml(r.av,0)+'<div><b>'+esc(r.n)+'</b><small>'+esc(lg)+'</small></div><button data-a="ok" data-lg="'+esc(lg)+'">ПРИНЯТЬ</button><button class="sec2" data-a="no" data-lg="'+esc(lg)+'">✕</button></div>'}
  h+='<h4>ДРУЗЬЯ · '+L.length+'</h4>';if(!L.length)h+='<p class="help">Пока никого. Добавь по логину или нажми на ник в общем чате.</p>';
- for(const[lg,f]of L){const on=frOnline(lg);h+='<div class="frRow'+(on?' on':'')+'"><span class="frAv">'+esc(f.av||'🎖')+'<i></i></span><div><b>'+esc(f.n)+'</b><small>'+(on?'в сети':'не в сети')+' · '+esc(lg)+'</small></div><button data-a="inv" data-lg="'+esc(lg)+'">🎯 В РЕЙД</button><button class="sec2" data-a="del" data-lg="'+esc(lg)+'">Удалить</button></div>'}
+ for(const[lg,f]of L){const on=frOnline(lg);h+='<div class="frRow'+(on?' on':'')+'">'+frAvHtml(f.av,1)+'<div><b>'+esc(f.n)+'</b><small>'+(on?'в сети':'не в сети')+' · '+esc(lg)+'</small></div><button data-a="inv" data-lg="'+esc(lg)+'">🎯 В РЕЙД</button><button class="sec2" data-a="del" data-lg="'+esc(lg)+'">Удалить</button></div>'}
  const out=Object.entries(FR.out);if(out.length){h+='<h4>ОТПРАВЛЕННЫЕ ЗАЯВКИ</h4>';for(const[lg,o]of out)h+='<div class="frRow out"><span class="frAv">⏳</span><div><b>'+esc(o.n)+'</b><small>ждём ответа</small></div><button class="sec2" data-a="del" data-lg="'+esc(lg)+'">Отменить</button></div>'}
  h+='<div class="frNt"><span>🔔 СМС и уведомления</span><div style="display:flex;gap:6px"><button data-a="ntft" class="sec2">📩 Тест (3с)</button><button data-a="ntf" class="'+(ntfOn()?'on':'')+'">'+(ntfOn()?'ВКЛ':'ВЫКЛ')+'</button></div></div>';
  const v=$('frIn')&&$('frIn').value;e.innerHTML=h;if(v)$('frIn').value=v;const c=$('frCnt');if(c)c.textContent=L.filter(x=>frOnline(x[0])).length+' в сети'}
@@ -18365,7 +18420,7 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
 #fr h4{margin:10px 0 2px;font:12px "Russo One",sans-serif;letter-spacing:.14em;color:#ffc83a}
 #fr .frRow{display:flex;align-items:center;gap:10px;background:#141c14;padding:8px 10px;border-left:3px solid #555}#fr .frRow.on{border-left-color:#4ade80}#fr .frRow.req{border-left-color:#ffc83a}
 #fr .frRow>div{flex:1;min-width:0}#fr .frRow b{display:block}#fr .frRow small{font-size:11px;opacity:.6}#fr .frRow.on small{color:#4ade80;opacity:1}
-#fr .frAv{position:relative;width:36px;height:36px;flex:none;border-radius:50%;background:#ffffff12;display:grid;place-items:center;font-size:19px}#fr .frAv i{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#666;border:2px solid #141c14}#fr .frRow.on .frAv i{background:#4ade80}
+#fr .frAv{position:relative;width:36px;height:36px;flex:none;border-radius:50%;background:#ffffff12;display:grid;place-items:center;font-size:19px}#fr .frAv i{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#666;border:2px solid #141c14}#fr .frRow.on .frAv i{background:#4ade80}#fr .frAv img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;grid-area:1/1}
 #fr .frNt{display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:#0006;padding:8px 10px}#menu #fr .frNt button.on{background:#4ade80;color:#06200e}
 #frNote{position:sticky;bottom:6px;align-self:center;background:#1d281d;border:1px solid #a9c35e66;padding:7px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}#frNote.on{opacity:1}
 #newsPop{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;background:#000b;padding:18px;animation:frFade .3s}@keyframes frFade{from{opacity:0}}
