@@ -179,6 +179,25 @@ cut("function pause(on){if(!started||over||body.classList.contains('edit'))retur
     "function pause(on){try{window.__MFY_PLAYING=!on&&started&&!over}catch(e){}if(!started||over||body.classList.contains('edit'))return;",
     'флаг «идёт бой» для GameplayAPI');
 
+// ---------------------------------------------------------------- 8. зеркало файлов релиза
+// 0.58.1: APK/IPA/zip кладём прямо на сайт — у части провайдеров release-assets.githubusercontent.com
+// не открывается, а github.io уже доступен тем, кто играет в веб-версию игры.
+// Качаем с последнего релиза; если релиза/файла ещё нет — молча пропускаем, чтобы deploy не упал.
+try {
+  const repo = 'tyronik2x2v2-stack/---';
+  fs.mkdirSync(path.join(ROOT, 'site'), { recursive: true });
+  for (const f of ['MiniFront.apk', 'MiniFront.zip', 'MiniFront.ipa']) {
+    try {
+      const r = await fetch('https://github.com/' + repo + '/releases/latest/download/' + f, { redirect: 'follow' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length < 100000) throw new Error('слишком мал: ' + buf.length);
+      fs.writeFileSync(path.join(ROOT, 'site', f), buf);
+      log.push('зеркало: ' + f + ' (' + (buf.length / 1048576).toFixed(1) + ' МБ)');
+    } catch (e) { console.log('зеркало: ' + f + ' пропущен (' + e.message + ')'); }
+  }
+} catch (e) { console.log('зеркало недоступно: ' + e.message); }
+
 // ---------------------------------------------------------------- 7. запись
 const ver = (/APPVER='([\d.]+)'/.exec(s) || [])[1] || 'dev';
 fs.mkdirSync(OUT, { recursive: true });

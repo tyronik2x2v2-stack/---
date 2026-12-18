@@ -1601,7 +1601,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.58.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.58.1</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -6326,7 +6326,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.58.0';
+const APPVER='0.58.1';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -15036,6 +15036,7 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.58.1','починка скачивания обновления',['Запасная ссылка «APK как .zip» вела на несуществующий файл в релизе и показывала 404 — теперь APK всегда есть в релизе и в виде zip.','В список адресов загрузки добавлено зеркало на GitHub Pages: если у провайдера не открываются файлы релиза, обновление качается с того же домена, с которого открывается веб-версия игры.','Экран «Скачивание не удалось» теперь предлагает APK напрямую, APK с зеркала и страницу релиза.']],
  ['0.58.0','настройки, магазин и рынок',['Настройки переделаны: вкладки с подчёркиванием, слева название, справа переключатель; ползунки с числом рядом; кнопка «ГОТОВО» всегда внизу; на ПК закрываются клавишей Esc.','Магазин в стиле нового меню: полоса редкости над каждой карточкой, при наведении карточка приподнимается и светится цветом редкости, по легендарным пробегает блик.','Заголовок магазина теперь совпадает с вкладкой: «Инвентарь», «Рынок», «Донат».','Рынок: в карточке лота виден продавец и когда вещь выставлена («5 мин назад»), свой лот помечен «ТВОЙ ЛОТ», метка «дешевле всех», зелёная точка — рынок на связи, красная — нет связи.']],
  ['0.57.0','новое меню и «сегодня заходили»',['Главное меню переделано: вместо стеклянных карточек с иконками — простой список пунктов слева и сводка справа (акция, магазин, чат, онлайн).','Под общим онлайном — «Сегодня заходили»: сколько игроков открыли игру за текущие сутки. Счётчик обнуляется каждый день в 00:00 по московскому времени.','Каждое устройство считается один раз за сутки, число обновляется раз в 5 минут.','На телефоне боком строка «Сегодня заходили» теперь тоже видна.']],
  ['0.56.3','ошибка в игре — теперь без «Script error.»',['Убран внешний CDN PeerJS (unpkg). Именно кросс-доменный скрипт давал в отчётах голое «Script error.» без подробностей; peerjs и так встроен в файл игры, интернет ему не нужен.','Плашка ошибки crashGuard: вместо «Script error.» показывается понятный текст на русском, версия игры и подсказка «Перезапустить / Сбросить кэш»; последние ошибки сохраняются в localStorage (mfErrLog).','Кнопка «ПЕРЕЗАПУСТИТЬ» в плашке ошибки сначала обновляет service worker, потом перезагружает страницу — так старая версия из кэша больше не залипает.','Service worker 0.56.3: большая игра (15+ МБ) больше не копируется в CacheStorage — кэш занимал 15 МБ и мог отдавать старую версию; игра всегда берётся из сети, офлайн — из кэша, если он есть.','bootGame() вызывается с .catch: ошибка загрузки больше не пролетает молча, а показывается в той же плашке.']],
@@ -16395,15 +16396,16 @@ function updAbs(u){                       // относительный адре
 function updTryList(kind){                 // адреса по порядку, самые живучие — первыми
  const n=kind==='ios'?'MiniFront.ipa':'MiniFront.apk';
  const a=[updFile(n),updLatest(n)];        // сначала точный тег новой версии, потом «последний релиз»
- if(kind!=='ios')a.push(updLatest('MiniFront.zip'),updFile(n)+'?filename=MiniFront.zip');
+ if(kind!=='ios')a.push(updFile(n)+'?filename=MiniFront.zip');
+ a.push(WEB_URL+n);
  const d=updAbs(UPD[kind==='ios'?'ipa':'apk']);
  if(d&&a.indexOf(d)<0)a.push(d);
  return a}
 function updDocs(){                        // что показать руками, если скачать не вышло
  const n='MiniFront.apk';
  return [{n:'APK напрямую',u:updLatest(n)},
-  {n:'APK как .zip — если браузер ругается на тип файла',u:updLatest('MiniFront.zip')},
-  {n:'Страница релиза со всеми файлами',u:'https://github.com/'+REL_SLUG+'/releases/tag/'+REL_TAG}]}
+  {n:'APK с зеркала — если GitHub не отвечает',u:WEB_URL+n},
+  {n:'Страница релиза со всеми файлами',u:REL_PAGE}]}
 function updPick(kind){                    // основной адрес для платформы (с запасным в updTryList)
  const d=UPD[kind==='ios'?'ipa':'apk'];
  return d?updAbs(d):updFile(kind==='ios'?'MiniFront.ipa':'MiniFront.apk')}
