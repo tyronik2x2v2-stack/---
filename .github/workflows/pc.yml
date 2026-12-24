@@ -1,0 +1,52 @@
+name: Build PC (Windows EXE)
+# ПК-версия: Electron (окно с локальным сервером игры) собирается на windows-latest
+# и кладётся zip-архивом MiniFront-PC.zip в выбранный релиз (рядом с APK/IPA).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Релиз для ассета, например v0.62.0 (пусто — только артефакт)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  win:
+    name: Windows EXE
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prepare game files
+        shell: bash
+        run: |
+          set -e
+          SRC=$(ls minifront-*.html 2>/dev/null | sort -V | tail -1)
+          if [ -z "$SRC" ]; then SRC=index.html; fi
+          echo "Using game file: $SRC"
+          cp "$SRC" pc/index.html
+          for f in sw.js manifest.webmanifest moderation.json market.json accounts.json update.json icon.png icon-192.png icon-512.png; do [ -f "$f" ] && cp "$f" pc/ || true; done
+          ls pc
+      - name: Install (Electron + builder)
+        working-directory: pc
+        run: npm install --no-audit --no-fund
+      - name: Build EXE (dir)
+        working-directory: pc
+        run: npx electron-builder --win dir --publish never
+      - name: Pack zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path pc/dist/win-unpacked/* -DestinationPath MiniFront-PC.zip
+          Get-Item MiniFront-PC.zip | Select-Object Name, Length
+      - name: Attach to release
+        if: ${{ inputs.tag != '' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.tag }}" MiniFront-PC.zip --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiniFront-PC
+          path: MiniFront-PC.zip
