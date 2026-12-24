@@ -1627,7 +1627,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.59.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.60.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер · ❄ новогоднее обновление</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи · сервер</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -1732,7 +1732,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
  <div class="pfxbar" id="accPfx"></div>
 <div id="ownPanel" class="acard own" style="display:none">
  <div class="ohead"><b>👑 ПАНЕЛЬ ВЛАДЕЛЬЦА</b><button id="ownSync" type="button">ОБНОВИТЬ</button></div>
- <div class="opill"><button type="button" data-ojump="bcGo">📢 РАССЫЛКА ВСЕМ</button><button type="button" data-ojump="ownPfx">🏷 ПРЕФИКСЫ</button></div><div class="ogrp mfSrv" id="ownSrv"><b>🖥 Сервер · Dashboard</b><small>Статус и управление сервером игры. Сейчас сервер — это P2P-хостинг игроков («По сети») и канал moderation.json: отдельного бэкенда нет, и это честно работает из браузера. Здесь — живой статус и быстрые действия.</small><div class="opst" id="ownSrvState">Считаю статус…</div><div class="orow"><button id="ownSrvWn" type="button" class="og">❄ ЗАПУСТИТЬ ЗИМНЮЮ АКЦИЮ</button><button id="ownSrvNet" type="button">🌐 СОЗДАТЬ СЕРВЕР</button></div><div class="orow"><button id="ownSrvBc" type="button">📢 НОВОГОДНИЙ АНОНС</button><button id="ownSrvSync" type="button">⟳ СТАТУС</button></div></div>
+ <div class="opill"><button type="button" data-ojump="bcGo">📢 РАССЫЛКА ВСЕМ</button><button type="button" data-ojump="ownPfx">🏷 ПРЕФИКСЫ</button></div><div class="ogrp mfSrv" id="ownSrv"><b>🖥 Сервер · Dashboard</b><small>Статус и управление сервером игры. Сейчас сервер — это P2P-хостинг игроков («По сети») и канал moderation.json: отдельного бэкенда нет, и это честно работает из браузера. Здесь — живой статус и быстрые действия.</small><div class="opst" id="ownSrvState">Считаю статус…</div><div class="orow"><button id="ownSrvWn" type="button" class="og">❄ ЗАПУСТИТЬ ЗИМНЮЮ АКЦИЮ</button><button id="ownSrvNet" type="button">🌐 СОЗДАТЬ СЕРВЕР</button></div><div class="orow"><button id="ownSrvBc" type="button">📢 НОВОГОДНИЙ АНОНС</button><button id="ownSrvSync" type="button">⟳ СТАТУС</button></div><label class="afld"><span class="aic">🖥</span><input id="ownSrvSig" maxlength="200" placeholder=" " autocomplete="off" spellcheck="false"><em>Свой сервер: wss://мой-домен/mfpeer или ws://localhost:9000/mfpeer (сервер — папка server/ в репозитории)</em></label><div class="orow"><button id="ownSrvSigMe" type="button">💾 ТОЛЬКО У МЕНЯ</button><button id="ownSrvSigAll" type="button" class="og">🌐 ВСЕМ ИГРОКАМ</button><button id="ownSrvSigOff" type="button">⛔ ОТКЛЮЧИТЬ</button></div></div>
 
  <small class="osub">Действия сохраняются в список модерации на GitHub и доходят до игроков при следующей проверке (вход в игру, «По сети», каждые 3 минуты в меню).</small>
  <label class="afld"><span class="aic">🎯</span><input id="ownWho" maxlength="36" autocapitalize="off" spellcheck="false" placeholder=" "><em>Ник, логин или ID устройства</em></label>
@@ -6354,7 +6354,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.59.0';
+const APPVER='0.60.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -15064,6 +15064,10 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.60.0','🖥 свой сервер для игры из dashboard',[
+  'Мини-Фронт теперь держится на своём сервере: в панели владельца (Сервер · Dashboard) вставь адрес вида ws://твой-домен:9000/mfpeer и нажми «ВСЕМ ИГРОКАМ» — адрес запишется в moderation.json (поле sig), и все игроки при следующей проверке перейдут на твой сигнальный сервер. «ТОЛЬКО У МЕНЯ» включает его лишь на этом устройстве, «ОТКЛЮЧИТЬ» возвращает облако PeerJS.',
+  'Сервер лежит в папке server/ репозитория: Node.js, один порт 9000 — раздача файлов игры + сигналинг PeerJS, проверка /health, есть Dockerfile и docker-compose. Пошаговая инструкция для VPS, Docker и HTTPS/wss — в server/README.md.',
+  'peerOpts() сам собирает host/port/path/secure из адреса (mfSigOpts), адрес проверяет sigNorm и в moderation.json не теряется. Если игра открыта по HTTPS, ws:// не пройдёт — нужна пара wss:// или https:// (прокси с TLS).']],
  ['0.59.0','❄ новогоднее обновление и зимняя акция',[
   'Вся игра под Новый год: гирлянда в главном меню, снег на всех экранах, морозный заголовок и карточка «Новогоднее наступление» с обратным отсчётом до Нового года — праздник идёт с 20 декабря по 14 января.',
   'Зимняя акция для всех игроков: кейсы −50%, Рейд −25%, донат −30%, ×2 кредиты и XP, ×2 удача ножей, подарок +2026 кр. и элитный кейс каждому зашедшему — до 14 января.',
@@ -15555,10 +15559,23 @@ const ICE_SERVERS=[
  {urls:'turns:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turns:openrelay.metered.ca:5349?transport=tcp',username:'openrelayproject',credential:'openrelayproject'},
  {urls:'turn:openrelay.metered.ca:80?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}];
+function mfSigOpts(raw){ // 0.60.0: адрес своего сигнального сервера -> опции PeerJS (хост/порт/путь)
+ try{
+  const u=new URL(String(raw||'').trim());
+  if(!/^(wss?|https?):$/.test(u.protocol))return null;
+  const secure=u.protocol==='wss:'||u.protocol==='https:';
+  let path=u.pathname||'/';
+  if(path[path.length-1]!=='/')path+='/';
+  return{host:u.hostname,port:u.port?+u.port:(secure?443:80),path,secure};
+ }catch(e){return null}
+}
 function peerOpts(){
  // в браузере страница может быть https — тогда сигнальный сервер тоже должен быть по wss
  const secure=/^https:/i.test(location.protocol);
- return Object.assign({debug:0,secure,config:{iceServers:ICE_SERVERS,iceCandidatePoolSize:4}},window.MF_PEER_OPTS||{});
+ // 0.60.0: свой сервер из dashboard — только это устройство (localStorage) или для всех (moderation.json sig)
+ let sig=null;
+ try{sig=mfSigOpts(localStorage.getItem('minifront4Sig')||'')||mfSigOpts((MOD.d&&MOD.d.sig)||'')}catch(e){}
+ return Object.assign({debug:0,secure,config:{iceServers:ICE_SERVERS,iceCandidatePoolSize:4}},sig||{},window.MF_PEER_OPTS||{});
 }
 // ====== 0.22.37: сигналинг через ntfy.sh (резерв на случай мёртвого облака PeerJS) ======
 // Весь онлайн-мультиплеер висел на бесплатном сигнальном облаке PeerJS (0.peerjs.com).
@@ -17630,10 +17647,11 @@ function pfxNorm(e){e=e&&typeof e=='object'?e:{};let t=String(e.t||'').trim().sl
  return{p:t?String(e.p||'').slice(0,20):'',t,c,i,at:+e.at||0,r:String(e.r||'').slice(0,60)}}
 function bcNorm(e){e=e&&typeof e=='object'?e:{};return{id:String(e.id||'').slice(0,40),x:String(e.x||'').slice(0,400),
  at:+e.at||0,by:String(e.by||'').slice(0,24),from:String(e.from||'').slice(0,24),to:+e.to||0}}
+function sigNorm(s){s=String(s||'').trim().slice(0,200);if(!/^(wss?|https?):\/\/[^\s"'<>]+$/i.test(s))return '';try{new URL(s)}catch(e){return ''}return s} // 0.60.0: адрес своего сигнального сервера из moderation.json
 function modNorm(d){d=d&&typeof d=='object'?d:{};const o=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{};
  const pf={};for(const k in o(d.pfx))pf[lcK(k)]=pfxNorm(d.pfx[k]);
  return{v:1,ban:o(d.ban),dban:o(d.dban),frz:o(d.frz),mute:o(d.mute),
-  gift:Array.isArray(d.gift)?d.gift.filter(g=>g&&g.id&&g.to):[],promo:promoNorm(d.promo),
+  gift:Array.isArray(d.gift)?d.gift.filter(g=>g&&g.id&&g.to):[],promo:promoNorm(d.promo),sig:sigNorm(d.sig),
   pfx:pf,bc:Array.isArray(d.bc)?d.bc.map(bcNorm).filter(b=>b.id&&b.x).slice(-BC_KEEP):[]}}
 try{const c=JSON.parse(localStorage.getItem(MOD_CACHE)||'null');if(c&&c.d){MOD.d=modNorm(c.d);MOD.at=c.at||0}}catch(e){}
 function promoCur(){
@@ -18237,6 +18255,9 @@ function ownInit(){
  bind('ownPrOff',()=>{
   ownRun('ownPrOff',d=>{d.promo=promoNorm(null)},'promo stop','Акция завершена для всех игроков.');
  });
+ bind('ownSrvSigMe',()=>{const v=sigNorm(($('ownSrvSig')||{}).value||'');if(!v)return ownMsg('Укажи адрес сервера, например ws://localhost:9000/mfpeer','err');if(/^https:/i.test(location.protocol)&&/^ws:/i.test(v))return ownMsg('Игра открыта по HTTPS — браузер не даст ws://, нужен wss:// или https:// адрес','err');try{localStorage.setItem('minifront4Sig',v)}catch(e){}ownMsg('Свой сервер включён на этом устройстве: '+v+' — зайди в «По сети», чтобы проверить','ok')});
+ bind('ownSrvSigAll',()=>{const v=sigNorm(($('ownSrvSig')||{}).value||'');if(!v)return ownMsg('Укажи адрес сервера, например wss://мой-домен/mfpeer','err');if(/^https:/i.test(location.protocol)&&/^ws:/i.test(v))return ownMsg('Игра открыта по HTTPS — браузеры игроков не дадут ws://, опубликуй wss:// или https:// адрес','err');ownRun('ownSrvSigAll',d=>{d.sig=v},'sig publish '+v,'🖥 Все игроки переводятся на твой сервер: '+v)});
+ bind('ownSrvSigOff',()=>{try{localStorage.removeItem('minifront4Sig')}catch(e){}const i=$('ownSrvSig');if(i)i.value='';ownRun('ownSrvSigOff',d=>{d.sig=''},'sig off','Свой сервер отключён — все вернулись на облако PeerJS')});
  bind('ownForget',()=>{try{localStorage.removeItem(OWN_KEY)}catch(e){}accPaint();accOk('Ключ владельца удалён с устройства')});
  try{
   const cur=MOD.d&&MOD.d.promo;
@@ -18993,11 +19014,16 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
   function srvStatus(){
    var pb=id('promoBar'),pr=id('ownPrState'),ver=document.querySelector('#by .ver');
    var lines=[
-    'Сеть: '+(navigator.onLine?'есть':'нет')+' · версия игры: '+(ver?ver.textContent:'0.59.0'),
+    'Сеть: '+(navigator.onLine?'есть':'нет')+' · версия игры: '+(ver?ver.textContent:'0.60.0'),
     'Общий онлайн: '+txt('hOnN')+' · сегодня заходили: '+txt('hOnD'),
     'Серверов в списке: '+txt('sbCnt')+' · игроков на серверах: '+txt('sbOn'),
     'Зимняя акция: '+((pb&&pb.classList.contains('on'))?'активна ❄':(pr?pr.textContent:'—'))
    ];
+   var sigL='',sigM='';
+   try{sigL=localStorage.getItem('minifront4Sig')||''}catch(e){}
+   try{var mc=JSON.parse(localStorage.getItem('minifront4Mod')||'null');if(mc&&mc.d&&mc.d.sig)sigM=String(mc.d.sig)}catch(e){}
+   lines.push('Сигналинг: '+(sigL||sigM||'облако PeerJS')+(sigL&&sigM?' (у меня свой; всем: '+sigM+')':sigM?' (свой сервер для всех)':''));
+   var inp=id('ownSrvSig'); if(inp&&!inp.__mfInit){inp.__mfInit=1; inp.value=sigL||sigM||'';}
    state.textContent=lines.join('\n');
   }
   function setV(x,v){var e=id(x);if(e)e.value=v}

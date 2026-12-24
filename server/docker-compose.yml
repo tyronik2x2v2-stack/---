@@ -1,0 +1,14 @@
+services:
+  minifront:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: minifront-server
+    container_name: minifront
+    restart: unless-stopped
+    environment:
+      - PORT=9000
+    ports:
+      - "9000:9000"
+    # Если перед сервером стоит Caddy/nginx с TLS и доменом — этот порт наружу
+    # можно не открывать, а проксировать на minifront:9000 внутри сети.
