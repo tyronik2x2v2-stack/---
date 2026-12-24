@@ -1627,7 +1627,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.60.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.60.1</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер · ❄ новогоднее обновление</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи · сервер</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -1732,7 +1732,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
  <div class="pfxbar" id="accPfx"></div>
 <div id="ownPanel" class="acard own" style="display:none">
  <div class="ohead"><b>👑 ПАНЕЛЬ ВЛАДЕЛЬЦА</b><button id="ownSync" type="button">ОБНОВИТЬ</button></div>
- <div class="opill"><button type="button" data-ojump="bcGo">📢 РАССЫЛКА ВСЕМ</button><button type="button" data-ojump="ownPfx">🏷 ПРЕФИКСЫ</button></div><div class="ogrp mfSrv" id="ownSrv"><b>🖥 Сервер · Dashboard</b><small>Статус и управление сервером игры. Сейчас сервер — это P2P-хостинг игроков («По сети») и канал moderation.json: отдельного бэкенда нет, и это честно работает из браузера. Здесь — живой статус и быстрые действия.</small><div class="opst" id="ownSrvState">Считаю статус…</div><div class="orow"><button id="ownSrvWn" type="button" class="og">❄ ЗАПУСТИТЬ ЗИМНЮЮ АКЦИЮ</button><button id="ownSrvNet" type="button">🌐 СОЗДАТЬ СЕРВЕР</button></div><div class="orow"><button id="ownSrvBc" type="button">📢 НОВОГОДНИЙ АНОНС</button><button id="ownSrvSync" type="button">⟳ СТАТУС</button></div><label class="afld"><span class="aic">🖥</span><input id="ownSrvSig" maxlength="200" placeholder=" " autocomplete="off" spellcheck="false"><em>Свой сервер: wss://мой-домен/mfpeer или ws://localhost:9000/mfpeer (сервер — папка server/ в репозитории)</em></label><div class="orow"><button id="ownSrvSigMe" type="button">💾 ТОЛЬКО У МЕНЯ</button><button id="ownSrvSigAll" type="button" class="og">🌐 ВСЕМ ИГРОКАМ</button><button id="ownSrvSigOff" type="button">⛔ ОТКЛЮЧИТЬ</button></div></div>
+ <div class="opill"><button type="button" data-ojump="bcGo">📢 РАССЫЛКА ВСЕМ</button><button type="button" data-ojump="ownPfx">🏷 ПРЕФИКСЫ</button></div><div class="ogrp mfSrv" id="ownSrv"><b>🖥 Сервер · Dashboard</b><small>Как в Vexorium: сервер уже описан в render.yaml — открой Render (вход через GitHub) → New → Blueprint → Mini-Front, и он сам задеплоится. Сюда вставь его адрес wss://…onrender.com/mfpeer. Пока адрес не вписан, игра ходит в облако PeerJS, а панель управляет moderation.json на GitHub.</small><div class="opst" id="ownSrvState">Считаю статус…</div><div class="orow"><button id="ownSrvWn" type="button" class="og">❄ ЗАПУСТИТЬ ЗИМНЮЮ АКЦИЮ</button><button id="ownSrvNet" type="button">🌐 СОЗДАТЬ СЕРВЕР</button></div><div class="orow"><button id="ownSrvBc" type="button">📢 НОВОГОДНИЙ АНОНС</button><button id="ownSrvSync" type="button">⟳ СТАТУС</button></div><label class="afld"><span class="aic">🖥</span><input id="ownSrvSig" maxlength="200" placeholder=" " autocomplete="off" spellcheck="false"><em>Свой сервер: wss://мой-домен/mfpeer или ws://localhost:9000/mfpeer (сервер — папка server/ в репозитории)</em></label><div class="orow"><button id="ownSrvSigMe" type="button">💾 ТОЛЬКО У МЕНЯ</button><button id="ownSrvSigAll" type="button" class="og">🌐 ВСЕМ ИГРОКАМ</button><button id="ownSrvSigOff" type="button">⛔ ОТКЛЮЧИТЬ</button></div><div class="orow"><button id="ownSrvGh" type="button">🐙 ПОДКЛЮЧИТЬ GITHUB</button><button id="ownSrvRender" type="button">☁ ОТКРЫТЬ RENDER</button><button id="ownSrvPing" type="button">⟳ ПРОВЕРИТЬ СЕРВЕР</button></div><div class="opst" id="ownSrvGhState">GitHub: проверяю…</div></div>
 
  <small class="osub">Действия сохраняются в список модерации на GitHub и доходят до игроков при следующей проверке (вход в игру, «По сети», каждые 3 минуты в меню).</small>
  <label class="afld"><span class="aic">🎯</span><input id="ownWho" maxlength="36" autocapitalize="off" spellcheck="false" placeholder=" "><em>Ник, логин или ID устройства</em></label>
@@ -6354,7 +6354,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.60.0';
+const APPVER='0.60.1';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -15064,6 +15064,10 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.60.1','🐙 сервер как в Vexorium: GitHub + Render из dashboard',[
+  'render.yaml в корне репозитория: в Render Dashboard (вход через GitHub) — New → Blueprint → Mini-Front, и сервер сам деплоится из папки server/ — ставить Node на свой компьютер или VPS больше не нужно.',
+  'В разделе «Сервер · Dashboard» — блок GitHub/Render: статус ключа GitHub (подключение — кнопкой, ключ уже открывает все выдачи в moderation.json), кнопка открытия Render, проверка своего сервера по /health (бесплатный Render спит без игроков и просыпается до 50 секунд).',
+  'Порядок прежний: адрес вида wss://minifront-xxxx.onrender.com/mfpeer в поле выше → «ВСЕМ ИГРОКАМ» — и игра держится на твоём сервере у всех. Без своего адреса всё работает через облако PeerJS, как в Breach Point.']],
  ['0.60.0','🖥 свой сервер для игры из dashboard',[
   'Мини-Фронт теперь держится на своём сервере: в панели владельца (Сервер · Dashboard) вставь адрес вида ws://твой-домен:9000/mfpeer и нажми «ВСЕМ ИГРОКАМ» — адрес запишется в moderation.json (поле sig), и все игроки при следующей проверке перейдут на твой сигнальный сервер. «ТОЛЬКО У МЕНЯ» включает его лишь на этом устройстве, «ОТКЛЮЧИТЬ» возвращает облако PeerJS.',
   'Сервер лежит в папке server/ репозитория: Node.js, один порт 9000 — раздача файлов игры + сигналинг PeerJS, проверка /health, есть Dockerfile и docker-compose. Пошаговая инструкция для VPS, Docker и HTTPS/wss — в server/README.md.',
@@ -19010,6 +19014,7 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
  /* «Сервер · Dashboard» в панели владельца */
  safe(function(){
   var state=id('ownSrvState'); if(!state)return;
+  var pingLine='';
   function txt(x){var e=id(x);return e?e.textContent:'—'}
   function srvStatus(){
    var pb=id('promoBar'),pr=id('ownPrState'),ver=document.querySelector('#by .ver');
@@ -19023,7 +19028,12 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
    try{sigL=localStorage.getItem('minifront4Sig')||''}catch(e){}
    try{var mc=JSON.parse(localStorage.getItem('minifront4Mod')||'null');if(mc&&mc.d&&mc.d.sig)sigM=String(mc.d.sig)}catch(e){}
    lines.push('Сигналинг: '+(sigL||sigM||'облако PeerJS')+(sigL&&sigM?' (у меня свой; всем: '+sigM+')':sigM?' (свой сервер для всех)':''));
+   if(pingLine)lines.push(pingLine);
    var inp=id('ownSrvSig'); if(inp&&!inp.__mfInit){inp.__mfInit=1; inp.value=sigL||sigM||'';}
+   var ghEl=id('ownSrvGhState');
+   if(ghEl){var hasTok=false;try{var ot=JSON.parse(localStorage.getItem('minifront4Own')||'null');hasTok=!!(ot&&ot.tok)}catch(e){}
+    ghEl.textContent=hasTok?'🐙 GitHub подключён ключом владельца ✓ — выдачи, акции и сервер работают из dashboard. Сервер: Render → New → Blueprint → Mini-Front (render.yaml уже в репозитории).'
+     :'🐙 GitHub не подключён — нажми «ПОДКЛЮЧИТЬ GITHUB» и вставь ключ (без него кнопки «ВСЕМ ИГРОКАМ» не запишут сервер в moderation.json).';}
    state.textContent=lines.join('\n');
   }
   function setV(x,v){var e=id(x);if(e)e.value=v}
@@ -19050,6 +19060,35 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
    setV('bcIn','🎄 С Новым годом, бойцы! В игре — зимняя акция: кейсы −50%, ×2 кредиты и подарок 2026 кр. всем зашедшим. До 14 января! ❄');
    var go=id('bcGo'); if(go)try{go.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
    var t=id('bcIn'); if(t)setTimeout(function(){safe(function(){t.focus()})},550);
+  });
+  var bGh=id('ownSrvGh');
+  if(bGh)bGh.addEventListener('click',function(){
+   var box=id('ownGhBox'),info=id('ownKeyInfo'),inp=id('ownGhIn');
+   var t=(box&&box.style.display!=='none'&&box.offsetParent!==null)?box:(info||box);
+   if(t)try{t.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+   if(inp&&box&&box.offsetParent!==null)setTimeout(function(){safe(function(){inp.focus()})},550);
+  });
+  var bRd=id('ownSrvRender');
+  if(bRd)bRd.addEventListener('click',function(){try{window.open('https://dashboard.render.com/','_blank')}catch(e){}});
+  var bPing=id('ownSrvPing');
+  if(bPing)bPing.addEventListener('click',function(){
+   var v=''; var inp2=id('ownSrvSig'); if(inp2)v=inp2.value||'';
+   if(!v){try{v=localStorage.getItem('minifront4Sig')||''}catch(e){}}
+   if(!v){try{var mc2=JSON.parse(localStorage.getItem('minifront4Mod')||'null');if(mc2&&mc2.d&&mc2.d.sig)v=String(mc2.d.sig)}catch(e){}}
+   var url=null;
+   try{var u=new URL(v); var pr=(u.protocol==='wss:'||u.protocol==='https:')?'https:':((u.protocol==='ws:'||u.protocol==='http:')?'http:':null); if(pr)url=pr+'//'+u.host+'/health';}catch(e){}
+   if(!url){pingLine='⟳ Проверка сервера: сначала впиши адрес в поле выше (wss://…onrender.com/mfpeer).';srvStatus();return}
+   pingLine='⟳ Проверяю '+url+' … (Render free спит без игроков — пробуждение до 50 секунд)'; srvStatus();
+   var t0=Date.now();
+   var timed=fetch(url,{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject(new Error('HTTP '+r.status))});
+   var slow=new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},55000)});
+   Promise.race([timed,slow]).then(function(j){
+    pingLine='🖥 Сервер жив ✓ '+url+' ответил за '+Math.round((Date.now()-t0)/1000)+' с'+(j&&j.uptimeSec!==undefined?' · работает '+j.uptimeSec+' с':'')+'. Если адрес ещё не опубликован — «🌐 ВСЕМ ИГРОКАМ».';
+    srvStatus();
+   }).catch(function(e){
+    pingLine='⟳ Сервер не ответил ('+(e&&e.message||'ошибка')+'): '+url+' — проверь, что деплой в Render завершён, адрес без опечаток, а для HTTPS-игры взят именно wss://.';
+    srvStatus();
+   });
   });
   var bSy=id('ownSrvSync'); if(bSy)bSy.addEventListener('click',srvStatus);
   var sy=id('ownSync'); if(sy)sy.addEventListener('click',function(){setTimeout(srvStatus,1000)});
