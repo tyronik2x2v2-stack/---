@@ -3,8 +3,9 @@
    копия в кэше занимала на телефоне лишние 15 МБ и могла «залипать» старой версией.
    В кэше лежат только мелкие файлы оболочки; игра всегда берётся из сети, а без сети —
    из кэша, если он есть. */
-const CACHE = 'minifront-v122';
-const OLD = ['minifront-v121','minifront-v120','minifront-v119','minifront-v118'];
+// 0.59.0: новогоднее обновление — кэш v123.
+const CACHE = 'minifront-v123';
+const OLD = ['minifront-v122','minifront-v121','minifront-v120','minifront-v119'];
 const SMALL = ['./manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const GAME = ['./', './index.html'];
 

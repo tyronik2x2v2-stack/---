@@ -1522,6 +1522,32 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
  #menu #shop .tabs2 button,#menu #shop .tabs2 button.don{padding:7px 14px 8px!important;font-size:12.5px!important}
  #menu #shop .sgrid:not(.invg):not(.dong)>.card>small{min-height:0}
 }
+
+/* ===== 0.59.0: НОВОГОДНЕЕ ОБНОВЛЕНИЕ — вся игра в зиме =====
+   Гирлянда сверху главного меню, иней на заголовке, зимняя плашка акции,
+   карточка «Новогоднее наступление» и раздел «Сервер · Dashboard» в панели
+   владельца. Снег и лампочки гирлянды рисует скрипт 0.59.0 в конце страницы. */
+#mfSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9000}
+#mfGarland{position:absolute;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-between;align-items:flex-start;padding:0 10px;pointer-events:none;z-index:60}
+#mfGarland i{position:relative;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px 2px currentColor;animation:mfGlow 1.6s ease-in-out infinite alternate}
+#mfGarland i::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:10px;background:#ffffff55;transform:translateX(-50%)}
+@keyframes mfGlow{from{opacity:.45;filter:brightness(.7)}to{opacity:1;filter:brightness(1.5)}}
+#mfGarland .mfC0{color:#ff5a5a}#mfGarland .mfC1{color:#ffd24d}#mfGarland .mfC2{color:#5aff9a}#mfGarland .mfC3{color:#5ac8ff}
+@supports((-webkit-background-clip:text)){
+ #menu .brand h1{background:linear-gradient(180deg,#ffffff 25%,#bfe6ff 55%,#7fb8dd 82%,#eaf7ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px #9fdcff33)}
+}
+#menu #home #mfNY{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border:1px solid #ff556655;border-left:3px solid #ff5566;background:linear-gradient(120deg,#2b0f16ee,#101a24ee);color:#eaf6ff;cursor:pointer;user-select:none}
+#menu #home #mfNY .mfIco{font-size:28px;flex:none;filter:drop-shadow(0 0 8px #ffd24d88)}
+#menu #home #mfNY .mfTx{flex:1;min-width:0}
+#menu #home #mfNY b{display:block;font:700 13.5px "Russo One",sans-serif;letter-spacing:.05em;color:#ffe9ec}
+#menu #home #mfNY small{display:block;margin-top:3px;font:11px/1.35 system-ui,sans-serif;color:#cfe8ffcc}
+#menu #home #mfNY .mfGo{flex:none;font:700 11px "PT Mono",monospace;padding:8px 10px;border:1px solid #9fdcff66;color:#bfe9ff;background:#12304380}
+#menu #home #mfNY:hover,#menu #home #mfNY:focus-visible{outline:none;background:linear-gradient(120deg,#3a1420ee,#132635ee)}
+#menu #home #promoBar{border-left-color:#ff5566!important;background:linear-gradient(120deg,#241019f2,#0d1b29f2)!important;box-shadow:0 0 18px #ff556622}
+#menu #home #promoBar .pbh i{background:linear-gradient(90deg,#d63a4a,#ff8a5a)!important;color:#ffffff!important}
+#menu #shop .promoBan{border-left-color:#ff5566!important;background:linear-gradient(120deg,#241019f2,#0d1b29f2)!important}
+.mfSrv .opst{white-space:pre-line}
+@media (prefers-reduced-motion:reduce){#mfGarland i{animation:none}}
 </style></head><body><script id="crashGuard">/* 0.36.6: игра больше никогда не оставляет чёрный экран без объяснения.
    0.56.3: вместо сырого «Script error.» (браузер скрывает подробности чужих/кросс-доменных ошибок)
    показываем понятный текст, версию игры и подсказку «Сбросить кэш». */
@@ -1601,12 +1627,13 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.58.1</span></div>
-<div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер</span><h1>МИНИ-ФРОНТ</h1></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.59.0</span></div>
+<div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер · ❄ новогоднее обновление</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
-<nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
+<nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи · сервер</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
 <!-- 0.22.10: магазин слева под кредитами (жёлтая карточка) + счётчик онлайна прямо под ним -->
 <div class="hlcol">
+<div id="mfNY" role="button" tabindex="0" aria-label="Новогоднее наступление"><div class="mfIco">🎄</div><div class="mfTx"><b>НОВОГОДНЕЕ НАСТУПЛЕНИЕ</b><small id="mfNYLeft">зима уже здесь…</small></div><span class="mfGo">❄ АКЦИЯ</span></div>
 <div id="promoBar" role="button" tabindex="0" aria-label="Акция в игре"><div class="pbh"><i>🔥 АКЦИЯ</i><span id="promoBarTmr"></span></div><b id="promoBarT"></b><small id="promoBarD"></small></div>
 <div id="hShopSig" role="button" tabindex="0" aria-label="Магазин кейсов"><b>МАГАЗИН</b><span>кейсы · инвентарь</span><small id="hShopCr">0 кр.</small></div>
 <div id="hOnBox"><div class="onRow"><i class="pulse"></i><span>Общий онлайн</span><b id="hOnN">—</b></div><small id="hOnS">считаю…</small><div class="onRow onDay"><span>Сегодня заходили</span><b id="hOnD">—</b></div><small class="onNote">сброс в 00:00 по МСК</small></div>
@@ -1705,7 +1732,8 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
  <div class="pfxbar" id="accPfx"></div>
 <div id="ownPanel" class="acard own" style="display:none">
  <div class="ohead"><b>👑 ПАНЕЛЬ ВЛАДЕЛЬЦА</b><button id="ownSync" type="button">ОБНОВИТЬ</button></div>
- <div class="opill"><button type="button" data-ojump="bcGo">📢 РАССЫЛКА ВСЕМ</button><button type="button" data-ojump="ownPfx">🏷 ПРЕФИКСЫ</button></div>
+ <div class="opill"><button type="button" data-ojump="bcGo">📢 РАССЫЛКА ВСЕМ</button><button type="button" data-ojump="ownPfx">🏷 ПРЕФИКСЫ</button></div><div class="ogrp mfSrv" id="ownSrv"><b>🖥 Сервер · Dashboard</b><small>Статус и управление сервером игры. Сейчас сервер — это P2P-хостинг игроков («По сети») и канал moderation.json: отдельного бэкенда нет, и это честно работает из браузера. Здесь — живой статус и быстрые действия.</small><div class="opst" id="ownSrvState">Считаю статус…</div><div class="orow"><button id="ownSrvWn" type="button" class="og">❄ ЗАПУСТИТЬ ЗИМНЮЮ АКЦИЮ</button><button id="ownSrvNet" type="button">🌐 СОЗДАТЬ СЕРВЕР</button></div><div class="orow"><button id="ownSrvBc" type="button">📢 НОВОГОДНИЙ АНОНС</button><button id="ownSrvSync" type="button">⟳ СТАТУС</button></div></div>
+
  <small class="osub">Действия сохраняются в список модерации на GitHub и доходят до игроков при следующей проверке (вход в игру, «По сети», каждые 3 минуты в меню).</small>
  <label class="afld"><span class="aic">🎯</span><input id="ownWho" maxlength="36" autocapitalize="off" spellcheck="false" placeholder=" "><em>Ник, логин или ID устройства</em></label>
  <label class="afld"><span class="aic">📝</span><input id="ownWhy" maxlength="80" placeholder=" "><em>Причина / комментарий (необязательно)</em></label>
@@ -6326,7 +6354,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.58.1';
+const APPVER='0.59.0';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -15036,6 +15064,11 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.59.0','❄ новогоднее обновление и зимняя акция',[
+  'Вся игра под Новый год: гирлянда в главном меню, снег на всех экранах, морозный заголовок и карточка «Новогоднее наступление» с обратным отсчётом до Нового года — праздник идёт с 20 декабря по 14 января.',
+  'Зимняя акция для всех игроков: кейсы −50%, Рейд −25%, донат −30%, ×2 кредиты и XP, ×2 удача ножей, подарок +2026 кр. и элитный кейс каждому зашедшему — до 14 января.',
+  'В панели владельца появился раздел «Сервер · Dashboard»: живой статус сети и онлайна, запуск зимней акции в один тап, переход к созданию сервера и заготовка новогоднего анонса всем игрокам.',
+  'Версия 0.59.0 в подвале меню, кэш SW обновлён до v123.']],
  ['0.58.1','починка скачивания обновления',['Запасная ссылка «APK как .zip» вела на несуществующий файл в релизе и показывала 404 — теперь APK всегда есть в релизе и в виде zip.','В список адресов загрузки добавлено зеркало на GitHub Pages: если у провайдера не открываются файлы релиза, обновление качается с того же домена, с которого открывается веб-версия игры.','Экран «Скачивание не удалось» теперь предлагает APK напрямую, APK с зеркала и страницу релиза.']],
  ['0.58.0','настройки, магазин и рынок',['Настройки переделаны: вкладки с подчёркиванием, слева название, справа переключатель; ползунки с числом рядом; кнопка «ГОТОВО» всегда внизу; на ПК закрываются клавишей Esc.','Магазин в стиле нового меню: полоса редкости над каждой карточкой, при наведении карточка приподнимается и светится цветом редкости, по легендарным пробегает блик.','Заголовок магазина теперь совпадает с вкладкой: «Инвентарь», «Рынок», «Донат».','Рынок: в карточке лота виден продавец и когда вещь выставлена («5 мин назад»), свой лот помечен «ТВОЙ ЛОТ», метка «дешевле всех», зелёная точка — рынок на связи, красная — нет связи.']],
  ['0.57.0','новое меню и «сегодня заходили»',['Главное меню переделано: вместо стеклянных карточек с иконками — простой список пунктов слева и сводка справа (акция, магазин, чат, онлайн).','Под общим онлайном — «Сегодня заходили»: сколько игроков открыли игру за текущие сутки. Счётчик обнуляется каждый день в 00:00 по московскому времени.','Каждое устройство считается один раз за сутки, число обновляется раз в 5 минут.','На телефоне боком строка «Сегодня заходили» теперь тоже видна.']],
@@ -18858,6 +18891,145 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
    d.querySelector('#pwaOk').onclick=function(){try{localStorage.setItem('minifront4Pwa','1')}catch(e){}d.remove()};
   },5000);
  }catch(e){}
+})();
+</script>
+<script>
+/* 0.59.0: НОВОГОДНЕЕ ОБНОВЛЕНИЕ — снег, гирлянда, карточка с отсчётом до Нового
+   года и раздел «Сервер · Dashboard» в панели владельца.
+   Сезон: 20 декабря — 14 января (локальное время игрока); вне сезона всё само
+   прячется. ?ny=1 в адресе включает праздник принудительно (для проверки).
+   Главный скрипт игры лежит в блоке {use strict} и снаружи недоступен, поэтому
+   здесь — только DOM: клики по существующим кнопкам и полям, без вызовов внутрь. */
+(function(){'use strict';
+ function id(x){return document.getElementById(x)}
+ function safe(fn){try{fn()}catch(e){}}
+ function pad(n){return (n<10?'0':'')+n}
+ function fmtLeft(ms){if(ms<0)ms=0;var s=Math.floor(ms/1000),d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);if(d>0)return d+' дн. '+h+' ч.';if(h>0)return h+' ч. '+pad(m)+' мин.';return m+' мин.'}
+ var now0=new Date();
+ var season=(now0.getMonth()===11&&now0.getDate()>=20)||(now0.getMonth()===0&&now0.getDate()<=14)||/[?&]ny=1\b/.test(location.search);
+ var reduced=false; safe(function(){reduced=matchMedia('(prefers-reduced-motion: reduce)').matches});
+
+ /* карточка «Новогоднее наступление» */
+ safe(function(){
+  var card=id('mfNY'); if(!card)return;
+  if(!season){card.style.display='none';return}
+  card.addEventListener('click',function(){
+   var pb=id('promoBar');
+   if(pb&&pb.classList.contains('on')){pb.click();return}
+   var hs=id('hShopSig'); if(hs)hs.click();
+  });
+  var left=id('mfNYLeft');
+  function tick(){
+   var n=new Date(),txt;
+   if(n.getMonth()===0){txt='С Новым годом! 🎄 Зимняя акция действует до 14 января · осталось '+fmtLeft(new Date(n.getFullYear(),0,15,0,0,0)-n)}
+   else{var t1=new Date(n.getFullYear(),0,1,0,0,0);if(n>=t1)t1=new Date(n.getFullYear()+1,0,1,0,0,0);txt='До Нового года — '+fmtLeft(t1-n)+' · зимняя акция уже идёт!'}
+   if(left)left.textContent=txt;
+  }
+  tick(); setInterval(tick,30000);
+ });
+
+ /* подпись зимней акции на плашке в главном меню */
+ safe(function(){
+  if(!season)return;
+  var i=document.querySelector('#promoBar .pbh i');
+  if(i)i.textContent='❄ ЗИМНЯЯ АКЦИЯ';
+ });
+
+ /* гирлянда сверху главного меню */
+ safe(function(){
+  if(!season||reduced)return;
+  var menu=id('menu'); if(!menu)return;
+  var g=document.createElement('div'); g.id='mfGarland'; g.setAttribute('aria-hidden','true');
+  var N=Math.max(18,Math.min(56,Math.floor(window.innerWidth/26))),i,b;
+  for(i=0;i<N;i++){
+   b=document.createElement('i'); b.className='mfC'+(i%4);
+   b.style.marginTop=(3+Math.sin((N>1?i/(N-1):0)*Math.PI)*7)+'px';
+   b.style.animationDelay=((i%7)*0.23)+'s';
+   g.appendChild(b);
+  }
+  menu.appendChild(g);
+ });
+
+ /* падающий снег поверх игры */
+ safe(function(){
+  if(!season||reduced)return;
+  var cv=document.createElement('canvas'); cv.id='mfSnow'; cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv);
+  var ctx=cv.getContext('2d'); if(!ctx)return;
+  var W=0,H=0,flakes=[],last=0;
+  function make(any){return{x:Math.random()*W,y:any?Math.random()*H:-10,r:.8+Math.random()*2.2,s:.4+Math.random()*1.1,ph:Math.random()*6.283,a:.35+Math.random()*.5}}
+  function resize(){
+   var d=Math.min(2,window.devicePixelRatio||1);
+   W=window.innerWidth; H=window.innerHeight;
+   cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+   var n=Math.max(40,Math.min(150,Math.floor(W*H/16000)));
+   while(flakes.length<n)flakes.push(make(true));
+   flakes.length=n;
+  }
+  function step(t){
+   requestAnimationFrame(step);
+   if(document.hidden)return;
+   var dt=Math.min(50,t-(last||t)); last=t;
+   var k=dt/16.7;
+   ctx.clearRect(0,0,W,H); ctx.fillStyle='#ffffff';
+   for(var i=0;i<flakes.length;i++){
+    var f=flakes[i];
+    f.y+=f.s*k; f.x+=Math.sin(t/1600+f.ph)*.35*k;
+    if(f.y>H+6){flakes[i]=make(false);continue}
+    if(f.x<-6)f.x=W+6; if(f.x>W+6)f.x=-6;
+    ctx.globalAlpha=f.a;
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill();
+   }
+   ctx.globalAlpha=1;
+  }
+  resize(); window.addEventListener('resize',resize);
+  requestAnimationFrame(step);
+ });
+
+ /* «Сервер · Dashboard» в панели владельца */
+ safe(function(){
+  var state=id('ownSrvState'); if(!state)return;
+  function txt(x){var e=id(x);return e?e.textContent:'—'}
+  function srvStatus(){
+   var pb=id('promoBar'),pr=id('ownPrState'),ver=document.querySelector('#by .ver');
+   var lines=[
+    'Сеть: '+(navigator.onLine?'есть':'нет')+' · версия игры: '+(ver?ver.textContent:'0.59.0'),
+    'Общий онлайн: '+txt('hOnN')+' · сегодня заходили: '+txt('hOnD'),
+    'Серверов в списке: '+txt('sbCnt')+' · игроков на серверах: '+txt('sbOn'),
+    'Зимняя акция: '+((pb&&pb.classList.contains('on'))?'активна ❄':(pr?pr.textContent:'—'))
+   ];
+   state.textContent=lines.join('\n');
+  }
+  function setV(x,v){var e=id(x);if(e)e.value=v}
+  var bWn=id('ownSrvWn');
+  if(bWn)bWn.addEventListener('click',function(){
+   setV('ownPrTitle','❄ ЗИМНЯЯ АКЦИЯ: Новогоднее наступление');
+   setV('ownPrDesc','С Новым годом! Кейсы −50%, Рейд −25%, донат −30%, ×2 кредиты и удача ножей. Всем, кто зайдёт: +2026 кр. и элитный кейс. До 14 января!');
+   setV('ownPrCase','50'); setV('ownPrRaid','25'); setV('ownPrDon','30');
+   setV('ownPrMul','2'); setV('ownPrLuck','2'); setV('ownPrGift','2026'); setV('ownPrCaseGift','1'); setV('ownPrDur','168');
+   var go=id('ownPrGo');
+   if(go){try{go.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
+   if(go)setTimeout(function(){safe(function(){go.click()})},450);
+   setTimeout(srvStatus,1500);
+  });
+  var bNet=id('ownSrvNet');
+  if(bNet)bNet.addEventListener('click',function(){
+   var nm=id('nSrvName'); if(nm&&!nm.value)nm.value='❄ Новогодний сервер';
+   var pn=id('playNet');
+   if(pn)safe(function(){pn.click()});
+   setTimeout(srvStatus,700);
+  });
+  var bBc=id('ownSrvBc');
+  if(bBc)bBc.addEventListener('click',function(){
+   setV('bcIn','🎄 С Новым годом, бойцы! В игре — зимняя акция: кейсы −50%, ×2 кредиты и подарок 2026 кр. всем зашедшим. До 14 января! ❄');
+   var go=id('bcGo'); if(go)try{go.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+   var t=id('bcIn'); if(t)setTimeout(function(){safe(function(){t.focus()})},550);
+  });
+  var bSy=id('ownSrvSync'); if(bSy)bSy.addEventListener('click',srvStatus);
+  var sy=id('ownSync'); if(sy)sy.addEventListener('click',function(){setTimeout(srvStatus,1000)});
+  srvStatus();
+  setInterval(function(){var op=id('ownPanel');if(op&&op.offsetParent!==null)srvStatus()},5000);
+ });
 })();
 </script>
 </body></html>
