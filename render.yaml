@@ -1,0 +1,19 @@
+# Свой сервер Мини-Фронта на Render.com (бесплатно), как сервер Vexorium:
+# Dashboard Render → New → Blueprint → репозиторий Mini-Front (вход на Render — через GitHub).
+# Render прочитает этот файл, соберёт папку server/ и запустит: раздача игры + сигнальный сервер PeerJS.
+# После деплоя адрес будет вида https://minifront-xxxx.onrender.com —
+# в Мини-Фронте: Панель владельца → Сервер · Dashboard → вставь wss://minifront-xxxx.onrender.com/mfpeer → «ВСЕМ ИГРОКАМ».
+# Бесплатный Render засыпает без игроков: первый вход/proверка после сна занимает до ~50 секунд.
+services:
+  - type: web
+    name: minifront
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: cd server && npm install --omit=dev
+    startCommand: node server/server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: MF_PEER_PATH
+        value: /mfpeer
