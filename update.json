@@ -1,7 +1,7 @@
 {
-  "version": "0.60.1",
+  "version": "0.60.2",
   "apk": "https://github.com/tyronik2x2v2-stack/---/releases/latest/download/MiniFront.apk",
   "page": "https://github.com/tyronik2x2v2-stack/---/releases/latest",
-  "notes": "0.60.1 — 🐙 сервер как в Vexorium: render.yaml в корне репозитория — на Render (вход через GitHub) жмёшь New → Blueprint → Mini-Front, и свой сервер деплоится сам из папки server/. В панели владельца (Сервер · Dashboard) — блок GitHub/Render: статус ключа GitHub, кнопка открытия Render и проверка сервера по /health (бесплатный Render спит без игроков и просыпается до 50 секунд). Дальше как прежде: адрес wss://…onrender.com/mfpeer → «ВСЕМ ИГРОКАМ».",
+  "notes": "0.60.2 — 🖥 создать сервер прямо из dashboard: в панели владельца (Сервер · Dashboard) — мастер из четырёх шагов (ключ GitHub → сервер на Render → проверка /health → всем игрокам). Кнопка «Создать сервер на Render» открывает Blueprint с уже выбранным Mini-Front, а «Автоматически (API-ключ)» создаёт и деплоит сервер через Render API по ключу, дожидается готовности, сам вписывает адрес wss://…onrender.com/mfpeer и включает его на этом устройстве. Ошибки Render показываются как есть, запасной путь — Blueprint.",
   "web": "https://tyronik2x2v2-stack.github.io/---/"
 }

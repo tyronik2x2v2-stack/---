@@ -1627,7 +1627,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.60.1</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.60.2</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">военный тактический шутер · ❄ новогоднее обновление</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи · сервер</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -1732,7 +1732,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
  <div class="pfxbar" id="accPfx"></div>
 <div id="ownPanel" class="acard own" style="display:none">
  <div class="ohead"><b>👑 ПАНЕЛЬ ВЛАДЕЛЬЦА</b><button id="ownSync" type="button">ОБНОВИТЬ</button></div>
- <div class="opill"><button type="button" data-ojump="bcGo">📢 РАССЫЛКА ВСЕМ</button><button type="button" data-ojump="ownPfx">🏷 ПРЕФИКСЫ</button></div><div class="ogrp mfSrv" id="ownSrv"><b>🖥 Сервер · Dashboard</b><small>Как в Vexorium: сервер уже описан в render.yaml — открой Render (вход через GitHub) → New → Blueprint → Mini-Front, и он сам задеплоится. Сюда вставь его адрес wss://…onrender.com/mfpeer. Пока адрес не вписан, игра ходит в облако PeerJS, а панель управляет moderation.json на GitHub.</small><div class="opst" id="ownSrvState">Считаю статус…</div><div class="orow"><button id="ownSrvWn" type="button" class="og">❄ ЗАПУСТИТЬ ЗИМНЮЮ АКЦИЮ</button><button id="ownSrvNet" type="button">🌐 СОЗДАТЬ СЕРВЕР</button></div><div class="orow"><button id="ownSrvBc" type="button">📢 НОВОГОДНИЙ АНОНС</button><button id="ownSrvSync" type="button">⟳ СТАТУС</button></div><label class="afld"><span class="aic">🖥</span><input id="ownSrvSig" maxlength="200" placeholder=" " autocomplete="off" spellcheck="false"><em>Свой сервер: wss://мой-домен/mfpeer или ws://localhost:9000/mfpeer (сервер — папка server/ в репозитории)</em></label><div class="orow"><button id="ownSrvSigMe" type="button">💾 ТОЛЬКО У МЕНЯ</button><button id="ownSrvSigAll" type="button" class="og">🌐 ВСЕМ ИГРОКАМ</button><button id="ownSrvSigOff" type="button">⛔ ОТКЛЮЧИТЬ</button></div><div class="orow"><button id="ownSrvGh" type="button">🐙 ПОДКЛЮЧИТЬ GITHUB</button><button id="ownSrvRender" type="button">☁ ОТКРЫТЬ RENDER</button><button id="ownSrvPing" type="button">⟳ ПРОВЕРИТЬ СЕРВЕР</button></div><div class="opst" id="ownSrvGhState">GitHub: проверяю…</div></div>
+ <div class="opill"><button type="button" data-ojump="bcGo">📢 РАССЫЛКА ВСЕМ</button><button type="button" data-ojump="ownPfx">🏷 ПРЕФИКСЫ</button></div><div class="ogrp mfSrv" id="ownSrv"><b>🖥 Сервер · Dashboard</b><small>Как в Vexorium: сервер уже описан в render.yaml — открой Render (вход через GitHub) → New → Blueprint → Mini-Front, и он сам задеплоится. Сюда вставь его адрес wss://…onrender.com/mfpeer. Пока адрес не вписан, игра ходит в облако PeerJS, а панель управляет moderation.json на GitHub.</small><div class="opst" id="ownSrvState">Считаю статус…</div><div class="orow"><button id="ownSrvWn" type="button" class="og">❄ ЗАПУСТИТЬ ЗИМНЮЮ АКЦИЮ</button><button id="ownSrvNet" type="button">🌐 СОЗДАТЬ СЕРВЕР</button></div><div class="orow"><button id="ownSrvBc" type="button">📢 НОВОГОДНИЙ АНОНС</button><button id="ownSrvSync" type="button">⟳ СТАТУС</button></div><label class="afld"><span class="aic">🖥</span><input id="ownSrvSig" maxlength="200" placeholder=" " autocomplete="off" spellcheck="false"><em>Свой сервер: wss://мой-домен/mfpeer или ws://localhost:9000/mfpeer (сервер — папка server/ в репозитории)</em></label><div class="orow"><button id="ownSrvSigMe" type="button">💾 ТОЛЬКО У МЕНЯ</button><button id="ownSrvSigAll" type="button" class="og">🌐 ВСЕМ ИГРОКАМ</button><button id="ownSrvSigOff" type="button">⛔ ОТКЛЮЧИТЬ</button></div><div class="orow"><button id="ownSrvGh" type="button">🐙 ПОДКЛЮЧИТЬ GITHUB</button><button id="ownSrvRender" type="button">☁ ОТКРЫТЬ RENDER</button><button id="ownSrvPing" type="button">⟳ ПРОВЕРИТЬ СЕРВЕР</button></div><div class="opst" id="ownSrvGhState">GitHub: проверяю…</div><div class="orow"><button id="ownSrvCreate" type="button" class="og">🖥 СОЗДАТЬ СЕРВЕР НА RENDER</button><button id="ownSrvAuto" type="button">⚡ АВТОМАТИЧЕСКИ (API-КЛЮЧ)</button></div><label class="afld"><span class="aic">🔑</span><input id="ownSrvRenderKey" type="password" maxlength="200" placeholder=" " autocomplete="off"><em>Ключ Render API — только для автосоздания, хранится на этом устройстве. Взять: Render → аватар → Account Settings → API Keys → Create key</em></label><div class="opst" id="ownSrvSteps">…</div></div>
 
  <small class="osub">Действия сохраняются в список модерации на GitHub и доходят до игроков при следующей проверке (вход в игру, «По сети», каждые 3 минуты в меню).</small>
  <label class="afld"><span class="aic">🎯</span><input id="ownWho" maxlength="36" autocapitalize="off" spellcheck="false" placeholder=" "><em>Ник, логин или ID устройства</em></label>
@@ -6354,7 +6354,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.60.1';
+const APPVER='0.60.2';
 // 0.47.0: живое падение (тонус уходит по частям: ноги, корпус, шея; руки выставляются; шаг от удара), столкновения игрока и бойцов, реакция на попадание, кровавый след раненых, тело ложится на ящики и машины
 // 0.46.0: живой бой — тело падает по физике (ragdoll), урон по зонам с бронеплитами, тяжело раненые боты, выбитое из рук оружие, записанные голоса бойцов, следы пуль и выбоины, вес удара ножом, падающий пустой магазин, исправлена кнопка смены оружия
 // 0.45.0: смерть как на записи бодикама — новые падения бойцов (отшатнулся и рухнул навзничь, осел на колени и упал лицом вниз), после гибели игрока — чёрный экран SIGNAL LOST / RECONNECTING с помехами
@@ -15064,6 +15064,10 @@ function ntfCard(){try{const el=$('ntfCard');if(!el)return;const on=ntfOn();el.c
   el.onclick=e=>{if(e.target.closest('.ncGo')||!e.target.closest('a'))go()};el.querySelector('.ncGo').onclick=e=>{e.stopPropagation();go()}}}catch(e){}}
 // 0.36.5: журнал всех изменений — «память» игры о том, что делалось
 const CHANGELOG=[
+ ['0.60.2','🖥 создать сервер прямо из dashboard',[
+  'В разделе «Сервер · Dashboard» появился мастер создания: кнопка «СОЗДАТЬ СЕРВЕР НА RENDER» открывает Render с уже выбранным репозиторием Mini-Front (Blueprint из render.yaml — деплой — один клик).',
+  'Кнопка «АВТОМАТИЧЕСКИ (API-КЛЮЧ)» создаёт сервер через Render API по ключу, который вставляется тут же (Account Settings → API Keys): сервис разворачивается из серверного кода, dashboard дожидается деплоя, сам вписывает адрес wss://…onrender.com/mfpeer и включает его на этом устройстве — остаётся нажать «ВСЕМ ИГРОКАМ».',
+  'Строка шагов ①–④ показывает, что уже сделано: ключ GitHub, адрес сервера, проверка /health, публикация всем. Ошибки Render API показываются как есть, с запасным путём через Blueprint.']],
  ['0.60.1','🐙 сервер как в Vexorium: GitHub + Render из dashboard',[
   'render.yaml в корне репозитория: в Render Dashboard (вход через GitHub) — New → Blueprint → Mini-Front, и сервер сам деплоится из папки server/ — ставить Node на свой компьютер или VPS больше не нужно.',
   'В разделе «Сервер · Dashboard» — блок GitHub/Render: статус ключа GitHub (подключение — кнопкой, ключ уже открывает все выдачи в moderation.json), кнопка открытия Render, проверка своего сервера по /health (бесплатный Render спит без игроков и просыпается до 50 секунд).',
@@ -19034,6 +19038,13 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
    if(ghEl){var hasTok=false;try{var ot=JSON.parse(localStorage.getItem('minifront4Own')||'null');hasTok=!!(ot&&ot.tok)}catch(e){}
     ghEl.textContent=hasTok?'🐙 GitHub подключён ключом владельца ✓ — выдачи, акции и сервер работают из dashboard. Сервер: Render → New → Blueprint → Mini-Front (render.yaml уже в репозитории).'
      :'🐙 GitHub не подключён — нажми «ПОДКЛЮЧИТЬ GITHUB» и вставь ключ (без него кнопки «ВСЕМ ИГРОКАМ» не запишут сервер в moderation.json).';}
+   var stEl=id('ownSrvSteps');
+   if(stEl){
+    var addrNow=sigL||sigM;
+    stEl.textContent='① GitHub-ключ: '+(hasTok?'✓':'нет — «🐙 Подключить GitHub»')+' · ② Сервер на Render: '+(addrNow?'✓ '+addrNow:'нет — «🖥 Создать сервер»')+' · ③ Отвечает: '+(pingLine.indexOf('Сервер жив')>=0?'✓':'«⟳ Проверить сервер»')+' · ④ Всем игрокам: '+(sigM?'✓':'«🌐 Всем игрокам»');
+   }
+   var rk=id('ownSrvRenderKey');
+   if(rk&&!rk.__mfInit){rk.__mfInit=1;try{rk.value=localStorage.getItem('minifront4RenderKey')||''}catch(e){}}
    state.textContent=lines.join('\n');
   }
   function setV(x,v){var e=id(x);if(e)e.value=v}
@@ -19087,6 +19098,83 @@ function frBadge(){const b=$('mShop');if(!b)return;const n=Object.keys(FR.req).l
     srvStatus();
    }).catch(function(e){
     pingLine='⟳ Сервер не ответил ('+(e&&e.message||'ошибка')+'): '+url+' — проверь, что деплой в Render завершён, адрес без опечаток, а для HTTPS-игры взят именно wss://.';
+    srvStatus();
+   });
+  });
+  var bCreate=id('ownSrvCreate');
+  if(bCreate)bCreate.addEventListener('click',function(){
+   safe(function(){window.open('https://render.com/deploy?repo=https://github.com/tyronik2x2v2-stack/Mini-Front','_blank')});
+   pingLine='🖥 Открыл Render с уже выбранным Mini-Front (Blueprint). Там: «Create Blueprint Instance» — деплой сам. Потом скопируй адрес https://…onrender.com в поле сервера выше, «⟳ Проверить сервер» и «🌐 Всем игрокам».';
+   srvStatus();
+  });
+  var autoBusy=false;
+  function autoPoll(sid,key,n){
+   if(n>40){autoBusy=false;pingLine='⚡ Render собирает дольше обычного — открой сервис в Render и глянь статус деплоя.';srvStatus();return}
+   setTimeout(function(){
+    var H2={'Authorization':'Bearer '+key,'Accept':'application/json'};
+    fetch('https://api.render.com/v1/services/'+sid+'/deploys?limit=1',{headers:H2})
+    .then(function(r){return r.ok?r.json():Promise.reject(new Error('deploys HTTP '+r.status))})
+    .then(function(list){
+     var arr=Array.isArray(list)?list:[];
+     var it=arr[0]&&(arr[0].deploy||arr[0]); var st=it&&it.status;
+     if(st==='build_failed'||st==='update_failed'){autoBusy=false;pingLine='⚡ Деплой на Render упал ('+st+'). Открой сервис и глянь лог сборки — или создай через кнопку Blueprint выше.';srvStatus();return}
+     if(st==='live'){
+      fetch('https://api.render.com/v1/services/'+sid,{headers:H2}).then(function(r){return r.json()}).then(function(sj){
+       var s2=sj.service||sj; var url=(s2.serviceDetails&&s2.serviceDetails.url)||s2.url||'';
+       var host=String(url).replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+       autoBusy=false;
+       if(host){
+        var addr='wss://'+host+'/mfpeer';
+        var inp3=id('ownSrvSig'); if(inp3){inp3.value=addr;inp3.__mfInit=1;}
+        try{localStorage.setItem('minifront4Sig',addr)}catch(e){}
+        pingLine='🖥 Сервер создан и задеплоен ✓ Включён на этом устройстве: '+addr+' — нажми «⟳ Проверить сервер», потом «🌐 Всем игрокам».';
+       }else{
+        pingLine='⚡ Сервер задеплоен, но Render не отдал адрес — открой сервис в Render и скопируй URL вручную.';
+       }
+       srvStatus();
+      }).catch(function(){autoBusy=false;pingLine='⚡ Сервер задеплоен, но адрес не прочитался — возьми его в Render вручную.';srvStatus()});
+      return;
+     }
+     pingLine='⚡ Render собирает сервер… статус: '+(st||'…');
+     srvStatus();
+     autoPoll(sid,key,n+1);
+    })
+    .catch(function(e){ if(n<3)autoPoll(sid,key,n+1); else {autoBusy=false;pingLine='⚡ Не дождался деплоя: '+(e&&e.message||e)+'. Открой сервис в Render и проверь статус.';srvStatus();} });
+   },3000);
+  }
+  var bAuto=id('ownSrvAuto');
+  if(bAuto)bAuto.addEventListener('click',function(){
+   if(autoBusy)return;
+   var keyEl=id('ownSrvRenderKey'); var key=keyEl?String(keyEl.value||'').trim():'';
+   if(key){try{localStorage.setItem('minifront4RenderKey',key)}catch(e){}}
+   else{try{key=String(localStorage.getItem('minifront4RenderKey')||'').trim()}catch(e){key=''}}
+   if(!key){pingLine='🔑 Вставь ключ Render API в поле выше (Render → аватар → Account Settings → API Keys → Create key) — или нажми «🖥 Создать сервер» и сделай Blueprint вручную.';srvStatus();if(keyEl)setTimeout(function(){safe(function(){keyEl.focus()})},300);return}
+   autoBusy=true;
+   pingLine='⚡ Создаю сервер на Render через API…'; srvStatus();
+   var H={'Authorization':'Bearer '+key,'Accept':'application/json','Content-Type':'application/json'};
+   function jerr(r){return r.text().then(function(t){throw new Error('Render API '+r.status+': '+String(t).slice(0,300))})}
+   fetch('https://api.render.com/v1/owners',{headers:H})
+   .then(function(r){return r.ok?r.json():jerr(r)})
+   .then(function(list){
+    var arr=Array.isArray(list)?list:[];
+    var first=arr[0]&&(arr[0].owner||arr[0]); var ownerId=first&&first.id?first.id:'';
+    var body={type:'web_service',name:'minifront',repo:'https://github.com/tyronik2x2v2-stack/Mini-Front',branch:'main',autoDeploy:'yes',
+     serviceDetails:{plan:'free',healthCheckPath:'/health',buildCommand:'cd server && npm install --omit=dev',startCommand:'node server/server.mjs',
+      envSpecificDetails:{buildCommand:'cd server && npm install --omit=dev',startCommand:'node server/server.mjs'},
+      envVars:[{key:'MF_PEER_PATH',value:'/mfpeer'}]}};
+    if(ownerId)body.ownerId=ownerId;
+    return fetch('https://api.render.com/v1/services',{method:'POST',headers:H,body:JSON.stringify(body)});
+   })
+   .then(function(r){return r.ok?r.json():jerr(r)})
+   .then(function(j){
+    var svc=j.service||j; var sid=svc&&svc.id;
+    if(!sid)throw new Error('Render не вернул id сервиса');
+    pingLine='⚡ Сервис создан ('+sid+'), Render собирает сервер (1–3 минуты)…'; srvStatus();
+    autoPoll(sid,key,0);
+   })
+   .catch(function(e){
+    autoBusy=false;
+    pingLine='⚡ Автосоздание не вышло: '+(e&&e.message||e)+'. Запасной путь — «🖥 Создать сервер» выше (Blueprint): GitHub уже выбран, деплой — один клик.';
     srvStatus();
    });
   });
