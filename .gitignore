@@ -9,3 +9,5 @@ cheats/
 
 # платформенные сборки (генерируются tools/build-yandex.mjs)
 dist-yandex/
+
+server/node_modules/
